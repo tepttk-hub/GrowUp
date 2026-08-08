@@ -48,7 +48,7 @@ class FamilyLineageSystem {
     // Gera a linhagem familiar completa: avós + pais + jogador
     // Retorna um FamilyLineage object com ancestors[], parents, migrationHistory[]
     // -------------------------------------------------------------------------
-    generateLineage(country, year, globalizationIndex, playerGender = 'masculino') {
+    generateLineage(country, year, globalizationIndex, playerGender = 'masculino', usedNames = new Set()) {
         const de = this._getDE();
         if (!de) return null;
 
@@ -61,11 +61,11 @@ class FamilyLineageSystem {
 
         const gpfYear  = year - 60 + Math.floor(Math.random() * 10);
         const gpfBirth = this._pickBirthCountry(grandpaFatherOrigin, country, year - 60, nativeGroup);
-        const grandpaF = this._buildAncestor(grandpaFatherOrigin, 'masculino', gpfYear, gpfBirth, country, 2);
+        const grandpaF = this._buildAncestor(grandpaFatherOrigin, 'masculino', gpfYear, gpfBirth, country, 2, usedNames);
 
         const gpmYear  = year - 58 + Math.floor(Math.random() * 10);
         const gpmBirth = this._pickBirthCountry(grandpaMother_pOrigin, country, year - 58, nativeGroup);
-        const grandpaM = this._buildAncestor(grandpaMother_pOrigin, 'feminino', gpmYear, gpmBirth, country, 2);
+        const grandpaM = this._buildAncestor(grandpaMother_pOrigin, 'feminino', gpmYear, gpmBirth, country, 2, usedNames);
 
         // ── Avós Maternos ─────────────────────────────────────────────────────
         const grandmaFatherOrigin  = this._pickOriginFromProfile(populationProf, nativeGroup, year, 2);
@@ -73,11 +73,11 @@ class FamilyLineageSystem {
 
         const gmfYear  = year - 62 + Math.floor(Math.random() * 10);
         const gmfBirth = this._pickBirthCountry(grandmaFatherOrigin, country, year - 62, nativeGroup);
-        const grandmaF = this._buildAncestor(grandmaFatherOrigin, 'masculino', gmfYear, gmfBirth, country, 2);
+        const grandmaF = this._buildAncestor(grandmaFatherOrigin, 'masculino', gmfYear, gmfBirth, country, 2, usedNames);
 
         const gmmYear  = year - 60 + Math.floor(Math.random() * 10);
         const gmmBirth = this._pickBirthCountry(grandmaMother_mOrigin, country, year - 60, nativeGroup);
-        const grandmaM = this._buildAncestor(grandmaMother_mOrigin, 'feminino', gmmYear, gmmBirth, country, 2);
+        const grandmaM = this._buildAncestor(grandmaMother_mOrigin, 'feminino', gmmYear, gmmBirth, country, 2, usedNames);
 
         // ── Pais ──────────────────────────────────────────────────────────────
         // Origem dos pais é influenciada pelos avós (herança familiar)
@@ -86,14 +86,14 @@ class FamilyLineageSystem {
 
         const fatherYear  = year - 28 + Math.floor(Math.random() * 6);
         const fatherBirth = this._pickBirthCountry(fatherOrigin, country, fatherYear, nativeGroup);
-        const father = this._buildAncestor(fatherOrigin, 'masculino', fatherYear, fatherBirth, country, 1);
+        const father = this._buildAncestor(fatherOrigin, 'masculino', fatherYear, fatherBirth, country, 1, usedNames);
         // Sobrenome do pai herdado do avô paterno
         father.surname = grandpaF.surname;
         father.full    = this._assembleName(father.firstName, father.surname, fatherOrigin);
 
         const motherYear  = year - 26 + Math.floor(Math.random() * 6);
         const motherBirth = this._pickBirthCountry(motherOrigin, country, motherYear, nativeGroup);
-        const mother = this._buildAncestor(motherOrigin, 'feminino', motherYear, motherBirth, country, 1);
+        const mother = this._buildAncestor(motherOrigin, 'feminino', motherYear, motherBirth, country, 1, usedNames);
         mother.surname = grandmaF.surname;
         mother.full    = this._assembleName(mother.firstName, mother.surname, motherOrigin);
 
@@ -195,9 +195,8 @@ class FamilyLineageSystem {
     }
 
     // ── Constrói o objeto de um ancestral com todos os campos ─────────────────
-    _buildAncestor(origin, gender, birthYear, birthCountry, liveCountry, generation) {
+    _buildAncestor(origin, gender, birthYear, birthCountry, liveCountry, generation, usedNames = new Set()) {
         const de = this._getDE();
-        const usedNames = new Set();
         const firstName = de ? de.selectFirstName(origin, gender, birthYear, usedNames, false) : (gender === 'masculino' ? 'João' : 'Maria');
         const surnameObj = de ? de.selectSurname(origin, birthCountry) : { surname: 'Silva', convention: 'FirstName Surname' };
 
@@ -655,13 +654,15 @@ class DemographicEngine {
         const globIdx   = GlobalizationSystem.getGlobalizationIndex(year);
         const nativeGrp = this.getNativeOriginForCountry(country);
 
-        // Gera linhagem familiar completa
-        const lineage = this._lineageSys.generateLineage(country, year, globIdx, playerGender);
+        const usedNames = new Set();
+        // Gera linhagem familiar completa passando o usedNames
+        const lineage = this._lineageSys.generateLineage(country, year, globIdx, playerGender, usedNames);
         if (!lineage) return this.fallbackDemographics();
 
         const { father, mother, migrationHistory, grandparents, generationSinceMigration, heritage } = lineage;
 
-        const usedNames = new Set([father.firstName, mother.firstName]);
+        usedNames.add(father.firstName);
+        usedNames.add(mother.firstName);
 
         // Regra de permissão de nomes globais
         const isWarEra        = (eraId === 'WorldWar1' || eraId === 'WorldWar2' || (year >= 1914 && year <= 1945));

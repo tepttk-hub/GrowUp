@@ -525,6 +525,13 @@
       { "name": "Aiko", "gender": "female", "origin": "Japoneses", "internationality": 0.45, "periods": { "1850": 0.70, "1914": 0.82, "1940": 0.85, "1980": 0.75, "2020": 0.55 } },
       { "name": "Natsuki", "gender": "female", "origin": "Japoneses", "internationality": 0.4, "periods": { "1850": 0.4, "1914": 0.55, "1940": 0.65, "1980": 0.85, "2020": 0.90 } },
 
+      { "name": "Ivan", "gender": "male", "origin": "Ucranianos", "internationality": 0.6, "periods": { "1850": 0.9, "1914": 0.9, "1940": 0.9, "1980": 0.8, "2020": 0.8 } },
+      { "name": "Oleg", "gender": "male", "origin": "Ucranianos", "internationality": 0.5, "periods": { "1850": 0.8, "1914": 0.8, "1940": 0.8, "1980": 0.7, "2020": 0.6 } },
+      { "name": "Andriy", "gender": "male", "origin": "Ucranianos", "internationality": 0.4, "periods": { "1850": 0.8, "1914": 0.9, "1940": 0.9, "1980": 0.9, "2020": 0.9 } },
+      { "name": "Olena", "gender": "female", "origin": "Ucranianos", "internationality": 0.5, "periods": { "1850": 0.8, "1914": 0.8, "1940": 0.9, "1980": 0.9, "2020": 0.9 } },
+      { "name": "Oksana", "gender": "female", "origin": "Ucranianos", "internationality": 0.5, "periods": { "1850": 0.8, "1914": 0.8, "1940": 0.8, "1980": 0.8, "2020": 0.7 } },
+      { "name": "Anna", "gender": "female", "origin": "Ucranianos", "internationality": 0.9, "periods": { "1850": 0.9, "1914": 0.9, "1940": 0.9, "1980": 0.9, "2020": 0.9 } },
+
       { "name": "Giovanni", "gender": "male", "origin": "Italianos", "internationality": 0.75, "periods": { "1850": 0.9, "1914": 0.9, "1940": 0.85, "1980": 0.7, "2020": 0.6 } },
       { "name": "Leonardo", "gender": "male", "origin": "Italianos", "internationality": 0.9, "periods": { "1850": 0.5, "1914": 0.6, "1940": 0.7, "1980": 0.85, "2020": 0.98 } },
       { "name": "Marco", "gender": "male", "origin": "Italianos", "internationality": 0.85, "periods": { "1850": 0.80, "1914": 0.85, "1940": 0.88, "1980": 0.85, "2020": 0.88 } },
@@ -665,6 +672,12 @@
       { "surname": "Yamada", "origin": "Japoneses", "persistence": 0.97, "convention": "Surname FirstName" },
       { "surname": "Nakamura", "origin": "Japoneses", "persistence": 0.97, "convention": "Surname FirstName" },
       { "surname": "Kimura", "origin": "Japoneses", "persistence": 0.96, "convention": "Surname FirstName" },
+
+      { "surname": "Shevchenko", "origin": "Ucranianos", "persistence": 0.90, "convention": "FirstName Surname" },
+      { "surname": "Kovalenko", "origin": "Ucranianos", "persistence": 0.90, "convention": "FirstName Surname" },
+      { "surname": "Tkachenko", "origin": "Ucranianos", "persistence": 0.90, "convention": "FirstName Surname" },
+      { "surname": "Kravchenko", "origin": "Ucranianos", "persistence": 0.90, "convention": "FirstName Surname" },
+      { "surname": "Boyko", "origin": "Ucranianos", "persistence": 0.90, "convention": "FirstName Surname" },
 
       { "surname": "Smith", "origin": "Americanos", "persistence": 0.88, "convention": "FirstName Surname" },
       { "surname": "Johnson", "origin": "Americanos", "persistence": 0.88, "convention": "FirstName Surname" },
