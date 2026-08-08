@@ -84,13 +84,10 @@
 
             <div class="form-grid">
                 <div class="form-group">
-                    <label for="inputName">Nome</label>
-                    <input type="text" id="inputName" class="input-premium" value="Alexandre">
-                </div>
-
-                <div class="form-group">
-                    <label for="inputSurname">Sobrenome / Linhagem</label>
-                    <input type="text" id="inputSurname" class="input-premium" value="do Vale">
+                    <label for="selectRegion">Região / País de Nascimento</label>
+                    <select id="selectRegion" class="select-premium">
+                        <option value="random">Sorteado Aleatoriamente (Recomendado)</option>
+                    </select>
                 </div>
 
                 <div class="form-group">
@@ -231,6 +228,7 @@
                     </div>
                     <div class="character-name-title" id="charFullName">Aruan do Vale</div>
                     <div class="character-sub" id="charSubTitle">Caçador | Era: Idade da Pedra</div>
+                    <div class="character-sub" id="charHeritage" style="color:var(--accent-gold); font-size: 0.75rem; margin-top: 2px;">Origem: Tribo do Urso</div>
                 </div>
 
                 <div class="panel-header">📊 Atributos de Vida</div>
@@ -414,6 +412,7 @@
     <script src="portrait.js"></script>
     <script src="event_cards.js"></script>
     <script src="dialogue.js"></script>
+    <script src="name_system.js"></script>
     <script src="engine.js"></script>
 </body>
 </html>

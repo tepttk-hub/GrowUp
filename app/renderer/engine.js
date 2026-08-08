@@ -6,6 +6,7 @@ class GrowUpGameEngine {
         this.eventsData = [];
         this.jobsData = [];
         this.figuresData = [];
+        this.demographicsData = null;
         
         this.state = {
             playerName: "Aruan",
@@ -44,6 +45,12 @@ class GrowUpGameEngine {
             isChief: false,
             isHistorical: false,
             figureId: null,
+            birthRegion: "Desconhecida",
+            heritage: [],
+            parents: {
+                father: { origin: "", name: "", surname: "" },
+                mother: { origin: "", name: "", surname: "" }
+            },
             timelineLogs: [],
             seenEventIds: new Set(),
             isAutoPlaying: false,
@@ -91,6 +98,13 @@ class GrowUpGameEngine {
 
             const figuresRes = await fetch('../../data/historical_figures.json');
             this.figuresData = await figuresRes.json();
+
+            const demoRes = await fetch('../../data/demographics.json');
+            this.demographicsData = await demoRes.json();
+
+            if (typeof DemographicEngine !== 'undefined') {
+                this.demoEngine = new DemographicEngine(this.demographicsData);
+            }
         } catch (err) {
             console.warn("⚠️ Carregando dados locais...", err);
         }
@@ -247,14 +261,99 @@ class GrowUpGameEngine {
     }
 
     // ==========================================================================
+    // NOVA DEMOGRAFIA E NOMES
+    // ==========================================================================
+
+    generateName(demoSet, origin, gender, usedFirstNames = new Set(), allowGlobal = false, isContemporaryEra = false) {
+        if (!demoSet || !demoSet.names) {
+            return { first: gender === 'masculino' ? "John" : "Jane", surname: "Doe" };
+        }
+        
+        // Dados de Sobrenome: ESTRITAMENTE vinculados à etnia/nacionalidade real da pessoa
+        const surnameData = demoSet.names[origin] || demoSet.names["others"];
+
+        // Dados de Primeiro Nome: Só se internacionaliza na Era Contemporânea (pós-1950)
+        let firstOrigin = origin;
+        if (isContemporaryEra && allowGlobal && Math.random() < 0.25) {
+            const allOrigins = Object.keys(demoSet.names);
+            firstOrigin = allOrigins[Math.floor(Math.random() * allOrigins.length)];
+        }
+        const firstNameData = demoSet.names[firstOrigin] || surnameData;
+        const firstList = gender === 'masculino' ? firstNameData.male : firstNameData.female;
+        
+        let first = firstList[Math.floor(Math.random() * firstList.length)];
+        let attempts = 0;
+        while (usedFirstNames && usedFirstNames.has(first) && attempts < 25) {
+            first = firstList[Math.floor(Math.random() * firstList.length)];
+            attempts++;
+        }
+        if (usedFirstNames) usedFirstNames.add(first);
+        
+        let surname = "";
+        let full = first;
+
+        if (surnameData.convention !== "FirstName" && surnameData.surnames && surnameData.surnames.length > 0) {
+            if (surnameData.convention === "FirstName Surname" || surnameData.convention === "FirstName PaternalSurname") {
+                surname = surnameData.surnames[Math.floor(Math.random() * surnameData.surnames.length)];
+                full = `${first} ${surname}`;
+            } else if (surnameData.convention === "Surname FirstName") {
+                surname = surnameData.surnames[Math.floor(Math.random() * surnameData.surnames.length)];
+                full = `${surname} ${first}`;
+            } else if (surnameData.convention.includes("MaternalSurname") && surnameData.convention.includes("PaternalSurname")) {
+                const surnameMat = surnameData.surnames[Math.floor(Math.random() * surnameData.surnames.length)];
+                let surnamePat = surnameData.surnames[Math.floor(Math.random() * surnameData.surnames.length)];
+                let patAttempts = 0;
+                while (surnamePat === surnameMat && surnameData.surnames.length > 1 && patAttempts < 10) {
+                    surnamePat = surnameData.surnames[Math.floor(Math.random() * surnameData.surnames.length)];
+                    patAttempts++;
+                }
+                
+                if (surnameData.convention === "FirstName MaternalSurname PaternalSurname") {
+                    surname = `${surnameMat} ${surnamePat}`;
+                    full = `${first} ${surnameMat} ${surnamePat}`;
+                } else if (surnameData.convention === "FirstName PaternalSurname MaternalSurname") {
+                    surname = `${surnamePat} ${surnameMat}`;
+                    full = `${first} ${surnamePat} ${surnameMat}`;
+                }
+            }
+        }
+        
+        return { first, surname, full, origin };
+    }
+
+    generateDemographics(eraId, customRegion = null, playerGender = 'masculino') {
+        if (!this.demoEngine && typeof DemographicEngine !== 'undefined' && this.demographicsData) {
+            this.demoEngine = new DemographicEngine(this.demographicsData);
+        }
+
+        if (this.demoEngine) {
+            const currentYear = this.state ? this.state.year : this.getStartYearForEra(eraId);
+            return this.demoEngine.generateFamilyDemographics(eraId, currentYear, customRegion, playerGender);
+        }
+
+        return {
+            region: "Desconhecida",
+            heritage: [],
+            parents: { father: null, mother: null },
+            player: { first: "Alexandre", surname: "do Vale" }
+        };
+    }
+
+    // ==========================================================================
     // 3. INÍCIO DE JOGO & REGRA ESPECIAL DA 2ª GUERRA MUNDIAL
     // ==========================================================================
     startDefaultLife() {
         const isWW2 = this.state.currentEra === 'WorldWar2';
         const startAge = isWW2 ? 18 : 0;
+        const gender = 'masculino';
+        const demo = this.generateDemographics(this.state.currentEra, null, gender);
 
-        this.state.playerName = isWW2 ? "Arthur" : "Aruan";
-        this.state.playerSurname = isWW2 ? "Vance" : "do Vale";
+        this.state.playerName = demo.player.first;
+        this.state.playerSurname = demo.player.surname;
+        this.state.birthRegion = demo.region;
+        this.state.heritage = demo.heritage;
+        this.state.parents = demo.parents;
+        this.state.gender = gender;
         this.state.ageYears = startAge;
         this.state.year = this.getStartYearForEra(this.state.currentEra);
         this.state.isAlive = true;
@@ -285,14 +384,17 @@ class GrowUpGameEngine {
 
         const isWW2 = randEra === 'WorldWar2';
         const startAge = isWW2 ? 18 : 0;
+        
+        const gender = Math.random() > 0.5 ? 'masculino' : 'feminino';
+        const demo = this.generateDemographics(randEra, null, gender);
 
-        const names = ["Gabriel", "Helena", "Kael", "Sophia", "Mateus", "Isabella", "Arthur", "Freya"];
-        const surnames = ["do Vale", "da Rocha", "Silva", "Fontes", "Vance", "Mercer"];
-        const randName = names[Math.floor(Math.random() * names.length)];
-        const randSurname = surnames[Math.floor(Math.random() * surnames.length)];
-
-        this.state.playerName = randName;
-        this.state.playerSurname = randSurname;
+        this.state.playerName = demo.player.first;
+        this.state.playerSurname = demo.player.surname;
+        this.state.gender = gender;
+        this.state.birthRegion = demo.region;
+        this.state.heritage = demo.heritage;
+        this.state.parents = demo.parents;
+        
         this.state.currentEra = randEra;
         this.state.ageYears = startAge;
         this.state.year = this.getStartYearForEra(randEra);
@@ -317,7 +419,7 @@ class GrowUpGameEngine {
         this.state.timelineLogs = [];
         this.state.seenEventIds.clear();
 
-        const logMsg = isWW2 ? `💥 REGRA ESPECIAL 2ª GUERRA: Sorteado ${randName} aos 18 Anos em 1939!` : `🎲 Vida Aleatória sorteada em ${randEra}!`;
+        const logMsg = isWW2 ? `💥 REGRA ESPECIAL 2ª GUERRA: Sorteado ${this.state.playerName} aos 18 Anos em 1939!` : `🎲 Vida Aleatória sorteada em ${randEra}!`;
         this.launchSimulation(logMsg);
     }
 
@@ -325,19 +427,24 @@ class GrowUpGameEngine {
         const isWW2 = this.state.currentEra === 'WorldWar2';
         const startAge = isWW2 ? 18 : 0;
 
-        const name = document.getElementById('inputName').value || "Alexandre";
-        const surname = document.getElementById('inputSurname').value || "do Vale";
         const gender = document.getElementById('selectGender').value;
         const socialClass = document.getElementById('selectSocialClass').value;
         const familyType = document.getElementById('selectFamily').value;
         const skin = document.getElementById('selectSkin').value;
+        
+        // Obter região customizada ou aleatória
+        const inputRegion = document.getElementById('selectRegion') ? document.getElementById('selectRegion').value : null;
+        const demo = this.generateDemographics(this.state.currentEra, inputRegion !== 'random' ? inputRegion : null, gender);
 
         let initialMoney = 50;
         if (socialClass === 'pobre') initialMoney = 15;
         if (socialClass === 'rica') initialMoney = 300;
 
-        this.state.playerName = name;
-        this.state.playerSurname = surname;
+        this.state.playerName = demo.player.first;
+        this.state.playerSurname = demo.player.surname;
+        this.state.birthRegion = demo.region;
+        this.state.heritage = demo.heritage;
+        this.state.parents = demo.parents;
         this.state.gender = gender;
         this.state.socialClass = socialClass;
         this.state.familyType = familyType;
@@ -365,7 +472,7 @@ class GrowUpGameEngine {
         this.state.timelineLogs = [];
         this.state.seenEventIds.clear();
 
-        const logMsg = isWW2 ? `🎨 Personagem customizado criado para a 2ª Guerra Mundial (18 Anos)!` : `🎨 Vida customizada criada para ${name}!`;
+        const logMsg = isWW2 ? `🎨 Personagem customizado criado para a 2ª Guerra Mundial (18 Anos)!` : `🎨 Vida customizada criada para ${this.state.playerName}!`;
         this.launchSimulation(logMsg);
     }
 
@@ -748,7 +855,17 @@ class GrowUpGameEngine {
     updateUI() {
         document.getElementById('charFullName').innerText = this.state.playerSurname ? `${this.state.playerName} ${this.state.playerSurname}` : this.state.playerName;
         document.getElementById('charSubTitle').innerText = `${this.state.job} | Era: ${this.getEraName(this.state.currentEra)}`;
+        
+        let heritageText = `Origem: ${this.state.birthRegion || "Desconhecida"}`;
+        if (this.state.heritage && this.state.heritage.length > 0) {
+            heritageText += ` (${this.state.heritage.join(' & ')})`;
+        }
+        const heritageEl = document.getElementById('charHeritage');
+        if (heritageEl) heritageEl.innerText = heritageText;
+
         document.getElementById('charAgeYearBadge').innerText = `${this.state.ageYears} Anos | Ano ${this.state.year}`;
+        
+        this.updateFamilyUI();
 
         const extTimeGroup = document.getElementById('extendedTimeGroup');
         if (extTimeGroup) {
@@ -783,6 +900,39 @@ class GrowUpGameEngine {
         const fillEl = document.getElementById(fillId);
         if (valEl) valEl.innerText = `${value}%`;
         if (fillEl) fillEl.style.width = `${value}%`;
+    }
+
+    updateFamilyUI() {
+        const container = document.getElementById('familyListContainer');
+        if (!container || !this.state.parents) return;
+
+        container.innerHTML = ''; // Limpar container
+        
+        const createParentCard = (title, parentData) => {
+            if (!parentData || !parentData.name) return '';
+            return `
+                <div class="card-option-btn">
+                    <div>
+                        <b>${title}: ${parentData.full}</b>
+                        <div style="font-size:0.75rem; color:var(--text-muted);">
+                            Origem/Etnia: ${parentData.origin} | Afinidade: 85%
+                        </div>
+                    </div>
+                    <button class="btn-time" onclick="alert('Conversa familiar realizada com sucesso!')">💬 Conversar</button>
+                </div>
+            `;
+        };
+
+        if (this.state.parents.father && this.state.parents.father.name) {
+            container.innerHTML += createParentCard('Pai', this.state.parents.father);
+        }
+        if (this.state.parents.mother && this.state.parents.mother.name) {
+            container.innerHTML += createParentCard('Mãe', this.state.parents.mother);
+        }
+        
+        if (container.innerHTML === '') {
+            container.innerHTML = `<div style="color:var(--text-muted); font-size: 0.9rem;">Órfão ou sem família conhecida.</div>`;
+        }
     }
 
     addTimelineLog(msg) {
