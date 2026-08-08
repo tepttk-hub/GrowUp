@@ -336,16 +336,13 @@
                 <!-- ABA 3: FAMÍLIA & RELAÇÕES -->
                 <div class="tab-panel" id="tabFamily">
                     <div class="panel-premium">
-                        <div class="panel-header">👨‍👩‍👧 Família & Relacionamentos</div>
-                        <div id="familyListContainer" style="display:flex; flex-direction:column; gap:10px;">
-                            <div class="card-option-btn">
-                                <div>
-                                    <b>Mãe (Tribal/Família)</b>
-                                    <div style="font-size:0.75rem; color:var(--text-muted);">Afinidade: 85%</div>
-                                </div>
-                                <button class="btn-time" onclick="alert('Conversa familiar realizada com sucesso!')">💬 Conversar</button>
-                            </div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <div class="panel-header" style="margin:0;">👨‍👩‍👧 Família & Relacionamentos</div>
+                            <button class="btn-time" id="btnFamilyReunion" style="background:var(--accent-gold); color:#000; font-weight:700;">
+                                🍗 Reunião Familiar ($60)
+                            </button>
                         </div>
+                        <div id="familyListContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
                     </div>
                 </div>
 
@@ -353,11 +350,14 @@
                 <div class="tab-panel" id="tabFinance">
                     <div class="panel-premium">
                         <div class="panel-header">💰 Balanço Patrimonial</div>
-                        <div style="background:var(--bg-card); padding:16px; border-radius:12px; border:1px solid var(--border-color);">
+                        <div style="background:var(--bg-card); padding:16px; border-radius:12px; border:1px solid var(--border-color); margin-bottom:16px;">
                             <p style="margin-bottom:8px;">• <b>Classe Social:</b> <span id="finSocialClass">Classe Média</span></p>
                             <p style="margin-bottom:8px;">• <b>Patrimônio em Moedas:</b> <span id="finMoney">$50</span></p>
-                            <p style="margin-bottom:8px;">• <b>Propriedades:</b> Abrigo Básico de Era</p>
+                            <p style="margin-bottom:8px;">• <b>Moradia Atual:</b> <span id="finCurrentHousing" style="color:var(--accent-gold); font-weight:700;">Nenhuma</span></p>
                         </div>
+
+                        <div class="panel-header">🏠 Moradias & Abrigos Disponíveis na Era</div>
+                        <div id="housingListContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
                     </div>
                 </div>
 
@@ -400,8 +400,9 @@
 
     <!-- MODAL DE MORTE E DOCUMENTÁRIO FINAL -->
     <div class="modal-overlay" id="deathModal">
-        <div class="modal-box" style="max-width: 520px;">
+        <div class="modal-box" style="max-width: 560px;">
             <div id="deathSummaryBox"></div>
+            <div id="dynastyOptionsBox" style="margin-top: 16px;"></div>
             <button class="btn-menu-primary" id="btnRestartGame" style="width: 100%; margin-top: 16px;">
                 🔄 Retornar ao Menu Principal
             </button>

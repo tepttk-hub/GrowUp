@@ -51,6 +51,9 @@ class GrowUpGameEngine {
                 father: { origin: "", name: "", surname: "" },
                 mother: { origin: "", name: "", surname: "" }
             },
+            childrenData: [],
+            familyTreeHistory: [],
+            generationCount: 1,
             timelineLogs: [],
             seenEventIds: new Set(),
             isAutoPlaying: false,
@@ -139,6 +142,10 @@ class GrowUpGameEngine {
 
         if (tabId === 'tabJob') {
             this.updateJobPanel();
+        } else if (tabId === 'tabFamily') {
+            this.updateFamilyUI();
+        } else if (tabId === 'tabFinance') {
+            this.updateHousingPanel();
         }
     }
 
@@ -337,6 +344,115 @@ class GrowUpGameEngine {
             parents: { father: null, mother: null },
             player: { first: "Alexandre", surname: "do Vale" }
         };
+    }
+
+    generateChild() {
+        if (!this.state.parents || !this.state.birthRegion) return null;
+
+        const childGender = Math.random() > 0.5 ? 'masculino' : 'feminino';
+        let childFirst = childGender === 'masculino' ? "Gabriel" : "Helena";
+        let childSurname = this.state.playerSurname || "Silva";
+
+        if (this.demoEngine && this.demographicsData) {
+            const fatherOrigin = (this.state.parents && this.state.parents.father && this.state.parents.father.origin) 
+                ? this.state.parents.father.origin 
+                : "Brasileiros";
+            
+            const usedNames = new Set([this.state.playerName, this.state.parents.father.name, this.state.parents.mother.name]);
+            if (this.state.childrenData) {
+                this.state.childrenData.forEach(c => usedNames.add(c.name));
+            }
+
+            childFirst = this.demoEngine.selectFirstName(fatherOrigin, childGender, this.state.year, usedNames, true);
+        }
+
+        const newChild = {
+            name: childFirst,
+            surname: childSurname,
+            full: `${childFirst} ${childSurname}`,
+            gender: childGender,
+            birthYear: this.state.year,
+            age: 0,
+            heritage: [...(this.state.heritage || ["Brasileiros"])],
+            birthRegion: this.state.birthRegion,
+            attributes: {
+                health: Math.floor(Math.random() * 20 + 80),
+                intelligence: Math.floor(Math.random() * 30 + 50),
+                happiness: Math.floor(Math.random() * 30 + 70),
+                appearance: Math.floor(Math.random() * 30 + 50),
+                energy: 100,
+                reputation: Math.floor(this.state.attributes.reputation * 0.5 + 25),
+                discipline: Math.floor(Math.random() * 30 + 40),
+                luck: Math.floor(Math.random() * 40 + 30)
+            }
+        };
+
+        if (!this.state.childrenData) this.state.childrenData = [];
+        this.state.childrenData.push(newChild);
+        this.state.relationship.childrenCount = this.state.childrenData.length;
+        
+        this.addTimelineLog(`👶 NASCIMENTO: Nasceu seu filho(a) ${newChild.full}!`);
+        this.updateUI();
+        return newChild;
+    }
+
+    embodyChild(childIndex) {
+        if (!this.state.childrenData || !this.state.childrenData[childIndex]) return;
+
+        const child = this.state.childrenData[childIndex];
+
+        // 1. Guardar antepassado na arvore familiar
+        if (!this.state.familyTreeHistory) this.state.familyTreeHistory = [];
+        this.state.familyTreeHistory.push({
+            name: this.state.playerName,
+            surname: this.state.playerSurname,
+            full: `${this.state.playerName} ${this.state.playerSurname}`,
+            ageAtDeath: this.state.ageYears,
+            era: this.state.currentEra,
+            job: this.state.job,
+            reputation: this.state.attributes.reputation,
+            money: this.state.money,
+            generation: this.state.generationCount || 1
+        });
+
+        // 2. Herança Patrimonial (75% do dinheiro)
+        const inheritedMoney = Math.floor(this.state.money * 0.75);
+        const repBonus = Math.floor(this.state.attributes.reputation * 0.25);
+
+        // 3. Incrementar Geração
+        this.state.generationCount = (this.state.generationCount || 1) + 1;
+
+        // 4. Transicionar Estado para o Filho
+        const prevPlayerFull = `${this.state.playerName} ${this.state.playerSurname}`;
+        this.state.playerName = child.name;
+        this.state.playerSurname = child.surname;
+        this.state.gender = child.gender;
+        this.state.ageYears = Math.max(0, child.age);
+        this.state.birthRegion = child.birthRegion;
+        this.state.heritage = [...child.heritage];
+        this.state.money = Math.max(50, inheritedMoney);
+        this.state.job = "Nenhum";
+        this.state.jobPerformance = 0;
+        this.state.jobSalary = 0;
+        this.state.attributes = { ...child.attributes };
+        this.state.attributes.reputation = Math.min(100, this.state.attributes.reputation + repBonus);
+
+        // Os pais da nova geracao passam a ser o antepassado falecido
+        this.state.parents = {
+            father: { origin: child.heritage[0] || "Brasileiros", name: prevPlayerFull, surname: child.surname, full: prevPlayerFull },
+            mother: { origin: child.heritage[1] || child.heritage[0] || "Brasileiros", name: "Mãe", surname: child.surname, full: `Mãe ${child.surname}` }
+        };
+
+        // Remover o filho encarnado dos filhos vivos
+        this.state.childrenData = this.state.childrenData.filter((_, idx) => idx !== childIndex);
+        this.state.relationship = { isMarried: false, spouseName: null, childrenCount: this.state.childrenData.length };
+        this.state.isAlive = true;
+
+        // Fechar modal de morte
+        this.closeModal('deathModal');
+
+        const logMsg = `🏛️ DINASTIA (Geração ${this.state.generationCount}): ${child.full} assumiu a liderança da dinastia ${child.surname} herdando $${inheritedMoney} moedas!`;
+        this.launchSimulation(logMsg);
     }
 
     // ==========================================================================
@@ -551,6 +667,11 @@ class GrowUpGameEngine {
             if (currentJobObj) this.workShift(currentJobObj);
         });
 
+        const reunionBtn = document.getElementById('btnFamilyReunion');
+        if (reunionBtn) {
+            reunionBtn.addEventListener('click', () => this.organizeFamilyReunion());
+        }
+
         document.getElementById('btnResignJob').addEventListener('click', () => {
             if (confirm("Deseja mesmo pedir demissão da sua profissão atual?")) {
                 this.addTimelineLog(`🚪 Você pediu demissão do cargo de ${this.state.job}.`);
@@ -576,7 +697,22 @@ class GrowUpGameEngine {
             this.state.year += yearsPassed;
             this.state.day %= 365;
 
+            // Atualizar idades dos filhos
+            if (this.state.childrenData) {
+                this.state.childrenData.forEach(c => {
+                    c.age = Math.max(0, this.state.year - c.birthYear);
+                });
+            }
+
             this.addTimelineLog(`🎂 Você completou ${this.state.ageYears} anos de idade (Ano ${this.state.year}).`);
+
+            // Sorteio de nascimento de filhos na fase adulta (20 a 42 anos)
+            if (this.state.ageYears >= 20 && this.state.ageYears <= 42) {
+                const currentChildren = this.state.childrenData ? this.state.childrenData.length : 0;
+                if (currentChildren < 3 && Math.random() < 0.25) {
+                    this.generateChild();
+                }
+            }
 
             if (this.state.ageYears > 60) {
                 const chance = (this.state.ageYears - 60) * 4;
@@ -613,6 +749,15 @@ class GrowUpGameEngine {
 
     triggerEventForAge(specificJobReq = null) {
         if (!this.state.isAlive) return;
+
+        if (!specificJobReq && this.state.heritage && this.state.heritage.length > 0 && Math.random() < 0.30) {
+            const eth = this.state.heritage[Math.floor(Math.random() * this.state.heritage.length)];
+            const culturalEvent = this.generateCulturalEvent(eth);
+            if (culturalEvent) {
+                this.cardSys.renderCard(culturalEvent);
+                return;
+            }
+        }
 
         const eligible = this.eventsData.filter(evt => {
             const ageValid = this.state.ageYears >= (evt.min_age || 0) && this.state.ageYears <= (evt.max_age || 100);
@@ -906,33 +1051,323 @@ class GrowUpGameEngine {
         const container = document.getElementById('familyListContainer');
         if (!container || !this.state.parents) return;
 
-        container.innerHTML = ''; // Limpar container
+        container.innerHTML = '';
+        if (!this.state.familyAffinity) {
+            this.state.familyAffinity = { father: 85, mother: 85 };
+        }
         
-        const createParentCard = (title, parentData) => {
-            if (!parentData || !parentData.name) return '';
+        const createInteractiveCard = (title, nameStr, originStr, memberKey, childIdx = null) => {
+            const keyStr = childIdx !== null ? `child_${childIdx}` : memberKey;
+            const aff = this.state.familyAffinity[keyStr] !== undefined ? this.state.familyAffinity[keyStr] : 85;
+
             return `
-                <div class="card-option-btn">
-                    <div>
-                        <b>${title}: ${parentData.full}</b>
-                        <div style="font-size:0.75rem; color:var(--text-muted);">
-                            Origem/Etnia: ${parentData.origin} | Afinidade: 85%
+                <div class="card-option-btn" style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px; background:var(--bg-card); border:1px solid var(--border-color); border-radius:10px; padding:12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <b>${title}: ${nameStr}</b>
+                            <div style="font-size:0.75rem; color:var(--text-muted);">${originStr}</div>
                         </div>
+                        <div style="font-size:0.8rem; font-weight:700; color:var(--accent-gold);">Afinidade: ${aff}%</div>
                     </div>
-                    <button class="btn-time" onclick="alert('Conversa familiar realizada com sucesso!')">💬 Conversar</button>
+                    <div style="display:flex; gap:6px; margin-top:4px;">
+                        <button class="btn-time" onclick="window.growUpApp.interactFamily('${memberKey}', 'talk', ${childIdx})" style="flex:1;">💬 Conversar (+5%)</button>
+                        <button class="btn-time" onclick="window.growUpApp.interactFamily('${memberKey}', 'ask_money', ${childIdx})" style="flex:1;">💵 Pedir Ajuda</button>
+                        <button class="btn-time" onclick="window.growUpApp.interactFamily('${memberKey}', 'gift', ${childIdx})" style="flex:1; background:var(--accent-gold); color:#000;">🎁 Presentear ($30)</button>
+                    </div>
                 </div>
             `;
         };
 
+        // 1. Pais
         if (this.state.parents.father && this.state.parents.father.name) {
-            container.innerHTML += createParentCard('Pai', this.state.parents.father);
+            container.innerHTML += createInteractiveCard('Pai', this.state.parents.father.full, `Origem: ${this.state.parents.father.origin}`, 'father');
         }
         if (this.state.parents.mother && this.state.parents.mother.name) {
-            container.innerHTML += createParentCard('Mãe', this.state.parents.mother);
+            container.innerHTML += createInteractiveCard('Mãe', this.state.parents.mother.full, `Origem: ${this.state.parents.mother.origin}`, 'mother');
         }
-        
+
+        // 2. Filhos
+        if (this.state.childrenData && this.state.childrenData.length > 0) {
+            container.innerHTML += `<h4 style="color:var(--accent-gold); font-size:0.9rem; margin: 12px 0 6px 0;">👶 Seus Filhos (Herdeiros da Dinastia)</h4>`;
+            this.state.childrenData.forEach((c, idx) => {
+                container.innerHTML += createInteractiveCard('Filho(a)', c.full, `Idade: ${c.age} Anos | Saúde: ${c.attributes.health}%`, 'child', idx);
+            });
+        }
+
+        // 3. Antepassados
+        if (this.state.familyTreeHistory && this.state.familyTreeHistory.length > 0) {
+            container.innerHTML += `<h4 style="color:var(--accent-gold); font-size:0.9rem; margin: 12px 0 6px 0;">📜 Linhagem Ancestral (Antepassados)</h4>`;
+            this.state.familyTreeHistory.forEach(anc => {
+                container.innerHTML += `
+                    <div class="card-option-btn" style="margin-bottom:6px; opacity:0.85;">
+                        <div>
+                            <b>Geração ${anc.generation}: ${anc.full}</b>
+                            <div style="font-size:0.75rem; color:var(--text-muted);">
+                                Viveu ${anc.ageAtDeath} Anos (${anc.job || 'Camponês'}) | Patrimônio Deixado: $${anc.money}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
         if (container.innerHTML === '') {
             container.innerHTML = `<div style="color:var(--text-muted); font-size: 0.9rem;">Órfão ou sem família conhecida.</div>`;
         }
+    }
+
+    interactFamily(memberKey, actionType, index = null) {
+        if (!this.state.familyAffinity) this.state.familyAffinity = { father: 85, mother: 85 };
+
+        let memberName = "Parente";
+        let keyStr = memberKey;
+
+        if (memberKey === 'father') memberName = (this.state.parents && this.state.parents.father) ? this.state.parents.father.name : "Pai";
+        if (memberKey === 'mother') memberName = (this.state.parents && this.state.parents.mother) ? this.state.parents.mother.name : "Mãe";
+        if (memberKey === 'child' && index !== null && this.state.childrenData && this.state.childrenData[index]) {
+            memberName = this.state.childrenData[index].name;
+            keyStr = `child_${index}`;
+        }
+
+        const currentAff = this.state.familyAffinity[keyStr] !== undefined ? this.state.familyAffinity[keyStr] : 85;
+
+        if (actionType === 'talk') {
+            this.state.familyAffinity[keyStr] = Math.min(100, currentAff + 5);
+            this.state.attributes.happiness = Math.min(100, this.state.attributes.happiness + 5);
+            this.addTimelineLog(`💬 Você conversou carinhosamente com ${memberName} (+5% Afinidade, +5 Felicidade).`);
+        } else if (actionType === 'ask_money') {
+            if (currentAff < 35) {
+                this.addTimelineLog(`❌ ${memberName} recusou te dar dinheiro devido à baixa afinidade (${currentAff}%).`);
+            } else {
+                const giftMoney = Math.floor(Math.random() * 25 + 15);
+                this.state.money += giftMoney;
+                this.state.familyAffinity[keyStr] = Math.max(0, currentAff - 4);
+                this.addTimelineLog(`💵 ${memberName} te deu $${giftMoney} moedas de ajuda financeira!`);
+            }
+        } else if (actionType === 'gift') {
+            if (this.state.money < 30) {
+                alert("💰 Você precisa de pelo menos $30 moedas para comprar um presente.");
+                return;
+            }
+            this.state.money -= 30;
+            this.state.familyAffinity[keyStr] = Math.min(100, currentAff + 15);
+            this.state.attributes.happiness = Math.min(100, this.state.attributes.happiness + 10);
+            this.addTimelineLog(`🎁 Você presenteou ${memberName} (+15% Afinidade, +10 Felicidade)!`);
+        }
+
+        this.updateUI();
+        this.updateFamilyUI();
+    }
+
+    organizeFamilyReunion() {
+        if (this.state.money < 60) {
+            alert("💰 Você precisa de $60 moedas para organizar uma Reunião Familiar.");
+            return;
+        }
+
+        this.state.money -= 60;
+        if (!this.state.familyAffinity) this.state.familyAffinity = { father: 85, mother: 85 };
+
+        Object.keys(this.state.familyAffinity).forEach(k => {
+            this.state.familyAffinity[k] = Math.min(100, this.state.familyAffinity[k] + 12);
+        });
+
+        this.state.attributes.happiness = Math.min(100, this.state.attributes.happiness + 15);
+        this.addTimelineLog(`🍗 REUNIÃO FAMILIAR: A família se reuniu em uma grande celebração (+12% Afinidade Geral, +15 Felicidade)!`);
+        this.updateUI();
+        this.updateFamilyUI();
+    }
+
+    getHousingCatalog() {
+        return {
+            StoneAge: [
+                { id: 'stone_1', name: 'Abrigo Aberto', price: 0, energyBonus: 0, healthBonus: 0, repBonus: 0, desc: 'Dorme ao relento sob as estrelas.' },
+                { id: 'stone_2', name: 'Cabana de Peles', price: 40, energyBonus: 5, healthBonus: 5, repBonus: 2, desc: 'Proteção contra o vento e frio.' },
+                { id: 'stone_3', name: 'Caverna Protegida de Pedra', price: 120, energyBonus: 10, healthBonus: 10, repBonus: 5, desc: 'Caverna seca e segura com fogueira.' }
+            ],
+            MiddleAges: [
+                { id: 'med_1', name: 'Choupana de Palha', price: 0, energyBonus: 0, healthBonus: 0, repBonus: 0, desc: 'Cabana simples no feudo.' },
+                { id: 'med_2', name: 'Casa de Madeira na Vila', price: 150, energyBonus: 8, healthBonus: 5, repBonus: 5, desc: 'Construção acolhedora na vila urbana.' },
+                { id: 'med_3', name: 'Sobrado Feudal de Pedra', price: 600, energyBonus: 15, healthBonus: 12, repBonus: 15, desc: 'Residência espaçosa para comerciantes.' },
+                { id: 'med_4', name: 'Castelo / Fortaleza Feudal', price: 2500, energyBonus: 25, healthBonus: 20, repBonus: 35, desc: 'Fortaleza com guardas e salões de banquete.' }
+            ],
+            IndustrialAge: [
+                { id: 'ind_1', name: 'Cortiço Urbano Operário', price: 0, energyBonus: 0, healthBonus: -2, repBonus: 0, desc: 'Alojamento apertado perto das fábricas.' },
+                { id: 'ind_2', name: 'Casa Geminada de Tijolos', price: 200, energyBonus: 8, healthBonus: 5, repBonus: 5, desc: 'Casa modesta para a família.' },
+                { id: 'ind_3', name: 'Residência Vitoriana', price: 800, energyBonus: 15, healthBonus: 10, repBonus: 20, desc: 'Casa elegante com jardim e lareiras.' },
+                { id: 'ind_4', name: 'Palacete da Elite Industrial', price: 3000, energyBonus: 25, healthBonus: 20, repBonus: 40, desc: 'Mansão luxuosa na área nobre.' }
+            ],
+            WorldWar1: [
+                { id: 'ww1_1', name: 'Apartamento de Cortiço', price: 0, energyBonus: 0, healthBonus: 0, repBonus: 0, desc: 'Moradia simples do início do século XX.' },
+                { id: 'ww1_2', name: 'Casa de Cidade Confortável', price: 300, energyBonus: 10, healthBonus: 5, repBonus: 10, desc: 'Bons aposentos em bairro residencial.' },
+                { id: 'ww1_3', name: 'Palacete da Belle Époque', price: 1500, energyBonus: 20, healthBonus: 15, repBonus: 30, desc: 'Residência clássica de alto padrão.' }
+            ],
+            WorldWar2: [
+                { id: 'ww2_1', name: 'Quarto Alugado no Centro', price: 0, energyBonus: 0, healthBonus: 0, repBonus: 0, desc: 'Quarto modesto na cidade.' },
+                { id: 'ww2_2', name: 'Casa Familiar Confortável', price: 400, energyBonus: 10, healthBonus: 8, repBonus: 12, desc: 'Residência segura para a família.' },
+                { id: 'ww2_3', name: 'Mansão Residencial com Abrigo', price: 2000, energyBonus: 22, healthBonus: 15, repBonus: 35, desc: 'Ampla mansão com abrigo subterrâneo.' }
+            ],
+            ModernAge: [
+                { id: 'mod_1', name: 'Apartamento Studio Simples', price: 0, energyBonus: 0, healthBonus: 0, repBonus: 0, desc: 'Studio compacto e funcional.' },
+                { id: 'mod_2', name: 'Apartamento Residencial de 2 Quartos', price: 500, energyBonus: 10, healthBonus: 8, repBonus: 12, desc: 'Apartamento moderno bem localizado.' },
+                { id: 'mod_3', name: 'Casa em Condomínio Fechado', price: 1800, energyBonus: 18, healthBonus: 15, repBonus: 25, desc: 'Segurança, área de lazer e espaço.' },
+                { id: 'mod_4', name: 'Cobertura Penthouse de Luxo', price: 5000, energyBonus: 28, healthBonus: 20, repBonus: 50, desc: 'O ápice do conforto com vista panorâmica.' }
+            ]
+        };
+    }
+
+    updateHousingPanel() {
+        const container = document.getElementById('housingListContainer');
+        const finCurrent = document.getElementById('finCurrentHousing');
+        if (!container) return;
+
+        const eraHousings = this.getHousingCatalog()[this.state.currentEra] || this.getHousingCatalog()['StoneAge'];
+        const currentHousing = eraHousings.find(h => h.id === this.state.currentHousingId) || eraHousings[0];
+
+        if (finCurrent) finCurrent.innerText = `${currentHousing.name}`;
+
+        container.innerHTML = '';
+        eraHousings.forEach(h => {
+            const isOwned = (this.state.currentHousingId === h.id) || (!this.state.currentHousingId && h.price === 0);
+            const canAfford = this.state.money >= h.price;
+
+            container.innerHTML += `
+                <div class="card-option-btn" style="display:flex; justify-content:space-between; align-items:center; background:${isOwned ? 'rgba(212,175,55,0.15)' : 'var(--bg-card)'}; border:${isOwned ? '1px solid var(--accent-gold)' : '1px solid var(--border-color)'}; border-radius:10px; padding:12px;">
+                    <div>
+                        <b>${h.name} ${isOwned ? ' (Moradia Atual)' : ''}</b>
+                        <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">${h.desc}</div>
+                        <div style="font-size:0.75rem; color:var(--accent-gold); margin-top:4px;">
+                            Preço: $${h.price} | Bônus: +${h.healthBonus}% Saúde, +${h.energyBonus}% Energia, +${h.repBonus}% Reputação
+                        </div>
+                    </div>
+                    ${isOwned 
+                        ? `<span style="font-weight:700; color:var(--accent-gold);">✓ Em Uso</span>`
+                        : `<button class="btn-time" onclick="window.growUpApp.buyHousing('${h.id}')" ${!canAfford ? 'disabled style="opacity:0.5;"' : 'style="background:var(--accent-gold); color:#000;"'}>
+                            Comprar ($${h.price})
+                          </button>`
+                    }
+                </div>
+            `;
+        });
+    }
+
+    buyHousing(housingId) {
+        const eraHousings = this.getHousingCatalog()[this.state.currentEra] || this.getHousingCatalog()['StoneAge'];
+        const housing = eraHousings.find(h => h.id === housingId);
+        if (!housing) return;
+
+        if (this.state.money < housing.price) {
+            alert("💰 Moedas insuficientes para adquirir esta moradia.");
+            return;
+        }
+
+        this.state.money -= housing.price;
+        this.state.currentHousingId = housing.id;
+        
+        this.state.attributes.health = Math.min(100, this.state.attributes.health + housing.healthBonus);
+        this.state.attributes.energy = Math.min(100, this.state.attributes.energy + housing.energyBonus);
+        this.state.attributes.reputation = Math.min(100, this.state.attributes.reputation + housing.repBonus);
+
+        this.addTimelineLog(`🏠 MORADIA: Você adquiriu a nova residência: ${housing.name}!`);
+        this.updateUI();
+        this.updateHousingPanel();
+    }
+
+    generateCulturalEvent(ethnicGroup) {
+        const culturalPool = {
+            "Italianos": {
+                id: `cult_italianos_${Date.now()}`,
+                title: "🇮🇹 Festa Tradicional da Comunidade Italiana",
+                category: "cultura",
+                text: "A associação comunitária da sua etnia está organizando um grande banquete festivo com música e culinária tradicional.",
+                options: [
+                    { text: "Participar com entusiasmo e ajudar na organização", happiness_delta: 15, reputation_delta: 10, wealth_delta: -15, log: "Você celebrou as tradições da comunidade italiana com alegria!" },
+                    { text: "Economizar dinheiro e passar o dia descansando", happiness_delta: 5, energy_delta: 10, log: "Você optou por um dia tranquilo em casa." }
+                ]
+            },
+            "Argelinos": {
+                id: `cult_argelinos_${Date.now()}`,
+                title: "🇩🇿 Reunião da Diáspora Argelina",
+                category: "cultura",
+                text: "Parentes e membros da comunidade se reúnem para compartilhar chá, histórias de seus ancestrais e discutir a cultura familiar.",
+                options: [
+                    { text: "Ouvir as memórias dos mais velhos e compartilhar o chá", happiness_delta: 15, intelligence_delta: 5, log: "Você fortaleceu os laços com a sabedoria ancestral da sua família." },
+                    { text: "Focar em seus estudos e projetos pessoais", intelligence_delta: 10, discipline_delta: 5, log: "Você aproveitou o tempo para focar nas suas metas." }
+                ]
+            },
+            "Japoneses": {
+                id: `cult_japoneses_${Date.now()}`,
+                title: "🇯🇵 Festival Cultural Tradicional (Matsuri)",
+                category: "cultura",
+                text: "Sua família e a comunidade celebram o festival anual de preservação das artes, caligrafia e disciplina comunitária.",
+                options: [
+                    { text: "Demonstrar disciplina e participar das apresentações", discipline_delta: 15, reputation_delta: 10, log: "Sua disciplina foi elogiada por todos na comunidade!" },
+                    { text: "Apenas prestigiar como espectador", happiness_delta: 10, log: "Você apreciou a beleza das apresentações culturais." }
+                ]
+            },
+            "Marroquinos": {
+                id: `cult_marroquinos_${Date.now()}`,
+                title: "🇲🇦 Celebração Comunitária e Culinária",
+                category: "cultura",
+                text: "Uma tradicional refeição de cuscuz e chá de hortelã reúne vizinhos e familiares para celebrar a união da comunidade.",
+                options: [
+                    { text: "Compartilhar a refeição e ajudar a servir os convidados", happiness_delta: 15, reputation_delta: 10, log: "Sua hospitalidade foi calorosamente recebida por todos." },
+                    { text: "Agradecer o convite e fazer uma breve caminhada", health_delta: 5, log: "Você fez uma agradável caminhada pela vizinhança." }
+                ]
+            },
+            "Libaneses": {
+                id: `cult_libaneses_${Date.now()}`,
+                title: "🇱🇧 Feira de Comércio da Comunidade Levantina",
+                category: "cultura",
+                text: "Comerciantes e famílias da comunidade se reúnem em uma feira local promovendo intercâmbio comercial e cultural.",
+                options: [
+                    { text: "Fazer contatos comerciais e prestigiar a feira", wealth_delta: 35, reputation_delta: 10, log: "Você fez excelentes contatos comerciais durante o evento!" },
+                    { text: "Apenas passear pelas barracas", happiness_delta: 10, log: "Você se divertiu conhecendo os produtos da feira." }
+                ]
+            },
+            "Alemães": {
+                id: `cult_alemaes_${Date.now()}`,
+                title: "🇩🇪 Encontro da Associação Cultural Germânica",
+                category: "cultura",
+                text: "A comunidade promove um concerto de música e exposição de artesanato técnico e industrial da região.",
+                options: [
+                    { text: "Participar do concerto e aprender técnicas de artesanato", intelligence_delta: 10, discipline_delta: 10, log: "Você aprimorou seu conhecimento técnico e cultural!" },
+                    { text: "Aproveitar o dia em repouso", energy_delta: 15, log: "Você repôs suas energias para a semana." }
+                ]
+            },
+            "Haitianos": {
+                id: `cult_haitianos_${Date.now()}`,
+                title: "🇭🇹 Círculo de Solidariedade da Diáspora",
+                category: "cultura",
+                text: "Membros da comunidade haitiana organizam uma roda de apoio mútuo, música e auxílio a recém-chegados.",
+                options: [
+                    { text: "Contribuir com apoio e boas-vindas aos recém-chegados", happiness_delta: 15, reputation_delta: 15, log: "Sua solidariedade fortaleceu a unidade da comunidade!" },
+                    { text: "Enviar uma mensagem de apoio", happiness_delta: 5, log: "Você expressou sua solidariedade com carinho." }
+                ]
+            },
+            "Bolivianos": {
+                id: `cult_bolivianos_${Date.now()}`,
+                title: "🇧🇴 Festa Comunitária Folclórica",
+                category: "cultura",
+                text: "Danças tradicionais e trajes coloridos marcam a celebração das origens e raízes andinas da sua família.",
+                options: [
+                    { text: "Dançar e vestir os trajes festivos tradicionais", happiness_delta: 20, energy_delta: -10, log: "Você celebrou suas raízes andinas com muita dança e cor!" },
+                    { text: "Fotografar e guardar as recordações do evento", intelligence_delta: 5, happiness_delta: 10, log: "Você guardou belas recordações fotográficas da festa." }
+                ]
+            },
+            "Venezuelanos": {
+                id: `cult_venezuelanos_${Date.now()}`,
+                title: "🇻🇪 Encontro Cultural e Gastronômico",
+                category: "cultura",
+                text: "Amigos e familiares se reúnem para preparar arepas tradicionais e compartilhar histórias de superação.",
+                options: [
+                    { text: "Cozinhar junto com a família e cantar músicas tradicionais", happiness_delta: 15, reputation_delta: 10, log: "Você viveu um momento inesquecível de união familiar!" },
+                    { text: "Aproveitar a boa comida e conversar quietamente", happiness_delta: 10, log: "Você saboreou a comida típica em boa companhia." }
+                ]
+            }
+        };
+
+        return culturalPool[ethnicGroup] || null;
     }
 
     addTimelineLog(msg) {
@@ -1000,7 +1435,7 @@ class GrowUpGameEngine {
     }
 
     // ==========================================================================
-    // 8. SISTEMA DE MORTE
+    // 8. SISTEMA DE MORTE E DINASTIA
     // ==========================================================================
     triggerDeath() {
         this.state.isAlive = false;
@@ -1008,30 +1443,66 @@ class GrowUpGameEngine {
 
         const deathModal = document.getElementById('deathModal');
         const deathSummary = document.getElementById('deathSummaryBox');
+        const dynastyOptions = document.getElementById('dynastyOptionsBox');
 
         deathSummary.innerHTML = `
-            <div style="text-align: center; margin-bottom: 20px;">
+            <div style="text-align: center; margin-bottom: 16px;">
                 <div style="font-size: 3.5rem;">📜</div>
                 <h2 style="font-family:'Cinzel', serif; color:var(--accent-gold); font-size:1.6rem; margin-top:8px;">
                     In Memoriam: ${this.state.playerName} ${this.state.playerSurname}
                 </h2>
                 <p style="font-size:0.9rem; color:var(--text-muted);">
-                    Viveu ${this.state.ageYears} Anos na era ${this.getEraName(this.state.currentEra)}
+                    Viveu ${this.state.ageYears} Anos na era ${this.getEraName(this.state.currentEra)} (Geração ${this.state.generationCount || 1})
                 </p>
             </div>
 
-            <div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:12px; padding:16px; margin-bottom:20px;">
-                <h4 style="color:var(--accent-gold); margin-bottom:8px;">📊 Resumo da Jornada</h4>
+            <div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:12px; padding:14px; margin-bottom:14px;">
+                <h4 style="color:var(--accent-gold); margin-bottom:6px;">📊 Resumo da Jornada</h4>
                 <p>• <b>Profissão Final:</b> ${this.state.job}</p>
                 <p>• <b>Riqueza Acumulada:</b> $${this.state.money} moedas</p>
                 <p>• <b>Reputação Final:</b> ${this.state.attributes.reputation}%</p>
             </div>
 
-            <div style="max-height:160px; overflow-y:auto; background:rgba(0,0,0,0.4); padding:10px; border-radius:8px;">
+            <div style="max-height:140px; overflow-y:auto; background:rgba(0,0,0,0.4); padding:10px; border-radius:8px;">
                 <h4 style="font-size:0.8rem; color:var(--text-muted); margin-bottom:6px;">📜 Marcos Gravados na História:</h4>
                 ${this.state.timelineLogs.slice(0, 8).map(l => `<div style="font-size:0.75rem; color:#cbd5e0; margin-bottom:4px;">${l}</div>`).join('')}
             </div>
         `;
+
+        if (dynastyOptions) {
+            if (this.state.childrenData && this.state.childrenData.length > 0) {
+                const inheritedMoney = Math.floor(this.state.money * 0.75);
+                let childrenCards = '';
+                
+                this.state.childrenData.forEach((c, idx) => {
+                    childrenCards += `
+                        <button class="btn-menu-primary" onclick="window.growUpApp.embodyChild(${idx})" style="display:flex; justify-content:space-between; align-items:center; text-align:left; padding:10px 14px; margin-bottom:6px; background:linear-gradient(135deg, rgba(212,175,55,0.15), rgba(0,0,0,0.4)); border:1px solid var(--accent-gold);">
+                            <div>
+                                <b>🎮 Encarnar ${c.full}</b> (${c.age} Anos)
+                                <div style="font-size:0.75rem; color:#cbd5e0;">Saúde: ${c.attributes.health}% | Inteligência: ${c.attributes.intelligence}%</div>
+                            </div>
+                            <span style="font-size:1.2rem; color:var(--accent-gold);">➡️</span>
+                        </button>
+                    `;
+                });
+
+                dynastyOptions.innerHTML = `
+                    <div style="background:var(--bg-surface); border:1px solid var(--accent-gold); border-radius:12px; padding:14px; margin-bottom:10px;">
+                        <h4 style="color:var(--accent-gold); font-size:1rem; margin-bottom:6px;">🏛️ Continuar a Dinastia (Geração ${(this.state.generationCount || 1) + 1})</h4>
+                        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">
+                            Escolha um dos seus herdeiros para dar prosseguimento ao legado da família ${this.state.playerSurname} e receber $${inheritedMoney} moedas de herança:
+                        </p>
+                        ${childrenCards}
+                    </div>
+                `;
+            } else {
+                dynastyOptions.innerHTML = `
+                    <div style="font-size:0.8rem; color:var(--text-muted); text-align:center; padding:8px;">
+                        ⚠️ Este personagem não deixou herdeiros diretos para continuar a dinastia.
+                    </div>
+                `;
+            }
+        }
 
         deathModal.classList.add('active');
         document.getElementById('btnRestartGame').onclick = () => {
