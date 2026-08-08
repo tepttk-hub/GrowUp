@@ -1,6 +1,8 @@
-# GROWUP — Simulador de Vida Através da História (v2.1.0)
+# GROWUP — Simulador de Vida Através da História (v4.0.0)
 
 **GROWUP** é um simulador de vida através das eras da humanidade com a identidade visual **"2D Life Sim Premium"** (estilo *simulador de vida + documentário histórico interativo*), empacotado como um **aplicativo Desktop executável real em Electron** para Windows.
+
+> **Atualização v4.0:** O jogo deixou de ser puramente aleatório para se tornar uma simulação narrativa procedural. Tempo e história agora fluem organicamente. Famílias possuem linhagem genealógica e NPCs possuem memória.
 
 ---
 
@@ -8,25 +10,33 @@
 
 O jogo possui um **Motor Demográfico Inteligente e Realista** (`name_system.js`) responsável pela geração de nomes, sobrenomes, nacionalidades e combinações culturais ao longo de toda a história humana.
 
-### 🎯 Princípios do Motor Demográfico:
-1. **Sem Regras 100% Determinísticas**: O sistema não assume que 100% dos habitantes nasceram naquele país nem obriga nomes puramente locais. A geração é totalmente probabilística e baseada em peso.
-2. **Perfis Demográficos Próprios por País e Época**: A origem dos pais leva em consideração:
-   - País de nascimento e regiões vizinhas;
-   - Fluxos migratórios históricos e recentes de diásporas (ex: Argelinos na França, Italianos e Japoneses no Brasil, Turcos na Alemanha);
-   - Comunidades tradicionais de imigrantes e laços culturais;
-   - Pequena chance mundial para diversidade e vidas únicas.
+### 🎯 Princípios do Motor Demográfico e Linhagem (v4.0):
+1. **Linhagem Ancestral Progressiva (`FamilyLineageSystem`)**:
+   - A identidade do personagem NÃO é sorteada aleatoriamente. O motor gera **primeiro os avós**, consultando dados censitários históricos do ano e local exatos de seus nascimentos. A identidade cultural e genética é herdada avós → pais → jogador.
+2. **Motor de Interpolação Histórica por Ano**:
+   - O jogo sabe exatamente qual era a demografia de um país em qualquer ano. (ex: EUA em 1850 tem alta migração irlandesa/alemã; Japão em 1942 tem quase 0% de diversidade; Brasil contemporâneo possui imigração boliviana/venezuelana).
+3. **Causas Históricas de Migração Autênticas**:
+   - Todo ancestral imigrante carrega a causa histórica exata de sua viagem, como "Fuga dos pogroms da Rússia Czarista", "Trabalho nas lavouras de café", "Programa Bracero" ou "Dekassegui de retorno".
 3. **Evolução Demográfica por Eras**:
    - **Idade da Pedra**: Tribos e Clãs (Tribo do Urso, Povo do Rio, Clã da Neve, etc.).
    - **Idade Média**: Reinos, Feudos e Ducados (Reino Franco, Sacro Império, Al-Andalus, Wessex, Bizâncio).
    - **Eras Modernas (1850 - 2026+)**: Países modernos com fluxos contínuos de imigração e diásporas.
-4. **Globalização Progressiva (`GlobalizationSystem`)**:
-   - A globalização varia continuamente conforme o ano em uma curva suave (de -3000 até 2026+), sem interruptores artificiais "antes/depois de 1945".
 5. **Assimilação Cultural e Memória Familiar (`AssimilationSystem`)**:
    - Rastreamento geracional da família (`G0` nativo, `G1` imigrante direto, `G2` filho, `G3+` assimilados).
-   - **Inércia de Sobrenomes**: O primeiro nome adapta-se mais rápido à cultura local/global, enquanto o sobrenome é altamente conservador e persiste na linhagem familiar por gerações.
-6. **Prevenção de Duplicidades e Autenticidade**:
-   - Garantia de que pai, mãe e jogador não repitam primeiros nomes na mesma família imediata.
-   - Respeito estrito às convenções de sobrenomes de cada cultura (ex: Paternal + Maternal na Espanha/América Latina, Surname + First no Japão).
+   - O primeiro nome adapta-se mais rápido à cultura local, enquanto o sobrenome (e sua convenção) persiste.
+6. **Prevenção de Duplicidades e Convenções (`IdentityConsistencyValidator`)**:
+   - Memória de nomes bloqueia totalmente repetições na mesma família (pai/filho ou avôs).
+   - Nomes asiáticos usam o formato "Sobrenome + Nome", enquanto culturas ibéricas usam "Nome + Materno + Paterno", com validação anti-duplicidade em caso de endogamia cultural.
+
+---
+
+## 🎭 Motor Narrativo e Sistema de NPCs (Novidade v4.0!)
+
+- **Eventos Narrativos Emergentes (`narrative_engine.js`)**: O jogo não exibe textos baseados puramente em RNG de um JSON. Eventos surgem de forma procedural baseando-se no contexto atual (idade, etnia, país, eventos históricos da era, dinheiro e reputação).
+- **NPCs Inteligentes com Memória (`npc_system.js`)**: Parentes, amigos e colegas não são mais nomes descartáveis. Eles possuem:
+  - Matrizes de personalidade únicas (ex: ambicioso, cauteloso).
+  - Traços comportamentais (`behavioral_traits.js`).
+  - Memória permanente das suas interações, guardando rancor ou gratidão por decisões passadas, o que afeta eventos futuros.
 
 ---
 
@@ -38,15 +48,12 @@ O jogo possui um **Motor Demográfico Inteligente e Realista** (`name_system.js`
 
 ---
 
-## 👨‍👩‍👧‍👦 Sistema de Interações Familiares Reais (Aba Família)
+## 👨‍👩‍👧‍👦 Nova Interface Familiar e Dinastia (Aba Família)
 
-- **Medidor de Afinidade (0% a 100%)**:
-  - Cada membro da família (Pai, Mãe, Filhos) possui uma afinidade dinâmica.
-- **Ações Interativas**:
-  - `💬 Conversar`: Aumenta +5% de Afinidade e +5 de Felicidade.
-  - `💵 Pedir Ajuda Financeira`: Parentes com alta afinidade concedem moedas de apoio.
-  - `🎁 Presentear ($30)`: Custa $30 moedas e concede +15% de Afinidade e +10 de Felicidade.
-  - `🍗 Reunião Familiar ($60)`: Grande celebração que melhora a afinidade de toda a família em +12%.
+- **Linha do Tempo Migratória Visual**: Um novo painel de identidade familiar na interface permite clicar em ancestrais imigrantes para ver seu ano de imigração, origem, destino (com bandeiras em emoji) e a causa histórica de migração.
+- **Árvore de Avós Interativos**: Pela primeira vez, os avós estão mapeados na interface. O jogador pode inspecionar toda a árvore genealógica imediata que fundamentou seu nascimento.
+- **Medidor de Afinidade com Consequências**: Relações altas não são apenas números; elas impactam a chance daquele NPC ajudar você ativamente num evento emergente.
+- **Reencarnação na Linha do Tempo**: Quando morrer, jogue como seu filho, herdando os bens, mas também lidando com as inimizades ou glórias construídas na vida anterior.
 
 ---
 
@@ -110,7 +117,7 @@ O executável `.exe` será gerado na pasta `dist/` do projeto.
 
 ---
 
-## 📂 Estrutura do Repositório
+## 📂 Estrutura do Repositório (Expandida v4.0)
 
 ```
 growup-life-simulator/
@@ -119,12 +126,16 @@ growup-life-simulator/
 │   ├── main.js                 # Processo principal Electron (1280x800 window, IPC Save/Load)
 │   ├── package.json            # Script de inicialização e build do .exe
 │   └── renderer/
-│       ├── index.html          # SPA com Menu Inicial, Catálogo de Eras, Customização e Simulação
-│       ├── style.css           # Design System "2D Life Sim Premium" + Temas visuais por era
-│       ├── engine.js           # Orquestrador Principal do Jogo
-│       ├── name_system.js      # Motor Demográfico Inteligente e Realista de Nomes
-│       ├── portrait.js         # Gerenciador de Retratos Modulares 2D Canvas
-│       └── event_cards.js      # Sistema de renderização de Cards Narrativos
-├── scripts/                    # Suíte de Testes Automatizados e QA (mega_audit_suite.js)
+│       ├── index.html          # SPA com interface de painéis
+│       ├── style.css           # Design System premium
+│       ├── engine.js           # Orquestrador Central da Simulação
+│       ├── name_system.js      # Motor de Linhagem (FamilyLineageSystem) e Interpolação Histórica
+│       ├── narrative_engine.js # Motor de Eventos Procedurais e Consequências
+│       ├── npc_system.js       # Gerenciamento de Memória, Personalidade e Relações de NPCs
+│       ├── behavioral_traits.js# Sistema de traços e modificadores comportamentais
+│       ├── portrait.js         # Gerenciador de Retratos
+│       └── event_cards.js      # Componentes UI de cartas de eventos
+├── test_demographics.js        # Script de simulação de árvore familiar em massa
+├── scripts/                    # Testes Automatizados e QA
 └── README.md
 ```
