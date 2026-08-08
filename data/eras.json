@@ -1,0 +1,80 @@
+[
+  {
+    "id": "StoneAge",
+    "name": "Idade da Pedra",
+    "period": "-10.000 a.C. a -3.000 a.C.",
+    "theme": "stone_age",
+    "bg_color": "#1c1511",
+    "accent_color": "#d27d2d",
+    "card_border": "#5c3d24",
+    "description": "Tribos nômades, caça a grandes feras, invenção do fogo e primeiros abrigos rochosos.",
+    "is_available": true,
+    "tech": ["Fogo", "Lanças de Pedra", "Pinturas Rupestres", "Peles de Animais"],
+    "jobs_preview": ["Caçador de Mamutes", "Coletor de Frutas", "Artesão de Pedra", "Xamã Tribais", "Construtor de Abrigos"]
+  },
+  {
+    "id": "MiddleAges",
+    "name": "Idade Média",
+    "period": "476 d.C. a 1453 d.C.",
+    "theme": "middle_ages",
+    "bg_color": "#131720",
+    "accent_color": "#ecc94b",
+    "card_border": "#4a5568",
+    "description": "Castelos de pedra, manuscritos iluminados, cavaleiros feudais e alquimia real.",
+    "is_available": true,
+    "tech": ["Manuscritos", "Metalurgia Feudal", "Alquimia", "Catedrais"],
+    "jobs_preview": ["Alquimista Real", "Cavaleiro Feudal", "Bardo Itinerante", "Ferreiro de Espadas", "Médico da Peste"]
+  },
+  {
+    "id": "IndustrialAge",
+    "name": "Idade Moderna",
+    "period": "1760 d.C. a 1910 d.C.",
+    "theme": "industrial",
+    "bg_color": "#15181e",
+    "accent_color": "#dd6b20",
+    "card_border": "#718096",
+    "description": "Revolução industrial, motores a vapor, jornais impressos e expansão ferroviária.",
+    "is_available": true,
+    "tech": ["Motor a Vapor", "Imprensa", "Ferrovias", "Telégrafo"],
+    "jobs_preview": ["Operário de Fábrica", "Maquinista de Trem", "Jornalista de Imprensa", "Construtor Naval", "Inventor a Vapor"]
+  },
+  {
+    "id": "WorldWar1",
+    "name": "1ª Guerra Mundial",
+    "period": "1914 d.C. a 1918 d.C.",
+    "theme": "ww1",
+    "bg_color": "#1b1e23",
+    "accent_color": "#a0aec0",
+    "card_border": "#4a5568",
+    "description": "Trincheiras de combate, aviação de biplanos, rádio militar e diplomacia global.",
+    "is_available": true,
+    "tech": ["Biplanos", "Trincheiras", "Criptografia Telégrafica", "Caminhões de Campo"],
+    "jobs_preview": ["Soldado de Trincheira", "Enfermeiro de Campo", "Piloto de Biplano", "Operador de Telégrafo", "Estrategista Militar"]
+  },
+  {
+    "id": "WorldWar2",
+    "name": "2ª Guerra Mundial",
+    "period": "1939 d.C. a 1945 d.C.",
+    "theme": "ww2",
+    "bg_color": "#181818",
+    "accent_color": "#e63946",
+    "card_border": "#333333",
+    "description": "Estética documental clássica, transmissões de rádio, aviação de caça e resistência cívica.",
+    "is_available": true,
+    "tech": ["Radar", "Aviação de Caça", "Rádio Enigma", "Penicilina"],
+    "jobs_preview": ["Piloto de Caça", "Radioperador Criptográfico", "Médico da Cruz Vermelha", "Correspondente de Guerra", "Resistência Cívica"]
+  },
+  {
+    "id": "ModernAge",
+    "name": "Idade Contemporânea",
+    "period": "1950 d.C. até Hoje",
+    "theme": "modern",
+    "bg_color": "#0d1b2a",
+    "accent_color": "#38b2ac",
+    "card_border": "#1e293b",
+    "description": "Era da informação, inteligência artificial, viagens espaciais e conexão global.",
+    "is_available": true,
+    "tech": ["Inteligência Artificial", "Nuvem", "Redes Celulares", "Foguetes Reutilizáveis"],
+    "jobs_preview": ["Desenvolvedor de IA", "Motoboy de Entregas", "Atendente de Restaurante", "Influenciador Digital", "Engenheiro de Software"]
+  }
+]

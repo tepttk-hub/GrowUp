@@ -1,0 +1,212 @@
+[
+  {
+    "id": "evt_stone_birth",
+    "era": "StoneAge",
+    "min_age": 0, "max_age": 3,
+    "icon": "👶", "category": "Nascimento & Origem",
+    "title": "Primeiro Alento no Abrigo de Pedra",
+    "description": "Você vem ao mundo em uma noite gélida sob as paredes de calcário da grande caverna. O choro do recém-nascido ecoa misturando-se ao estalar da fogueira comunitária.",
+    "options": [
+      { "text": "Chorar com vigor demonstrando pulmões fortes", "health_delta": 8, "reputation_delta": 5, "log": "Seu choro vigoroso ao nascer foi interpretado pela tribo como sinal de grande força física." },
+      { "text": "Fitar as chamas com um olhar sereno e curioso", "intelligence_delta": 8, "happiness_delta": 5, "log": "Desde os primeiros dias de vida, sua atenção silenciosa às chamas impressionava os anciãos." }
+    ]
+  },
+  {
+    "id": "evt_stone_painting",
+    "era": "StoneAge",
+    "min_age": 4, "max_age": 10,
+    "icon": "🎨", "category": "Infância & Tradição",
+    "title": "As Tintas do Ocre Sagrado",
+    "description": "Os caçadores mais velhos preparam pigmentos de ocre vermelho. Eles convidam as crianças do acampamento para deixar suas marcas nas paredes rochosas.",
+    "options": [
+      { "text": "Desenhar a silhueta em movimento de um mamute", "intelligence_delta": 10, "appearance_delta": 5, "log": "Sua pintura rupestre de um mamute tornou-se um símbolo de sorte para os caçadores." },
+      { "text": "Pressionar a palma da mão soprada com pigmento", "reputation_delta": 8, "happiness_delta": 5, "log": "A marca de sua mão ficou registrada nas paredes da caverna como símbolo de pertencimento." }
+    ]
+  },
+  {
+    "id": "evt_stone_hunter_stampede",
+    "era": "StoneAge", "job_req": "Caçador de Mamutes",
+    "min_age": 16, "max_age": 55,
+    "icon": "🐘", "category": "Profissão: Caçador",
+    "title": "Emboscada na Ravina dos Mamutes",
+    "description": "Sua patrulha encurralou um mamute ferido no fundo da ravina rochosa. Furioso, o animal investe contra as lanças.",
+    "options": [
+      { "text": "Avançar na linha de frente com a lança de sílex", "wealth_delta": 35, "reputation_delta": 15, "health_delta": -10, "log": "Sua investida corajosa derrubou a fera e garantiu toneladas de carne para a tribo." },
+      { "text": "Flanquear a fera jogando archotes para distraí-la", "intelligence_delta": 10, "energy_delta": -12, "wealth_delta": 25, "log": "Sua tática com archotes evitou baixas no grupo e concluiu a caçada." }
+    ]
+  },
+
+  {
+    "id": "evt_middle_plague_outbreak",
+    "era": "MiddleAges",
+    "min_age": 12, "max_age": 80,
+    "icon": "☣️", "category": "Epidemia & Crise",
+    "title": "A Sombra da Peste Negra de 1347",
+    "description": "Navios mercantes vindos do oriente desembarcam nos portos trazendo a terrível febre bubônica. Os sinos das igrejas dobram sem cessar pelas vítimas.",
+    "options": [
+      { "text": "Isolar sua família na casa de campo distante", "health_delta": 15, "happiness_delta": -10, "wealth_delta": -25, "log": "Seu isolamento no campo salvou sua família da Peste Negra." },
+      { "text": "Ajudar os doentes usando máscaras com ervas", "reputation_delta": 30, "health_delta": -20, "happiness_delta": 10, "log": "Seu trabalho humanitário durante a epidemia consagrou sua reputação na diocese." }
+    ]
+  },
+  {
+    "id": "evt_middle_tournament",
+    "era": "MiddleAges", "job_req": "Cavaleiro Feudal",
+    "min_age": 18, "max_age": 45,
+    "icon": "🛡️", "category": "Profissão: Cavaleiro",
+    "title": "O Torneio das Lanças do Castelo",
+    "description": "O Duque convocou o grande torneio de justa diante da nobreza. As flâmulas coloridas tremulam na arena sob o som das trombetas.",
+    "options": [
+      { "text": "Galopar em velocidade máxima visando o escudo rival", "wealth_delta": 60, "reputation_delta": 20, "health_delta": -8, "log": "Você derrubou o campeão rival na justa e foi coroado campeão do torneio." },
+      { "text": "Manter postura defensiva prudente", "discipline_delta": 12, "wealth_delta": 30, "log": "Sua postura prudente garantiu o segundo lugar sem sofrer ferimentos graves." }
+    ]
+  },
+  {
+    "id": "evt_middle_alchemist_elixir",
+    "era": "MiddleAges", "job_req": "Alquimista Real",
+    "min_age": 20, "max_age": 70,
+    "icon": "🧪", "category": "Profissão: Alquimista",
+    "title": "A Transmutação da Quinta Essência",
+    "description": "Em seu laboratório iluminado por velas, a destilação de mercúrio e enxofre emite um vapor violeta de cheiro penetrante.",
+    "options": [
+      { "text": "Finalizar a fórmula do elixir curativo", "wealth_delta": 80, "intelligence_delta": 15, "log": "Você criou um tônico medicinal altamente valorizado pela corte real." },
+      { "text": "Registrar a descoberta em cimento codificado", "discipline_delta": 15, "reputation_delta": 12, "log": "Seu tratado alquímico tornou-se uma referência secreta entre os sábios." }
+    ]
+  },
+
+  {
+    "id": "evt_ind_steam_engine",
+    "era": "IndustrialAge",
+    "min_age": 16, "max_age": 60,
+    "icon": "🚂", "category": "Revolução Industrial",
+    "title": "O Apito da Primeira Locomotiva a Vapor",
+    "description": "A nova ferrovia conecta a capital às cidades fabris. A fumaça preta das chaminés marca a aceleração do comércio e do progresso urbano.",
+    "options": [
+      { "text": "Investir suas economias em ações da ferrovia", "wealth_delta": 100, "intelligence_delta": 10, "log": "Seus investimentos na expansão ferroviária trouxeram dividendos substanciais." },
+      { "text": "Publicar um manifesto sobre os direitos dos operários", "reputation_delta": 25, "happiness_delta": 10, "log": "Seu manifesto em prol dos trabalhadores ganhou destaque nos jornais da capital." }
+    ]
+  },
+  {
+    "id": "evt_ind_press_article",
+    "era": "IndustrialAge", "job_req": "Jornalista de Imprensa",
+    "min_age": 20, "max_age": 65,
+    "icon": "📰", "category": "Profissão: Jornalista",
+    "title": "A Manchete Investigativa do Jornal",
+    "description": "Você descobre provas de corrupção nos contratos das companhias de iluminação a gás da cidade. Os editores pedem cautela.",
+    "options": [
+      { "text": "Publicar a matéria investigativa na capa diária", "reputation_delta": 30, "wealth_delta": 40, "log": "Sua reportagem de capa desmascarou o escândalo e rendeu prêmios jornalísticos." },
+      { "text": "Negociar a investigação com os diretores", "wealth_delta": 70, "happiness_delta": -5, "log": "Você garantiu uma compensação financeira ao manter a investigação em sigilo." }
+    ]
+  },
+
+  {
+    "id": "evt_ww1_trench_battle",
+    "era": "WorldWar1",
+    "min_age": 18, "max_age": 45,
+    "icon": "🎖️", "category": "1ª Guerra Mundial",
+    "title": "O Silêncio da Névoa nas Trincheiras de 1914",
+    "description": "O apito da infantaria soa na madrugada gélida. Os soldados preparam-se para avançar sob o fogo de artilharia na terra de ninguém.",
+    "options": [
+      { "text": "Avançar cobrindo o avanço dos companheiros de unidade", "reputation_delta": 35, "discipline_delta": 15, "health_delta": -12, "log": "Sua bravura nas trincheiras rendeu a medalha de honra militar." },
+      { "text": "Operar a estação de rádio para chamar apoio aéreo", "intelligence_delta": 12, "wealth_delta": 20, "log": "Sua precisão nas transmissões de rádio salvou sua companhia de um cerco." }
+    ]
+  },
+  {
+    "id": "evt_ww1_biplane_dogfight",
+    "era": "WorldWar1", "job_req": "Piloto de Biplano",
+    "min_age": 20, "max_age": 40,
+    "icon": "✈️", "category": "Profissão: Aviação",
+    "title": "O Duelo Aéreo Acima das Nuvens",
+    "description": "Pilotando seu biplano sobre o front ocidental, um caça inimigo surge cortando as nuvens e miras apontam para sua asa esquerda.",
+    "options": [
+      { "text": "Executar um rasante em parafuso para surpreender o rival", "reputation_delta": 25, "luck_delta": 15, "wealth_delta": 50, "log": "Sua manobra audaciosa abateu o biplano inimigo e consolidou sua fama nos céus." },
+      { "text": "Retornar à base transmitindo as posições fotográficas", "intelligence_delta": 15, "discipline_delta": 10, "log": "Suas fotos de reconhecimento revelaram posições estratégicas decisivas." }
+    ]
+  },
+
+  {
+    "id": "evt_ww2_radio_transmission",
+    "era": "WorldWar2",
+    "min_age": 18, "max_age": 60,
+    "icon": "📻", "category": "2ª Guerra Mundial",
+    "title": "A Transmissão Clandestina da Rádio Livre",
+    "description": "Em um sótão escondido na cidade ocupada, o transmissor de ondas curtas ganha vida transmitindo mensagens de esperança em código morse.",
+    "options": [
+      { "text": "Transmitir as coordenadas de evacuação para a resistência", "reputation_delta": 30, "luck_delta": 10, "log": "Sua transmissão secreta salvou dezenas de famílias de refugiados." },
+      { "text": "Desmontar o equipamento e mudar de abrigo antes do patrulhamento", "discipline_delta": 15, "health_delta": 5, "log": "Sua prudência evitou que o transmissor clandestino fosse localizado." }
+    ]
+  },
+  {
+    "id": "evt_ww2_fighter_escort",
+    "era": "WorldWar2", "job_req": "Piloto de Caça",
+    "min_age": 20, "max_age": 45,
+    "icon": "🛩️", "category": "Profissão: Piloto",
+    "title": "A Escolhida Esquadrilha de Escolta",
+    "description": "Sua esquadrilha de caças é destacada para escoltar comboios marítimos no Atlântico Norte sob forte neblina e tempestade de neve.",
+    "options": [
+      { "text": "Manter patrulha rasante rente às ondas", "reputation_delta": 25, "wealth_delta": 60, "health_delta": -5, "log": "Sua patrulha rasante avistou submarinos inimigos a tempo de proteger o comboio." },
+      { "text": "Ganhar altitude para cobrir os bombardeiros contra ataques superiores", "intelligence_delta": 15, "discipline_delta": 12, "log": "Sua cobertura em altitude garantiu o retorno seguro da frota." }
+    ]
+  },
+
+  {
+    "id": "evt_modern_ai_breakthrough",
+    "era": "ModernAge",
+    "min_age": 20, "max_age": 65,
+    "icon": "🤖", "category": "Era Contemporânea",
+    "title": "O Avanço do Modelo de Inteligência Artificial",
+    "description": "Sua equipe de tecnologia conclui o treinamento de um novo modelo de inteligência artificial capaz de diagnosticar doenças raras em segundos.",
+    "options": [
+      { "text": "Publicar o código em código aberto para beneficiar a medicina global", "reputation_delta": 35, "happiness_delta": 20, "log": "Sua decisão de abrir o código da IA foi aclamada mundialmente por cientistas." },
+      { "text": "Patentear a tecnologia e fundar uma startup de tecnologia", "wealth_delta": 150, "intelligence_delta": 10, "log": "Sua startup de inteligência artificial foi avaliada em bilhões no mercado." }
+    ]
+  },
+  {
+    "id": "evt_modern_influencer_viral",
+    "era": "ModernAge", "job_req": "Influenciador Digital",
+    "min_age": 16, "max_age": 45,
+    "icon": "📱", "category": "Profissão: Mídia Digital",
+    "title": "O Vídeo Viral de 10 Milhões de Visualizações",
+    "description": "Um vídeo educativo sobre história humana publicado no seu canal atinge milhões de compartilhamentos em poucas horas.",
+    "options": [
+      { "text": "Fechar contratos de patrocínio com grandes marcas", "wealth_delta": 120, "reputation_delta": 15, "log": "Os novos patrocínios multiplicaram a receita da sua marca pessoal." },
+      { "text": "Criar uma série documental independente sobre as eras da humanidade", "intelligence_delta": 15, "happiness_delta": 20, "log": "Sua série documental bateu recordes de crítica e engajamento." }
+    ]
+  },
+
+  {
+    "id": "evt_pele_first_world_cup",
+    "era": "ModernAge", "figure_req": "pele",
+    "min_age": 17, "max_age": 35,
+    "icon": "⚽", "category": "Figura Histórica: Pelé",
+    "title": "A Estreia Consagradora na Copa de 1958",
+    "description": "Com apenas 17 anos, você entra no gramado da grande final da Copa do Mundo na Suécia vestindo a camisa 10 da Seleção Brasileira.",
+    "options": [
+      { "text": "Executar o lendário chapéu sobre a zaga e marcar um golaço de placa", "wealth_delta": 200, "reputation_delta": 50, "happiness_delta": 30, "log": "Seu golaço na final consagrou você como o Rei do Futebol aos 17 anos!" },
+      { "text": "Dar assistências perfeitas para consagrar os companheiros de time", "reputation_delta": 40, "discipline_delta": 20, "log": "Suas atuações brilhantes garantiram o primeiro título mundial do Brasil." }
+    ]
+  },
+  {
+    "id": "evt_davinci_monalisa",
+    "era": "MiddleAges", "figure_req": "davinci",
+    "min_age": 30, "max_age": 60,
+    "icon": "🖼️", "category": "Figura Histórica: Da Vinci",
+    "title": "O Sorriso Enigmático da Monalisa",
+    "description": "Em seu estúdio em Florença, você aplica camadas sutis de sfumato sobre a tela de madeira para capturar o enigma no olhar de Lisa Gherardini.",
+    "options": [
+      { "text": "Trabalhar anos aperfeiçoando cada sombreado do sorriso", "reputation_delta": 50, "intelligence_delta": 20, "wealth_delta": 150, "log": "Você pintou a Monalisa, criando a obra de arte mais famosa da história humana!" },
+      { "text": "Paralelamente desenhar projetos de robôs e paraquedas nos cadernos", "intelligence_delta": 30, "discipline_delta": 15, "log": "Seus cadernos de invenções anteciparam séculos de engenharia e aviação." }
+    ]
+  },
+  {
+    "id": "evt_cleopatra_throne_alliance",
+    "era": "MiddleAges", "figure_req": "cleopatra",
+    "min_age": 20, "max_age": 40,
+    "icon": "👑", "category": "Figura Histórica: Cleópatra",
+    "title": "A Estratégia Diplomática de Alexandria",
+    "description": "Enrolada em um suntuoso tapete persa, você desembarca secretamente no palácio para negociar a soberania do Egito perante o imperador romano.",
+    "options": [
+      { "text": "Firmar uma aliança política e afetiva inabalável", "reputation_delta": 45, "wealth_delta": 300, "intelligence_delta": 20, "log": "Sua diplomacia genial garantiu a independência e a riqueza do Egito." },
+      { "text": "Fortalecer a Frota de Alexandria e as rotas comerciais de especiarias", "wealth_delta": 250, "discipline_delta": 15, "log": "Alexandria tornou-se a capital cultural e comercial mais rica do Mediterrâneo." }
+    ]
+  }
+]

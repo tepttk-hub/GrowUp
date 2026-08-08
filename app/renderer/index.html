@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GROWUP — Simulador de Vida Através da História</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-era="stone_age">
+
+    <!-- ==========================================================================
+         1. TELA DE MENU PRINCIPAL (2D LIFE SIM PREMIUM)
+         ========================================================================== -->
+    <section class="screen active" id="menuScreen">
+        <div class="menu-container">
+            <div class="menu-brand-badge">Documentário Histórico Interativo</div>
+            <h1 class="menu-app-title">GROWUP</h1>
+            <p class="menu-subtitle">Simulador de Vida Através da História</p>
+
+            <nav class="menu-nav">
+                <button class="btn-menu-primary" id="btnStartSubmenu">
+                    <span>🎮</span> JOGAR
+                </button>
+                <button class="btn-menu-secondary" id="btnOpenEras">
+                    <span>📜</span> CATÁLOGO DAS 6 ERAS
+                </button>
+                <button class="btn-menu-secondary" id="btnOpenFigures">
+                    <span>👑</span> PERSONAGENS HISTÓRICOS
+                </button>
+                <button class="btn-menu-secondary" id="btnOpenConfig">
+                    <span>⚙️</span> CONFIGURAÇÕES & SAVES
+                </button>
+            </nav>
+        </div>
+    </section>
+
+    <!-- SUBMENU DE JOGO -->
+    <div class="modal-overlay" id="startSubmenuModal">
+        <div class="modal-box" style="max-width: 440px;">
+            <div class="modal-header">
+                <h3 class="modal-title">🎮 Modo de Início</h3>
+                <button class="btn-time" id="btnCloseSubmenu">✕</button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <button class="btn-menu-primary" id="btnRandomLife">
+                    🎲 Vida Aleatória (Qualquer Era)
+                </button>
+                <button class="btn-menu-secondary" id="btnCustomLife">
+                    🎨 Criar Minha Vida (Customizada)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DAS 6 ERAS -->
+    <div class="modal-overlay" id="erasModal">
+        <div class="modal-box" style="max-width: 780px;">
+            <div class="modal-header">
+                <h3 class="modal-title">📜 Catálogo das 6 Eras da Humanidade</h3>
+                <button class="btn-time" id="btnCloseEras">✕</button>
+            </div>
+            <div class="eras-catalog-grid" id="erasCatalogGrid"></div>
+        </div>
+    </div>
+
+    <!-- MODAL DE PERSONAGENS HISTÓRICOS -->
+    <div class="modal-overlay" id="figuresModal">
+        <div class="modal-box" style="max-width: 780px;">
+            <div class="modal-header">
+                <h3 class="modal-title">👑 Personagens Históricos Jogáveis</h3>
+                <button class="btn-time" id="btnCloseFigures">✕</button>
+            </div>
+            <div class="figures-catalog-grid" id="figuresCatalogGrid"></div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CUSTOMIZAÇÃO ("CRIAR MINHA VIDA") -->
+    <div class="modal-overlay" id="customLifeModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 class="modal-title">🎨 Customizar Personagem</h3>
+                <button class="btn-time" id="btnCloseCustom">✕</button>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="inputName">Nome</label>
+                    <input type="text" id="inputName" class="input-premium" value="Alexandre">
+                </div>
+
+                <div class="form-group">
+                    <label for="inputSurname">Sobrenome / Linhagem</label>
+                    <input type="text" id="inputSurname" class="input-premium" value="do Vale">
+                </div>
+
+                <div class="form-group">
+                    <label for="selectGender">Gênero</label>
+                    <select id="selectGender" class="select-premium">
+                        <option value="masculino">Masculino</option>
+                        <option value="feminino">Feminino</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="selectSocialClass">Classe Social Inicial</label>
+                    <select id="selectSocialClass" class="select-premium">
+                        <option value="pobre">Pobre / Camponês ($15 Moedas)</option>
+                        <option value="media" selected>Classe Média ($50 Moedas)</option>
+                        <option value="rica">Nobreza / Elite ($300 Moedas)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="selectFamily">Tipo de Família</label>
+                    <select id="selectFamily" class="select-premium">
+                        <option value="grande">Família Grande (+Felicidade)</option>
+                        <option value="pequena" selected>Família Pequena (Equilibrada)</option>
+                        <option value="solo">Solo / Órfão (+Independência)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="selectSkin">Tom de Pele</label>
+                    <select id="selectSkin" class="select-premium">
+                        <option value="#FFE0BD">Pele Clara</option>
+                        <option value="#F1C27D">Pele Morena</option>
+                        <option value="#C68642">Pele Parda</option>
+                        <option value="#8D5524">Pele Negra</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn-menu-primary" id="btnLaunchCustom" style="width:100%; margin-top:20px;">
+                🚀 Iniciar Vida Customizada!
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONFIGURAÇÕES & SAVES -->
+    <div class="modal-overlay" id="configModal">
+        <div class="modal-box" style="max-width: 480px;">
+            <div class="modal-header">
+                <h3 class="modal-title">⚙️ Configurações & Saves</h3>
+                <button class="btn-time" id="btnCloseConfig">✕</button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <button class="btn-menu-primary" id="btnSaveGameDisk">
+                    💾 Salvar Progresso no Disco Local
+                </button>
+                <button class="btn-menu-secondary" id="btnLoadGameDisk">
+                    📂 Carregar Progresso Salvo
+                </button>
+                <button class="btn-menu-secondary" id="btnToggleSound">
+                    🔊 Som: Ativado
+                </button>
+                <button class="btn-menu-secondary" id="btnResetSave" style="color:var(--accent-red); border-color:var(--accent-red);">
+                    ⚠️ Resetar Arquivo de Save Local
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE ENTREVISTA / MINI-PROVA PRÁTICA -->
+    <div class="modal-overlay" id="jobInterviewModal">
+        <div class="modal-box" style="max-width: 560px;">
+            <div class="modal-header">
+                <div>
+                    <h3 class="modal-title" id="interviewJobTitle">Entrevista de Emprego</h3>
+                    <div style="font-size:0.75rem; color:var(--accent-gold);" id="interviewEraBadge">Era</div>
+                </div>
+                <button class="btn-time" id="btnCloseInterview">✕</button>
+            </div>
+
+            <div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:12px; padding:16px; margin-bottom:16px;">
+                <p id="interviewQuestionText" style="font-size:0.95rem; color:var(--text-body); line-height:1.5;"></p>
+            </div>
+
+            <div id="interviewChoicesContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+    </div>
+
+    <!-- MODAL DE DIÁLOGOS RAMIFICADOS -->
+    <div class="modal-overlay" id="dialogueModal">
+        <div class="modal-box" style="max-width: 540px;">
+            <div class="modal-header">
+                <div>
+                    <h3 class="modal-title" id="dialogueNpcName">Interlocutor</h3>
+                    <div style="font-size:0.75rem; color:var(--accent-gold);" id="dialogueNpcTitle">NPC da Era</div>
+                </div>
+            </div>
+
+            <div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:12px; padding:16px; margin-bottom:16px;">
+                <p id="dialogueText" style="font-size:0.95rem; color:var(--text-body); line-height:1.5;"></p>
+            </div>
+
+            <div id="dialogueChoices"></div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         2. TELA PRINCIPAL DE SIMULAÇÃO (SISTEMA DE ABAS)
+         ========================================================================== -->
+    <section class="screen" id="simScreen">
+        <header class="app-header">
+            <div class="header-brand" id="headerLogoBtn" style="cursor: pointer;">
+                <span>📜 GROWUP</span>
+            </div>
+            <div style="font-size:0.85rem; color:var(--accent-gold); font-weight:600;" id="charAgeYearBadge">
+                0 Anos | Ano -10.000
+            </div>
+        </header>
+
+        <!-- BARRA DE NAVEGAÇÃO POR ABAS DEDICADAS -->
+        <nav class="sim-tab-bar">
+            <button class="sim-tab-btn active" data-tab="tabLife">👤 Vida General</button>
+            <button class="sim-tab-btn" data-tab="tabJob">💼 Trabalho & Carreira</button>
+            <button class="sim-tab-btn" data-tab="tabFamily">👨‍👩‍👧 Família & Relações</button>
+            <button class="sim-tab-btn" data-tab="tabFinance">💰 Finanças & Economia</button>
+            <button class="sim-tab-btn" data-tab="tabHistory">📜 Histórico da Vida</button>
+        </nav>
+
+        <main class="sim-container">
+
+            <!-- Coluna 1: Retrato Modular 2D & 8 Atributos -->
+            <aside class="panel-premium">
+                <div class="panel-header">👤 Personagem</div>
+
+                <div class="portrait-card">
+                    <div class="portrait-canvas-wrapper">
+                        <canvas id="portraitCanvas"></canvas>
+                    </div>
+                    <div class="character-name-title" id="charFullName">Aruan do Vale</div>
+                    <div class="character-sub" id="charSubTitle">Caçador | Era: Idade da Pedra</div>
+                </div>
+
+                <div class="panel-header">📊 Atributos de Vida</div>
+
+                <div class="attributes-grid">
+                    <div class="attr-item">
+                        <div class="attr-info"><span>❤️ Saúde</span><span id="valHealth">100%</span></div>
+                        <div class="attr-bar-bg"><div class="attr-bar-fill" id="fillHealth" style="width:100%; background:#e74c3c;"></div></div>
+                    </div>
+
+                    <div class="attr-item">
+                        <div class="attr-info"><span>🧠 Inteligência</span><span id="valIntelligence">50%</span></div>
+                        <div class="attr-bar-bg"><div class="attr-bar-fill" id="fillIntelligence" style="width:50%; background:#3498db;"></div></div>
+                    </div>
+
+                    <div class="attr-item">
+                        <div class="attr-info"><span>😊 Felicidade</span><span id="valHappiness">80%</span></div>
+                        <div class="attr-bar-bg"><div class="attr-bar-fill" id="fillHappiness" style="width:80%; background:#f1c40f;"></div></div>
+                    </div>
+
+                    <div class="attr-item">
+                        <div class="attr-info"><span>✨ Aparência</span><span id="valAppearance">60%</span></div>
+                        <div class="attr-bar-bg"><div class="attr-bar-fill" id="fillAppearance" style="width:60%; background:#9b59b6;"></div></div>
+                    </div>
+
+                    <div class="attr-item">
+                        <div class="attr-info"><span>⚡ Energia</span><span id="valEnergy">100%</span></div>
+                        <div class="attr-bar-bg"><div class="attr-bar-fill" id="fillEnergy" style="width:100%; background:#2ecc71;"></div></div>
+                    </div>
+
+                    <div class="attr-item">
+                        <div class="attr-info"><span>⭐ Reputação</span><span id="valReputation">50%</span></div>
+                        <div class="attr-bar-bg"><div class="attr-bar-fill" id="fillReputation" style="width:50%; background:#e67e22;"></div></div>
+                    </div>
+
+                    <div class="attr-item">
+                        <div class="attr-info"><span>🛡️ Disciplina</span><span id="valDiscipline">50%</span></div>
+                        <div class="attr-bar-bg"><div class="attr-bar-fill" id="fillDiscipline" style="width:50%; background:#1abc9c;"></div></div>
+                    </div>
+
+                    <div class="attr-item">
+                        <div class="attr-info"><span>🍀 Sorte</span><span id="valLuck">50%</span></div>
+                        <div class="attr-bar-bg"><div class="attr-bar-fill" id="fillLuck" style="width:50%; background:#e84393;"></div></div>
+                    </div>
+                </div>
+
+                <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:10px; padding:10px; display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:0.85rem; color:var(--text-muted);">💰 Riqueza Acumulada:</span>
+                    <span style="font-size:1.1rem; font-weight:700; color:var(--accent-gold);" id="valMoney">$50</span>
+                </div>
+            </aside>
+
+            <!-- Coluna 2: Conteúdo da Aba Ativa -->
+            <section style="display: flex; flex-direction: column; gap: 16px;">
+                
+                <!-- ABA 1: VIDA GERAL -->
+                <div class="tab-panel active" id="tabLife">
+                    <div class="timeline-bar-container">
+                        <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent-gold);">TIMELINE</span>
+                        <div class="timeline-progress-track">
+                            <div class="timeline-progress-fill" id="timelineProgressFill"></div>
+                        </div>
+                        <span style="font-size: 0.75rem; color: var(--text-muted);">Ciclo Biológico</span>
+                    </div>
+
+                    <div id="eventCardBox"></div>
+                </div>
+
+                <!-- ABA 2: TRABALHO & CARREIRA (DEDICADO) -->
+                <div class="tab-panel" id="tabJob">
+                    <div class="panel-premium">
+                        <div class="panel-header">💼 Emprego Atual & Carreira</div>
+
+                        <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:14px; padding:16px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                                <div>
+                                    <h3 style="font-family:'Cinzel', serif; font-size:1.2rem; color:#fff;" id="jobCurrentTitle">Nenhum Emprego Ativo</h3>
+                                    <div style="font-size:0.8rem; color:var(--text-muted);" id="jobCurrentSalary">Salário: $0 / turno</div>
+                                </div>
+                                <button class="btn-time" id="btnResignJob" style="background:var(--accent-red); color:#fff; display:none;">
+                                    🚪 Pedir Demissão
+                                </button>
+                            </div>
+
+                            <div style="margin-bottom:12px;">
+                                <div style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:600; margin-bottom:4px;">
+                                    <span> Desempenho Profissional</span>
+                                    <span id="jobPerfVal">0%</span>
+                                </div>
+                                <div class="attr-bar-bg">
+                                    <div class="attr-bar-fill" id="jobPerfFill" style="width:0%; background:var(--accent-gold);"></div>
+                                </div>
+                            </div>
+
+                            <button class="btn-menu-primary" id="btnWorkShiftDedicated" style="width:100%; display:none;">
+                                🔨 Cumprir Turno de Trabalho
+                            </button>
+                        </div>
+
+                        <div class="panel-header" style="margin-top:10px;">📋 Mural de Vagas Disponíveis na Era</div>
+                        <div id="jobsListContainer"></div>
+                    </div>
+                </div>
+
+                <!-- ABA 3: FAMÍLIA & RELAÇÕES -->
+                <div class="tab-panel" id="tabFamily">
+                    <div class="panel-premium">
+                        <div class="panel-header">👨‍👩‍👧 Família & Relacionamentos</div>
+                        <div id="familyListContainer" style="display:flex; flex-direction:column; gap:10px;">
+                            <div class="card-option-btn">
+                                <div>
+                                    <b>Mãe (Tribal/Família)</b>
+                                    <div style="font-size:0.75rem; color:var(--text-muted);">Afinidade: 85%</div>
+                                </div>
+                                <button class="btn-time" onclick="alert('Conversa familiar realizada com sucesso!')">💬 Conversar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA 4: FINANÇAS & ECONOMIA -->
+                <div class="tab-panel" id="tabFinance">
+                    <div class="panel-premium">
+                        <div class="panel-header">💰 Balanço Patrimonial</div>
+                        <div style="background:var(--bg-card); padding:16px; border-radius:12px; border:1px solid var(--border-color);">
+                            <p style="margin-bottom:8px;">• <b>Classe Social:</b> <span id="finSocialClass">Classe Média</span></p>
+                            <p style="margin-bottom:8px;">• <b>Patrimônio em Moedas:</b> <span id="finMoney">$50</span></p>
+                            <p style="margin-bottom:8px;">• <b>Propriedades:</b> Abrigo Básico de Era</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA 5: HISTÓRICO COMPLETO -->
+                <div class="tab-panel" id="tabHistory">
+                    <div class="panel-premium">
+                        <div class="panel-header">📜 Histórico da Vida Integra</div>
+                        <div class="log-timeline-feed" id="logFeedFull" style="height:380px;"></div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Coluna 3: Avanço de Tempo & Resumo do Log -->
+            <aside class="panel-premium">
+                <div class="panel-header">⏳ Controle de Tempo</div>
+
+                <div class="time-controls-grid" id="timeControlsGrid">
+                    <button class="btn-time" id="btnTimeDay">+1 Dia</button>
+                    <button class="btn-time" id="btnTimeWeek">+1 Semana</button>
+                    <button class="btn-time" id="btnTimeMonth">+1 Mês</button>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px;" id="extendedTimeGroup">
+                    <button class="btn-time" id="btnTime6Months">+6 Meses</button>
+                    <button class="btn-time" id="btnTimeYear">+1 Ano</button>
+                </div>
+
+                <button class="btn-time" id="btnAutoPlay" style="background: var(--accent-gold); color: #000; font-weight: 700; width: 100%; margin-top: 6px;">
+                    ▶️ Auto-Avançar
+                </button>
+
+                <div class="panel-header" style="margin-top: 10px;">📜 Últimos Acontecimentos</div>
+
+                <div class="log-timeline-feed" id="logFeed"></div>
+            </aside>
+
+        </main>
+    </section>
+
+    <!-- MODAL DE MORTE E DOCUMENTÁRIO FINAL -->
+    <div class="modal-overlay" id="deathModal">
+        <div class="modal-box" style="max-width: 520px;">
+            <div id="deathSummaryBox"></div>
+            <button class="btn-menu-primary" id="btnRestartGame" style="width: 100%; margin-top: 16px;">
+                🔄 Retornar ao Menu Principal
+            </button>
+        </div>
+    </div>
+
+    <!-- Engine Scripts -->
+    <script src="portrait.js"></script>
+    <script src="event_cards.js"></script>
+    <script src="dialogue.js"></script>
+    <script src="engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "pele",
+    "name": "Pelé (Edson Arantes do Nascimento)",
+    "era": "ModernAge",
+    "birth_year": 1940,
+    "starting_stats": { "health": 95, "intelligence": 75, "happiness": 90, "appearance": 85, "energy": 100, "reputation": 99, "discipline": 90, "luck": 80 },
+    "bio": "Nascido em Três Corações, consagrou-se o maior atleta do século XX e tricampeão mundial de futebol.",
+    "unique_trait": "Atleta do Século (+30 Atração de Torcida)",
+    "historical_events": ["evt_pele_first_world_cup", "evt_pele_1000_goal"]
+  },
+  {
+    "id": "davinci",
+    "name": "Leonardo da Vinci",
+    "era": "MiddleAges",
+    "birth_year": 1452,
+    "starting_stats": { "health": 85, "intelligence": 100, "happiness": 80, "appearance": 75, "energy": 90, "reputation": 98, "discipline": 85, "luck": 70 },
+    "bio": "Mestre do Renascimento italiano, pintor da Monalisa e desenhista de máquinas voadoras inovadoras.",
+    "unique_trait": "Genialidade Universal (+40 Inventividade)",
+    "historical_events": ["evt_davinci_monalisa", "evt_davinci_flying_machine"]
+  },
+  {
+    "id": "picasso",
+    "name": "Pablo Picasso",
+    "era": "IndustrialAge",
+    "birth_year": 1881,
+    "starting_stats": { "health": 80, "intelligence": 90, "happiness": 75, "appearance": 80, "energy": 90, "reputation": 95, "discipline": 80, "luck": 75 },
+    "bio": "Revolucionou a história da arte moderna ao cofundar o movimento Cubista.",
+    "unique_trait": "Visão Cubista (+30 Criatividade)",
+    "historical_events": ["evt_picasso_guernica", "evt_picasso_cubist_manifesto"]
+  },
+  {
+    "id": "cleopatra",
+    "name": "Cleópatra VII",
+    "era": "MiddleAges",
+    "birth_year": -69,
+    "starting_stats": { "health": 90, "intelligence": 95, "happiness": 85, "appearance": 95, "energy": 90, "reputation": 96, "discipline": 85, "luck": 80 },
+    "bio": "Última rainha do Egito Ptolemaico, hábil estrategista diplomática e poliglotas.",
+    "unique_trait": "Carisma Faraônico (+35 Diplomacia)",
+    "historical_events": ["evt_cleopatra_throne_alliance", "evt_cleopatra_alexandria_library"]
+  },
+  {
+    "id": "churchill",
+    "name": "Winston Churchill",
+    "era": "WorldWar2",
+    "birth_year": 1874,
+    "starting_stats": { "health": 80, "intelligence": 92, "happiness": 75, "appearance": 70, "energy": 85, "reputation": 97, "discipline": 90, "luck": 75 },
+    "bio": "Primeiro-Ministro britânico na Segunda Guerra Mundial, famoso por seus discursos na rádio.",
+    "unique_trait": "Oratória de Guerra (+35 Liderança)",
+    "historical_events": ["evt_churchill_radio_speech", "evt_churchill_battle_britain"]
+  },
+  {
+    "id": "einstein",
+    "name": "Albert Einstein",
+    "era": "WorldWar1",
+    "birth_year": 1879,
+    "starting_stats": { "health": 80, "intelligence": 100, "happiness": 85, "appearance": 75, "energy": 85, "reputation": 99, "discipline": 80, "luck": 80 },
+    "bio": "Físico teórico formulador da Teoria da Relatividade Geral e vencedor do Prêmio Nobel.",
+    "unique_trait": "Relatividade de Einstein (+40 Física Teórica)",
+    "historical_events": ["evt_einstein_relativity_paper", "evt_einstein_nobel_prize"]
+  }
+]

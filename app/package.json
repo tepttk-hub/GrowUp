@@ -1,0 +1,25 @@
+{
+  "name": "growup-life-simulator",
+  "version": "1.0.0",
+  "description": "GROWUP - Simulador de Vida Através da História (2D Life Sim Premium)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.growup.lifesimulator",
+    "productName": "GROWUP",
+    "directories": {
+      "output": "../dist"
+    },
+    "win": {
+      "target": ["nsis", "portable"]
+    }
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^28.2.0",
+    "electron-builder": "^24.9.1"
+  }
+}
