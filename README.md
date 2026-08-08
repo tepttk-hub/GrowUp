@@ -1,4 +1,4 @@
-# GROWUP — Simulador de Vida Através da História
+# GROWUP — Simulador de Vida Através da História (v2.1.0)
 
 **GROWUP** é um simulador de vida através das eras da humanidade com a identidade visual **"2D Life Sim Premium"** (estilo *simulador de vida + documentário histórico interativo*), empacotado como um **aplicativo Desktop executável real em Electron** para Windows.
 
@@ -28,12 +28,33 @@ O executável `.exe` será gerado na pasta `dist/` do projeto (`dist/GROWUP-Setu
 
 ---
 
+## 🌟 Principais Funcionalidades da Versão v2.1.0
+
+- **Motor Demográfico Inteligente (`name_system.js`)**:
+  - Geração realista e dinâmica de nomes, sobrenomes, etnias e diásporas imigratórias.
+  - Curva contínua de globalização (`GlobalizationSystem`) por ano da história sem chaveamentos bruscos.
+  - Preservação da inércia cultural dos sobrenomes ao longo de múltiplas gerações.
+
+- **🏛️ Sistema de Dinastia & Herança Intergeracional**:
+  - Na morte do personagem, encarne um dos seus filhos herdeiros e continue a partida.
+  - Transferência de 75% da riqueza acumulada, bônus de reputação e árvore genealógica ancestral.
+
+- **🏠 Sistema de Imóveis e Moradias por Era**:
+  - Catálogo de moradias históricas para as 6 Eras (Cavernas, Choupanas, Sobrados Vitorianos, Condomínios e Coberturas) com bônus de Saúde, Energia e Reputação.
+
+- **👨‍👩‍👧‍👦 Interações Familiares Reais**:
+  - Menu interativo com membros da família para *Conversar*, *Pedir Ajuda Financeira*, *Presentear* e *Organizar Reuniões Familiares*.
+
+- **📜 Eventos Culturais por Diáspora**:
+  - Eventos de vida dinâmicos com gatilhos baseados na origem cultural do personagem (Italianos, Argelinos, Japoneses, Marroquinos, Libaneses, etc.).
+
+---
+
 ## 🎨 Identidade Visual "2D Life Sim Premium"
 
 - **Visual Documental Interativo**: Interface escura e elegante, tipografia moderna legível, micro-animações suaves e visual adaptável por era.
-- **Retrato 2D Modular (`portrait.js`)**: Composição dinâmica em camadas no Canvas que reage à idade (bebê a idoso), tom de pele, roupas da profissão/era, estado de humor/saúde e situação familiar (casado, bebê no colo, coroa de líder).
+- **Retrato 2D Modular (`portrait.js`)**: Composição dinâmica em camadas no Canvas que reage à idade (bebê a idoso), tom de pele, roupas da profissão/era, estado de humor/saúde e situação familiar.
 - **Cards Narrativos de Eventos (`event_cards.js`)**: Todos os acontecimentos são apresentados em formato de Cards Visuais (ícone, título, narrativa curta e escolhas com impactos em atributos).
-- **Linha do Tempo (Timeline Bar)**: Indicador visual do ciclo biológico e histórico de vida.
 
 ---
 
@@ -41,35 +62,17 @@ O executável `.exe` será gerado na pasta `dist/` do projeto (`dist/GROWUP-Setu
 
 ```
 growup-life-simulator/
-├── core/                       # [Rust] Motor de simulação temporal (lib.rs & sim_engine.rs)
-├── engine/Shaders/             # [HLSL/GLSL] Shaders de transição cromática documental
-├── narrative/                  # [Python] Validador e gerador de cards narrativos JSON
-├── scripts/                    # [Lua] Conteúdo moddável (Idade da Pedra, 5 profissões, 20 eventos)
-├── data/                       # JSONs estruturados (eras.json, events.json, jobs.json)
-├── backend/                    # [TypeScript/Node] Mock de servidor de saves e telemetria
+├── data/                       # Banco de dados (demographics.json, eras.json, events.json, jobs.json)
 ├── app/                        # Aplicativo Desktop Executável (Electron)
-│   ├── main.js                 # Processo principal Electron (1280x800 window, IPC Save/Load em disco)
-│   ├── preload.js              # Ponte de API segura window.electronAPI
+│   ├── main.js                 # Processo principal Electron (1280x800 window, IPC Save/Load)
 │   ├── package.json            # Script de inicialização e build do .exe
 │   └── renderer/
 │       ├── index.html          # SPA com Menu Inicial, Catálogo de Eras, Customização e Simulação
 │       ├── style.css           # Design System "2D Life Sim Premium" + Temas visuais por era
-│       ├── engine.js           # Orquestrador de Managers e 8 Atributos de Vida
+│       ├── engine.js           # Orquestrador Principal do Jogo
+│       ├── name_system.js      # Motor Demográfico Inteligente e Realista de Nomes
 │       ├── portrait.js         # Gerenciador de Retratos Modulares 2D Canvas
-│       └── event_cards.js      # System de renderização de Cards Narrativos
+│       └── event_cards.js      # Sistema de renderização de Cards Narrativos
+├── scripts/                    # Suíte de Testes Automatizados e QA (mega_audit_suite.js)
 └── README.md
 ```
-
----
-
-## 🎮 Funcionalidades do MVP (Idade da Pedra)
-
-- **Menu Principal**:
-  - *Jogar*: Submenu com **Vida Aleatória** (geração com 8 atributos) e **Criar Minha Vida** (customização manual de nome, tom de pele, classe e família).
-  - *Eras*: Catálogo com a **Idade da Pedra 100% jogável** e pré-visualizações visuais das eras futuras (*Idade Média*, *Idade Moderna*, *1ª Guerra Mundial*, *2ª Guerra Mundial*, *Idade Contemporânea*).
-  - *Personagens Históricos*: Catálogo com indicação "Em Breve".
-  - *Configurações*: Save e Load persistidos diretamente em arquivo `.json` no disco local via IPC do Electron.
-- **8 Atributos de Vida**: Saúde, Inteligência, Felicidade, Aparência, Energia, Reputação, Disciplina e Sorte.
-- **5 Profissões Funcionais**: Caçador de Mamutes, Coletor de Frutas, Artesão de Pedra, Xamã Tribais, Construtor de Abrigos.
-- **20 Cards Narrativos**: Fila sem repetição com consequências para relacionamentos, liderança e sobrevivência.
-- **Resumo de Óbito Visual**: Cartão documental *In Memoriam* ao falecer.
