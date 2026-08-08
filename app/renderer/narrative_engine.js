@@ -1,0 +1,326 @@
+// GROWUP - Narrative Engine & Procedural Event Motor (narrative_engine.js)
+// Motor narrativo probabilístico, contextual, estocástico e responsivo a traços de personalidade e relacionamentos.
+
+class NarrativeEngine {
+    constructor(eventsData = [], options = {}) {
+        this.eventsData = eventsData;
+        this.seenEvents = new Map(); // id -> timestamp / age
+        this.delayedConsequences = []; // list of { triggerAge, title, description, effectFn, executed }
+        this.activeChains = [];
+    }
+
+    setEventsData(eventsData) {
+        this.eventsData = eventsData;
+    }
+
+    // Identifica a fase da vida do personagem
+    getLifeStage(age) {
+        if (age <= 5) return 'infancy';
+        if (age <= 12) return 'childhood';
+        if (age <= 17) return 'teen';
+        if (age <= 25) return 'young_adult';
+        if (age <= 40) return 'adult';
+        if (age <= 60) return 'mid_age';
+        return 'elderly';
+    }
+
+    // Registra uma consequência atrasada para ser disparada no futuro (ex: 10 ou 20 anos depois)
+    registerDelayedConsequence(triggerAge, title, description, effect) {
+        this.delayedConsequences.push({
+            triggerAge,
+            title,
+            description,
+            effect,
+            executed: false
+        });
+    }
+
+    // Checa se há consequências atrasadas para a idade atual
+    checkDelayedConsequences(currentAge) {
+        const pending = this.delayedConsequences.filter(c => !c.executed && currentAge >= c.triggerAge);
+        if (pending.length > 0) {
+            const consequence = pending[0];
+            consequence.executed = true;
+            return consequence;
+        }
+        return null;
+    }
+
+    // Valida se o evento pertence legitimamente ao personagem e vida atuais (ZERO vazamentos)
+    validateEventScope(evt, context) {
+        const currentCharacterId = context.current_character_id || "random_person";
+
+        // 1. Checagem Estrita de Propriedade (owner_character_id)
+        if (evt.owner_character_id) {
+            if (evt.owner_character_id !== currentCharacterId) {
+                return false; // BLOQUEADO: Pertence a outro personagem específico
+            }
+        }
+
+        // 2. Checagem de Escopo de Personagem Histórico
+        if (evt.scope === 'CHARACTER_SPECIFIC' || evt.scope === 'HISTORICAL_CHARACTER') {
+            if (!evt.owner_character_id || evt.owner_character_id !== currentCharacterId) {
+                return false; // BLOQUEADO: Escopo restrito a personagem não correspondente
+            }
+        }
+
+        // 3. Checagem Legada de figure_req
+        if (evt.figure_req) {
+            if (evt.figure_req !== currentCharacterId) {
+                return false; // BLOQUEADO: Requisito de figura diferente da atual
+            }
+        }
+
+        return true;
+    }
+
+    // Seleciona um evento altamente contextual para o estado atual da vida
+    selectContextualEvent(gameState, traitMgr, npcMgr) {
+        const context = {
+            life_id: gameState.lifeId || "life_default",
+            current_character_id: gameState.figureId || gameState.characterId || "random_person",
+            character_type: gameState.isHistorical ? "historical_playable" : "custom",
+            current_era: gameState.currentEra,
+            current_year: gameState.year,
+            current_age: gameState.ageYears,
+            job: gameState.job,
+            attributes: { ...gameState.attributes }
+        };
+
+        const age = context.current_age;
+        const stage = this.getLifeStage(age);
+        const era = context.current_era;
+        const job = context.job;
+
+        // 1. Checar se há consequência atrasada agendada
+        const delayed = this.checkDelayedConsequences(age);
+        if (delayed) {
+            return {
+                id: `delayed_${Date.now()}`,
+                category: "Consequência de Decisão Passada",
+                icon: "⌛",
+                title: delayed.title,
+                description: delayed.description,
+                isDelayed: true,
+                options: [
+                    {
+                        text: "Enfrentar as consequências do passado com maturidade e serenidade",
+                        behavioral_delta: { responsabilidade: 7, maturidade: 5 },
+                        effect: delayed.effect,
+                        log: `Consequência atrasada vivenciada: ${delayed.title}`
+                    },
+                    {
+                        text: "Tentar minimizar o impacto do ocorrido buscando contornar a situação",
+                        behavioral_delta: { cautela: 6, flexibilidade: 5 },
+                        effect: delayed.effect,
+                        log: `Você lidou com uma repercussão de eventos anteriores.`
+                    },
+                    {
+                        text: "Refletir sobre o aprendizado da experiência e buscar conselho de pessoas próximas",
+                        behavioral_delta: { empatia: 6, sociabilidade: 6 },
+                        effect: delayed.effect,
+                        log: `Você buscou suporte para superar um reflexo de decisões do passado.`
+                    }
+                ]
+            };
+        }
+
+        // 2. Filtrar eventos elegíveis com Validação de Escopo e Owner
+        let eligible = this.eventsData.filter(evt => {
+            // Validação estrita de Escopo e Propriedade de Personagem
+            if (!this.validateEventScope(evt, context)) {
+                return false;
+            }
+
+            // Validação de Anacronismo por Ano Histórico
+            if (evt.min_year && context.current_year < evt.min_year) return false;
+            if (evt.max_year && context.current_year > evt.max_year) return false;
+
+            const ageValid = age >= (evt.min_age || 0) && age <= (evt.max_age || 120);
+            const eraValid = !evt.era || evt.era === era;
+            const stageValid = !evt.stage || evt.stage === stage;
+
+            if (evt.job_req && evt.job_req !== job) {
+                return false;
+            }
+
+            // Checar requisitos comportamentais se houver
+            if (evt.trait_req && traitMgr) {
+                if (!traitMgr.evaluateRequirements(evt.trait_req)) return false;
+            }
+
+            return ageValid && eraValid && stageValid;
+        });
+
+        if (eligible.length === 0) {
+            // Fallback genérico respeitando estritamente o escopo e propriedade do personagem
+            eligible = this.eventsData.filter(evt => this.validateEventScope(evt, context) && age >= (evt.min_age || 0) && age <= (evt.max_age || 120));
+        }
+
+        if (eligible.length === 0) return null;
+
+        // 3. Sistema de rotação sem repetição prematura
+        const unseen = eligible.filter(e => !this.seenEvents.has(e.id));
+        const chosenRaw = unseen.length > 0
+            ? unseen[Math.floor(Math.random() * unseen.length)]
+            : eligible[Math.floor(Math.random() * eligible.length)];
+
+        this.seenEvents.set(chosenRaw.id, age);
+
+        // Limpar memória de eventos antigos se a lista crescer
+        if (this.seenEvents.size > 25) {
+            const oldestKey = this.seenEvents.keys().next().value;
+            this.seenEvents.delete(oldestKey);
+        }
+
+        // 4. Adaptar o evento dinamicamente com NPCs, Variantes e Personalidade
+        return this.buildDynamicEvent(chosenRaw, gameState, traitMgr, npcMgr);
+    }
+
+    // Constrói o evento dinamicamente injetando nomes de NPCs, personalidades e opções procedurais
+    buildDynamicEvent(rawEvt, gameState, traitMgr, npcMgr) {
+        const eventCopy = JSON.parse(JSON.stringify(rawEvt));
+        
+        // Selecionar NPC relevante se aplicável
+        let targetNPC = null;
+        if (npcMgr) {
+            targetNPC = npcMgr.findRandomNPC(n => Math.abs(n.age - gameState.ageYears) <= 15) || npcMgr.findRandomNPC();
+        }
+        const npcName = targetNPC ? targetNPC.fullName : "um colega";
+        const npcAttitude = targetNPC ? targetNPC.getAttitude() : "Neutro";
+
+        // Substituição de variáveis no texto
+        if (eventCopy.description) {
+            eventCopy.description = eventCopy.description
+                .replace(/{NPC}/g, npcName)
+                .replace(/{PLAYER}/g, gameState.playerName || "Você")
+                .replace(/{ERA}/g, gameState.currentEra || "Era Atual");
+        }
+
+        // Selecionar variante se existir
+        if (eventCopy.variants && eventCopy.variants.length > 0) {
+            const variant = eventCopy.variants[Math.floor(Math.random() * eventCopy.variants.length)];
+            eventCopy.description = variant.description.replace(/{NPC}/g, npcName);
+            if (variant.title) eventCopy.title = variant.title;
+        }
+
+        // Garantir que haja 3 a 4 escolhas ricas
+        if (!eventCopy.options || eventCopy.options.length < 3) {
+            eventCopy.options = this.ensureMultipleChoices(eventCopy.options || [], traitMgr, targetNPC);
+        }
+
+        // Vincular meta dados para cálculo estocástico
+        eventCopy.targetNPC = targetNPC;
+        return eventCopy;
+    }
+
+    // Garante que todo evento tenha entre 3 e 4 escolhas com perspectivas diferentes
+    ensureMultipleChoices(options, traitMgr, targetNPC) {
+        const result = [...options];
+
+        // Opções de reserva comportamentais se houver menos de 3
+        const fallbacks = [
+            {
+                text: "Tentar resolver a situação de forma diplomática e conciliadora",
+                behavioral_delta: { empatia: 5, paciencia: 5 },
+                reputation_delta: 5,
+                log: "Sua abordagem diplomática acalmou os ânimos."
+            },
+            {
+                text: "Enfrentar o desafio diretamente com firmeza e coragem",
+                behavioral_delta: { coragem: 6, risco: 5 },
+                reputation_delta: 8,
+                log: "Você impôs respeito ao agir com firmeza."
+            },
+            {
+                text: "Observar com cautela antes de tomar qualquer atitude",
+                behavioral_delta: { cautela: 6, disciplina: 4 },
+                log: "Sua prudência evitou que você se comprometesse em falso."
+            },
+            {
+                text: "Aproveitar a oportunidade em benefício próprio de forma ambiciosa",
+                behavioral_delta: { ambicao: 6, egoismo: 4 },
+                wealth_delta: 15,
+                log: "Você usou a situação para avançar seus próprios interesses."
+            }
+        ];
+
+        let idx = 0;
+        while (result.length < 3 && idx < fallbacks.length) {
+            result.push(fallbacks[idx]);
+            idx++;
+        }
+        return result.slice(0, 4);
+    }
+
+    // Calcula o resultado estocástico de uma escolha do jogador
+    evaluateChoiceOutcome(choice, eventData, gameState, traitMgr, targetNPC) {
+        // Se a opção possui resultados probabillísticos definidos
+        if (choice.outcomes && choice.outcomes.length > 0) {
+            const rolledOutcome = this.rollStochasticOutcome(choice.outcomes, gameState, traitMgr, targetNPC);
+            return rolledOutcome;
+        }
+
+        // Resultado padrão baseado em deltas diretos
+        return {
+            log: choice.log || "Sua escolha moldou sua jornada.",
+            health_delta: choice.health_delta || 0,
+            intelligence_delta: choice.intelligence_delta || 0,
+            happiness_delta: choice.happiness_delta || 0,
+            appearance_delta: choice.appearance_delta || 0,
+            energy_delta: choice.energy_delta || 0,
+            reputation_delta: choice.reputation_delta || 0,
+            discipline_delta: choice.discipline_delta || 0,
+            luck_delta: choice.luck_delta || 0,
+            wealth_delta: choice.wealth_delta || 0,
+            behavioral_delta: choice.behavioral_delta || {},
+            relationship_delta: choice.relationship_delta || {}
+        };
+    }
+
+    // Sorteio de resultados ponderados por estatísticas, contexto e aleatoriedade controlada
+    rollStochasticOutcome(outcomes, gameState, traitMgr, targetNPC) {
+        let totalWeight = 0;
+        const weighted = outcomes.map(o => {
+            let weight = o.weight || 10;
+
+            // Ajustar pesos por traços comportamentais
+            if (o.req_trait && traitMgr) {
+                const val = traitMgr.get(o.req_trait);
+                weight += Math.floor((val - 50) / 5);
+            }
+
+            // Ajustar pesos por atributos físicos/mentais
+            if (o.req_stat && gameState.attributes) {
+                const statVal = gameState.attributes[o.req_stat] || 50;
+                weight += Math.floor((statVal - 50) / 5);
+            }
+
+            // Ajustar por relacionamento do NPC
+            if (targetNPC && o.req_relationship) {
+                const relVal = targetNPC.relationship[o.req_relationship] || 50;
+                weight += Math.floor((relVal - 50) / 5);
+            }
+
+            weight = Math.max(1, weight);
+            totalWeight += weight;
+            return { outcome: o, weight };
+        });
+
+        let roll = Math.random() * totalWeight;
+        for (const item of weighted) {
+            if (roll <= item.weight) {
+                return item.outcome;
+            }
+            roll -= item.weight;
+        }
+
+        return outcomes[0];
+    }
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { NarrativeEngine };
+} else {
+    window.NarrativeEngine = NarrativeEngine;
+}

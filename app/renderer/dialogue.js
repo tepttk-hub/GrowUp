@@ -1,5 +1,5 @@
-// GROWUP - Branched Dialogue Manager (dialogue.js)
-// Gerenciador de diálogos ramificados com NPCs (Chefe, Cônjuge, Amigos, Pais, Filhos).
+// GROWUP - Dynamic Branched Dialogue Manager (dialogue.js)
+// Gerenciador de diálogos ramificados dinâmicos e contextuais com NPCs.
 
 class DialogueManager {
     constructor(modalId, onDialogueEnded) {
@@ -7,11 +7,14 @@ class DialogueManager {
         this.onDialogueEnded = onDialogueEnded;
         this.currentTree = null;
         this.currentNode = null;
+        this.targetNPC = null;
     }
 
-    startDialogue(dialogueTree) {
+    startDialogue(dialogueTree, targetNPC = null, gameState = null) {
         this.currentTree = dialogueTree;
+        this.targetNPC = targetNPC;
         this.currentNode = dialogueTree.rootNode;
+        this.gameState = gameState;
         this.renderCurrentNode();
         if (this.modal) this.modal.classList.add('active');
     }
@@ -24,9 +27,20 @@ class DialogueManager {
         const textEl = document.getElementById('dialogueText');
         const choicesContainer = document.getElementById('dialogueChoices');
 
-        if (npcNameEl) npcNameEl.innerText = this.currentTree.npcName || "Interlocutor";
-        if (npcTitleEl) npcTitleEl.innerText = this.currentTree.npcRole || "NPC da Era";
-        if (textEl) textEl.innerText = this.currentNode.text;
+        const npcName = this.targetNPC ? this.targetNPC.fullName : (this.currentTree.npcName || "Interlocutor");
+        const npcRole = this.targetNPC ? `${this.targetNPC.role} (${this.targetNPC.getAttitude()})` : (this.currentTree.npcRole || "NPC da Era");
+
+        if (npcNameEl) npcNameEl.innerText = npcName;
+        if (npcTitleEl) npcTitleEl.innerText = npcRole;
+        
+        let nodeText = this.currentNode.text || "";
+        if (this.targetNPC) {
+            nodeText = nodeText.replace(/{NPC}/g, this.targetNPC.name);
+        }
+        if (this.gameState) {
+            nodeText = nodeText.replace(/{PLAYER}/g, this.gameState.playerName || "Você");
+        }
+        if (textEl) textEl.innerText = nodeText;
 
         if (choicesContainer) {
             choicesContainer.innerHTML = '';
@@ -45,9 +59,14 @@ class DialogueManager {
     }
 
     onChoicePicked(choice) {
+        // Atualizar relacionamento do NPC se a escolha definir deltas
+        if (this.targetNPC && choice.relationship_delta) {
+            this.targetNPC.modifyRelationship(choice.relationship_delta);
+        }
+
         if (choice.effects) {
             if (this.onDialogueEnded) {
-                this.onDialogueEnded(choice.effects, choice.log);
+                this.onDialogueEnded(choice.effects, choice.log, choice.behavioral_delta, choice.relationship_delta);
             }
         }
 
@@ -64,4 +83,8 @@ class DialogueManager {
     }
 }
 
-window.DialogueManager = DialogueManager;
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { DialogueManager };
+} else {
+    window.DialogueManager = DialogueManager;
+}

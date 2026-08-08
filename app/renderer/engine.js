@@ -51,6 +51,19 @@ class GrowUpGameEngine {
                 father: { origin: "", name: "", surname: "" },
                 mother: { origin: "", name: "", surname: "" }
             },
+            grandparents: {
+                paternal: { grandfather: null, grandmother: null },
+                maternal: { grandfather: null, grandmother: null }
+            },
+            // Campos de identidade separados (v4.0)
+            ethnicOrigin: null,
+            nationality: null,
+            citizenship: [],
+            culturalBackground: null,
+            namingTradition: null,
+            assimilationLevel: 1.0,
+            migrationHistory: [],
+            familyLineage: null,
             childrenData: [],
             familyTreeHistory: [],
             generationCount: 1,
@@ -70,6 +83,11 @@ class GrowUpGameEngine {
         this.dialogueMgr = null;
         this.autoInterval = null;
         this.selectedCandidateJob = null;
+
+        // Novos Motores Narrativos e de Personalidade
+        this.traitMgr = typeof BehavioralTraitManager !== 'undefined' ? new BehavioralTraitManager() : null;
+        this.npcMgr = typeof NPCManager !== 'undefined' ? new NPCManager() : null;
+        this.narrativeEngine = typeof NarrativeEngine !== 'undefined' ? new NarrativeEngine() : null;
     }
 
     async init() {
@@ -77,13 +95,14 @@ class GrowUpGameEngine {
         
         this.portraitMgr = new PortraitManager('portraitCanvas');
         this.cardSys = new EventCardSystem('eventCardBox', (opt, evt) => this.onEventOptionChosen(opt, evt));
-        this.dialogueMgr = new DialogueManager('dialogueModal', (effects, log) => this.applyDialogueEffects(effects, log));
+        this.dialogueMgr = new DialogueManager('dialogueModal', (effects, log, behDelta, relDelta) => this.applyDialogueEffects(effects, log, behDelta, relDelta));
 
         this.setupMenuUI();
         this.setupTabNavigation();
         this.setupSimulationUI();
         this.renderErasCatalog();
         this.renderFiguresCatalog();
+        this.populateRegionSelect();
         
         this.tryAutoLoadSave();
     }
@@ -95,6 +114,10 @@ class GrowUpGameEngine {
             
             const eventsRes = await fetch('../../data/events.json');
             this.eventsData = await eventsRes.json();
+
+            if (this.narrativeEngine) {
+                this.narrativeEngine.setEventsData(this.eventsData);
+            }
 
             const jobsRes = await fetch('../../data/jobs.json');
             this.jobsData = await jobsRes.json();
@@ -127,6 +150,18 @@ class GrowUpGameEngine {
         document.getElementById('btnCloseInterview').addEventListener('click', () => {
             this.closeModal('jobInterviewModal');
         });
+
+        const filterContainer = document.getElementById('historyFilterContainer');
+        if (filterContainer) {
+            filterContainer.querySelectorAll('button').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    filterContainer.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+                    e.currentTarget.classList.add('active');
+                    const filter = e.currentTarget.getAttribute('data-filter');
+                    this.renderFilteredHistory(filter);
+                });
+            });
+        }
     }
 
     switchTab(tabId) {
@@ -181,10 +216,23 @@ class GrowUpGameEngine {
             this.startRandomLife();
         });
 
+
         document.getElementById('btnCustomLife').addEventListener('click', () => {
             this.closeModal('startSubmenuModal');
+            // Popula regiões com base na era selecionada ao abrir o modal
+            const eraSelect = document.getElementById('selectEra');
+            if (eraSelect) this.populateRegionSelect(eraSelect.value);
             this.openModal('customLifeModal');
         });
+
+        // Quando troca a era, atualiza as regiões/países automaticamente
+        const eraSelect = document.getElementById('selectEra');
+        if (eraSelect) {
+            eraSelect.addEventListener('change', () => {
+                this.populateRegionSelect(eraSelect.value);
+            });
+        }
+
         document.getElementById('btnCloseCustom').addEventListener('click', () => this.closeModal('customLifeModal'));
         document.getElementById('btnLaunchCustom').addEventListener('click', () => {
             this.closeModal('customLifeModal');
@@ -264,6 +312,56 @@ class GrowUpGameEngine {
                 this.startHistoricalLife(fig.id);
             });
             grid.appendChild(item);
+        });
+    }
+
+    // ===========================================================================
+    // POPULATE REGION SELECT (Country/Region) for Custom Life — Dinâmico por Era
+    // ===========================================================================
+    populateRegionSelect(eraId = 'ModernAge') {
+        const select = document.getElementById('selectRegion');
+        if (!select) return;
+
+        // Limpa opções existentes
+        select.innerHTML = '';
+
+        // Opção padrão: aleatório
+        const randomOption = document.createElement('option');
+        randomOption.value = 'random';
+        randomOption.textContent = '🎲 Sorteado Aleatoriamente (Recomendado)';
+        select.appendChild(randomOption);
+
+        if (!this.demographicsData) return;
+
+        // Mapeia eras do jogo para chaves do demographics.json
+        const eraKeyMap = {
+            'StoneAge': 'StoneAge',
+            'MiddleAges': 'MiddleAges',
+            'IndustrialAge': 'ModernEra',
+            'WorldWar1': 'ModernEra',
+            'WorldWar2': 'ModernEra',
+            'ModernAge': 'ModernEra'
+        };
+        const demoKey = eraKeyMap[eraId] || 'ModernEra';
+        const eraData = this.demographicsData[demoKey];
+        if (!eraData) return;
+
+        // ModernEra usa "countries", eras antigas usam "regions"
+        const locations = eraData.countries || eraData.regions || [];
+
+        // Emojis por era para as opções ficarem mais visuais
+        const eraEmoji = {
+            'StoneAge': '🏕️',
+            'MiddleAges': '🏰',
+            'ModernEra': '🏙️'
+        };
+        const emoji = eraEmoji[demoKey] || '📍';
+
+        locations.forEach(loc => {
+            const opt = document.createElement('option');
+            opt.value = loc;
+            opt.textContent = `${emoji} ${loc}`;
+            select.appendChild(opt);
         });
     }
 
@@ -456,20 +554,33 @@ class GrowUpGameEngine {
     }
 
     // ==========================================================================
-    // 3. INÍCIO DE JOGO & REGRA ESPECIAL DA 2ª GUERRA MUNDIAL
+    // 3. INÍCIO DE JOGO & ISOLAMENTO ESTRITO DE ESTADO DE VIDA
     // ==========================================================================
+    resetLifeState() {
+        this.state.lifeId = `life_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+        this.state.timelineLogs = [];
+        this.state.seenEventIds.clear();
+
+        if (this.traitMgr) {
+            this.traitMgr = new BehavioralTraitManager();
+        }
+        if (this.npcMgr) {
+            this.npcMgr.npcs.clear();
+        }
+        if (this.narrativeEngine) {
+            this.narrativeEngine.delayedConsequences = [];
+            this.narrativeEngine.seenEvents.clear();
+        }
+    }
+
     startDefaultLife() {
+        this.resetLifeState();
         const isWW2 = this.state.currentEra === 'WorldWar2';
         const startAge = isWW2 ? 18 : 0;
         const gender = 'masculino';
         const demo = this.generateDemographics(this.state.currentEra, null, gender);
 
-        this.state.playerName = demo.player.first;
-        this.state.playerSurname = demo.player.surname;
-        this.state.birthRegion = demo.region;
-        this.state.heritage = demo.heritage;
-        this.state.parents = demo.parents;
-        this.state.gender = gender;
+        this._applyDemoToState(demo, gender);
         this.state.ageYears = startAge;
         this.state.year = this.getStartYearForEra(this.state.currentEra);
         this.state.isAlive = true;
@@ -481,14 +592,15 @@ class GrowUpGameEngine {
         this.state.relationship = { isMarried: false, spouseName: null, childrenCount: 0 };
         this.state.isChief = false;
         this.state.isHistorical = false;
-        this.state.timelineLogs = [];
-        this.state.seenEventIds.clear();
+        this.state.figureId = null;
+        this.state.characterId = "default_person";
 
         const logMsg = isWW2 ? "🎖️ REGRA ESPECIAL 2ª GUERRA MUNDIAL: Você inicia a vida aos 18 Anos em 1939!" : `📜 Vida iniciada na era: ${this.getEraName(this.state.currentEra)}`;
         this.launchSimulation(logMsg);
     }
 
     startRandomLife() {
+        this.resetLifeState();
         const eras = ["StoneAge", "MiddleAges", "IndustrialAge", "WorldWar1", "WorldWar2", "ModernAge"];
         const randEra = eras[Math.floor(Math.random() * eras.length)];
 
@@ -500,17 +612,10 @@ class GrowUpGameEngine {
 
         const isWW2 = randEra === 'WorldWar2';
         const startAge = isWW2 ? 18 : 0;
-        
         const gender = Math.random() > 0.5 ? 'masculino' : 'feminino';
         const demo = this.generateDemographics(randEra, null, gender);
 
-        this.state.playerName = demo.player.first;
-        this.state.playerSurname = demo.player.surname;
-        this.state.gender = gender;
-        this.state.birthRegion = demo.region;
-        this.state.heritage = demo.heritage;
-        this.state.parents = demo.parents;
-        
+        this._applyDemoToState(demo, gender);
         this.state.currentEra = randEra;
         this.state.ageYears = startAge;
         this.state.year = this.getStartYearForEra(randEra);
@@ -532,36 +637,35 @@ class GrowUpGameEngine {
         this.state.relationship = { isMarried: false, spouseName: null, childrenCount: 0 };
         this.state.isChief = false;
         this.state.isHistorical = false;
-        this.state.timelineLogs = [];
-        this.state.seenEventIds.clear();
+        this.state.figureId = null;
+        this.state.characterId = "random_person";
 
         const logMsg = isWW2 ? `💥 REGRA ESPECIAL 2ª GUERRA: Sorteado ${this.state.playerName} aos 18 Anos em 1939!` : `🎲 Vida Aleatória sorteada em ${randEra}!`;
         this.launchSimulation(logMsg);
     }
 
     startCustomLife() {
-        const isWW2 = this.state.currentEra === 'WorldWar2';
+        this.resetLifeState();
+        const eraSelect = document.getElementById('selectEra');
+        const selectedEra = eraSelect ? eraSelect.value : 'ModernAge';
+        this.state.currentEra = selectedEra;
+
+        const isWW2 = selectedEra === 'WorldWar2';
         const startAge = isWW2 ? 18 : 0;
 
         const gender = document.getElementById('selectGender').value;
         const socialClass = document.getElementById('selectSocialClass').value;
         const familyType = document.getElementById('selectFamily').value;
         const skin = document.getElementById('selectSkin').value;
-        
-        // Obter região customizada ou aleatória
+
         const inputRegion = document.getElementById('selectRegion') ? document.getElementById('selectRegion').value : null;
-        const demo = this.generateDemographics(this.state.currentEra, inputRegion !== 'random' ? inputRegion : null, gender);
+        const demo = this.generateDemographics(selectedEra, inputRegion !== 'random' ? inputRegion : null, gender);
 
         let initialMoney = 50;
         if (socialClass === 'pobre') initialMoney = 15;
         if (socialClass === 'rica') initialMoney = 300;
 
-        this.state.playerName = demo.player.first;
-        this.state.playerSurname = demo.player.surname;
-        this.state.birthRegion = demo.region;
-        this.state.heritage = demo.heritage;
-        this.state.parents = demo.parents;
-        this.state.gender = gender;
+        this._applyDemoToState(demo, gender);
         this.state.socialClass = socialClass;
         this.state.familyType = familyType;
         this.state.skinColor = skin;
@@ -573,26 +677,50 @@ class GrowUpGameEngine {
         this.state.jobSalary = 0;
         this.state.money = initialMoney;
         this.state.attributes = {
-            health: 100,
-            intelligence: 60,
-            happiness: 85,
-            appearance: 65,
-            energy: 100,
-            reputation: 50,
-            discipline: 50,
-            luck: 50
+            health: 100, intelligence: 60, happiness: 85,
+            appearance: 65, energy: 100, reputation: 50,
+            discipline: 50, luck: 50
         };
         this.state.relationship = { isMarried: false, spouseName: null, childrenCount: 0 };
         this.state.isChief = false;
         this.state.isHistorical = false;
-        this.state.timelineLogs = [];
-        this.state.seenEventIds.clear();
+        this.state.figureId = null;
+        this.state.characterId = "custom_person";
 
-        const logMsg = isWW2 ? `🎨 Personagem customizado criado para a 2ª Guerra Mundial (18 Anos)!` : `🎨 Vida customizada criada para ${this.state.playerName}!`;
+        const eraNames = {
+            'StoneAge': 'Idade da Pedra', 'MiddleAges': 'Idade Média', 'IndustrialAge': 'Revolução Industrial',
+            'WorldWar1': '1ª Guerra Mundial', 'WorldWar2': '2ª Guerra Mundial', 'ModernAge': 'Era Moderna'
+        };
+        const eraLabel = eraNames[selectedEra] || selectedEra;
+        const regionLabel = (inputRegion && inputRegion !== 'random') ? ` em ${inputRegion}` : '';
+        const logMsg = isWW2
+            ? `🎨 Personagem customizado criado para a 2ª Guerra Mundial (18 Anos)!`
+            : `🎨 Vida customizada criada para ${this.state.playerName}${regionLabel} — ${eraLabel}!`;
         this.launchSimulation(logMsg);
     }
 
+    // ── Aplica o resultado do DemographicEngine ao state de forma completa ────
+    _applyDemoToState(demo, gender) {
+        this.state.playerName       = demo.player.first;
+        this.state.playerSurname    = demo.player.surname;
+        this.state.gender           = gender;
+        this.state.birthRegion      = demo.region;
+        this.state.heritage         = demo.heritage || [];
+        this.state.parents          = demo.parents;
+        this.state.grandparents     = demo.grandparents || { paternal: { grandfather: null, grandmother: null }, maternal: { grandfather: null, grandmother: null } };
+        // Identidade expandida
+        this.state.ethnicOrigin     = demo.ethnicOrigin     || (demo.heritage && demo.heritage[0]) || null;
+        this.state.nationality      = demo.nationality      || demo.region    || null;
+        this.state.citizenship      = demo.citizenship      || [demo.region]  || [];
+        this.state.culturalBackground = demo.culturalBackground || null;
+        this.state.namingTradition  = demo.namingTradition  || null;
+        this.state.assimilationLevel = demo.assimilationLevel !== undefined ? demo.assimilationLevel : 1.0;
+        this.state.migrationHistory = demo.migrationHistory || [];
+        this.state.familyLineage    = demo.lineage          || null;
+    }
+
     startHistoricalLife(figId) {
+        this.resetLifeState();
         const fig = this.figuresData.find(f => f.id === figId);
         if (!fig) return;
 
@@ -610,6 +738,8 @@ class GrowUpGameEngine {
             this.state.attributes = { ...fig.starting_stats };
         }
         this.state.isHistorical = true;
+        this.state.figureId = fig.id;
+        this.state.characterId = fig.id;
         this.state.figureId = fig.id;
         this.state.timelineLogs = [];
         this.state.seenEventIds.clear();
@@ -685,8 +815,53 @@ class GrowUpGameEngine {
         });
     }
 
+    validateTimeSkip(currentYear, currentEra, daysRequested) {
+        const isWarEra = currentEra === 'WorldWar1' || currentEra === 'WorldWar2';
+        const isWarYear = (currentYear >= 1914 && currentYear <= 1918) || (currentYear >= 1939 && currentYear <= 1945);
+
+        if ((isWarEra || isWarYear) && daysRequested > 30) {
+            return {
+                valid: false,
+                reason: "⚠️ RESTRIÇÃO DE TEMPO DE GUERRA: Durante Guerras Mundiais, o tempo só pode ser avançado em até 1 Mês (1 dia, 1 semana ou 1 mês)."
+            };
+        }
+        return { valid: true };
+    }
+
     advanceTime(days) {
         if (!this.state.isAlive) return;
+
+        // 1. Validação de Tempo de Guerra no Backend
+        const skipValidation = this.validateTimeSkip(this.state.year, this.state.currentEra, days);
+        if (!skipValidation.valid) {
+            alert(skipValidation.reason);
+            this.addTimelineLog(skipValidation.reason);
+            return;
+        }
+
+        // 2. Checagem de Transição de Fronteira Histórica (1914 e 1939)
+        const targetYearCandidate = this.state.year + Math.floor((this.state.day + days) / 365);
+        if (this.state.year < 1914 && targetYearCandidate >= 1914) {
+            this.state.year = 1914;
+            this.state.ageYears += (1914 - this.state.year);
+            this.state.currentEra = 'WorldWar1';
+            this.addTimelineLog("💥 FRONTEIRA HISTÓRICA: Eclodiu a 1ª Guerra Mundial (1914)! Avanços longos bloqueados.");
+            this.updatePortrait();
+            this.updateUI();
+            this.triggerEventForAge();
+            return;
+        }
+
+        if (this.state.year < 1939 && targetYearCandidate >= 1939) {
+            this.state.year = 1939;
+            this.state.ageYears += (1939 - this.state.year);
+            this.state.currentEra = 'WorldWar2';
+            this.addTimelineLog("💥 FRONTEIRA HISTÓRICA: Eclodiu a 2ª Guerra Mundial (1939)! Avanços longos bloqueados.");
+            this.updatePortrait();
+            this.updateUI();
+            this.triggerEventForAge();
+            return;
+        }
 
         this.state.day += days;
         this.state.attributes.energy = Math.min(100, this.state.attributes.energy + Math.floor(days / 10));
@@ -714,6 +889,12 @@ class GrowUpGameEngine {
                 }
             }
 
+            // Atualização autônoma da vida de NPCs conhecidos
+            if (this.npcMgr) {
+                const npcEvents = this.npcMgr.stepAll(this.state.year);
+                npcEvents.forEach(evtMsg => this.addTimelineLog(`👤 ${evtMsg}`));
+            }
+
             if (this.state.ageYears > 60) {
                 const chance = (this.state.ageYears - 60) * 4;
                 if (Math.random() * 100 < chance || this.state.attributes.health <= 0) {
@@ -726,7 +907,14 @@ class GrowUpGameEngine {
         this.updatePortrait();
         this.updateUI();
 
-        if (Math.random() < 0.65) {
+        // 3. Densidade Probabilística Temporal
+        let eventChance = 0.25;
+        if (days >= 365) eventChance = 1.0;
+        else if (days >= 180) eventChance = 0.85;
+        else if (days >= 30) eventChance = 0.70;
+        else if (days >= 7) eventChance = 0.40;
+
+        if (Math.random() <= eventChance) {
             this.triggerEventForAge();
         } else {
             this.cardSys.renderBlankCard();
@@ -750,7 +938,7 @@ class GrowUpGameEngine {
     triggerEventForAge(specificJobReq = null) {
         if (!this.state.isAlive) return;
 
-        if (!specificJobReq && this.state.heritage && this.state.heritage.length > 0 && Math.random() < 0.30) {
+        if (!specificJobReq && this.state.heritage && this.state.heritage.length > 0 && Math.random() < 0.25) {
             const eth = this.state.heritage[Math.floor(Math.random() * this.state.heritage.length)];
             const culturalEvent = this.generateCulturalEvent(eth);
             if (culturalEvent) {
@@ -759,20 +947,17 @@ class GrowUpGameEngine {
             }
         }
 
+        if (this.narrativeEngine) {
+            const contextualEvt = this.narrativeEngine.selectContextualEvent(this.state, this.traitMgr, this.npcMgr);
+            if (contextualEvt) {
+                this.cardSys.renderCard(contextualEvt);
+                return;
+            }
+        }
+
         const eligible = this.eventsData.filter(evt => {
             const ageValid = this.state.ageYears >= (evt.min_age || 0) && this.state.ageYears <= (evt.max_age || 100);
             const eraValid = evt.era === this.state.currentEra || !evt.era;
-            
-            if (this.state.isHistorical && evt.figure_req) {
-                return evt.figure_req === this.state.figureId;
-            }
-
-            if (specificJobReq) {
-                return eraValid && evt.job_req === specificJobReq;
-            }
-            if (evt.job_req) {
-                return ageValid && eraValid && evt.job_req === this.state.job;
-            }
             return ageValid && eraValid;
         });
 
@@ -781,31 +966,44 @@ class GrowUpGameEngine {
             return;
         }
 
-        const unseen = eligible.filter(e => !this.state.seenEventIds.has(e.id));
-        const chosen = unseen.length > 0 ? unseen[Math.floor(Math.random() * unseen.length)] : eligible[Math.floor(Math.random() * eligible.length)];
-
-        this.state.seenEventIds.add(chosen.id);
-        if (this.state.seenEventIds.size > 14) this.state.seenEventIds.clear();
-
+        const chosen = eligible[Math.floor(Math.random() * eligible.length)];
         this.cardSys.renderCard(chosen);
     }
 
     onEventOptionChosen(option, eventData) {
+        let outcome = option;
+        if (this.narrativeEngine && option.outcomes) {
+            outcome = this.narrativeEngine.evaluateChoiceOutcome(option, eventData, this.state, this.traitMgr, eventData ? eventData.targetNPC : null);
+        }
+
         const attrs = this.state.attributes;
 
-        if (option.health_delta) attrs.health = Math.min(100, Math.max(0, attrs.health + option.health_delta));
-        if (option.intelligence_delta) attrs.intelligence = Math.min(100, Math.max(0, attrs.intelligence + option.intelligence_delta));
-        if (option.happiness_delta) attrs.happiness = Math.min(100, Math.max(0, attrs.happiness + option.happiness_delta));
-        if (option.appearance_delta) attrs.appearance = Math.min(100, Math.max(0, attrs.appearance + option.appearance_delta));
-        if (option.energy_delta) attrs.energy = Math.min(100, Math.max(0, attrs.energy + option.energy_delta));
-        if (option.reputation_delta) attrs.reputation = Math.min(100, Math.max(0, attrs.reputation + option.reputation_delta));
-        if (option.discipline_delta) attrs.discipline = Math.min(100, Math.max(0, attrs.discipline + option.discipline_delta));
-        if (option.luck_delta) attrs.luck = Math.min(100, Math.max(0, attrs.luck + option.luck_delta));
+        if (outcome.health_delta) attrs.health = Math.min(100, Math.max(0, attrs.health + outcome.health_delta));
+        if (outcome.intelligence_delta) attrs.intelligence = Math.min(100, Math.max(0, attrs.intelligence + outcome.intelligence_delta));
+        if (outcome.happiness_delta) attrs.happiness = Math.min(100, Math.max(0, attrs.happiness + outcome.happiness_delta));
+        if (outcome.appearance_delta) attrs.appearance = Math.min(100, Math.max(0, attrs.appearance + outcome.appearance_delta));
+        if (outcome.energy_delta) attrs.energy = Math.min(100, Math.max(0, attrs.energy + outcome.energy_delta));
+        if (outcome.reputation_delta) attrs.reputation = Math.min(100, Math.max(0, attrs.reputation + outcome.reputation_delta));
+        if (outcome.discipline_delta) attrs.discipline = Math.min(100, Math.max(0, attrs.discipline + outcome.discipline_delta));
+        if (outcome.luck_delta) attrs.luck = Math.min(100, Math.max(0, attrs.luck + outcome.luck_delta));
 
-        if (option.wealth_delta) this.state.money = Math.max(0, this.state.money + option.wealth_delta);
+        if (outcome.wealth_delta) this.state.money = Math.max(0, this.state.money + outcome.wealth_delta);
 
-        if (option.log) {
-            this.addTimelineLog(`🎯 ${option.log}`);
+        // Atualizar Traços Comportamentais Internos
+        if (this.traitMgr && outcome.behavioral_delta) {
+            this.traitMgr.applyDeltas(outcome.behavioral_delta);
+        }
+
+        // Atualizar Relacionamento do NPC envolvido
+        if (eventData && eventData.targetNPC && outcome.relationship_delta) {
+            eventData.targetNPC.modifyRelationship(outcome.relationship_delta);
+            if (outcome.log) {
+                eventData.targetNPC.addMemory(outcome.log, this.state.ageYears, this.state.currentEra);
+            }
+        }
+
+        if (outcome.log) {
+            this.addTimelineLog(`🎯 ${outcome.log}`);
         }
 
         this.updatePortrait();
@@ -998,23 +1196,38 @@ class GrowUpGameEngine {
     }
 
     updateUI() {
-        document.getElementById('charFullName').innerText = this.state.playerSurname ? `${this.state.playerName} ${this.state.playerSurname}` : this.state.playerName;
+        document.getElementById('charFullName').innerText = this.state.playerSurname
+            ? `${this.state.playerName} ${this.state.playerSurname}`
+            : this.state.playerName;
         document.getElementById('charSubTitle').innerText = `${this.state.job} | Era: ${this.getEraName(this.state.currentEra)}`;
-        
-        let heritageText = `Origem: ${this.state.birthRegion || "Desconhecida"}`;
-        if (this.state.heritage && this.state.heritage.length > 0) {
-            heritageText += ` (${this.state.heritage.join(' & ')})`;
-        }
+
+        // Identidade expandida (v4.0)
         const heritageEl = document.getElementById('charHeritage');
-        if (heritageEl) heritageEl.innerText = heritageText;
+        if (heritageEl) {
+            let idLine = '';
+            if (this.state.ethnicOrigin) {
+                idLine = `🧬 ${this.state.ethnicOrigin}`;
+                if (this.state.nationality) idLine += ` · 🌍 ${this.state.nationality}`;
+                if (this.state.migrationHistory && this.state.migrationHistory.length > 0) {
+                    idLine += ` · 🚢 Família Imigrante`;
+                }
+            } else {
+                const heritage = this.state.heritage || [];
+                idLine = `Nascimento: ${this.state.birthRegion || 'Desconhecido'}`;
+                if (heritage.length > 0) idLine = `Origem: ${heritage.join(' & ')} | ${idLine}`;
+            }
+            heritageEl.innerText = idLine;
+        }
 
         document.getElementById('charAgeYearBadge').innerText = `${this.state.ageYears} Anos | Ano ${this.state.year}`;
-        
+
         this.updateFamilyUI();
 
+        const isWarEra = this.state.currentEra === 'WorldWar1' || this.state.currentEra === 'WorldWar2';
+        const isWarYear = (this.state.year >= 1914 && this.state.year <= 1918) || (this.state.year >= 1939 && this.state.year <= 1945);
         const extTimeGroup = document.getElementById('extendedTimeGroup');
         if (extTimeGroup) {
-            extTimeGroup.style.display = (this.state.currentEra === 'WorldWar2') ? 'none' : 'grid';
+            extTimeGroup.style.display = (isWarEra || isWarYear) ? 'none' : 'grid';
         }
 
         const attrs = this.state.attributes;
@@ -1055,65 +1268,205 @@ class GrowUpGameEngine {
         if (!this.state.familyAffinity) {
             this.state.familyAffinity = { father: 85, mother: 85 };
         }
-        
-        const createInteractiveCard = (title, nameStr, originStr, memberKey, childIdx = null) => {
+
+        // ── Helper: card interativo de membro da família ───────────────────────
+        const createInteractiveCard = (title, nameStr, originStr, memberKey, childIdx = null, extraBtns = '') => {
             const keyStr = childIdx !== null ? `child_${childIdx}` : memberKey;
             const aff = this.state.familyAffinity[keyStr] !== undefined ? this.state.familyAffinity[keyStr] : 85;
-
             return `
-                <div class="card-option-btn" style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px; background:var(--bg-card); border:1px solid var(--border-color); border-radius:10px; padding:12px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div class="card-option-btn" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;background:var(--bg-card);border:1px solid var(--border-color);border-radius:10px;padding:12px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
                         <div>
                             <b>${title}: ${nameStr}</b>
-                            <div style="font-size:0.75rem; color:var(--text-muted);">${originStr}</div>
+                            <div style="font-size:0.75rem;color:var(--text-muted);">${originStr}</div>
                         </div>
-                        <div style="font-size:0.8rem; font-weight:700; color:var(--accent-gold);">Afinidade: ${aff}%</div>
+                        <div style="font-size:0.8rem;font-weight:700;color:var(--accent-gold);">Afinidade: ${aff}%</div>
                     </div>
-                    <div style="display:flex; gap:6px; margin-top:4px;">
-                        <button class="btn-time" onclick="window.growUpApp.interactFamily('${memberKey}', 'talk', ${childIdx})" style="flex:1;">💬 Conversar (+5%)</button>
-                        <button class="btn-time" onclick="window.growUpApp.interactFamily('${memberKey}', 'ask_money', ${childIdx})" style="flex:1;">💵 Pedir Ajuda</button>
-                        <button class="btn-time" onclick="window.growUpApp.interactFamily('${memberKey}', 'gift', ${childIdx})" style="flex:1; background:var(--accent-gold); color:#000;">🎁 Presentear ($30)</button>
+                    <div style="display:flex;gap:6px;margin-top:4px;">
+                        <button class="btn-time" onclick="window.growUpApp.interactFamily('${memberKey}','talk',${childIdx})" style="flex:1;">💬 Conversar (+5%)</button>
+                        <button class="btn-time" onclick="window.growUpApp.interactFamily('${memberKey}','ask_money',${childIdx})" style="flex:1;">💵 Pedir Ajuda</button>
+                        <button class="btn-time" onclick="window.growUpApp.interactFamily('${memberKey}','gift',${childIdx})" style="flex:1;background:var(--accent-gold);color:#000;">🎁 Presentear ($30)</button>
+                        ${extraBtns}
                     </div>
-                </div>
-            `;
+                </div>`;
         };
 
-        // 1. Pais
-        if (this.state.parents.father && this.state.parents.father.name) {
-            container.innerHTML += createInteractiveCard('Pai', this.state.parents.father.full, `Origem: ${this.state.parents.father.origin}`, 'father');
-        }
-        if (this.state.parents.mother && this.state.parents.mother.name) {
-            container.innerHTML += createInteractiveCard('Mãe', this.state.parents.mother.full, `Origem: ${this.state.parents.mother.origin}`, 'mother');
+        // ── Helper: card de ancestral (avó/avô) clicável ─────────────────────
+        const createAncestorCard = (anc, role) => {
+            if (!anc) return '';
+            const birthInfo = anc.birthCountry ? `Nasceu em ${anc.birthCountry}${anc.birthYear ? ` (c. ${anc.birthYear})` : ''}` : '';
+            const migInfo   = anc.migrationCause ? `🚢 ${anc.migrationCause}` : '';
+            return `
+                <div style="background:rgba(255,255,255,0.04);border:1px solid var(--border-color);border-radius:8px;padding:10px;margin-bottom:6px;cursor:pointer;"
+                     onclick="window.growUpApp.showAncestorModal('${role}')"
+                     title="Clique para ver detalhes">
+                    <div style="display:flex;justify-content:space-between;align-items:start;">
+                        <div>
+                            <b style="font-size:0.85rem;">${role}: ${anc.full || anc.firstName || '?'}</b>
+                            <div style="font-size:0.72rem;color:var(--text-muted);margin-top:2px;">
+                                🧬 ${anc.origin || '?'} · ${birthInfo}
+                            </div>
+                            ${migInfo ? `<div style="font-size:0.70rem;color:#a78bfa;margin-top:2px;">${migInfo}</div>` : ''}
+                        </div>
+                        <span style="font-size:0.7rem;color:var(--text-muted);margin-top:2px;">ℹ️</span>
+                    </div>
+                </div>`;
+        };
+
+        // ── 1. IDENTIDADE FAMILIAR ────────────────────────────────────────────
+        if (this.state.ethnicOrigin || this.state.culturalBackground) {
+            const citizenshipStr = this.state.citizenship && this.state.citizenship.length > 0
+                ? this.state.citizenship.join(' + ')
+                : (this.state.nationality || '');
+            container.innerHTML += `
+                <div style="background:linear-gradient(135deg,rgba(167,139,250,0.12),rgba(99,102,241,0.08));border:1px solid rgba(167,139,250,0.3);border-radius:10px;padding:12px;margin-bottom:14px;">
+                    <div style="font-size:0.7rem;color:#a78bfa;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">IDENTIDADE FAMILIAR</div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:0.78rem;">
+                        <div><span style="color:var(--text-muted);">Origem Étnica:</span><br><b>${this.state.ethnicOrigin || '—'}</b></div>
+                        <div><span style="color:var(--text-muted);">Naturalidade:</span><br><b>${this.state.birthRegion || '—'}</b></div>
+                        <div><span style="color:var(--text-muted);">Cidadania:</span><br><b>${citizenshipStr || '—'}</b></div>
+                        <div><span style="color:var(--text-muted);">Contexto Cultural:</span><br><b>${this.state.culturalBackground || '—'}</b></div>
+                    </div>
+                </div>`;
         }
 
-        // 2. Filhos
+        // ── 2. AVÓS ────────────────────────────────────────────────────────────
+        const gp = this.state.grandparents;
+        if (gp && (gp.paternal.grandfather || gp.paternal.grandmother || gp.maternal.grandfather || gp.maternal.grandmother)) {
+            container.innerHTML += `<h4 style="color:var(--accent-gold);font-size:0.85rem;margin:10px 0 6px 0;">👴👵 Avós</h4>`;
+            container.innerHTML += createAncestorCard(gp.paternal.grandfather, 'Avô Paterno');
+            container.innerHTML += createAncestorCard(gp.paternal.grandmother, 'Avó Paterna');
+            container.innerHTML += createAncestorCard(gp.maternal.grandfather, 'Avô Materno');
+            container.innerHTML += createAncestorCard(gp.maternal.grandmother, 'Avó Materna');
+        }
+
+        // ── 3. PAIS ────────────────────────────────────────────────────────────
+        if (this.state.parents.father && this.state.parents.father.name) {
+            const fBirth = this.state.parents.father.birthCountry
+                ? `Origem: ${this.state.parents.father.origin} · Nasceu em ${this.state.parents.father.birthCountry}`
+                : `Origem: ${this.state.parents.father.origin}`;
+            container.innerHTML += createInteractiveCard('👨 Pai', this.state.parents.father.full, fBirth, 'father');
+        }
+        if (this.state.parents.mother && this.state.parents.mother.name) {
+            const mBirth = this.state.parents.mother.birthCountry
+                ? `Origem: ${this.state.parents.mother.origin} · Nasceu em ${this.state.parents.mother.birthCountry}`
+                : `Origem: ${this.state.parents.mother.origin}`;
+            container.innerHTML += createInteractiveCard('👩 Mãe', this.state.parents.mother.full, mBirth, 'mother');
+        }
+
+        // ── 4. FILHOS ──────────────────────────────────────────────────────────
         if (this.state.childrenData && this.state.childrenData.length > 0) {
-            container.innerHTML += `<h4 style="color:var(--accent-gold); font-size:0.9rem; margin: 12px 0 6px 0;">👶 Seus Filhos (Herdeiros da Dinastia)</h4>`;
+            container.innerHTML += `<h4 style="color:var(--accent-gold);font-size:0.9rem;margin:12px 0 6px 0;">👶 Seus Filhos (Herdeiros da Dinastia)</h4>`;
             this.state.childrenData.forEach((c, idx) => {
-                container.innerHTML += createInteractiveCard('Filho(a)', c.full, `Idade: ${c.age} Anos | Saúde: ${c.attributes.health}%`, 'child', idx);
+                const embodyBtn = !this.state.isAlive
+                    ? `<button class="btn-time" onclick="window.growUpApp.embodyChild(${idx})" style="flex:1;background:#22c55e;color:#000;">🔄 Reencarnar</button>`
+                    : '';
+                container.innerHTML += createInteractiveCard('Filho(a)', c.full, `Idade: ${c.age} Anos | Saúde: ${c.attributes.health}%`, 'child', idx, embodyBtn);
             });
         }
 
-        // 3. Antepassados
+        // ── 5. HISTÓRICO MIGRATÓRIO ────────────────────────────────────────────
+        const mHist = this.state.migrationHistory;
+        if (mHist && mHist.length > 0) {
+            container.innerHTML += `<h4 style="color:var(--accent-gold);font-size:0.85rem;margin:14px 0 8px 0;">🚢 Histórico Migratório Familiar</h4>`;
+
+            // Reúne países únicos em ordem para a linha do tempo
+            const countries = [];
+            mHist.forEach(m => {
+                if (!countries.includes(m.from)) countries.push(m.from);
+                if (!countries.includes(m.destination)) countries.push(m.destination);
+            });
+
+            // Linha do tempo visual
+            const timelineItems = mHist.map(m => {
+                const flag = this._getCountryFlag(m.from);
+                const flagDest = this._getCountryFlag(m.destination);
+                return `
+                    <div style="display:flex;align-items:start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);">
+                        <div style="min-width:40px;text-align:center;">
+                            <div style="font-size:1.2rem;">${flag}</div>
+                            <div style="font-size:0.6rem;color:var(--text-muted);margin-top:1px;">${m.year}</div>
+                        </div>
+                        <div style="flex:1;">
+                            <div style="font-size:0.78rem;font-weight:700;color:var(--text-primary);">${m.person}</div>
+                            <div style="font-size:0.72rem;color:var(--text-muted);margin:2px 0;">
+                                ${flag} ${m.from} → ${flagDest} ${m.destination}
+                            </div>
+                            <div style="font-size:0.70rem;color:#a78bfa;">${m.cause}</div>
+                        </div>
+                    </div>`;
+            }).join('');
+
+            container.innerHTML += `
+                <div style="background:rgba(99,102,241,0.06);border:1px solid rgba(99,102,241,0.2);border-radius:10px;padding:12px;margin-bottom:10px;">
+                    ${timelineItems}
+                </div>`;
+        }
+
+        // ── 6. ANTEPASSADOS GERAÇÃO ANTERIOR ──────────────────────────────────
         if (this.state.familyTreeHistory && this.state.familyTreeHistory.length > 0) {
-            container.innerHTML += `<h4 style="color:var(--accent-gold); font-size:0.9rem; margin: 12px 0 6px 0;">📜 Linhagem Ancestral (Antepassados)</h4>`;
+            container.innerHTML += `<h4 style="color:var(--accent-gold);font-size:0.9rem;margin:12px 0 6px 0;">📜 Linhagem Ancestral</h4>`;
             this.state.familyTreeHistory.forEach(anc => {
                 container.innerHTML += `
-                    <div class="card-option-btn" style="margin-bottom:6px; opacity:0.85;">
+                    <div class="card-option-btn" style="margin-bottom:6px;opacity:0.85;">
                         <div>
                             <b>Geração ${anc.generation}: ${anc.full}</b>
-                            <div style="font-size:0.75rem; color:var(--text-muted);">
+                            <div style="font-size:0.75rem;color:var(--text-muted);">
                                 Viveu ${anc.ageAtDeath} Anos (${anc.job || 'Camponês'}) | Patrimônio Deixado: $${anc.money}
                             </div>
                         </div>
-                    </div>
-                `;
+                    </div>`;
             });
         }
 
         if (container.innerHTML === '') {
-            container.innerHTML = `<div style="color:var(--text-muted); font-size: 0.9rem;">Órfão ou sem família conhecida.</div>`;
+            container.innerHTML = `<div style="color:var(--text-muted);font-size:0.9rem;">Órfão ou sem família conhecida.</div>`;
         }
+    }
+
+    // ── Retorna bandeira emoji para um país ───────────────────────────────────
+    _getCountryFlag(country) {
+        const flags = {
+            'Brasil': '🇧🇷', 'Japão': '🇯🇵', 'Itália': '🇮🇹', 'Alemanha': '🇩🇪',
+            'França': '🇫🇷', 'EUA': '🇺🇸', 'Portugal': '🇵🇹', 'Espanha': '🇪🇸',
+            'Argentina': '🇦🇷', 'México': '🇲🇽', 'Rússia': '🇷🇺', 'China': '🇨🇳',
+            'Índia': '🇮🇳', 'Coreia do Sul': '🇰🇷', 'Turquia': '🇹🇷',
+            'Polônia': '🇵🇱', 'Ucrânia': '🇺🇦', 'Reino Unido': '🇬🇧',
+            'Canadá': '🇨🇦', 'Austrália': '🇦🇺', 'Argélia': '🇩🇿',
+            'Líbano': '🇱🇧', 'Bolívia': '🇧🇴', 'Venezuela': '🇻🇪',
+            'Peru': '🇵🇪', 'Chile': '🇨🇱', 'Colômbia': '🇨🇴',
+            'Haiti': '🇭🇹', 'Marrocos': '🇲🇦', 'Tunísia': '🇹🇳'
+        };
+        return flags[country] || '🌍';
+    }
+
+    // ── Modal de detalhes de ancestral ────────────────────────────────────────
+    showAncestorModal(role) {
+        const gp = this.state.grandparents;
+        if (!gp) return;
+
+        const roleMap = {
+            'Avô Paterno':  gp.paternal && gp.paternal.grandfather,
+            'Avó Paterna':  gp.paternal && gp.paternal.grandmother,
+            'Avô Materno':  gp.maternal && gp.maternal.grandfather,
+            'Avó Materna':  gp.maternal && gp.maternal.grandmother
+        };
+        const anc = roleMap[role];
+        if (!anc) return;
+
+        const flag = this._getCountryFlag(anc.birthCountry);
+        const flagLive = this._getCountryFlag(anc.liveCountry);
+        const msg = [
+            `👤 ${role}: ${anc.full || anc.firstName}`,
+            `🧬 Origem: ${anc.origin || '?'}`,
+            `${flag} Nascimento: ${anc.birthCountry || '?'}${anc.birthYear ? ' (c. ' + anc.birthYear + ')' : ''}`,
+            anc.liveCountry && anc.liveCountry !== anc.birthCountry
+                ? `${flagLive} Viveu em: ${anc.liveCountry}`
+                : '',
+            anc.migrationCause ? `🚢 Motivo da Migração:\n${anc.migrationCause}` : ''
+        ].filter(Boolean).join('\n');
+
+        alert(msg);
     }
 
     interactFamily(memberKey, actionType, index = null) {
@@ -1372,7 +1725,7 @@ class GrowUpGameEngine {
 
     addTimelineLog(msg) {
         this.state.timelineLogs.unshift(msg);
-        if (this.state.timelineLogs.length > 30) this.state.timelineLogs.pop();
+        if (this.state.timelineLogs.length > 50) this.state.timelineLogs.pop();
 
         const feed = document.getElementById('logFeed');
         const feedFull = document.getElementById('logFeedFull');
@@ -1380,6 +1733,24 @@ class GrowUpGameEngine {
         const html = this.state.timelineLogs.map(l => `<div class="log-item">${l}</div>`).join('');
         if (feed) feed.innerHTML = html;
         if (feedFull) feedFull.innerHTML = html;
+    }
+
+    renderFilteredHistory(filter = 'all') {
+        const feedFull = document.getElementById('logFeedFull');
+        if (!feedFull) return;
+
+        let filtered = this.state.timelineLogs;
+        if (filter === 'family') {
+            filtered = this.state.timelineLogs.filter(l => l.includes('👨') || l.includes('👩') || l.includes('👶') || l.includes('família') || l.includes('mãe') || l.includes('pai'));
+        } else if (filter === 'friends') {
+            filtered = this.state.timelineLogs.filter(l => l.includes('🤝') || l.includes('amigo') || l.includes('colega') || l.includes('👤'));
+        } else if (filter === 'job') {
+            filtered = this.state.timelineLogs.filter(l => l.includes('💼') || l.includes('emprego') || l.includes('trabalho') || l.includes('salário'));
+        } else if (filter === 'conflict') {
+            filtered = this.state.timelineLogs.filter(l => l.includes('⚔️') || l.includes('💥') || l.includes('briga') || l.includes('discussão') || l.includes('conflito'));
+        }
+
+        feedFull.innerHTML = filtered.map(l => `<div class="log-item">${l}</div>`).join('');
     }
 
     // ==========================================================================

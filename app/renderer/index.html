@@ -84,9 +84,21 @@
 
             <div class="form-grid">
                 <div class="form-group">
-                    <label for="selectRegion">Região / País de Nascimento</label>
+                    <label for="selectEra">🏛️ Era Histórica</label>
+                    <select id="selectEra" class="select-premium">
+                        <option value="StoneAge">🪨 Idade da Pedra (-10.000 a.C.)</option>
+                        <option value="MiddleAges">⚔️ Idade Média (500 - 1400)</option>
+                        <option value="IndustrialAge">🏭 Revolução Industrial (1760 - 1913)</option>
+                        <option value="WorldWar1">💣 1ª Guerra Mundial (1914 - 1918)</option>
+                        <option value="WorldWar2">💥 2ª Guerra Mundial (1939 - 1945)</option>
+                        <option value="ModernAge" selected>🌍 Era Moderna (1950 - Atual)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="selectRegion">🌎 País / Região de Nascimento</label>
                     <select id="selectRegion" class="select-premium">
-                        <option value="random">Sorteado Aleatoriamente (Recomendado)</option>
+                        <option value="random">🎲 Sorteado Aleatoriamente (Recomendado)</option>
                     </select>
                 </div>
 
@@ -364,7 +376,17 @@
                 <!-- ABA 5: HISTÓRICO COMPLETO -->
                 <div class="tab-panel" id="tabHistory">
                     <div class="panel-premium">
-                        <div class="panel-header">📜 Histórico da Vida Integra</div>
+                        <div class="panel-header">📜 Histórico da Vida Íntegra</div>
+                        
+                        <!-- FILTROS NARRATIVOS DE CATEGORIA -->
+                        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;" id="historyFilterContainer">
+                            <button class="btn-time active" data-filter="all">🌐 Todos</button>
+                            <button class="btn-time" data-filter="family">👨‍👩‍👧 Família</button>
+                            <button class="btn-time" data-filter="friends">🤝 Amigos</button>
+                            <button class="btn-time" data-filter="job">💼 Trabalho</button>
+                            <button class="btn-time" data-filter="conflict">⚔️ Conflitos</button>
+                        </div>
+
                         <div class="log-timeline-feed" id="logFeedFull" style="height:380px;"></div>
                     </div>
                 </div>
@@ -412,6 +434,9 @@
     <!-- Engine Scripts -->
     <script src="portrait.js"></script>
     <script src="event_cards.js"></script>
+    <script src="behavioral_traits.js"></script>
+    <script src="npc_system.js"></script>
+    <script src="narrative_engine.js"></script>
     <script src="dialogue.js"></script>
     <script src="name_system.js"></script>
     <script src="engine.js"></script>

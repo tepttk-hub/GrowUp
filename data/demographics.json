@@ -1,8 +1,9 @@
 {
   "meta": {
-    "version": "2.0",
-    "description": "Banco Demográfico Probabilístico e Histórico do GROWUP"
+    "version": "3.0",
+    "description": "Banco Demográfico Histórico e Probabilístico do GROWUP — Diversidade Contextualizada"
   },
+
   "StoneAge": {
     "regions": ["Vale Fértil", "Montanhas Geladas", "Planícies Áridas", "Floresta Densa"],
     "demographics": {
@@ -22,6 +23,7 @@
       "Caçadores das Sombras": { "male": ["Nyx", "Vael", "Shad", "Kor", "Zyn"], "female": ["Lux", "Vesper", "Noct", "Tene", "Lil"], "surnames": [], "convention": "FirstName" }
     }
   },
+
   "MiddleAges": {
     "regions": ["Reino Franco", "Sacro Império", "Al-Andalus", "Reino de Wessex", "Império Bizantino", "Rus de Kiev"],
     "demographics": {
@@ -65,8 +67,15 @@
       "Mercadores Genoveses": { "male": ["Guglielmo", "Caffaro", "Oberto", "Lamba", "Simon"], "female": ["Tommasina", "Simonetta", "Ginevra", "Orietta", "Violante"], "surnames": ["Spinola", "Doria", "Fieschi", "Grimaldi", "Boccanegra"], "convention": "FirstName Surname" }
     }
   },
+
   "ModernEra": {
-    "countries": ["França", "Brasil", "EUA", "Canadá", "Alemanha", "Portugal", "Espanha", "Colômbia", "Reino Unido", "Japão", "China", "Índia", "Austrália", "Argélia"],
+    "countries": [
+      "França", "Brasil", "EUA", "Canadá", "Alemanha", "Portugal", "Espanha",
+      "Colômbia", "Reino Unido", "Japão", "China", "Índia", "Austrália",
+      "Argélia", "Itália", "México", "Argentina", "Rússia", "Coreia do Sul",
+      "Turquia", "Polônia", "Ucrânia", "Peru", "Chile"
+    ],
+
     "diasporas": {
       "França": {
         "native": "Franceses",
@@ -89,7 +98,10 @@
           "Bolivianos": { "startYear": 1970, "peakYear": 2010, "weight1940": 0.01, "weight1980": 0.10, "weight2020": 0.22 },
           "Venezuelanos": { "startYear": 2010, "peakYear": 2020, "weight1940": 0.00, "weight1980": 0.02, "weight2020": 0.25 },
           "Haitianos": { "startYear": 2010, "peakYear": 2018, "weight1940": 0.00, "weight1980": 0.01, "weight2020": 0.15 },
-          "Libaneses": { "startYear": 1880, "peakYear": 1920, "weight1914": 0.12, "weight1940": 0.18, "weight2020": 0.15 }
+          "Libaneses": { "startYear": 1880, "peakYear": 1920, "weight1914": 0.12, "weight1940": 0.18, "weight2020": 0.15 },
+          "Espanhóis": { "startYear": 1880, "peakYear": 1930, "weight1850": 0.05, "weight1914": 0.20, "weight1940": 0.15, "weight2020": 0.08 },
+          "Poloneses": { "startYear": 1890, "peakYear": 1920, "weight1914": 0.08, "weight1940": 0.10, "weight2020": 0.06 },
+          "Ucranianos": { "startYear": 1895, "peakYear": 1910, "weight1914": 0.06, "weight1940": 0.08, "weight2020": 0.05 }
         }
       },
       "EUA": {
@@ -100,7 +112,13 @@
           "Indianos": { "startYear": 1965, "peakYear": 2015, "weight1940": 0.02, "weight1980": 0.15, "weight2020": 0.35 },
           "Chineses": { "startYear": 1850, "peakYear": 2010, "weight1914": 0.10, "weight1940": 0.12, "weight1980": 0.25, "weight2020": 0.35 },
           "Irlandeses": { "startYear": 1845, "peakYear": 1900, "weight1850": 0.50, "weight1914": 0.35, "weight1940": 0.20, "weight2020": 0.15 },
-          "Alemães": { "startYear": 1840, "peakYear": 1890, "weight1850": 0.40, "weight1914": 0.35, "weight1940": 0.25, "weight2020": 0.20 }
+          "Alemães": { "startYear": 1840, "peakYear": 1890, "weight1850": 0.40, "weight1914": 0.35, "weight1940": 0.25, "weight2020": 0.20 },
+          "Italianos": { "startYear": 1880, "peakYear": 1910, "weight1850": 0.05, "weight1914": 0.30, "weight1940": 0.25, "weight2020": 0.15 },
+          "Poloneses": { "startYear": 1880, "peakYear": 1910, "weight1914": 0.20, "weight1940": 0.18, "weight2020": 0.12 },
+          "Africanos": { "startYear": 1619, "peakYear": 1800, "weight1850": 0.18, "weight1914": 0.12, "weight1940": 0.10, "weight2020": 0.13 },
+          "Japoneses": { "startYear": 1885, "peakYear": 1930, "weight1914": 0.05, "weight1940": 0.04, "weight1980": 0.05, "weight2020": 0.06 },
+          "Coreanos": { "startYear": 1903, "peakYear": 1990, "weight1940": 0.02, "weight1980": 0.08, "weight2020": 0.15 },
+          "Filipinos": { "startYear": 1906, "peakYear": 1980, "weight1940": 0.03, "weight1980": 0.12, "weight2020": 0.20 }
         }
       },
       "Alemanha": {
@@ -110,7 +128,8 @@
           "Poloneses": { "startYear": 1870, "peakYear": 2004, "weight1914": 0.15, "weight1940": 0.20, "weight1980": 0.25, "weight2020": 0.35 },
           "Sírios": { "startYear": 2015, "peakYear": 2018, "weight1940": 0.00, "weight1980": 0.02, "weight2020": 0.30 },
           "Ucranianos": { "startYear": 1990, "peakYear": 2022, "weight1940": 0.02, "weight1990": 0.10, "weight2020": 0.35 },
-          "Italianos": { "startYear": 1955, "peakYear": 1970, "weight1940": 0.05, "weight1970": 0.25, "weight2020": 0.15 }
+          "Italianos": { "startYear": 1955, "peakYear": 1970, "weight1940": 0.05, "weight1970": 0.25, "weight2020": 0.15 },
+          "Russos": { "startYear": 1990, "peakYear": 2000, "weight1940": 0.01, "weight1990": 0.08, "weight2020": 0.12 }
         }
       },
       "Reino Unido": {
@@ -119,10 +138,333 @@
           "Indianos": { "startYear": 1947, "peakYear": 1970, "weight1940": 0.05, "weight1970": 0.35, "weight2020": 0.45 },
           "Paquistaneses": { "startYear": 1947, "peakYear": 1975, "weight1940": 0.03, "weight1970": 0.30, "weight2020": 0.40 },
           "Poloneses": { "startYear": 1940, "peakYear": 2004, "weight1940": 0.15, "weight1980": 0.15, "weight2020": 0.30 },
-          "Jamaicanos": { "startYear": 1948, "peakYear": 1970, "weight1940": 0.05, "weight1970": 0.25, "weight2020": 0.20 }
+          "Jamaicanos": { "startYear": 1948, "peakYear": 1970, "weight1940": 0.05, "weight1970": 0.25, "weight2020": 0.20 },
+          "Irlandeses": { "startYear": 1800, "peakYear": 1850, "weight1850": 0.30, "weight1914": 0.20, "weight1940": 0.15, "weight2020": 0.10 },
+          "Nigerianos": { "startYear": 1960, "peakYear": 2000, "weight1940": 0.01, "weight1980": 0.15, "weight2020": 0.25 }
+        }
+      },
+      "Japão": {
+        "native": "Japoneses",
+        "groups": {
+          "Coreanos": {
+            "startYear": 1910, "peakYear": 1945,
+            "weight1914": 0.005, "weight1940": 0.012, "weight1980": 0.010, "weight2020": 0.009
+          },
+          "Chineses": {
+            "startYear": 1920, "peakYear": 2010,
+            "weight1914": 0.002, "weight1940": 0.004, "weight1980": 0.006, "weight2020": 0.014
+          },
+          "Brasileiros Retornados": {
+            "startYear": 1990, "peakYear": 2008,
+            "weight1940": 0.000, "weight1980": 0.001, "weight2020": 0.007
+          },
+          "Filipinos": {
+            "startYear": 1980, "peakYear": 2010,
+            "weight1940": 0.000, "weight1980": 0.003, "weight2020": 0.008
+          },
+          "Vietnamitas": {
+            "startYear": 1975, "peakYear": 2020,
+            "weight1940": 0.000, "weight1980": 0.001, "weight2020": 0.005
+          },
+          "Americanos no Japão": {
+            "startYear": 1945, "peakYear": 1955,
+            "weight1940": 0.000, "weight1980": 0.003, "weight2020": 0.003
+          },
+          "Nepaleses": {
+            "startYear": 2005, "peakYear": 2020,
+            "weight1940": 0.000, "weight1980": 0.000, "weight2020": 0.004
+          },
+          "Indonésios": {
+            "startYear": 2010, "peakYear": 2020,
+            "weight1940": 0.000, "weight1980": 0.000, "weight2020": 0.003
+          },
+          "Indianos": {
+            "startYear": 1980, "peakYear": 2015,
+            "weight1940": 0.000, "weight1980": 0.001, "weight2020": 0.003
+          },
+          "Myanmareses": {
+            "startYear": 2010, "peakYear": 2022,
+            "weight1940": 0.000, "weight1980": 0.000, "weight2020": 0.003
+          },
+          "Mestiços Nipo-Americanos": {
+            "startYear": 1945, "peakYear": 1960,
+            "weight1940": 0.000, "weight1980": 0.002, "weight2020": 0.004
+          }
+        }
+      },
+      "Itália": {
+        "native": "Italianos",
+        "groups": {
+          "Albaneses": { "startYear": 1990, "peakYear": 2000, "weight1940": 0.00, "weight1980": 0.02, "weight2020": 0.40 },
+          "Romenos": { "startYear": 1990, "peakYear": 2010, "weight1940": 0.00, "weight1980": 0.01, "weight2020": 0.45 },
+          "Marroquinos": { "startYear": 1980, "peakYear": 2010, "weight1940": 0.00, "weight1980": 0.05, "weight2020": 0.35 },
+          "Ucranianos": { "startYear": 1995, "peakYear": 2010, "weight1940": 0.00, "weight1980": 0.01, "weight2020": 0.25 },
+          "Senegaleses": { "startYear": 1985, "peakYear": 2005, "weight1940": 0.00, "weight1980": 0.03, "weight2020": 0.20 }
+        }
+      },
+      "México": {
+        "native": "Mexicanos",
+        "groups": {
+          "Espanhóis": { "startYear": 1939, "peakYear": 1942, "weight1914": 0.02, "weight1940": 0.08, "weight1980": 0.05, "weight2020": 0.03 },
+          "Alemães": { "startYear": 1850, "peakYear": 1920, "weight1914": 0.05, "weight1940": 0.04, "weight1980": 0.03, "weight2020": 0.02 },
+          "Guatemaltecos": { "startYear": 1980, "peakYear": 2015, "weight1940": 0.01, "weight1980": 0.05, "weight2020": 0.20 },
+          "Americanos": { "startYear": 1920, "peakYear": 1980, "weight1914": 0.02, "weight1940": 0.03, "weight1980": 0.04, "weight2020": 0.05 }
+        }
+      },
+      "Argentina": {
+        "native": "Argentinos",
+        "groups": {
+          "Italianos": { "startYear": 1857, "peakYear": 1905, "weight1850": 0.10, "weight1914": 0.45, "weight1940": 0.38, "weight2020": 0.30 },
+          "Espanhóis": { "startYear": 1820, "peakYear": 1890, "weight1850": 0.20, "weight1914": 0.35, "weight1940": 0.30, "weight2020": 0.22 },
+          "Judeus Europeus": { "startYear": 1889, "peakYear": 1940, "weight1914": 0.08, "weight1940": 0.12, "weight1980": 0.08, "weight2020": 0.05 },
+          "Japoneses": { "startYear": 1908, "peakYear": 1960, "weight1914": 0.02, "weight1940": 0.05, "weight1980": 0.04, "weight2020": 0.03 },
+          "Bolivianos": { "startYear": 1960, "peakYear": 2000, "weight1940": 0.02, "weight1980": 0.10, "weight2020": 0.20 },
+          "Paraguaios": { "startYear": 1940, "peakYear": 1990, "weight1940": 0.03, "weight1980": 0.12, "weight2020": 0.18 },
+          "Sírios e Libaneses": { "startYear": 1890, "peakYear": 1920, "weight1914": 0.05, "weight1940": 0.06, "weight2020": 0.04 }
+        }
+      },
+      "Rússia": {
+        "native": "Russos",
+        "groups": {
+          "Tártaros": { "startYear": 1500, "peakYear": 1900, "weight1914": 0.10, "weight1940": 0.08, "weight1980": 0.07, "weight2020": 0.06 },
+          "Ucranianos": { "startYear": 1800, "peakYear": 1950, "weight1914": 0.12, "weight1940": 0.10, "weight1980": 0.06, "weight2020": 0.04 },
+          "Alemães do Volga": { "startYear": 1762, "peakYear": 1900, "weight1914": 0.05, "weight1940": 0.04, "weight1980": 0.02, "weight2020": 0.01 },
+          "Cáucasianos": { "startYear": 1800, "peakYear": 1920, "weight1914": 0.08, "weight1940": 0.06, "weight1980": 0.07, "weight2020": 0.08 },
+          "Bielorrussos": { "startYear": 1800, "peakYear": 1950, "weight1914": 0.06, "weight1940": 0.05, "weight1980": 0.04, "weight2020": 0.03 },
+          "Uzbeques": { "startYear": 1990, "peakYear": 2010, "weight1940": 0.01, "weight1980": 0.02, "weight2020": 0.06 }
+        }
+      },
+      "Coreia do Sul": {
+        "native": "Coreanos",
+        "groups": {
+          "Chineses": { "startYear": 1950, "peakYear": 2010, "weight1940": 0.02, "weight1980": 0.03, "weight2020": 0.04 },
+          "Americanos": { "startYear": 1950, "peakYear": 1990, "weight1940": 0.01, "weight1980": 0.02, "weight2020": 0.02 },
+          "Vietnamitas": { "startYear": 2005, "peakYear": 2020, "weight1940": 0.00, "weight1980": 0.01, "weight2020": 0.02 }
+        }
+      },
+      "Turquia": {
+        "native": "Turcos",
+        "groups": {
+          "Curdos": { "startYear": 1920, "peakYear": 1970, "weight1914": 0.10, "weight1940": 0.12, "weight1980": 0.15, "weight2020": 0.18 },
+          "Árabes": { "startYear": 1920, "peakYear": 1950, "weight1914": 0.05, "weight1940": 0.06, "weight1980": 0.05, "weight2020": 0.04 },
+          "Sírios": { "startYear": 2012, "peakYear": 2016, "weight1940": 0.00, "weight1980": 0.01, "weight2020": 0.05 },
+          "Gregos": { "startYear": 1880, "peakYear": 1915, "weight1914": 0.08, "weight1940": 0.02, "weight1980": 0.01, "weight2020": 0.01 }
+        }
+      },
+      "Polônia": {
+        "native": "Poloneses",
+        "groups": {
+          "Ucranianos": { "startYear": 2014, "peakYear": 2022, "weight1940": 0.01, "weight1980": 0.02, "weight2020": 0.06 },
+          "Alemães": { "startYear": 1800, "peakYear": 1939, "weight1914": 0.10, "weight1940": 0.04, "weight1980": 0.01, "weight2020": 0.01 },
+          "Judeus": { "startYear": 1500, "peakYear": 1939, "weight1914": 0.12, "weight1940": 0.01, "weight1980": 0.00, "weight2020": 0.00 },
+          "Bielorrussos": { "startYear": 1900, "peakYear": 1950, "weight1914": 0.06, "weight1940": 0.04, "weight1980": 0.02, "weight2020": 0.01 }
+        }
+      },
+      "Canadá": {
+        "native": "Canadenses",
+        "groups": {
+          "Indianos": { "startYear": 1965, "peakYear": 2010, "weight1940": 0.02, "weight1980": 0.15, "weight2020": 0.40 },
+          "Chineses": { "startYear": 1858, "peakYear": 2000, "weight1914": 0.05, "weight1940": 0.08, "weight1980": 0.20, "weight2020": 0.35 },
+          "Filipinos": { "startYear": 1960, "peakYear": 2000, "weight1940": 0.01, "weight1980": 0.12, "weight2020": 0.25 },
+          "Irlandeses": { "startYear": 1845, "peakYear": 1900, "weight1850": 0.30, "weight1914": 0.20, "weight1940": 0.15, "weight2020": 0.08 },
+          "Franceses": { "startYear": 1600, "peakYear": 1750, "weight1850": 0.25, "weight1914": 0.20, "weight1940": 0.18, "weight2020": 0.12 },
+          "Ucranianos": { "startYear": 1890, "peakYear": 1930, "weight1914": 0.08, "weight1940": 0.10, "weight1980": 0.06, "weight2020": 0.05 }
         }
       }
     },
+
+    "historical_population_profiles": {
+      "Japão": {
+        "1600": { "Japoneses": 0.997, "Coreanos": 0.002, "Outros": 0.001 },
+        "1900": { "Japoneses": 0.993, "Coreanos": 0.005, "Chineses": 0.001, "Outros": 0.001 },
+        "1942": { "Japoneses": 0.987, "Coreanos": 0.010, "Chineses": 0.002, "Outros": 0.001 },
+        "1946": { "Japoneses": 0.985, "Coreanos": 0.011, "Chineses": 0.003, "Americanos no Japão": 0.001, "Outros": 0.001 },
+        "1960": { "Japoneses": 0.984, "Coreanos": 0.011, "Chineses": 0.003, "Americanos no Japão": 0.001, "Mestiços Nipo-Americanos": 0.001, "Filipinos": 0.001, "Outros": 0.001 },
+        "1980": { "Japoneses": 0.981, "Coreanos": 0.011, "Chineses": 0.004, "Americanos no Japão": 0.002, "Filipinos": 0.002, "Mestiços Nipo-Americanos": 0.001, "Vietnamitas": 0.001, "Outros": 0.001 },
+        "1990": { "Japoneses": 0.976, "Coreanos": 0.011, "Chineses": 0.005, "Brasileiros Retornados": 0.003, "Filipinos": 0.003, "Americanos no Japão": 0.002, "Vietnamitas": 0.001, "Outros": 0.001 },
+        "2010": { "Japoneses": 0.972, "Coreanos": 0.011, "Chineses": 0.008, "Brasileiros Retornados": 0.005, "Filipinos": 0.005, "Vietnamitas": 0.003, "Nepaleses": 0.002, "Americanos no Japão": 0.002, "Mestiços Nipo-Americanos": 0.002, "Indonésios": 0.001, "Outros": 0.001 },
+        "2026": { "Japoneses": 0.960, "Coreanos": 0.011, "Chineses": 0.013, "Brasileiros Retornados": 0.006, "Filipinos": 0.007, "Vietnamitas": 0.005, "Nepaleses": 0.004, "Myanmareses": 0.003, "Indonésios": 0.003, "Indianos": 0.002, "Americanos no Japão": 0.002, "Mestiços Nipo-Americanos": 0.003, "Outros": 0.002 }
+      },
+      "EUA": {
+        "1800": { "Americanos": 0.79, "Africanos": 0.19, "Outros": 0.02 },
+        "1850": { "Americanos": 0.68, "Africanos": 0.15, "Irlandeses": 0.09, "Alemães": 0.06, "Outros": 0.02 },
+        "1900": { "Americanos": 0.58, "Africanos": 0.11, "Italianos": 0.10, "Alemães": 0.09, "Irlandeses": 0.07, "Poloneses": 0.03, "Outros": 0.02 },
+        "1942": { "Americanos": 0.60, "Africanos": 0.10, "Italianos": 0.09, "Alemães": 0.07, "Poloneses": 0.04, "Mexicanos": 0.04, "Outros": 0.06 },
+        "1980": { "Americanos": 0.52, "Africanos": 0.12, "Mexicanos": 0.12, "Asiáticos": 0.06, "Europeus": 0.10, "Outros": 0.08 },
+        "2026": { "Americanos": 0.44, "Mexicanos": 0.19, "Africanos": 0.13, "Asiáticos": 0.08, "Indianos": 0.04, "Outros": 0.12 }
+      },
+      "Brasil": {
+        "1800": { "Brasileiros": 0.60, "Africanos": 0.30, "Portugueses": 0.08, "Outros": 0.02 },
+        "1900": { "Brasileiros": 0.55, "Italianos": 0.15, "Portugueses": 0.12, "Africanos": 0.10, "Alemães": 0.05, "Outros": 0.03 },
+        "1940": { "Brasileiros": 0.58, "Italianos": 0.14, "Portugueses": 0.10, "Japoneses": 0.06, "Alemães": 0.05, "Libaneses": 0.04, "Espanhóis": 0.02, "Outros": 0.01 },
+        "1980": { "Brasileiros": 0.65, "Italianos": 0.10, "Japoneses": 0.05, "Alemães": 0.04, "Portugueses": 0.06, "Outros": 0.10 },
+        "2026": { "Brasileiros": 0.62, "Italianos": 0.08, "Japoneses": 0.04, "Alemães": 0.03, "Bolivianos": 0.05, "Venezuelanos": 0.06, "Haitianos": 0.04, "Outros": 0.08 }
+      },
+      "Argentina": {
+        "1850": { "Argentinos": 0.65, "Espanhóis": 0.20, "Italianos": 0.10, "Outros": 0.05 },
+        "1910": { "Argentinos": 0.45, "Italianos": 0.30, "Espanhóis": 0.18, "Outros": 0.07 },
+        "1942": { "Argentinos": 0.52, "Italianos": 0.25, "Espanhóis": 0.12, "Judeus Europeus": 0.06, "Outros": 0.05 },
+        "1980": { "Argentinos": 0.62, "Italianos": 0.15, "Espanhóis": 0.10, "Bolivianos": 0.06, "Outros": 0.07 },
+        "2026": { "Argentinos": 0.60, "Italianos": 0.12, "Espanhóis": 0.08, "Bolivianos": 0.09, "Paraguaios": 0.07, "Outros": 0.04 }
+      },
+      "Rússia": {
+        "1900": { "Russos": 0.77, "Ucranianos": 0.12, "Tártaros": 0.08, "Outros": 0.03 },
+        "1942": { "Russos": 0.76, "Ucranianos": 0.10, "Tártaros": 0.07, "Cáucasianos": 0.04, "Outros": 0.03 },
+        "1980": { "Russos": 0.80, "Ucranianos": 0.06, "Tártaros": 0.06, "Cáucasianos": 0.05, "Outros": 0.03 },
+        "2026": { "Russos": 0.78, "Tártaros": 0.06, "Cáucasianos": 0.06, "Uzbeques": 0.04, "Outros": 0.06 }
+      },
+      "França": {
+        "1914": { "Franceses": 0.89, "Italianos": 0.05, "Espanhóis": 0.03, "Outros": 0.03 },
+        "1942": { "Franceses": 0.86, "Italianos": 0.06, "Espanhóis": 0.04, "Argelinos": 0.02, "Outros": 0.02 },
+        "1980": { "Franceses": 0.75, "Argelinos": 0.08, "Marroquinos": 0.05, "Portugueses": 0.05, "Italianos": 0.04, "Outros": 0.03 },
+        "2026": { "Franceses": 0.70, "Argelinos": 0.10, "Marroquinos": 0.06, "Africanos Subsaarianos": 0.06, "Portugueses": 0.04, "Outros": 0.04 }
+      },
+      "Alemanha": {
+        "1914": { "Alemães": 0.92, "Poloneses": 0.05, "Outros": 0.03 },
+        "1942": { "Alemães": 0.93, "Poloneses": 0.04, "Outros": 0.03 },
+        "1980": { "Alemães": 0.87, "Turcos": 0.06, "Italianos": 0.03, "Outros": 0.04 },
+        "2026": { "Alemães": 0.75, "Turcos": 0.10, "Sírios": 0.06, "Poloneses": 0.05, "Outros": 0.04 }
+      },
+      "México": {
+        "1900": { "Mexicanos": 0.88, "Espanhóis": 0.05, "Outros": 0.07 },
+        "1942": { "Mexicanos": 0.89, "Espanhóis": 0.04, "Alemães": 0.03, "Outros": 0.04 },
+        "1980": { "Mexicanos": 0.91, "Espanhóis": 0.03, "Outros": 0.06 },
+        "2026": { "Mexicanos": 0.89, "Guatemaltecos": 0.04, "Americanos": 0.03, "Outros": 0.04 }
+      },
+      "Itália": {
+        "1914": { "Italianos": 0.98, "Outros": 0.02 },
+        "1942": { "Italianos": 0.98, "Outros": 0.02 },
+        "1980": { "Italianos": 0.95, "Outros": 0.05 },
+        "2026": { "Italianos": 0.80, "Romenos": 0.07, "Albaneses": 0.05, "Marroquinos": 0.04, "Outros": 0.04 }
+      },
+      "Coreia do Sul": {
+        "1950": { "Coreanos": 0.998, "Outros": 0.002 },
+        "1980": { "Coreanos": 0.995, "Outros": 0.005 },
+        "2026": { "Coreanos": 0.970, "Chineses": 0.015, "Vietnamitas": 0.008, "Outros": 0.007 }
+      }
+    },
+
+    "migration_causes": {
+      "Japoneses_Brasil": {
+        "startYear": 1908,
+        "causes": ["contrato_café", "trabalho_agrícola", "oportunidade_econômica", "fuga_pobreza_rural"],
+        "peak_periods": [{ "start": 1908, "end": 1942 }],
+        "typical_generations": "1908-1942 = 1ª geração; 1942-1970 = 2ª geração; 1970+ = 3ª geração ou mais"
+      },
+      "Italianos_Brasil": {
+        "startYear": 1875,
+        "causes": ["fome_na_itália", "oportunidade_econômica", "colonização_agrícola", "fuga_desemprego"],
+        "peak_periods": [{ "start": 1875, "end": 1930 }],
+        "typical_generations": "1875-1920 = 1ª geração; 1920-1950 = 2ª geração; 1950+ = 3ª geração ou mais"
+      },
+      "Italianos_Argentina": {
+        "startYear": 1857,
+        "causes": ["oportunidade_econômica", "colonização", "fuga_desemprego", "aventura"],
+        "peak_periods": [{ "start": 1880, "end": 1915 }],
+        "typical_generations": "1857-1920 = 1ª geração; 1920-1950 = 2ª geração; 1950+ = 3ª geração ou mais"
+      },
+      "Alemães_Brasil": {
+        "startYear": 1824,
+        "causes": ["colonização", "fuga_guerras_napoleônicas", "oportunidade_econômica", "perseguição_política"],
+        "peak_periods": [{ "start": 1824, "end": 1930 }]
+      },
+      "Espanhóis_Argentina": {
+        "startYear": 1820,
+        "causes": ["oportunidade_econômica", "fuga_guerra_civil", "aventura", "colonização_familiar"],
+        "peak_periods": [{ "start": 1880, "end": 1930 }]
+      },
+      "Turcos_Alemanha": {
+        "startYear": 1961,
+        "causes": ["programa_trabalhador_convidado", "trabalho_industrial", "reconstrução_pós_guerra"],
+        "peak_periods": [{ "start": 1961, "end": 1975 }]
+      },
+      "Irlandeses_EUA": {
+        "startYear": 1845,
+        "causes": ["grande_fome", "fuga_perseguição_britânica", "oportunidade_econômica"],
+        "peak_periods": [{ "start": 1845, "end": 1900 }]
+      },
+      "Indianos_ReinoUnido": {
+        "startYear": 1947,
+        "causes": ["independência_colonial", "cidadania_commonwealth", "oportunidade_profissional"],
+        "peak_periods": [{ "start": 1947, "end": 1975 }]
+      },
+      "Poloneses_Brasil": {
+        "startYear": 1890,
+        "causes": ["colonização_agrícola", "fuga_perseguição", "oportunidade_econômica"],
+        "peak_periods": [{ "start": 1890, "end": 1920 }]
+      },
+      "Libaneses_Brasil": {
+        "startYear": 1880,
+        "causes": ["comércio", "fuga_instabilidade_otomana", "redes_familiares", "oportunidade_econômica"],
+        "peak_periods": [{ "start": 1880, "end": 1930 }]
+      },
+      "Venezolanos_Brasil": {
+        "startYear": 2015,
+        "causes": ["crise_econômica_venezuela", "hiperinflação", "refugiados", "redes_familiares"],
+        "peak_periods": [{ "start": 2015, "end": 2025 }]
+      },
+      "Judeus_Argentina": {
+        "startYear": 1889,
+        "causes": ["fuga_perseguição_europa", "pogroms_russas", "fuga_nazismo", "colônias_agrícolas"],
+        "peak_periods": [{ "start": 1900, "end": 1945 }]
+      },
+      "Mexicanos_EUA": {
+        "startYear": 1848,
+        "causes": ["tratado_guadalupe_hidalgo", "trabalho_agrícola", "bracero_program", "oportunidade_econômica", "redes_familiares"],
+        "peak_periods": [{ "start": 1940, "end": 2010 }]
+      },
+      "Coreanos_Japão": {
+        "startYear": 1910,
+        "causes": ["colonização_japonesa", "trabalho_forçado", "oportunidade_econômica"],
+        "peak_periods": [{ "start": 1910, "end": 1945 }]
+      },
+      "Filipinos_Japão": {
+        "startYear": 1980,
+        "causes": ["trabalho_entretenimento", "casamento_internacional", "trabalho_agrícola", "oportunidade_econômica"],
+        "peak_periods": [{ "start": 1985, "end": 2010 }]
+      },
+      "Vietnamitas_Japão": {
+        "startYear": 1975,
+        "causes": ["refugiados", "programa_trabalhador_convidado", "estudo_e_trabalho", "oportunidade_econômica"],
+        "peak_periods": [{ "start": 2010, "end": 2025 }]
+      },
+      "Americanos no Japão_Japão": {
+        "startYear": 1945,
+        "causes": ["ocupação_militar_pós_guerra", "bases_militares", "cooperação_comercial", "casamento_internacional"],
+        "peak_periods": [{ "start": 1945, "end": 1952 }]
+      },
+      "Brasileiros Retornados_Japão": {
+        "startYear": 1990,
+        "causes": ["dekassegui_retorno_ancestral", "oportunidade_econômica", "redes_familiares", "crise_brasil_1990"],
+        "peak_periods": [{ "start": 1990, "end": 2010 }]
+      },
+      "Nepaleses_Japão": {
+        "startYear": 2005,
+        "causes": ["estudo_e_trabalho", "oportunidade_econômica", "programa_trabalhador_técnico"],
+        "peak_periods": [{ "start": 2010, "end": 2025 }]
+      },
+      "Indonésios_Japão": {
+        "startYear": 2010,
+        "causes": ["programa_trabalhador_técnico", "enfermagem_e_cuidados", "oportunidade_econômica"],
+        "peak_periods": [{ "start": 2015, "end": 2025 }]
+      },
+      "Indianos_Japão": {
+        "startYear": 1980,
+        "causes": ["tecnologia_da_informação", "oportunidade_profissional", "casamento_internacional"],
+        "peak_periods": [{ "start": 2000, "end": 2025 }]
+      },
+      "Myanmareses_Japão": {
+        "startYear": 2010,
+        "causes": ["programa_trabalhador_técnico", "fuga_instabilidade_política", "oportunidade_econômica"],
+        "peak_periods": [{ "start": 2015, "end": 2025 }]
+      },
+      "Mestiços Nipo-Americanos_Japão": {
+        "startYear": 1945,
+        "causes": ["ocupação_militar_pós_guerra", "casamento_entre_soldados_americanos_e_japonesas", "bases_militares_permanentes"],
+        "peak_periods": [{ "start": 1945, "end": 1960 }]
+      }
+    },
+
     "name_database": [
       { "name": "Jean", "gender": "male", "origin": "Franceses", "internationality": 0.4, "periods": { "1850": 0.8, "1914": 0.9, "1940": 0.9, "1980": 0.6, "2020": 0.4 } },
       { "name": "Louis", "gender": "male", "origin": "Franceses", "internationality": 0.5, "periods": { "1850": 0.9, "1914": 0.85, "1940": 0.7, "1980": 0.5, "2020": 0.8 } },
@@ -134,13 +476,15 @@
       { "name": "Marie", "gender": "female", "origin": "Franceses", "internationality": 0.6, "periods": { "1850": 0.95, "1914": 0.95, "1940": 0.9, "1980": 0.6, "2020": 0.5 } },
       { "name": "Jeanne", "gender": "female", "origin": "Franceses", "internationality": 0.3, "periods": { "1850": 0.9, "1914": 0.95, "1940": 0.8, "1980": 0.4, "2020": 0.6 } },
       { "name": "Jade", "gender": "female", "origin": "Franceses", "internationality": 0.8, "periods": { "1850": 0.05, "1914": 0.1, "1940": 0.2, "1980": 0.6, "2020": 0.95 } },
-      
+      { "name": "Camille", "gender": "female", "origin": "Franceses", "internationality": 0.7, "periods": { "1850": 0.4, "1914": 0.6, "1940": 0.6, "1980": 0.75, "2020": 0.90 } },
+      { "name": "Chloé", "gender": "female", "origin": "Franceses", "internationality": 0.7, "periods": { "1850": 0.3, "1914": 0.4, "1940": 0.5, "1980": 0.7, "2020": 0.92 } },
+      { "name": "Théo", "gender": "male", "origin": "Franceses", "internationality": 0.8, "periods": { "1850": 0.3, "1914": 0.4, "1940": 0.4, "1980": 0.6, "2020": 0.93 } },
+
       { "name": "Youcef", "gender": "male", "origin": "Argelinos", "internationality": 0.3, "periods": { "1850": 0.8, "1914": 0.85, "1940": 0.9, "1980": 0.85, "2020": 0.8 } },
       { "name": "Karim", "gender": "male", "origin": "Argelinos", "internationality": 0.7, "periods": { "1850": 0.6, "1914": 0.7, "1940": 0.85, "1980": 0.95, "2020": 0.9 } },
       { "name": "Rachid", "gender": "male", "origin": "Argelinos", "internationality": 0.3, "periods": { "1850": 0.8, "1914": 0.85, "1940": 0.9, "1980": 0.8, "2020": 0.5 } },
       { "name": "Amine", "gender": "male", "origin": "Argelinos", "internationality": 0.65, "periods": { "1850": 0.5, "1914": 0.6, "1940": 0.75, "1980": 0.9, "2020": 0.95 } },
       { "name": "Yanis", "gender": "male", "origin": "Argelinos", "internationality": 0.85, "periods": { "1850": 0.2, "1914": 0.3, "1940": 0.4, "1980": 0.8, "2020": 0.95 } },
-      { "name": "Farid", "gender": "male", "origin": "Argelinos", "internationality": 0.4, "periods": { "1850": 0.7, "1914": 0.8, "1940": 0.85, "1980": 0.7, "2020": 0.5 } },
       { "name": "Amina", "gender": "female", "origin": "Argelinos", "internationality": 0.6, "periods": { "1850": 0.8, "1914": 0.85, "1940": 0.9, "1980": 0.9, "2020": 0.85 } },
       { "name": "Soraya", "gender": "female", "origin": "Argelinos", "internationality": 0.75, "periods": { "1850": 0.4, "1914": 0.5, "1940": 0.7, "1980": 0.85, "2020": 0.8 } },
       { "name": "Yasmina", "gender": "female", "origin": "Argelinos", "internationality": 0.7, "periods": { "1850": 0.5, "1914": 0.6, "1940": 0.75, "1980": 0.9, "2020": 0.8 } },
@@ -150,42 +494,134 @@
       { "name": "Mateus", "gender": "male", "origin": "Brasileiros", "internationality": 0.85, "periods": { "1850": 0.3, "1914": 0.4, "1940": 0.5, "1980": 0.85, "2020": 0.9 } },
       { "name": "Enzo", "gender": "male", "origin": "Brasileiros", "internationality": 0.8, "periods": { "1850": 0.05, "1914": 0.05, "1940": 0.1, "1980": 0.4, "2020": 0.98 } },
       { "name": "Arthur", "gender": "male", "origin": "Brasileiros", "internationality": 0.9, "periods": { "1850": 0.5, "1914": 0.6, "1940": 0.5, "1980": 0.7, "2020": 0.98 } },
+      { "name": "Pedro", "gender": "male", "origin": "Brasileiros", "internationality": 0.75, "periods": { "1850": 0.90, "1914": 0.90, "1940": 0.85, "1980": 0.85, "2020": 0.90 } },
       { "name": "Helena", "gender": "female", "origin": "Brasileiros", "internationality": 0.8, "periods": { "1850": 0.8, "1914": 0.85, "1940": 0.7, "1980": 0.6, "2020": 0.98 } },
       { "name": "Alice", "gender": "female", "origin": "Brasileiros", "internationality": 0.9, "periods": { "1850": 0.6, "1914": 0.7, "1940": 0.6, "1980": 0.6, "2020": 0.98 } },
+      { "name": "Ana", "gender": "female", "origin": "Brasileiros", "internationality": 0.85, "periods": { "1850": 0.92, "1914": 0.92, "1940": 0.88, "1980": 0.85, "2020": 0.85 } },
+      { "name": "Sofia", "gender": "female", "origin": "Brasileiros", "internationality": 0.95, "periods": { "1850": 0.3, "1914": 0.4, "1940": 0.5, "1980": 0.75, "2020": 0.98 } },
+      { "name": "Mariana", "gender": "female", "origin": "Brasileiros", "internationality": 0.7, "periods": { "1850": 0.75, "1914": 0.80, "1940": 0.80, "1980": 0.85, "2020": 0.88 } },
 
       { "name": "Liam", "gender": "male", "origin": "Americanos", "internationality": 0.95, "periods": { "1850": 0.2, "1914": 0.3, "1940": 0.3, "1980": 0.6, "2020": 0.98 } },
       { "name": "Noah", "gender": "male", "origin": "Americanos", "internationality": 0.98, "periods": { "1850": 0.2, "1914": 0.2, "1940": 0.3, "1980": 0.6, "2020": 0.98 } },
       { "name": "James", "gender": "male", "origin": "Americanos", "internationality": 0.7, "periods": { "1850": 0.95, "1914": 0.95, "1940": 0.95, "1980": 0.9, "2020": 0.9 } },
+      { "name": "William", "gender": "male", "origin": "Americanos", "internationality": 0.75, "periods": { "1850": 0.95, "1914": 0.95, "1940": 0.90, "1980": 0.85, "2020": 0.88 } },
+      { "name": "John", "gender": "male", "origin": "Americanos", "internationality": 0.8, "periods": { "1850": 0.98, "1914": 0.97, "1940": 0.95, "1980": 0.80, "2020": 0.70 } },
       { "name": "Olivia", "gender": "female", "origin": "Americanos", "internationality": 0.95, "periods": { "1850": 0.3, "1914": 0.4, "1940": 0.4, "1980": 0.7, "2020": 0.98 } },
+      { "name": "Emma", "gender": "female", "origin": "Americanos", "internationality": 0.95, "periods": { "1850": 0.6, "1914": 0.7, "1940": 0.65, "1980": 0.7, "2020": 0.98 } },
+      { "name": "Charlotte", "gender": "female", "origin": "Americanos", "internationality": 0.85, "periods": { "1850": 0.70, "1914": 0.75, "1940": 0.65, "1980": 0.60, "2020": 0.95 } },
 
       { "name": "Kenji", "gender": "male", "origin": "Japoneses", "internationality": 0.5, "periods": { "1850": 0.8, "1914": 0.9, "1940": 0.9, "1980": 0.7, "2020": 0.5 } },
       { "name": "Haruto", "gender": "male", "origin": "Japoneses", "internationality": 0.3, "periods": { "1850": 0.4, "1914": 0.5, "1940": 0.6, "1980": 0.8, "2020": 0.95 } },
+      { "name": "Ichiro", "gender": "male", "origin": "Japoneses", "internationality": 0.4, "periods": { "1850": 0.9, "1914": 0.95, "1940": 0.95, "1980": 0.7, "2020": 0.45 } },
+      { "name": "Saburo", "gender": "male", "origin": "Japoneses", "internationality": 0.2, "periods": { "1850": 0.85, "1914": 0.90, "1940": 0.88, "1980": 0.50, "2020": 0.30 } },
+      { "name": "Takeshi", "gender": "male", "origin": "Japoneses", "internationality": 0.35, "periods": { "1850": 0.7, "1914": 0.85, "1940": 0.90, "1980": 0.80, "2020": 0.55 } },
+      { "name": "Hiroshi", "gender": "male", "origin": "Japoneses", "internationality": 0.4, "periods": { "1850": 0.75, "1914": 0.88, "1940": 0.90, "1980": 0.85, "2020": 0.60 } },
+      { "name": "Yuki", "gender": "male", "origin": "Japoneses", "internationality": 0.6, "periods": { "1850": 0.5, "1914": 0.6, "1940": 0.7, "1980": 0.85, "2020": 0.90 } },
+      { "name": "Ryu", "gender": "male", "origin": "Japoneses", "internationality": 0.45, "periods": { "1850": 0.6, "1914": 0.7, "1940": 0.75, "1980": 0.80, "2020": 0.85 } },
       { "name": "Sakura", "gender": "female", "origin": "Japoneses", "internationality": 0.7, "periods": { "1850": 0.5, "1914": 0.6, "1940": 0.7, "1980": 0.9, "2020": 0.95 } },
+      { "name": "Fumiko", "gender": "female", "origin": "Japoneses", "internationality": 0.3, "periods": { "1850": 0.85, "1914": 0.90, "1940": 0.88, "1980": 0.65, "2020": 0.40 } },
+      { "name": "Yui", "gender": "female", "origin": "Japoneses", "internationality": 0.5, "periods": { "1850": 0.6, "1914": 0.7, "1940": 0.8, "1980": 0.90, "2020": 0.95 } },
+      { "name": "Hana", "gender": "female", "origin": "Japoneses", "internationality": 0.6, "periods": { "1850": 0.5, "1914": 0.65, "1940": 0.75, "1980": 0.90, "2020": 0.95 } },
+      { "name": "Aiko", "gender": "female", "origin": "Japoneses", "internationality": 0.45, "periods": { "1850": 0.70, "1914": 0.82, "1940": 0.85, "1980": 0.75, "2020": 0.55 } },
+      { "name": "Natsuki", "gender": "female", "origin": "Japoneses", "internationality": 0.4, "periods": { "1850": 0.4, "1914": 0.55, "1940": 0.65, "1980": 0.85, "2020": 0.90 } },
 
       { "name": "Giovanni", "gender": "male", "origin": "Italianos", "internationality": 0.75, "periods": { "1850": 0.9, "1914": 0.9, "1940": 0.85, "1980": 0.7, "2020": 0.6 } },
       { "name": "Leonardo", "gender": "male", "origin": "Italianos", "internationality": 0.9, "periods": { "1850": 0.5, "1914": 0.6, "1940": 0.7, "1980": 0.85, "2020": 0.98 } },
+      { "name": "Marco", "gender": "male", "origin": "Italianos", "internationality": 0.85, "periods": { "1850": 0.80, "1914": 0.85, "1940": 0.88, "1980": 0.85, "2020": 0.88 } },
+      { "name": "Luca", "gender": "male", "origin": "Italianos", "internationality": 0.90, "periods": { "1850": 0.7, "1914": 0.8, "1940": 0.82, "1980": 0.85, "2020": 0.95 } },
+      { "name": "Giuseppe", "gender": "male", "origin": "Italianos", "internationality": 0.55, "periods": { "1850": 0.95, "1914": 0.95, "1940": 0.90, "1980": 0.60, "2020": 0.35 } },
+      { "name": "Antonio", "gender": "male", "origin": "Italianos", "internationality": 0.80, "periods": { "1850": 0.90, "1914": 0.92, "1940": 0.90, "1980": 0.75, "2020": 0.70 } },
+      { "name": "Francesco", "gender": "male", "origin": "Italianos", "internationality": 0.70, "periods": { "1850": 0.88, "1914": 0.88, "1940": 0.85, "1980": 0.72, "2020": 0.75 } },
       { "name": "Sofia", "gender": "female", "origin": "Italianos", "internationality": 0.98, "periods": { "1850": 0.6, "1914": 0.7, "1940": 0.7, "1980": 0.85, "2020": 0.98 } },
+      { "name": "Giulia", "gender": "female", "origin": "Italianos", "internationality": 0.85, "periods": { "1850": 0.75, "1914": 0.80, "1940": 0.82, "1980": 0.85, "2020": 0.92 } },
+      { "name": "Chiara", "gender": "female", "origin": "Italianos", "internationality": 0.80, "periods": { "1850": 0.70, "1914": 0.78, "1940": 0.80, "1980": 0.85, "2020": 0.90 } },
+      { "name": "Francesca", "gender": "female", "origin": "Italianos", "internationality": 0.75, "periods": { "1850": 0.85, "1914": 0.85, "1940": 0.82, "1980": 0.78, "2020": 0.75 } },
+      { "name": "Maria", "gender": "female", "origin": "Italianos", "internationality": 0.85, "periods": { "1850": 0.98, "1914": 0.98, "1940": 0.95, "1980": 0.85, "2020": 0.75 } },
+
+      { "name": "Ivan", "gender": "male", "origin": "Russos", "internationality": 0.5, "periods": { "1850": 0.95, "1914": 0.95, "1940": 0.90, "1980": 0.80, "2020": 0.70 } },
+      { "name": "Alexei", "gender": "male", "origin": "Russos", "internationality": 0.5, "periods": { "1850": 0.80, "1914": 0.85, "1940": 0.85, "1980": 0.80, "2020": 0.72 } },
+      { "name": "Dmitri", "gender": "male", "origin": "Russos", "internationality": 0.45, "periods": { "1850": 0.75, "1914": 0.80, "1940": 0.82, "1980": 0.78, "2020": 0.65 } },
+      { "name": "Mikhail", "gender": "male", "origin": "Russos", "internationality": 0.50, "periods": { "1850": 0.85, "1914": 0.88, "1940": 0.88, "1980": 0.82, "2020": 0.70 } },
+      { "name": "Sergei", "gender": "male", "origin": "Russos", "internationality": 0.40, "periods": { "1850": 0.70, "1914": 0.80, "1940": 0.85, "1980": 0.88, "2020": 0.72 } },
+      { "name": "Natasha", "gender": "female", "origin": "Russos", "internationality": 0.6, "periods": { "1850": 0.75, "1914": 0.80, "1940": 0.85, "1980": 0.88, "2020": 0.80 } },
+      { "name": "Olga", "gender": "female", "origin": "Russos", "internationality": 0.5, "periods": { "1850": 0.90, "1914": 0.92, "1940": 0.90, "1980": 0.75, "2020": 0.55 } },
+      { "name": "Irina", "gender": "female", "origin": "Russos", "internationality": 0.55, "periods": { "1850": 0.70, "1914": 0.78, "1940": 0.82, "1980": 0.88, "2020": 0.72 } },
+      { "name": "Tatiana", "gender": "female", "origin": "Russos", "internationality": 0.60, "periods": { "1850": 0.65, "1914": 0.75, "1940": 0.80, "1980": 0.85, "2020": 0.75 } },
+
+      { "name": "Miguel", "gender": "male", "origin": "Mexicanos", "internationality": 0.75, "periods": { "1850": 0.90, "1914": 0.90, "1940": 0.88, "1980": 0.85, "2020": 0.85 } },
+      { "name": "Alejandro", "gender": "male", "origin": "Mexicanos", "internationality": 0.80, "periods": { "1850": 0.75, "1914": 0.80, "1940": 0.82, "1980": 0.88, "2020": 0.90 } },
+      { "name": "Carlos", "gender": "male", "origin": "Mexicanos", "internationality": 0.80, "periods": { "1850": 0.85, "1914": 0.88, "1940": 0.88, "1980": 0.85, "2020": 0.80 } },
+      { "name": "Juan", "gender": "male", "origin": "Mexicanos", "internationality": 0.70, "periods": { "1850": 0.95, "1914": 0.95, "1940": 0.90, "1980": 0.80, "2020": 0.70 } },
+      { "name": "Diego", "gender": "male", "origin": "Mexicanos", "internationality": 0.85, "periods": { "1850": 0.60, "1914": 0.70, "1940": 0.78, "1980": 0.88, "2020": 0.95 } },
+      { "name": "Valentina", "gender": "female", "origin": "Mexicanos", "internationality": 0.88, "periods": { "1850": 0.50, "1914": 0.60, "1940": 0.72, "1980": 0.88, "2020": 0.97 } },
+      { "name": "Isabella", "gender": "female", "origin": "Mexicanos", "internationality": 0.90, "periods": { "1850": 0.55, "1914": 0.65, "1940": 0.75, "1980": 0.88, "2020": 0.97 } },
+      { "name": "Guadalupe", "gender": "female", "origin": "Mexicanos", "internationality": 0.30, "periods": { "1850": 0.90, "1914": 0.90, "1940": 0.88, "1980": 0.75, "2020": 0.55 } },
+      { "name": "Sofía", "gender": "female", "origin": "Mexicanos", "internationality": 0.90, "periods": { "1850": 0.50, "1914": 0.65, "1940": 0.72, "1980": 0.88, "2020": 0.97 } },
+
+      { "name": "Franco", "gender": "male", "origin": "Argentinos", "internationality": 0.75, "periods": { "1850": 0.60, "1914": 0.75, "1940": 0.80, "1980": 0.85, "2020": 0.88 } },
+      { "name": "Facundo", "gender": "male", "origin": "Argentinos", "internationality": 0.30, "periods": { "1850": 0.70, "1914": 0.78, "1940": 0.80, "1980": 0.82, "2020": 0.80 } },
+      { "name": "Nicolás", "gender": "male", "origin": "Argentinos", "internationality": 0.80, "periods": { "1850": 0.65, "1914": 0.75, "1940": 0.80, "1980": 0.88, "2020": 0.92 } },
+      { "name": "Valentina", "gender": "female", "origin": "Argentinos", "internationality": 0.88, "periods": { "1850": 0.45, "1914": 0.60, "1940": 0.72, "1980": 0.88, "2020": 0.97 } },
+      { "name": "Camila", "gender": "female", "origin": "Argentinos", "internationality": 0.88, "periods": { "1850": 0.55, "1914": 0.68, "1940": 0.78, "1980": 0.90, "2020": 0.97 } },
+      { "name": "Florencia", "gender": "female", "origin": "Argentinos", "internationality": 0.60, "periods": { "1850": 0.65, "1914": 0.75, "1940": 0.78, "1980": 0.80, "2020": 0.78 } },
+
+      { "name": "Min-jun", "gender": "male", "origin": "Coreanos", "internationality": 0.30, "periods": { "1850": 0.90, "1914": 0.92, "1940": 0.92, "1980": 0.90, "2020": 0.88 } },
+      { "name": "Ji-ho", "gender": "male", "origin": "Coreanos", "internationality": 0.25, "periods": { "1850": 0.85, "1914": 0.88, "1940": 0.88, "1980": 0.88, "2020": 0.85 } },
+      { "name": "Hyun", "gender": "male", "origin": "Coreanos", "internationality": 0.30, "periods": { "1850": 0.80, "1914": 0.85, "1940": 0.88, "1980": 0.90, "2020": 0.85 } },
+      { "name": "Soo-min", "gender": "female", "origin": "Coreanos", "internationality": 0.25, "periods": { "1850": 0.88, "1914": 0.90, "1940": 0.90, "1980": 0.88, "2020": 0.85 } },
+      { "name": "Yuna", "gender": "female", "origin": "Coreanos", "internationality": 0.45, "periods": { "1850": 0.70, "1914": 0.78, "1940": 0.80, "1980": 0.88, "2020": 0.92 } },
+      { "name": "Ji-won", "gender": "female", "origin": "Coreanos", "internationality": 0.25, "periods": { "1850": 0.85, "1914": 0.88, "1940": 0.88, "1980": 0.88, "2020": 0.85 } },
+
+      { "name": "Piotr", "gender": "male", "origin": "Poloneses", "internationality": 0.35, "periods": { "1850": 0.90, "1914": 0.92, "1940": 0.90, "1980": 0.85, "2020": 0.75 } },
+      { "name": "Michal", "gender": "male", "origin": "Poloneses", "internationality": 0.40, "periods": { "1850": 0.88, "1914": 0.90, "1940": 0.88, "1980": 0.85, "2020": 0.78 } },
+      { "name": "Wojciech", "gender": "male", "origin": "Poloneses", "internationality": 0.20, "periods": { "1850": 0.85, "1914": 0.88, "1940": 0.86, "1980": 0.80, "2020": 0.65 } },
+      { "name": "Katarzyna", "gender": "female", "origin": "Poloneses", "internationality": 0.25, "periods": { "1850": 0.88, "1914": 0.90, "1940": 0.88, "1980": 0.85, "2020": 0.70 } },
+      { "name": "Zofia", "gender": "female", "origin": "Poloneses", "internationality": 0.50, "periods": { "1850": 0.80, "1914": 0.84, "1940": 0.84, "1980": 0.82, "2020": 0.85 } },
+      { "name": "Agnieszka", "gender": "female", "origin": "Poloneses", "internationality": 0.20, "periods": { "1850": 0.85, "1914": 0.88, "1940": 0.86, "1980": 0.88, "2020": 0.72 } },
+
+      { "name": "Ahmet", "gender": "male", "origin": "Turcos", "internationality": 0.40, "periods": { "1850": 0.90, "1914": 0.92, "1940": 0.90, "1980": 0.85, "2020": 0.78 } },
+      { "name": "Mehmet", "gender": "male", "origin": "Turcos", "internationality": 0.35, "periods": { "1850": 0.92, "1914": 0.94, "1940": 0.92, "1980": 0.88, "2020": 0.80 } },
+      { "name": "Mustafa", "gender": "male", "origin": "Turcos", "internationality": 0.35, "periods": { "1850": 0.88, "1914": 0.90, "1940": 0.90, "1980": 0.85, "2020": 0.75 } },
+      { "name": "Emre", "gender": "male", "origin": "Turcos", "internationality": 0.50, "periods": { "1850": 0.40, "1914": 0.55, "1940": 0.68, "1980": 0.85, "2020": 0.92 } },
+      { "name": "Fatma", "gender": "female", "origin": "Turcos", "internationality": 0.35, "periods": { "1850": 0.90, "1914": 0.92, "1940": 0.90, "1980": 0.82, "2020": 0.72 } },
+      { "name": "Zeynep", "gender": "female", "origin": "Turcos", "internationality": 0.45, "periods": { "1850": 0.75, "1914": 0.80, "1940": 0.82, "1980": 0.88, "2020": 0.90 } },
+      { "name": "Ayşe", "gender": "female", "origin": "Turcos", "internationality": 0.30, "periods": { "1850": 0.88, "1914": 0.90, "1940": 0.88, "1980": 0.84, "2020": 0.75 } },
 
       { "name": "Mehdi", "gender": "male", "origin": "Marroquinos", "internationality": 0.6, "periods": { "1850": 0.6, "1914": 0.7, "1940": 0.8, "1980": 0.9, "2020": 0.9 } },
+      { "name": "Youssef", "gender": "male", "origin": "Marroquinos", "internationality": 0.55, "periods": { "1850": 0.70, "1914": 0.80, "1940": 0.85, "1980": 0.90, "2020": 0.88 } },
       { "name": "Salma", "gender": "female", "origin": "Marroquinos", "internationality": 0.75, "periods": { "1850": 0.5, "1914": 0.6, "1940": 0.7, "1980": 0.85, "2020": 0.9 } },
+      { "name": "Nadia", "gender": "female", "origin": "Marroquinos", "internationality": 0.70, "periods": { "1850": 0.55, "1914": 0.65, "1940": 0.75, "1980": 0.88, "2020": 0.90 } },
 
       { "name": "Aarav", "gender": "male", "origin": "Indianos", "internationality": 0.6, "periods": { "1850": 0.4, "1914": 0.5, "1940": 0.6, "1980": 0.8, "2020": 0.95 } },
+      { "name": "Arjun", "gender": "male", "origin": "Indianos", "internationality": 0.65, "periods": { "1850": 0.45, "1914": 0.55, "1940": 0.65, "1980": 0.82, "2020": 0.92 } },
       { "name": "Ananya", "gender": "female", "origin": "Indianos", "internationality": 0.6, "periods": { "1850": 0.4, "1914": 0.5, "1940": 0.6, "1980": 0.8, "2020": 0.95 } },
+      { "name": "Priya", "gender": "female", "origin": "Indianos", "internationality": 0.65, "periods": { "1850": 0.55, "1914": 0.65, "1940": 0.72, "1980": 0.85, "2020": 0.92 } },
 
       { "name": "Klaus", "gender": "male", "origin": "Alemães", "internationality": 0.5, "periods": { "1850": 0.7, "1914": 0.85, "1940": 0.9, "1980": 0.5, "2020": 0.3 } },
       { "name": "Leon", "gender": "male", "origin": "Alemães", "internationality": 0.85, "periods": { "1850": 0.3, "1914": 0.4, "1940": 0.5, "1980": 0.75, "2020": 0.95 } },
+      { "name": "Hans", "gender": "male", "origin": "Alemães", "internationality": 0.50, "periods": { "1850": 0.88, "1914": 0.90, "1940": 0.90, "1980": 0.60, "2020": 0.35 } },
+      { "name": "Karl", "gender": "male", "origin": "Alemães", "internationality": 0.55, "periods": { "1850": 0.85, "1914": 0.88, "1940": 0.88, "1980": 0.60, "2020": 0.40 } },
+      { "name": "Friedrich", "gender": "male", "origin": "Alemães", "internationality": 0.40, "periods": { "1850": 0.90, "1914": 0.90, "1940": 0.88, "1980": 0.45, "2020": 0.30 } },
+      { "name": "Emma", "gender": "female", "origin": "Alemães", "internationality": 0.95, "periods": { "1850": 0.60, "1914": 0.72, "1940": 0.68, "1980": 0.72, "2020": 0.98 } },
+      { "name": "Hildegard", "gender": "female", "origin": "Alemães", "internationality": 0.30, "periods": { "1850": 0.88, "1914": 0.88, "1940": 0.82, "1980": 0.40, "2020": 0.20 } },
+      { "name": "Helga", "gender": "female", "origin": "Alemães", "internationality": 0.35, "periods": { "1850": 0.80, "1914": 0.85, "1940": 0.85, "1980": 0.45, "2020": 0.22 } },
 
       { "name": "Carlos", "gender": "male", "origin": "Espanhóis", "internationality": 0.75, "periods": { "1850": 0.9, "1914": 0.9, "1940": 0.85, "1980": 0.8, "2020": 0.7 } },
       { "name": "Lucía", "gender": "female", "origin": "Espanhóis", "internationality": 0.85, "periods": { "1850": 0.7, "1914": 0.8, "1940": 0.8, "1980": 0.85, "2020": 0.95 } },
+      { "name": "Fernando", "gender": "male", "origin": "Espanhóis", "internationality": 0.75, "periods": { "1850": 0.88, "1914": 0.90, "1940": 0.88, "1980": 0.82, "2020": 0.75 } },
+      { "name": "Isabel", "gender": "female", "origin": "Espanhóis", "internationality": 0.80, "periods": { "1850": 0.90, "1914": 0.90, "1940": 0.88, "1980": 0.82, "2020": 0.80 } },
 
       { "name": "Manuel", "gender": "male", "origin": "Portugueses", "internationality": 0.5, "periods": { "1850": 0.95, "1914": 0.95, "1940": 0.9, "1980": 0.7, "2020": 0.6 } },
       { "name": "Maria", "gender": "female", "origin": "Portugueses", "internationality": 0.8, "periods": { "1850": 0.98, "1914": 0.98, "1940": 0.95, "1980": 0.85, "2020": 0.75 } },
+      { "name": "António", "gender": "male", "origin": "Portugueses", "internationality": 0.65, "periods": { "1850": 0.92, "1914": 0.92, "1940": 0.90, "1980": 0.78, "2020": 0.65 } },
+      { "name": "Margarida", "gender": "female", "origin": "Portugueses", "internationality": 0.50, "periods": { "1850": 0.88, "1914": 0.88, "1940": 0.85, "1980": 0.72, "2020": 0.60 } },
 
       { "name": "Sami", "gender": "male", "origin": "Tunisianos", "internationality": 0.7, "periods": { "1850": 0.5, "1914": 0.6, "1940": 0.7, "1980": 0.9, "2020": 0.9 } },
       { "name": "Ines", "gender": "female", "origin": "Tunisianos", "internationality": 0.85, "periods": { "1850": 0.4, "1914": 0.5, "1940": 0.7, "1980": 0.85, "2020": 0.95 } },
 
       { "name": "Tarek", "gender": "male", "origin": "Libaneses", "internationality": 0.6, "periods": { "1850": 0.6, "1914": 0.7, "1940": 0.8, "1980": 0.85, "2020": 0.85 } },
       { "name": "Rania", "gender": "female", "origin": "Libaneses", "internationality": 0.7, "periods": { "1850": 0.5, "1914": 0.6, "1940": 0.7, "1980": 0.85, "2020": 0.85 } },
+      { "name": "Khalil", "gender": "male", "origin": "Libaneses", "internationality": 0.50, "periods": { "1850": 0.70, "1914": 0.78, "1940": 0.82, "1980": 0.82, "2020": 0.80 } },
 
       { "name": "Mateo", "gender": "male", "origin": "Bolivianos", "internationality": 0.8, "periods": { "1850": 0.4, "1914": 0.5, "1940": 0.6, "1980": 0.8, "2020": 0.95 } },
       { "name": "Luciana", "gender": "female", "origin": "Bolivianos", "internationality": 0.85, "periods": { "1850": 0.3, "1914": 0.4, "1940": 0.5, "1980": 0.8, "2020": 0.95 } },
@@ -194,8 +630,12 @@
       { "name": "Valeria", "gender": "female", "origin": "Venezuelanos", "internationality": 0.85, "periods": { "1850": 0.4, "1914": 0.5, "1940": 0.6, "1980": 0.85, "2020": 0.95 } },
 
       { "name": "Jean", "gender": "male", "origin": "Haitianos", "internationality": 0.6, "periods": { "1850": 0.8, "1914": 0.85, "1940": 0.9, "1980": 0.85, "2020": 0.8 } },
-      { "name": "Marie", "gender": "female", "origin": "Haitianos", "internationality": 0.7, "periods": { "1850": 0.9, "1914": 0.9, "1940": 0.9, "1980": 0.85, "2020": 0.8 } }
+      { "name": "Marie", "gender": "female", "origin": "Haitianos", "internationality": 0.7, "periods": { "1850": 0.9, "1914": 0.9, "1940": 0.9, "1980": 0.85, "2020": 0.8 } },
+
+      { "name": "Umar", "gender": "male", "origin": "Curdos", "internationality": 0.35, "periods": { "1850": 0.85, "1914": 0.88, "1940": 0.88, "1980": 0.85, "2020": 0.80 } },
+      { "name": "Leila", "gender": "female", "origin": "Curdos", "internationality": 0.45, "periods": { "1850": 0.75, "1914": 0.80, "1940": 0.82, "1980": 0.85, "2020": 0.82 } }
     ],
+
     "surname_database": [
       { "surname": "Benali", "origin": "Argelinos", "persistence": 0.95, "convention": "FirstName Surname" },
       { "surname": "Belkacem", "origin": "Argelinos", "persistence": 0.95, "convention": "FirstName Surname" },
@@ -204,43 +644,117 @@
       { "surname": "Martin", "origin": "Franceses", "persistence": 0.90, "convention": "FirstName Surname" },
       { "surname": "Bernard", "origin": "Franceses", "persistence": 0.90, "convention": "FirstName Surname" },
       { "surname": "Dubois", "origin": "Franceses", "persistence": 0.90, "convention": "FirstName Surname" },
+      { "surname": "Leroy", "origin": "Franceses", "persistence": 0.88, "convention": "FirstName Surname" },
+      { "surname": "Moreau", "origin": "Franceses", "persistence": 0.88, "convention": "FirstName Surname" },
 
       { "surname": "Silva", "origin": "Brasileiros", "persistence": 0.92, "convention": "FirstName MaternalSurname PaternalSurname" },
       { "surname": "Oliveira", "origin": "Brasileiros", "persistence": 0.92, "convention": "FirstName MaternalSurname PaternalSurname" },
       { "surname": "Santos", "origin": "Brasileiros", "persistence": 0.92, "convention": "FirstName MaternalSurname PaternalSurname" },
+      { "surname": "Souza", "origin": "Brasileiros", "persistence": 0.90, "convention": "FirstName MaternalSurname PaternalSurname" },
+      { "surname": "Lima", "origin": "Brasileiros", "persistence": 0.90, "convention": "FirstName MaternalSurname PaternalSurname" },
 
       { "surname": "Tanaka", "origin": "Japoneses", "persistence": 0.98, "convention": "Surname FirstName" },
       { "surname": "Sato", "origin": "Japoneses", "persistence": 0.98, "convention": "Surname FirstName" },
       { "surname": "Suzuki", "origin": "Japoneses", "persistence": 0.98, "convention": "Surname FirstName" },
+      { "surname": "Yamamoto", "origin": "Japoneses", "persistence": 0.98, "convention": "Surname FirstName" },
+      { "surname": "Watanabe", "origin": "Japoneses", "persistence": 0.97, "convention": "Surname FirstName" },
+      { "surname": "Ito", "origin": "Japoneses", "persistence": 0.97, "convention": "Surname FirstName" },
+      { "surname": "Kobayashi", "origin": "Japoneses", "persistence": 0.97, "convention": "Surname FirstName" },
+      { "surname": "Kato", "origin": "Japoneses", "persistence": 0.97, "convention": "Surname FirstName" },
+      { "surname": "Yoshida", "origin": "Japoneses", "persistence": 0.97, "convention": "Surname FirstName" },
+      { "surname": "Yamada", "origin": "Japoneses", "persistence": 0.97, "convention": "Surname FirstName" },
+      { "surname": "Nakamura", "origin": "Japoneses", "persistence": 0.97, "convention": "Surname FirstName" },
+      { "surname": "Kimura", "origin": "Japoneses", "persistence": 0.96, "convention": "Surname FirstName" },
 
       { "surname": "Smith", "origin": "Americanos", "persistence": 0.88, "convention": "FirstName Surname" },
       { "surname": "Johnson", "origin": "Americanos", "persistence": 0.88, "convention": "FirstName Surname" },
       { "surname": "Williams", "origin": "Americanos", "persistence": 0.88, "convention": "FirstName Surname" },
+      { "surname": "Brown", "origin": "Americanos", "persistence": 0.87, "convention": "FirstName Surname" },
+      { "surname": "Jones", "origin": "Americanos", "persistence": 0.87, "convention": "FirstName Surname" },
 
       { "surname": "Rossi", "origin": "Italianos", "persistence": 0.92, "convention": "FirstName Surname" },
       { "surname": "Ferrari", "origin": "Italianos", "persistence": 0.92, "convention": "FirstName Surname" },
       { "surname": "Esposito", "origin": "Italianos", "persistence": 0.92, "convention": "FirstName Surname" },
+      { "surname": "Ricci", "origin": "Italianos", "persistence": 0.92, "convention": "FirstName Surname" },
+      { "surname": "Marino", "origin": "Italianos", "persistence": 0.91, "convention": "FirstName Surname" },
+      { "surname": "Greco", "origin": "Italianos", "persistence": 0.91, "convention": "FirstName Surname" },
+      { "surname": "Bruno", "origin": "Italianos", "persistence": 0.91, "convention": "FirstName Surname" },
+      { "surname": "Gallo", "origin": "Italianos", "persistence": 0.90, "convention": "FirstName Surname" },
+      { "surname": "Conti", "origin": "Italianos", "persistence": 0.90, "convention": "FirstName Surname" },
+      { "surname": "De Luca", "origin": "Italianos", "persistence": 0.90, "convention": "FirstName Surname" },
+      { "surname": "Mancini", "origin": "Italianos", "persistence": 0.90, "convention": "FirstName Surname" },
 
       { "surname": "Müller", "origin": "Alemães", "persistence": 0.92, "convention": "FirstName Surname" },
       { "surname": "Schmidt", "origin": "Alemães", "persistence": 0.92, "convention": "FirstName Surname" },
+      { "surname": "Weber", "origin": "Alemães", "persistence": 0.91, "convention": "FirstName Surname" },
+      { "surname": "Wagner", "origin": "Alemães", "persistence": 0.91, "convention": "FirstName Surname" },
+      { "surname": "Fischer", "origin": "Alemães", "persistence": 0.90, "convention": "FirstName Surname" },
+
+      { "surname": "Ivanov", "origin": "Russos", "persistence": 0.93, "convention": "FirstName Surname" },
+      { "surname": "Petrov", "origin": "Russos", "persistence": 0.93, "convention": "FirstName Surname" },
+      { "surname": "Sidorov", "origin": "Russos", "persistence": 0.92, "convention": "FirstName Surname" },
+      { "surname": "Kozlov", "origin": "Russos", "persistence": 0.92, "convention": "FirstName Surname" },
+      { "surname": "Novikov", "origin": "Russos", "persistence": 0.91, "convention": "FirstName Surname" },
+      { "surname": "Morozov", "origin": "Russos", "persistence": 0.91, "convention": "FirstName Surname" },
+
+      { "surname": "Hernández", "origin": "Mexicanos", "persistence": 0.94, "convention": "FirstName PaternalSurname MaternalSurname" },
+      { "surname": "López", "origin": "Mexicanos", "persistence": 0.93, "convention": "FirstName PaternalSurname MaternalSurname" },
+      { "surname": "Martínez", "origin": "Mexicanos", "persistence": 0.93, "convention": "FirstName PaternalSurname MaternalSurname" },
+      { "surname": "González", "origin": "Mexicanos", "persistence": 0.92, "convention": "FirstName PaternalSurname MaternalSurname" },
+      { "surname": "Pérez", "origin": "Mexicanos", "persistence": 0.92, "convention": "FirstName PaternalSurname MaternalSurname" },
+      { "surname": "Ramírez", "origin": "Mexicanos", "persistence": 0.91, "convention": "FirstName PaternalSurname MaternalSurname" },
+
+      { "surname": "Martínez", "origin": "Argentinos", "persistence": 0.93, "convention": "FirstName PaternalSurname MaternalSurname" },
+      { "surname": "Rodríguez", "origin": "Argentinos", "persistence": 0.93, "convention": "FirstName PaternalSurname MaternalSurname" },
+      { "surname": "Gómez", "origin": "Argentinos", "persistence": 0.92, "convention": "FirstName PaternalSurname MaternalSurname" },
+      { "surname": "Díaz", "origin": "Argentinos", "persistence": 0.92, "convention": "FirstName PaternalSurname MaternalSurname" },
+      { "surname": "Álvarez", "origin": "Argentinos", "persistence": 0.91, "convention": "FirstName PaternalSurname MaternalSurname" },
+      { "surname": "Torres", "origin": "Argentinos", "persistence": 0.91, "convention": "FirstName PaternalSurname MaternalSurname" },
+
+      { "surname": "Kim", "origin": "Coreanos", "persistence": 0.99, "convention": "Surname FirstName" },
+      { "surname": "Lee", "origin": "Coreanos", "persistence": 0.99, "convention": "Surname FirstName" },
+      { "surname": "Park", "origin": "Coreanos", "persistence": 0.99, "convention": "Surname FirstName" },
+      { "surname": "Choi", "origin": "Coreanos", "persistence": 0.98, "convention": "Surname FirstName" },
+      { "surname": "Jung", "origin": "Coreanos", "persistence": 0.98, "convention": "Surname FirstName" },
+      { "surname": "Kang", "origin": "Coreanos", "persistence": 0.97, "convention": "Surname FirstName" },
+
+      { "surname": "Kowalski", "origin": "Poloneses", "persistence": 0.93, "convention": "FirstName Surname" },
+      { "surname": "Wiśniewski", "origin": "Poloneses", "persistence": 0.93, "convention": "FirstName Surname" },
+      { "surname": "Wójcik", "origin": "Poloneses", "persistence": 0.92, "convention": "FirstName Surname" },
+      { "surname": "Kowalczyk", "origin": "Poloneses", "persistence": 0.92, "convention": "FirstName Surname" },
+      { "surname": "Kamiński", "origin": "Poloneses", "persistence": 0.91, "convention": "FirstName Surname" },
+      { "surname": "Lewandowski", "origin": "Poloneses", "persistence": 0.91, "convention": "FirstName Surname" },
+
+      { "surname": "Yılmaz", "origin": "Turcos", "persistence": 0.95, "convention": "FirstName Surname" },
+      { "surname": "Kaya", "origin": "Turcos", "persistence": 0.95, "convention": "FirstName Surname" },
+      { "surname": "Demir", "origin": "Turcos", "persistence": 0.94, "convention": "FirstName Surname" },
+      { "surname": "Şahin", "origin": "Turcos", "persistence": 0.94, "convention": "FirstName Surname" },
+      { "surname": "Çelik", "origin": "Turcos", "persistence": 0.93, "convention": "FirstName Surname" },
+      { "surname": "Yıldız", "origin": "Turcos", "persistence": 0.93, "convention": "FirstName Surname" },
 
       { "surname": "Alaoui", "origin": "Marroquinos", "persistence": 0.95, "convention": "FirstName Surname" },
       { "surname": "Idrissi", "origin": "Marroquinos", "persistence": 0.95, "convention": "FirstName Surname" },
+      { "surname": "Benali", "origin": "Marroquinos", "persistence": 0.93, "convention": "FirstName Surname" },
 
       { "surname": "Patel", "origin": "Indianos", "persistence": 0.96, "convention": "FirstName Surname" },
       { "surname": "Singh", "origin": "Indianos", "persistence": 0.96, "convention": "FirstName Surname" },
+      { "surname": "Kumar", "origin": "Indianos", "persistence": 0.95, "convention": "FirstName Surname" },
+      { "surname": "Sharma", "origin": "Indianos", "persistence": 0.95, "convention": "FirstName Surname" },
 
       { "surname": "García", "origin": "Espanhóis", "persistence": 0.93, "convention": "FirstName PaternalSurname MaternalSurname" },
       { "surname": "Fernández", "origin": "Espanhóis", "persistence": 0.93, "convention": "FirstName PaternalSurname MaternalSurname" },
+      { "surname": "Sánchez", "origin": "Espanhóis", "persistence": 0.92, "convention": "FirstName PaternalSurname MaternalSurname" },
 
       { "surname": "Ferreira", "origin": "Portugueses", "persistence": 0.93, "convention": "FirstName MaternalSurname PaternalSurname" },
       { "surname": "Pereira", "origin": "Portugueses", "persistence": 0.93, "convention": "FirstName MaternalSurname PaternalSurname" },
+      { "surname": "Carvalho", "origin": "Portugueses", "persistence": 0.91, "convention": "FirstName MaternalSurname PaternalSurname" },
 
       { "surname": "Trabelsi", "origin": "Tunisianos", "persistence": 0.95, "convention": "FirstName Surname" },
       { "surname": "Gharbi", "origin": "Tunisianos", "persistence": 0.95, "convention": "FirstName Surname" },
 
       { "surname": "Khoury", "origin": "Libaneses", "persistence": 0.94, "convention": "FirstName Surname" },
       { "surname": "Haddad", "origin": "Libaneses", "persistence": 0.94, "convention": "FirstName Surname" },
+      { "surname": "Nassar", "origin": "Libaneses", "persistence": 0.93, "convention": "FirstName Surname" },
 
       { "surname": "Mamani", "origin": "Bolivianos", "persistence": 0.96, "convention": "FirstName PaternalSurname MaternalSurname" },
       { "surname": "Quispe", "origin": "Bolivianos", "persistence": 0.96, "convention": "FirstName PaternalSurname MaternalSurname" },
