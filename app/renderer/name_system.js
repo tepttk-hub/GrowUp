@@ -130,6 +130,9 @@ class FamilyLineageSystem {
     // ── Seleciona origem com base no perfil histórico da população ────────────
     _pickOriginFromProfile(profile, nativeGroup, year, ancestorGenOffset = 0) {
         if (!profile) return nativeGroup;
+        if ((year >= 1914 && year <= 1945) && nativeGroup === 'Japoneses') {
+            return nativeGroup;
+        }
         const adjustedYear = year - (ancestorGenOffset * 25);
         const keys   = Object.keys(profile);
         const values = Object.values(profile);
