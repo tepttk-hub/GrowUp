@@ -17,206 +17,71 @@
 
   { 
     "id": "royal_alchemist", "title": "Alquimista Real", "era": "MiddleAges", "salary": 65, "energy_cost": 15, "description": "Destile elixires e pesquise a pedra filosofal nos castelos.", "min_intelligence": 65, "min_discipline": 40, "effects_per_shift": { "wealth": 65, "intelligence": 6, "energy": -15 },
-    "interview_question": "O Grão-Mestre pergunta: 'Qual elemento é essencial para purificar a matéria alquímica?'",
+    "passing_score": 60,
+    "interview_question": "O Grão-Mestre Alquimista pergunta: 'Como você reage quando um experimento de calcinação liberta vapores desconhecidos no laboratório?'",
     "quiz_options": [
-      { "text": "Mercúrio filosófico purificado sob fogo brando", "correct": true },
-      { "text": "Água comum de rio fervida com sal", "correct": false }
+      { "text": "Regular a ventilação e registrar as alterações de cor e resíduo com precisão", "correct": true, "weight": 40, "feedback_success": "Sua abordagem metódica agradou ao Mestre!" },
+      { "text": "Aumentar imediatamente a temperatura do cadinho para forçar a reação", "correct": false, "weight": 15, "feedback_fail": "O Mestre considerou sua reação imprudente." },
+      { "text": "Abandona o laboratório sem isolar os recipientes de destilação", "correct": false, "weight": 5, "feedback_fail": "Desperdício e desatenção grave ao protocolo." },
+      { "text": "Misturar vinagre de vinho para neutralizar o cheiro sem analisar a fórmula", "correct": false, "weight": 20, "feedback_fail": "Faltou fundamentação nos ensinamentos herméticos." }
     ]
   },
   { 
     "id": "feudal_knight", "title": "Cavaleiro Feudal", "era": "MiddleAges", "salary": 80, "energy_cost": 22, "description": "Patrulhe os feudos armados de malha de ferro e lança.", "min_health": 60, "min_reputation": 50, "effects_per_shift": { "wealth": 80, "reputation": 10, "health": -5, "energy": -22 },
-    "interview_question": "O Comandante da Guarda pergunta: 'Qual é o dever supremo de um cavaleiro perante o feudo?'",
+    "passing_score": 60,
+    "interview_question": "O Comandante da Guarda pergunta: 'Em caso de emboscada Noturna nas fronteiras do feudo, qual a primeira ordem à patrulha?'",
     "quiz_options": [
-      { "text": "Proteger o reino com honra, lealdade e bravura inabalável", "correct": true },
-      { "text": "Acumular riquezas nas estalagens locais", "correct": false }
-    ]
-  },
-  { 
-    "id": "traveling_bard", "title": "Bardo Itinerante", "era": "MiddleAges", "salary": 35, "energy_cost": 10, "description": "Cante baladas nas estalagens e tabernas medievais.", "min_appearance": 50, "min_happiness": 50, "effects_per_shift": { "wealth": 35, "happiness": 8, "reputation": 4, "energy": -10 },
-    "interview_question": "O Dono da Taberna pergunta: 'Qual o segredo para encantar a multidão de cavaleiros?'",
-    "quiz_options": [
-      { "text": "Cantar versos poéticos sobre grandes vitórias e amores proibidos", "correct": true },
-      { "text": "Recitar leis e decretos régios em tom monocórdio", "correct": false }
-    ]
-  },
-  { 
-    "id": "sword_smith", "title": "Ferreiro de Espadas", "era": "MiddleAges", "salary": 50, "energy_cost": 18, "description": "Forje armas de aço e armaduras de placas.", "min_health": 45, "min_discipline": 35, "effects_per_shift": { "wealth": 50, "discipline": 6, "energy": -18 },
-    "interview_question": "O Mestre Armador pergunta: 'Como temperar a lâmina de aço para não quebrar?'",
-    "quiz_options": [
-      { "text": "Aquecer ao rubro e resfriar no óleo vegetal com precisão", "correct": true },
-      { "text": "Resfriar na neve imediatamente sem dobrar o metal", "correct": false }
+      { "text": "Formar quadrado defensivo com escudos erguidos e sinalizar ao castelo", "correct": true, "weight": 40, "feedback_success": "Sua visão tática de liderança garantiu a aprovação!" },
+      { "text": "Carga solo de cavalaria no escuro contra o inimigo", "correct": false, "weight": 15, "feedback_fail": "Avançar no escuro comprometeria a guarnição." },
+      { "text": "Recuar em dispersão para a floresta vizinha", "correct": false, "weight": 10, "feedback_fail": "Falta de disciplina sob fogo defensivo." },
+      { "text": "Aguardar o amanhecer sem alterar a formação de marcha", "correct": false, "weight": 20, "feedback_fail": "Hesitação sob emboscada não é tolerada." }
     ]
   },
   { 
     "id": "plague_doctor", "title": "Médico da Peste", "era": "MiddleAges", "salary": 75, "energy_cost": 16, "description": "Trate vilarejos afetados vestindo a máscara de bico de pássaro.", "min_intelligence": 55, "min_discipline": 50, "effects_per_shift": { "wealth": 75, "reputation": 12, "health": -8, "energy": -16 },
-    "interview_question": "O Bispo pergunta: 'O que preencher no bico da máscara para afastar os miasmas?'",
+    "passing_score": 55,
+    "interview_question": "O Bispo da Diocese pergunta: 'Como proceder ao examinar pacientes com marcas da peste no povoado?'",
     "quiz_options": [
-      { "text": "Ervas aromáticas como cânfora, mirra e pétalas de rosa", "correct": true },
-      { "text": "Pedaços de pano seco sem essências", "correct": false }
+      { "text": "Usar a vara de ponta de madeira para inspeção e trocar o filtro de ervas da máscara", "correct": true, "weight": 40, "feedback_success": "Sua higiene e técnica garantiram sua contratação!" },
+      { "text": "Tocar os ferimentos diretamente sem luvas de couro encerado", "correct": false, "weight": 10, "feedback_fail": "Risco inaceitável de contaminação." },
+      { "text": "Recomendar apenas sangria com sanguessugas sem isolamento", "correct": false, "weight": 20, "feedback_fail": "Abordagem desatualizada perante a diocese." },
+      { "text": "Recusar a entrada no vilarejo afetado", "correct": false, "weight": 5, "feedback_fail": "Abandono de dever médico." }
     ]
   },
 
   { 
     "id": "factory_worker", "title": "Operário de Fábrica", "era": "IndustrialAge", "salary": 45, "energy_cost": 18, "description": "Opere teares mecânicos sob o fuligem das chaminés industriais.", "min_health": 35, "min_discipline": 30, "effects_per_shift": { "wealth": 45, "discipline": 5, "energy": -18 },
-    "interview_question": "O Gerente de Produção pergunta: 'Você tem disciplina para cumprir turnos de 14 horas na máquina?'",
+    "passing_score": 50,
+    "interview_question": "O Gerente de Produção pergunta: 'Como você lida com o aquecimento das engrenagens no meio do turno?'",
     "quiz_options": [
-      { "text": "Sim, mantenho a atenção constante nas engrenagens sem descanso", "correct": true },
-      { "text": "Prefiro trabalhar apenas quando o sol estiver brando", "correct": false }
-    ]
-  },
-  { 
-    "id": "train_driver", "title": "Maquinista de Trem", "era": "IndustrialAge", "salary": 70, "energy_cost": 16, "description": "Conduza locomotivas a vapor conectando cidades industriais.", "min_intelligence": 50, "min_discipline": 40, "effects_per_shift": { "wealth": 70, "reputation": 6, "energy": -16 },
-    "interview_question": "O Engenheiro de Tráfego pergunta: 'Como controlar a pressão da caldeira em aclive?'",
-    "quiz_options": [
-      { "text": "Alimentar o carvão com ritmo constante e monitorar o manômetro", "correct": true },
-      { "text": "Fechar todas as válvulas de escape para aumentar a velocidade", "correct": false }
-    ]
-  },
-  { 
-    "id": "press_journalist", "title": "Jornalista de Imprensa", "era": "IndustrialAge", "salary": 60, "energy_cost": 14, "description": "Investigue e redija notícias para a grande imprensa diária.", "min_intelligence": 60, "min_reputation": 45, "effects_per_shift": { "wealth": 60, "intelligence": 6, "energy": -14 },
-    "interview_question": "O Chefe de Redação pergunta: 'Qual a prioridade em um furo de reportagem?'",
-    "quiz_options": [
-      { "text": "Verificar os fatos com rigor antes de publicar a manchete", "correct": true },
-      { "text": "Publicar boatos sem checagem de fontes", "correct": false }
-    ]
-  },
-  { 
-    "id": "ship_builder", "title": "Construtor Naval", "era": "IndustrialAge", "salary": 85, "energy_cost": 20, "description": "Monte cascos de navios a vapor de ferro nos estaleiros.", "min_health": 55, "min_intelligence": 50, "effects_per_shift": { "wealth": 85, "discipline": 8, "energy": -20 },
-    "interview_question": "O Mestre de Estaleiro pergunta: 'Como garantir a estanqueidade das placas de ferro?'",
-    "quiz_options": [
-      { "text": "Rebitar as chapas com selagem térmica e rebites reforçados", "correct": true },
-      { "text": "Apenas colar com graxa industrial", "correct": false }
-    ]
-  },
-  { 
-    "id": "steam_inventor", "title": "Inventor a Vapor", "era": "IndustrialAge", "salary": 110, "energy_cost": 15, "description": "Registre patentes de motores e autômatos mecânicos.", "min_intelligence": 75, "min_luck": 40, "effects_per_shift": { "wealth": 110, "intelligence": 10, "energy": -15 },
-    "interview_question": "O Instituto de Patentes pergunta: 'Qual o princípio termodinâmico do seu novo motor?'",
-    "quiz_options": [
-      { "text": "Expansão volumétrica do vapor de água acionando o pistão", "correct": true },
-      { "text": "Fricção magnética de pedras de sílex", "correct": false }
-    ]
-  },
-
-  { 
-    "id": "trench_soldier", "title": "Soldado de Trincheira", "era": "WorldWar1", "salary": 40, "energy_cost": 22, "description": "Mantenha a linha de defesa sob a neblina e lama do front.", "min_health": 60, "min_discipline": 50, "effects_per_shift": { "wealth": 40, "discipline": 10, "health": -8, "energy": -22 },
-    "interview_question": "O Sargento de Infantaria pergunta: 'O que fazer ao soar o alarme de gás na trincheira?'",
-    "quiz_options": [
-      { "text": "Ajustar a máscara antigás imediatamente e manter a posição", "correct": true },
-      { "text": "Correr para o campo aberto sem equipamento", "correct": false }
-    ]
-  },
-  { 
-    "id": "field_nurse", "title": "Enfermeiro de Campo", "era": "WorldWar1", "salary": 55, "energy_cost": 18, "description": "Preste primeiros socorros em hospitais móveis de campanha.", "min_intelligence": 55, "min_reputation": 45, "effects_per_shift": { "wealth": 55, "reputation": 12, "health": -3, "energy": -18 },
-    "interview_question": "O Médico-Chefe pergunta: 'Qual a prioridade no atendimento da triagem médica?'",
-    "quiz_options": [
-      { "text": "Priorizar feridos com chances reais de recuperação com torniquete rápido", "correct": true },
-      { "text": "Atender aleatoriamente os oficiais primeiro", "correct": false }
-    ]
-  },
-  { 
-    "id": "biplane_pilot", "title": "Piloto de Biplano", "era": "WorldWar1", "salary": 100, "energy_cost": 20, "description": "Realize voos de reconhecimento e duelos aéreos nas nuvens.", "min_intelligence": 65, "min_luck": 50, "effects_per_shift": { "wealth": 100, "reputation": 15, "energy": -20 },
-    "interview_question": "O Capitão da Esquadrilha pergunta: 'Como se posicionar em relação ao sol em um combate aéreo?'",
-    "quiz_options": [
-      { "text": "Manter o sol às suas costas para ofuscar a visão do oponente", "correct": true },
-      { "text": "Voar direto contra a luz solar aberta", "correct": false }
-    ]
-  },
-  { 
-    "id": "telegraph_operator", "title": "Operador de Telégrafo", "era": "WorldWar1", "salary": 65, "energy_cost": 12, "description": "Transmita despachos codificados entre o quartel e as tropas.", "min_intelligence": 60, "min_discipline": 40, "effects_per_shift": { "wealth": 65, "intelligence": 7, "energy": -12 },
-    "interview_question": "O Oficial de Comunicações pergunta: 'Qual o sinal internacional em Código Morse para SOS?'",
-    "quiz_options": [
-      { "text": "... --- ... (3 pontos, 3 traços, 3 pontos)", "correct": true },
-      { "text": "--- ... --- (3 traços, 3 pontos, 3 traços)", "correct": false }
-    ]
-  },
-  { 
-    "id": "military_strategist", "title": "Estrategista Militar", "era": "WorldWar1", "salary": 130, "energy_cost": 16, "description": "Trace rotas de suprimentos no mapa de operações de guerra.", "min_intelligence": 80, "min_reputation": 70, "effects_per_shift": { "wealth": 130, "reputation": 18, "energy": -16 },
-    "interview_question": "O General pergunta: 'Como manter o abastecimento das divisões no inverno?'",
-    "quiz_options": [
-      { "text": "Diversificar rotas ferroviárias e comboios protegidos por infantaria", "correct": true },
-      { "text": "Aguardar o derretimento da neve sem enviar mantimentos", "correct": false }
+      { "text": "Aplicar lubrificante nos eixos sem interromper a velocidade da esteira", "correct": true, "weight": 40, "feedback_success": "Sua agilidade na manutenção garantiu a vaga!" },
+      { "text": "Desligar o gerador geral da fábrica por duas horas", "correct": false, "weight": 10, "feedback_fail": "Parar a produção gera prejuízo excessivo." },
+      { "text": "Ignorar o ruído até a troca de turno", "correct": false, "weight": 15, "feedback_fail": "Risco de emperrar as máquinas principais." },
+      { "text": "Chamar o supervisor para cada pequeno ruído de atrito", "correct": false, "weight": 25, "feedback_fail": "Excesso de dependência na rotina." }
     ]
   },
 
   { 
     "id": "fighter_pilot", "title": "Piloto de Caça", "era": "WorldWar2", "salary": 120, "energy_cost": 22, "description": "Conduza missões de interceptação aérea em alta velocidade.", "min_health": 65, "min_intelligence": 60, "effects_per_shift": { "wealth": 120, "reputation": 16, "energy": -22 },
-    "interview_question": "O Comandante de Asa pergunta: 'Como reagir a uma rajada inimiga vinda das 6 horas?'",
+    "passing_score": 65,
+    "interview_question": "O Comandante da Esquadrilha pergunta: 'Ao ser atacado por trás em altitude inferior, qual a manobra ideal?'",
     "quiz_options": [
-      { "text": "Puxar o manche em curva acentuada de alta sustentação (Immelmann)", "correct": true },
-      { "text": "Manter voo em linha reta sem alterar o rumo", "correct": false }
-    ]
-  },
-  { 
-    "id": "crypto_operator", "title": "Radioperador Criptográfico", "era": "WorldWar2", "salary": 90, "energy_cost": 14, "description": "Decifre frequências de rádio e transmissões secretas.", "min_intelligence": 75, "min_discipline": 50, "effects_per_shift": { "wealth": 90, "intelligence": 10, "energy": -14 },
-    "interview_question": "O Chefe de Inteligência pergunta: 'Como decodificar as configurações da máquina Enigma?'",
-    "quiz_options": [
-      { "text": "Mapear a posição dos rotores e analisar repetições de mensagens de rotina", "correct": true },
-      { "text": "Tentar adivinhar a senha por chute aleatório", "correct": false }
-    ]
-  },
-  { 
-    "id": "red_cross_doctor", "title": "Médico da Cruz Vermelha", "era": "WorldWar2", "salary": 95, "energy_cost": 18, "description": "Preste assistência médica em zonas neutras e campos.", "min_intelligence": 70, "min_reputation": 60, "effects_per_shift": { "wealth": 95, "reputation": 14, "health": -2, "energy": -18 },
-    "interview_question": "O Diretor da Cruz Vermelha pergunta: 'Qual a conduta ética médica sob zona neutra?'",
-    "quiz_options": [
-      { "text": "Atender feridos de qualquer nacionalidade sem discriminação", "correct": true },
-      { "text": "Recusar atendimento a soldados inimigos feridos", "correct": false }
-    ]
-  },
-  { 
-    "id": "war_correspondent", "title": "Correspondente de Guerra", "era": "WorldWar2", "salary": 85, "energy_cost": 16, "description": "Documente reportagens de rádio e artigos fotográficos do front.", "min_intelligence": 65, "min_appearance": 50, "effects_per_shift": { "wealth": 85, "reputation": 12, "energy": -16 },
-    "interview_question": "O Editor Internacional pergunta: 'Como transmitir fotos do front sob censura de rádio?'",
-    "quiz_options": [
-      { "text": "Enviar os negativos via mala diplomática ou avião de correio militar", "correct": true },
-      { "text": "Divulgar em rádio aberta não criptografada", "correct": false }
-    ]
-  },
-  { 
-    "id": "civic_resistance", "title": "Resistência Cívica", "era": "WorldWar2", "salary": 50, "energy_cost": 20, "description": "Ajude no transporte secreto de refugiados e mantimentos.", "min_luck": 60, "min_discipline": 60, "effects_per_shift": { "wealth": 50, "reputation": 20, "energy": -20 },
-    "interview_question": "O Líder da Célula Secreta pergunta: 'Como agir ao ser parado por uma patrulha militar?'",
-    "quiz_options": [
-      { "text": "Apresentar documentos falsos com calma sem demonstrar nervosismo", "correct": true },
-      { "text": "Tentar fugir correndo imediatamente", "correct": false }
+      { "text": "Puxar curva de subida acentuada usando o sol para ofuscar o perseguidor", "correct": true, "weight": 40, "feedback_success": "Excelente consciência tática aérea!" },
+      { "text": "Nivelar as asas e manter velocidade em linha reta", "correct": false, "weight": 10, "feedback_fail": "Tornar-se alvo fácil para a artilharia inimiga." },
+      { "text": "Ejetar imediatamente sem tentar evasão", "correct": false, "weight": 5, "feedback_fail": "Perda injustificada de aeronave." },
+      { "text": "Reduzir o motor bruscamente para tentar ser ultrapassado", "correct": false, "weight": 25, "feedback_fail": "Risco alto de estol em baixa altitude." }
     ]
   },
 
   { 
     "id": "ai_developer", "title": "Desenvolvedor de IA", "era": "ModernAge", "salary": 160, "energy_cost": 15, "description": "Treine modelos neurais avançados e arquiteturas de código.", "min_intelligence": 80, "min_discipline": 45, "effects_per_shift": { "wealth": 160, "intelligence": 8, "energy": -15 },
-    "interview_question": "O Tech Lead pergunta: 'Como evitar o overfitting durante o treinamento do modelo neural?'",
+    "passing_score": 70,
+    "interview_question": "O Tech Lead pergunta: 'Sua rede neural apresenta alta acurácia no treino, mas falha em dados novos. Como proceder?'",
     "quiz_options": [
-      { "text": "Utilizar técnicas de Dropout, Regularização L2 e Early Stopping", "correct": true },
-      { "text": "Aumentar o número de épocas infinitamente sem dados de teste", "correct": false }
-    ]
-  },
-  { 
-    "id": "delivery_rider", "title": "Motoboy de Entregas", "era": "ModernAge", "salary": 60, "energy_cost": 16, "description": "Realize entregas rápidas de aplicativo sob o trânsito urbano.", "min_health": 40, "min_energy": 30, "effects_per_shift": { "wealth": 60, "health": -2, "energy": -16 },
-    "interview_question": "O Gerente de Logística pergunta: 'Qual sua prioridade para manter avaliação 5 estrelas?'",
-    "quiz_options": [
-      { "text": "Cumprir as entregas dentro do prazo mantendo o capacete e a bag higienizada", "correct": true },
-      { "text": "Ignorar os sinais de trânsito em alta velocidade", "correct": false }
-    ]
-  },
-  { 
-    "id": "restaurant_attendant", "title": "Atendente de Restaurante", "era": "ModernAge", "salary": 50, "energy_cost": 14, "description": "Receba pedidos e gerencie o atendimento ao cliente.", "min_appearance": 45, "min_happiness": 40, "effects_per_shift": { "wealth": 50, "reputation": 5, "energy": -14 },
-    "interview_question": "O Maitre pergunta: 'Como tratar um cliente insatisfeito com o tempo do prato?'",
-    "quiz_options": [
-      { "text": "Manter a empatia, pedir desculpas e checar imediatamente o status da cozinha", "correct": true },
-      { "text": "Discutir com o cliente e ignorar a reclamação", "correct": false }
-    ]
-  },
-  { 
-    "id": "digital_influencer", "title": "Influenciador Digital", "era": "ModernAge", "salary": 140, "energy_cost": 12, "description": "Crie conteúdo em vídeo e transmissões para milhões de seguidores.", "min_appearance": 70, "min_reputation": 60, "effects_per_shift": { "wealth": 140, "reputation": 15, "energy": -12 },
-    "interview_question": "A Agência de Talentos pergunta: 'Qual a estratégia para reter a audiência nos primeiros 3 segundos?'",
-    "quiz_options": [
-      { "text": "Criar um gancho visual chamativo e promessa de valor clara no início", "correct": true },
-      { "text": "Iniciar com 30 segundos de introdução em tela preta", "correct": false }
-    ]
-  },
-  { 
-    "id": "software_engineer", "title": "Engenheiro de Software", "era": "ModernAge", "salary": 180, "energy_cost": 16, "description": "Desenvolva plataformas em nuvem e ecossistemas digitais.", "min_intelligence": 85, "min_discipline": 50, "effects_per_shift": { "wealth": 180, "intelligence": 10, "energy": -16 },
-    "interview_question": "O Arquiteto de Software pergunta: 'Qual a vantagem da arquitetura de microsserviços?'",
-    "quiz_options": [
-      { "text": "Escalabilidade independente e isolamento de falhas por serviço", "correct": true },
-      { "text": "Juntar todo o código em um único arquivo monolítico gigantesco", "correct": false }
+      { "text": "Aplicar Dropout, Data Augmentation e validação cruzada para reduzir o overfitting", "correct": true, "weight": 40, "feedback_success": "Domínio técnico impecável de aprendizado de máquina!" },
+      { "text": "Treinar por mais 500 épocas com os mesmos dados de treino", "correct": false, "weight": 15, "feedback_fail": "Apenas agravaria o overfitting do modelo." },
+      { "text": "Remover as métricas de avaliação do painel", "correct": false, "weight": 5, "feedback_fail": "Falta de rigor científico." },
+      { "text": "Substituir o modelo neural por uma estrutura condicional simples sem testes", "correct": false, "weight": 20, "feedback_fail": "Não atende ao escopo do projeto de IA." }
     ]
   }
 ]

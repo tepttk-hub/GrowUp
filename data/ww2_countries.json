@@ -1,0 +1,66 @@
+[
+  {
+    "id": "usa",
+    "name": "Estados Unidos",
+    "flag": "🇺🇸",
+    "side": "Aliados",
+    "description": "Lidere a produção fabril e operações navais no Pacífico e desembarques na Europa.",
+    "dilemma_preview": "Mobilização fabril, serviço militar e operações marinhas."
+  },
+  {
+    "id": "germany",
+    "name": "Alemanha",
+    "flag": "🇩🇪",
+    "side": "Eixo",
+    "description": "Enfrente dilemas morais entre apoiar, resistir clandestinamente ou evitar o regime nazista.",
+    "dilemma_preview": "Resistência clandestina, serviço obrigatório ou refúgio."
+  },
+  {
+    "id": "ussr",
+    "name": "União Soviética / Rússia",
+    "flag": "🇷🇺",
+    "side": "Aliados",
+    "description": "Participe da defesa heroica no front oriental, batalhas urbanas e esforço fabril nos Urais.",
+    "dilemma_preview": "Batalha de Stalingrado, regimentos e usinas de munição."
+  },
+  {
+    "id": "china",
+    "name": "China",
+    "flag": "🇨🇳",
+    "side": "Aliados",
+    "description": "Defenda o território contra a ocupação na Ásia em frentes de resistência cívica.",
+    "dilemma_preview": "Resistência cívica, rotas de abastecimento e defesa de vales."
+  },
+  {
+    "id": "uk",
+    "name": "Reino Unido",
+    "flag": "🇬🇧",
+    "side": "Aliados",
+    "description": "Resista aos bombardeios Blitz da Luftwaffe, operações da RAF e transmissão de rádio da BBC.",
+    "dilemma_preview": "Defesa de Londres, rádio da BBC e pilotos da RAF."
+  },
+  {
+    "id": "brazil",
+    "name": "Brasil",
+    "flag": "🇧🇷",
+    "side": "Aliados",
+    "description": "Integre a Força Expedicionária Brasileira (FEB) nos combates da Itália (Monte Castello) e patrulha do Atlântico.",
+    "dilemma_preview": "A Cobra Vai Fumar: FEB em Monte Castello e defesa atlântica."
+  },
+  {
+    "id": "japan",
+    "name": "Japão",
+    "flag": "🇯🇵",
+    "side": "Eixo",
+    "description": "Participe das estratégias navais no Pacífico, racionamento insular e aviação.",
+    "dilemma_preview": "Esquadrilha naval, contenção de recursos e defesa territorial."
+  },
+  {
+    "id": "italy",
+    "name": "Itália",
+    "flag": "🇮🇹",
+    "side": "Eixo / Partisans",
+    "description": "Escolha entre a fidelidade ao regime fascista ou a aliança secreta com os partisanos italianos.",
+    "dilemma_preview": "Apoio ao regime de Mussolini ou luta com a resistência partisana."
+  }
+]

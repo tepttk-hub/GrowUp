@@ -71,6 +71,7 @@ class GrowUpGameEngine {
             seenEventIds: new Set(),
             isAutoPlaying: false,
             activeTab: 'tabLife',
+            jobCooldownDays: 0,
 
             settings: {
                 soundEnabled: true,
@@ -83,6 +84,7 @@ class GrowUpGameEngine {
         this.dialogueMgr = null;
         this.autoInterval = null;
         this.selectedCandidateJob = null;
+        this.aiEvaluator = typeof AIInterviewEvaluator !== 'undefined' ? new AIInterviewEvaluator() : null;
 
         // Novos Motores Narrativos e de Personalidade
         this.traitMgr = typeof BehavioralTraitManager !== 'undefined' ? new BehavioralTraitManager() : null;
@@ -831,6 +833,11 @@ class GrowUpGameEngine {
     advanceTime(days) {
         if (!this.state.isAlive) return;
 
+        // Decrementar Cooldown de Candidatura a Emprego
+        if (this.state.jobCooldownDays > 0) {
+            this.state.jobCooldownDays = Math.max(0, this.state.jobCooldownDays - days);
+        }
+
         // 1. Validação de Tempo de Guerra no Backend
         const skipValidation = this.validateTimeSkip(this.state.year, this.state.currentEra, days);
         if (!skipValidation.valid) {
@@ -877,6 +884,16 @@ class GrowUpGameEngine {
                 this.state.childrenData.forEach(c => {
                     c.age = Math.max(0, this.state.year - c.birthYear);
                 });
+            }
+
+            this.addTimelineLog(`🎂 Virada de Ano: ${this.state.year}!`);
+
+            // Conclusão da 2ª Guerra Mundial em 1945
+            if (this.state.currentEra === 'WorldWar2' && this.state.year >= 1945 && !this.state.achievements?.achiev_ww2_complete) {
+                if (!this.state.achievements) this.state.achievements = {};
+                this.state.achievements.achiev_ww2_complete = true;
+                this.triggerWW2EndVictory();
+                return;
             }
 
             this.addTimelineLog(`🎂 Você completou ${this.state.ageYears} anos de idade (Ano ${this.state.year}).`);
@@ -1062,7 +1079,20 @@ class GrowUpGameEngine {
         });
     }
 
+    // Cooldown de candidatura de 1 a 7 dias
+    applyJobCooldown(customDays = null) {
+        this.state.jobCooldownDays = customDays || Math.floor(Math.random() * 7) + 1;
+        this.addTimelineLog(`⏳ Você poderá procurar outro emprego em ${this.state.jobCooldownDays} dias.`);
+        this.updateJobPanel();
+        this.renderJobsList();
+    }
+
     applyForJob(job) {
+        if (this.state.jobCooldownDays > 0) {
+            alert(`⏳ Aguarde! Você poderá procurar outro emprego em ${this.state.jobCooldownDays} dias.`);
+            return;
+        }
+
         this.selectedCandidateJob = job;
 
         // Idade da Pedra: Contratação tribal direta se requisitos mínimos forem atingidos
@@ -1076,32 +1106,58 @@ class GrowUpGameEngine {
         const eraBadgeEl = document.getElementById('interviewEraBadge');
         const questionTextEl = document.getElementById('interviewQuestionText');
         const choicesContainer = document.getElementById('interviewChoicesContainer');
+        const aiContainer = document.getElementById('interviewAiFreeTextContainer');
 
-        titleEl.innerText = `Entrevista: ${job.title}`;
-        eraBadgeEl.innerText = `Era: ${this.getEraName(job.era)}`;
-        questionTextEl.innerText = job.interview_question || "O recrutador pergunta: 'Por que você é a pessoa certa para esta vaga?'";
+        if (titleEl) titleEl.innerText = `Entrevista: ${job.title}`;
+        if (eraBadgeEl) eraBadgeEl.innerText = `Era: ${this.getEraName(job.era)}`;
+        if (questionTextEl) questionTextEl.innerText = job.interview_question || "O recrutador pergunta: 'Por que você é a pessoa certa para esta vaga?'";
 
-        choicesContainer.innerHTML = '';
-        const options = job.quiz_options || [
-            { text: "Demonstrar disciplina exemplar e dedicação total ao trabalho", correct: true },
-            { text: "Exigir pagamento antecipado sem demonstrar compromisso", correct: false }
-        ];
+        if (choicesContainer) {
+            choicesContainer.innerHTML = '';
+            const options = job.quiz_options || [
+                { text: "Demonstrar disciplina exemplar e dedicação total ao trabalho", correct: true, weight: 40 },
+                { text: "Exigir pagamento antecipado sem demonstrar compromisso", correct: false, weight: 10 },
+                { text: "Recusar responder a perguntas sobre suas qualificações", correct: false, weight: 5 },
+                { text: "Fazer piadas inadequadas com a banca examinadora", correct: false, weight: 15 }
+            ];
 
-        options.forEach(opt => {
-            const btn = document.createElement('button');
-            btn.className = 'card-option-btn';
-            btn.innerHTML = `<span>${opt.text}</span> <span style="color:var(--accent-gold);">Responder ➔</span>`;
-            btn.addEventListener('click', () => {
-                this.closeModal('jobInterviewModal');
-                if (opt.correct) {
-                    alert(`✅ APROVADO NA ENTREVISTA!\nVocê foi contratado como ${job.title}!`);
-                    this.hireJob(job, 15);
-                } else {
-                    alert(`❌ REPROVADO NA ENTREVISTA.\nO recrutador achou sua resposta inadequada. Tente novamente mais tarde.`);
-                }
+            options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'card-option-btn';
+                btn.innerHTML = `<span>${opt.text}</span> <span style="color:var(--accent-gold);">Responder ➔</span>`;
+                btn.addEventListener('click', async () => {
+                    this.closeModal('jobInterviewModal');
+                    const evalResult = this.aiEvaluator ? await this.aiEvaluator.evaluateInterview(job, this.state, null, idx) : { approved: opt.correct, feedback: opt.correct ? "Aprovado!" : "Reprovado!" };
+                    if (evalResult.approved) {
+                        alert(`✅ APROVADO NA ENTREVISTA!\n${evalResult.feedback}`);
+                        this.hireJob(job, 15);
+                    } else {
+                        alert(`❌ REPROVADO NA ENTREVISTA.\n${evalResult.feedback}`);
+                        this.applyJobCooldown();
+                    }
+                });
+                choicesContainer.appendChild(btn);
             });
-            choicesContainer.appendChild(btn);
-        });
+        }
+
+        if (aiContainer) {
+            const btnSubmitAi = document.getElementById('btnSubmitAiInterview');
+            const inputAi = document.getElementById('interviewAiTextInput');
+            if (btnSubmitAi && inputAi) {
+                btnSubmitAi.onclick = async () => {
+                    const text = inputAi.value;
+                    this.closeModal('jobInterviewModal');
+                    const evalResult = this.aiEvaluator ? await this.aiEvaluator.evaluateInterview(job, this.state, text, null) : { approved: false, feedback: "IA Indisponível" };
+                    if (evalResult.approved) {
+                        alert(`✅ APROVADO NA ENTREVISTA!\n${evalResult.feedback}`);
+                        this.hireJob(job, 15);
+                    } else {
+                        alert(`❌ REPROVADO NA ENTREVISTA.\n${evalResult.feedback}`);
+                        this.applyJobCooldown();
+                    }
+                };
+            }
+        }
 
         this.openModal('jobInterviewModal');
     }
@@ -1880,6 +1936,38 @@ class GrowUpGameEngine {
             deathModal.classList.remove('active');
             this.showScreen('menuScreen');
         };
+    }
+
+    triggerWW2EndVictory() {
+        this.state.isAlive = false;
+        if (this.autoInterval) clearInterval(this.autoInterval);
+
+        const deathModal = document.getElementById('deathModal');
+        const deathSummary = document.getElementById('deathSummaryBox');
+
+        deathSummary.innerHTML = `
+            <div style="text-align: center; margin-bottom: 20px;">
+                <div style="font-size: 3.5rem;">🕊️</div>
+                <h2 style="font-family:'Cinzel', serif; color:var(--accent-gold); font-size:1.6rem; margin-top:8px;">
+                    1945: Conclusão da Segunda Guerra Mundial
+                </h2>
+                <div style="font-size:0.8rem; color:var(--accent-gold); font-weight:700; margin-top:4px;">
+                    🏆 CONQUISTA DESBLOQUEADA: "Concluiu o período da Segunda Guerra Mundial"
+                </div>
+                <p style="font-size:0.9rem; color:var(--text-muted); margin-top:6px;">
+                    Você sobreviveu e testemunhou o fim do maior conflito da história moderna.
+                </p>
+            </div>
+        `;
+
+        if (deathModal) deathModal.classList.add('active');
+        const btnRestart = document.getElementById('btnRestartGame');
+        if (btnRestart) {
+            btnRestart.onclick = () => {
+                deathModal.classList.remove('active');
+                this.showScreen('menuScreen');
+            };
+        }
     }
 }
 

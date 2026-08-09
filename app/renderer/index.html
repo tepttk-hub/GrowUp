@@ -184,7 +184,15 @@
                 <p id="interviewQuestionText" style="font-size:0.95rem; color:var(--text-body); line-height:1.5;"></p>
             </div>
 
+            <!-- OPÇÕES DE 4 RESPOSTAS LOCAIS -->
             <div id="interviewChoicesContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+
+            <!-- CONTÊINER PARA RESPOSTA LIVRE EM IA (REQUISITO 9) -->
+            <div id="interviewAiFreeTextContainer" style="display:none; flex-direction:column; gap:10px; margin-top:14px; border-top:1px solid var(--border-color); padding-top:14px;">
+                <label style="font-size:0.8rem; color:var(--accent-gold); font-weight:600;">🤖 Modo Avaliação por IA (Texto Livre):</label>
+                <textarea id="interviewAiTextInput" class="input-premium" rows="3" maxlength="500" placeholder="Escreva sua postura profissional e argumentos de contratação..."></textarea>
+                <button class="btn-menu-primary" id="btnSubmitAiInterview">Submeter Resposta à IA</button>
+            </div>
         </div>
     </div>
 
@@ -340,6 +348,11 @@
                             </button>
                         </div>
 
+                        <!-- BANNER DE COOLDOWN DE EMPREGO (REQUISITO 10) -->
+                        <div id="jobCooldownBanner" style="display:none; background:rgba(231, 76, 60, 0.15); border:1px solid var(--accent-red); border-radius:12px; padding:12px; font-size:0.85rem; color:#ff7675; text-align:center; margin-bottom: 12px;">
+                            ⏳ <b>Intervalo Ativo:</b> Você poderá procurar outro emprego em <span id="jobCooldownDaysVal">3</span> dias.
+                        </div>
+
                         <div class="panel-header" style="margin-top:10px;">📋 Mural de Vagas Disponíveis na Era</div>
                         <div id="jobsListContainer"></div>
                     </div>
@@ -439,6 +452,7 @@
     <script src="narrative_engine.js"></script>
     <script src="dialogue.js"></script>
     <script src="name_system.js"></script>
+    <script src="ai_interview.js"></script>
     <script src="engine.js"></script>
 </body>
 </html>
