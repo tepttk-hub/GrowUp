@@ -124,6 +124,8 @@ class JobSystem {
         if (isApproved) {
             state.job = job.title;
             state.jobId = job.id;
+            state.jobLevel = 1;
+            state.jobPerformance = 50;
             state.jobSalary = job.daily_salary || job.salary || 50;
 
             if (window.gameModal) {
@@ -148,6 +150,30 @@ class JobSystem {
         }
 
         if (this.engine.updateUI) this.engine.updateUI();
+    }
+
+    checkPromotion(state) {
+        if (!state.job || state.job === "Nenhum") return;
+        if ((state.jobPerformance || 0) >= 100) {
+            state.jobLevel = (state.jobLevel || 1) + 1;
+            state.jobPerformance = 60;
+            const salaryBonus = Math.floor(state.jobSalary * 0.25);
+            state.jobSalary += salaryBonus;
+
+            if (this.engine.addTimelineLog) {
+                this.engine.addTimelineLog(`⭐ PROMOÇÃO DE CARREIRA! Você subiu de nível no cargo de ${state.job}! Novo salário: +$${state.jobSalary}/dia.`);
+            }
+
+            if (typeof window !== 'undefined' && window.gameModal) {
+                window.gameModal.show({
+                    title: '⭐ PROMOÇÃO DE CARREIRA!',
+                    icon: '🚀',
+                    description: `Devido ao seu excelente desempenho profissional, você foi promovido no cargo de ${state.job}!`,
+                    details: `Seu salário subiu em +$${salaryBonus} (Novo Salário: $${state.jobSalary}/dia).`,
+                    confirmText: 'Continuar Progredindo'
+                });
+            }
+        }
     }
 
     hireDirectly(state, job) {
@@ -231,4 +257,10 @@ class JobSystem {
     }
 }
 
-window.JobSystem = JobSystem;
+if (typeof window !== 'undefined') {
+    window.JobSystem = JobSystem;
+}
+
+if (typeof module !== 'undefined') {
+    module.exports = { JobSystem };
+}

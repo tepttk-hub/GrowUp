@@ -1169,7 +1169,14 @@ class GrowUpGameEngine {
         if (Math.random() <= eventChance) {
             this.triggerEventForAge();
         } else {
-            this.cardSys.renderBlankCard();
+            if (this.narrativeEngine) {
+                const ambientEvt = this.narrativeEngine.generateAmbientMicroEvent(this.state);
+                this.state.pendingEvent = ambientEvt;
+                this.setAdvanceButtonsEnabled(false);
+                this.cardSys.renderCard(ambientEvt);
+            } else {
+                this.cardSys.renderBlankCard();
+            }
         }
     }
 
@@ -1202,7 +1209,14 @@ class GrowUpGameEngine {
         });
 
         if (eligible.length === 0) {
-            if (!specificJobReq) this.cardSys.renderBlankCard();
+            if (!specificJobReq && this.narrativeEngine) {
+                const ambientEvt = this.narrativeEngine.generateAmbientMicroEvent(this.state);
+                this.state.pendingEvent = ambientEvt;
+                this.setAdvanceButtonsEnabled(false);
+                this.cardSys.renderCard(ambientEvt);
+            } else {
+                if (!specificJobReq) this.cardSys.renderBlankCard();
+            }
             return;
         }
 
@@ -2264,14 +2278,18 @@ class GrowUpGameEngine {
         const deathSummary = document.getElementById('deathSummaryBox');
         const dynastyOptions = document.getElementById('dynastyOptionsBox');
 
+        const epitaphText = typeof EpitaphGenerator !== 'undefined'
+            ? EpitaphGenerator.generateEpitaph(this.state)
+            : `Viveu ${this.state.ageYears} Anos na era ${this.getEraName(this.state.currentEra)} (Geração ${this.state.generationCount || 1})`;
+
         deathSummary.innerHTML = `
             <div style="text-align: center; margin-bottom: 16px;">
                 <div style="font-size: 3.5rem;">📜</div>
                 <h2 style="font-family:'Cinzel', serif; color:var(--accent-gold); font-size:1.6rem; margin-top:8px;">
                     In Memoriam: ${this.state.playerName} ${this.state.playerSurname}
                 </h2>
-                <p style="font-size:0.9rem; color:var(--text-muted);">
-                    Viveu ${this.state.ageYears} Anos na era ${this.getEraName(this.state.currentEra)} (Geração ${this.state.generationCount || 1})
+                <p style="font-size:0.85rem; color:#cbd5e0; line-height:1.5; font-style:italic; max-width:500px; margin:8px auto 0 auto;">
+                    ${epitaphText}
                 </p>
             </div>
 

@@ -331,10 +331,110 @@ class NarrativeEngine {
 
         return outcomes[0];
     }
+
+    // Gera um micro-evento ambiental atmosférico contextual (elimina cards vazios no jogo)
+    generateAmbientMicroEvent(gameState) {
+        const era = gameState.currentEra || 'ModernAge';
+        const age = gameState.ageYears || 0;
+        const country = gameState.birthRegion || gameState.nationality || 'Brasil';
+        const job = gameState.job || 'Nenhum';
+        const socialClass = gameState.socialClass || 'media';
+
+        const microEventPools = {
+            StoneAge: [
+                { title: "🌅 Despertar na Tribo", desc: `Nas terras de ${country}, o clã se reúne ao redor da fogueira para compartilhar lendas antigas e celebrar o início de mais uma estação.`, icon: "🔥", log: "Você participou dos rituais comunitários da tribo." },
+                { title: "🌾 Frutos e Colheitas", desc: "Forrageadores locais encontraram raízes nutritivas e frutos silvestres abundantes nas cercanias da aldeia.", icon: "🫐", log: "Você ajudou a coletar provisões para o clã." }
+            ],
+            MiddleAges: [
+                { title: "🔔 Sinos da Aldeia", desc: `Nas terras medievais de ${country}, os sinos locais marcam a rotina das colheitas e feiras comunitárias.`, icon: "⛪", log: "Você vivenciou a rotina comunitária do feudo." },
+                { title: "📜 Relatos de Viajantes", desc: "Mercadores itinerantes passaram pelo vilarejo contando histórias de reinos distantes e rotas de comércio.", icon: "🐎", log: "Você ouviu relatos de terras distantes com os mercadores." }
+            ],
+            AgeOfExploration: [
+                { title: "⛵ Movimento nas Docas", desc: `Em ${country}, notícias de caravelas aportando com especiarias e mapas de novas terras movimentam a população.`, icon: "🧭", log: "Você acompanhou o movimento dos portos e rotas marítimas." },
+                { title: "📜 Cartas e Missivas", desc: "Notícias de expedições além-mar entusiasmam os habitantes locais com promessas de novos horizontes.", icon: "🗺️", log: "Você conversou sobre as rotas de exploração marítima." }
+            ],
+            IndustrialAge: [
+                { title: "🏭 Ritmo da Era Industrial", desc: `Em ${country}, o barulho das máquinas e a expansão das linhas férreas marcam o ritmo do cotidiano nas cidades.`, icon: "🚂", log: "Você vivenciou o dinamismo da Era Industrial." },
+                { title: "📰 Jornais Locais", desc: "A imprensa publica notícias sobre novas patentes industriais e debates sociais da época.", icon: "🗞️", log: "Você leu sobre as inovações tecnológicas dos jornais." }
+            ],
+            ModernAge: [
+                { title: "🌐 Dinamismo Contemporâneo", desc: `Em ${country}, os dias seguem intensos com novidades culturais, conexões urbanas e oportunidades de vida.`, icon: "🌆", log: "Você manteve sua rotina ativa na sociedade contemporânea." },
+                { title: "☕ Momentos de Convivência", desc: "Um dia agradável para conversar com conhecidos e acompanhar os acontecimentos da comunidade.", icon: "☕", log: "Você aproveitou um momento de convivência com amigos." }
+            ],
+            WorldWar2: [
+                { title: "📻 Boletins de Notícias do Front", desc: `Em ${country}, os habitantes se reúnem ao redor do rádio para ouvir as atualizações do conflito mundial de 1939-1945.`, icon: "📻", log: "Você acompanhou os boletins de notícias da guerra." },
+                { title: "🪖 Esforço Comunitário", desc: "A população local se organiza para racionamento e apoio cívico durante o período de guerra.", icon: "🪖", log: "Você contribuiu com os esforços cívicos comunitários." }
+            ]
+        };
+
+        const pool = microEventPools[era] || microEventPools.ModernAge;
+        const selected = pool[Math.floor(Math.random() * pool.length)];
+
+        return {
+            id: `micro_${Date.now()}`,
+            category: "Acontecimento do Cotidiano",
+            icon: selected.icon,
+            title: selected.title,
+            description: selected.desc,
+            isAmbientMicro: true,
+            options: [
+                {
+                    text: "Aproveitar o dia para fortalecer vínculos e rotina pessoal",
+                    behavioral_delta: { sociabilidade: 3, estabilidade: 4 },
+                    effect: (st) => {
+                        st.attributes.happiness = Math.min(100, (st.attributes.happiness || 70) + 3);
+                    },
+                    log: selected.log
+                },
+                {
+                    text: "Focar em aprendizado e observação dos acontecimentos da época",
+                    behavioral_delta: { inteligencia: 3, curiosidade: 4 },
+                    effect: (st) => {
+                        st.attributes.intelligence = Math.min(100, (st.attributes.intelligence || 60) + 2);
+                    },
+                    log: "Você dedicou tempo para aprender com as experiências do dia."
+                }
+            ]
+        };
+    }
 }
 
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = { NarrativeEngine };
+// -----------------------------------------------------------------------------
+// GERADOR DE EPITÁFIO NARRATIVO E BIOGRAFIA DE VIDA (EpitaphGenerator)
+// -----------------------------------------------------------------------------
+class EpitaphGenerator {
+    /**
+     * Gera uma biografia narrativa marcante para o modal de morte ao término da jornada
+     */
+    static generateEpitaph(state) {
+        if (!state) return "Viveu uma jornada única gravada na história da dinastia.";
+
+        const name = `${state.playerName} ${state.playerSurname}`;
+        const age = state.ageYears || 0;
+        const era = state.currentEra || "ModernAge";
+        const region = state.birthRegion || "Brasil";
+        const job = state.job && state.job !== "Nenhum" ? state.job : "Cidadão Dedicado";
+        const money = state.money || 0;
+        const children = state.childrenData ? state.childrenData.length : 0;
+
+        let tone = "";
+        if (money > 500000) tone = "acumulou uma fortuna extraordinária e legou grande prestígio para seus descendentes";
+        else if (money > 5000) tone = "conquistou estabilidade financeira e deixou um legado honrado";
+        else tone = "enfrentou os desafios de sua época com resiliência e força de espírito";
+
+        let familyDesc = children > 0 ? `deixando ${children} herdeiro(s) para dar continuidade à linhagem` : "encerrando seu capítulo individual na história da família";
+
+        return `📜 BIOGRAFIA HISTÓRICA: ${name} viveu ${age} anos marcantes em ${region} durante a era de ${era}. Atuou como ${job}, ${tone}, ${familyDesc}. Suas memórias permanecem gravadas na trajetória da dinastia ${state.playerSurname}.`;
+    }
+}
+
+if (typeof window !== 'undefined') {
+    window.NarrativeEngine = NarrativeEngine;
+    window.EpitaphGenerator = EpitaphGenerator;
+}
+
+if (typeof module !== 'undefined') {
+    module.exports = { NarrativeEngine, EpitaphGenerator };
 } else {
     window.NarrativeEngine = NarrativeEngine;
 }
