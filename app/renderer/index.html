@@ -22,7 +22,7 @@
                     <span>🎮</span> JOGAR
                 </button>
                 <button class="btn-menu-secondary" id="btnOpenEras">
-                    <span>📜</span> CATÁLOGO DAS 5 ERAS
+                    <span>📜</span> CATÁLOGO DE ERAS
                 </button>
                 <button class="btn-menu-secondary" id="btnOpenFigures">
                     <span>👑</span> PERSONAGENS HISTÓRICOS
@@ -73,7 +73,7 @@
     <div class="modal-overlay" id="erasModal">
         <div class="modal-box" style="max-width: 780px;">
             <div class="modal-header">
-                <h3 class="modal-title">📜 Catálogo das 5 Eras da Humanidade</h3>
+                <h3 class="modal-title" data-i18n="menu.eras">📜 Catálogo de Eras da Humanidade</h3>
                 <button class="btn-time" id="btnCloseEras">✕</button>
             </div>
             <div class="eras-catalog-grid" id="erasCatalogGrid"></div>
@@ -95,69 +95,78 @@
     <div class="modal-overlay" id="customLifeModal">
         <div class="modal-box">
             <div class="modal-header">
-                <h3 class="modal-title">🎨 Customizar Personagem</h3>
+                <h3 class="modal-title" data-i18n="custom.title">🎨 Criar Minha Vida</h3>
                 <button class="btn-time" id="btnCloseCustom">✕</button>
             </div>
 
             <div class="form-grid">
                 <div class="form-group">
-                    <label for="selectEra">🏛️ Era Histórica</label>
+                    <label for="selectEra" data-i18n="custom.era">🏛️ Era Histórica</label>
                     <select id="selectEra" class="select-premium">
-                        <option value="StoneAge">🪨 Idade da Pedra (-10.000 a.C.)</option>
-                        <option value="MiddleAges">⚔️ Idade Média (500 - 1400)</option>
-                        <option value="IndustrialAge">🏭 Revolução Industrial (1760 - 1913)</option>
-                        <option value="WorldWar1">💣 1ª Guerra Mundial (1914 - 1918)</option>
-                        <option value="WorldWar2">💥 2ª Guerra Mundial (1939 - 1945)</option>
-                        <option value="ModernAge" selected>🌍 Era Moderna (1950 - Atual)</option>
+                        <option value="stone_age">🪨 Idade da Pedra (-10.000 a.C.)</option>
+                        <option value="ancient_age">🏛️ Idade Antiga (-3.000 a.C.)</option>
+                        <option value="middle_ages">⚔️ Idade Média (476 d.C.)</option>
+                        <option value="exploration_age">⛵ Grandes Navegações (1450 d.C.)</option>
+                        <option value="modern_age">🏭 Revolução Industrial (1760 d.C.)</option>
+                        <option value="contemporary_age" selected>🌍 Era Contemporânea (1950 - Atual)</option>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label for="selectRegion">🌎 País / Região de Nascimento</label>
-                    <select id="selectRegion" class="select-premium">
-                        <option value="random">🎲 Sorteado Aleatoriamente (Recomendado)</option>
-                    </select>
+                    <label for="selectRegion" data-i18n="custom.country">🌎 País de Nascimento</label>
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <select id="selectRegion" class="select-premium" style="flex: 1;">
+                            <option value="random">🎲 Sorteado Aleatoriamente</option>
+                            <option value="brazil">🇧🇷 Brasil</option>
+                            <option value="usa">🇺🇸 Estados Unidos</option>
+                            <option value="japan">🇯🇵 Japão</option>
+                            <option value="uk">🇬🇧 Reino Unido</option>
+                            <option value="france">🇫🇷 França</option>
+                            <option value="germany">🇩🇪 Alemanha</option>
+                            <option value="italy">🇮🇹 Itália</option>
+                        </select>
+                        <button class="btn-menu-secondary" id="btnRerollCountry" style="padding: 8px 12px;" data-i18n="custom.reroll">🎲 Sorteia</button>
+                    </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="selectGender">Gênero</label>
+                    <label for="selectGender" data-i18n="custom.gender">Gênero</label>
                     <select id="selectGender" class="select-premium">
-                        <option value="masculino">Masculino</option>
-                        <option value="feminino">Feminino</option>
+                        <option value="masculino" data-i18n="custom.male">Masculino</option>
+                        <option value="feminino" data-i18n="custom.female">Feminino</option>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label for="selectSocialClass">Classe Social Inicial</label>
+                    <label for="selectSocialClass" data-i18n="custom.financialClass">Classe Social Inicial</label>
                     <select id="selectSocialClass" class="select-premium">
-                        <option value="pobre">Pobre / Camponês (Recursos Modestos)</option>
-                        <option value="media" selected>Classe Média (Recursos Moderados)</option>
-                        <option value="rica">Nobreza / Elite (entre 100.000 e 1.000.000 Moedas)</option>
+                        <option value="pobre" data-i18n="custom.poor">Pobre / Camponês</option>
+                        <option value="media" selected data-i18n="custom.middleClass">Classe Média</option>
+                        <option value="rica" data-i18n="custom.wealthy">Rica / Nobreza</option>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label for="selectFamily">Tipo de Família</label>
+                    <label for="selectFamily" data-i18n="custom.familyType">Tipo de Família</label>
                     <select id="selectFamily" class="select-premium">
-                        <option value="grande">Família Grande (+Felicidade)</option>
-                        <option value="pequena" selected>Família Pequena (Equilibrada)</option>
-                        <option value="solo">Solo / Órfão (+Independência)</option>
+                        <option value="pequena" selected data-i18n="custom.smallFamily">Família Pequena</option>
+                        <option value="grande" data-i18n="custom.largeFamily">Família Grande</option>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label for="selectSkin">Tom de Pele</label>
+                    <label for="selectSkin" data-i18n="custom.skinTone">Tom de Pele</label>
                     <select id="selectSkin" class="select-premium">
-                        <option value="#FFE0BD">Pele Clara</option>
-                        <option value="#F1C27D">Pele Morena</option>
-                        <option value="#C68642">Pele Parda</option>
-                        <option value="#8D5524">Pele Negra</option>
+                        <option value="#FFE0BD" data-i18n="custom.skinLight">Pele clara</option>
+                        <option value="#F1C27D" data-i18n="custom.skinTan">Morena</option>
+                        <option value="#C68642" data-i18n="custom.skinMixed">Parda</option>
+                        <option value="#8D5524" data-i18n="custom.skinBlack">Negra</option>
                     </select>
                 </div>
             </div>
 
-            <button class="btn-menu-primary" id="btnLaunchCustom" style="width:100%; margin-top:20px;">
-                🚀 Iniciar Vida Customizada!
+            <button class="btn-menu-primary" id="btnLaunchCustom" style="width:100%; margin-top:20px;" data-i18n="custom.launch">
+                🚀 Iniciar Vida!
             </button>
         </div>
     </div>
