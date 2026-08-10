@@ -19,7 +19,7 @@ export class TimeSimulation {
    * @param {GameState} gameState
    * @returns {{ advanced: boolean, eventTriggered: boolean, died: boolean, reason?: string }}
    */
-  static advanceDay(gameState) {
+  static advanceDay(gameState, options = {}) {
     if (!gameState || !gameState.isAlive) {
       return { advanced: false, eventTriggered: false, died: true, reason: "Personagem falecido." };
     }
@@ -57,8 +57,10 @@ export class TimeSimulation {
     const isBirthday = (month === gameState.birthDate.month && day === gameState.birthDate.day);
     if (isBirthday && gameState.exactAge.years > 0) {
       gameState.timeline.push({
-        year,
-        age: gameState.exactAge.years,
+        id: `tl_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+        lifeId: gameState.lifeId,
+        occurredAt: { ...gameState.currentDate },
+        type: "birthday",
         title: "Aniversário",
         description: `Você completou ${gameState.exactAge.years} anos.`
       });
@@ -95,15 +97,16 @@ export class TimeSimulation {
     }
 
     // 12. Event eligibility check (roll for event probability)
-    // 5% chance per day to trigger an eligible event
-    const eventRoll = Math.random();
-    if (eventRoll < 0.05) {
-      const eligibleEvents = EventEligibility.getEligibleEvents(EventRepository.getAllEvents(), gameState);
-      if (eligibleEvents.length > 0) {
-        const selectedEvent = eligibleEvents[Math.floor(Math.random() * eligibleEvents.length)];
-        PendingEventState.setPendingEvent(gameState, selectedEvent);
-        SaveManager.saveGame(gameState);
-        return { advanced: true, eventTriggered: true, died: false };
+    if (options.triggerEvents !== false) {
+      const eventRoll = Math.random();
+      if (eventRoll < 0.05) {
+        const eligibleEvents = EventEligibility.getEligibleEvents(EventRepository.getAllEvents(), gameState);
+        if (eligibleEvents.length > 0) {
+          const selectedEvent = eligibleEvents[Math.floor(Math.random() * eligibleEvents.length)];
+          PendingEventState.setPendingEvent(gameState, selectedEvent);
+          SaveManager.saveGame(gameState);
+          return { advanced: true, eventTriggered: true, died: false };
+        }
       }
     }
 
@@ -119,11 +122,11 @@ export class TimeSimulation {
   }
 
   /**
-   * Advance a week (7 days). Stops on exact day an event triggers.
+   * Advance N days. Stops on exact day an event triggers.
    */
-  static advanceWeek(gameState) {
-    for (let i = 0; i < 7; i++) {
-      const res = this.advanceDay(gameState);
+  static advanceDays(gameState, count = 1, options = {}) {
+    for (let i = 0; i < count; i++) {
+      const res = this.advanceDay(gameState, options);
       if (!res.advanced || res.eventTriggered || res.died) {
         return res;
       }
@@ -132,28 +135,28 @@ export class TimeSimulation {
   }
 
   /**
-   * Advance a month (30 days). Stops on exact day an event triggers.
+   * Advance N weeks. Stops on exact day an event triggers.
    */
-  static advanceMonth(gameState) {
-    for (let i = 0; i < 30; i++) {
-      const res = this.advanceDay(gameState);
-      if (!res.advanced || res.eventTriggered || res.died) {
-        return res;
-      }
-    }
-    return { advanced: true, eventTriggered: false, died: false };
+  static advanceWeeks(gameState, count = 1, options = {}) {
+    return this.advanceDays(gameState, count * 7, options);
   }
 
   /**
-   * Advance a year (365 days). Stops on exact day an event triggers.
+   * Advance N months. Stops on exact day an event triggers.
    */
-  static advanceYear(gameState) {
-    for (let i = 0; i < 365; i++) {
-      const res = this.advanceDay(gameState);
-      if (!res.advanced || res.eventTriggered || res.died) {
-        return res;
-      }
-    }
-    return { advanced: true, eventTriggered: false, died: false };
+  static advanceMonths(gameState, count = 1, options = {}) {
+    return this.advanceDays(gameState, count * 30, options);
   }
+
+  /**
+   * Advance N years. Stops on exact day an event triggers.
+   */
+  static advanceYears(gameState, count = 1, options = {}) {
+    return this.advanceDays(gameState, count * 365, options);
+  }
+
+  /** Alias methods for backwards compatibility */
+  static advanceWeek(gameState) { return this.advanceWeeks(gameState, 1); }
+  static advanceMonth(gameState) { return this.advanceMonths(gameState, 1); }
+  static advanceYear(gameState) { return this.advanceYears(gameState, 1); }
 }
