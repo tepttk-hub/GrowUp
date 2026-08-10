@@ -2,6 +2,7 @@
   "name": "growup-life-simulator",
   "version": "1.0.0",
   "description": "GROWUP - Simulador de Vida Através da História (2D Life Sim Premium)",
+  "type": "module",
   "main": "main.js",
   "scripts": {
     "start": "electron .",

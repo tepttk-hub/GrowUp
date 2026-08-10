@@ -185,15 +185,18 @@ class NarrativeEngine {
         if (eligible.length === 0) return null;
 
         // 3. Sistema de rotação sem repetição prematura
-        const unseen = eligible.filter(e => !this.seenEvents.has(e.id));
-        const chosenRaw = unseen.length > 0
-            ? unseen[Math.floor(Math.random() * unseen.length)]
-            : eligible[Math.floor(Math.random() * eligible.length)];
+        let unseen = eligible.filter(e => !this.seenEvents.has(e.id));
+        if (unseen.length === 0) {
+            // Quando todos os eventos elegíveis foram vistos, reseta a memória de vistos para recircular todo o catálogo (ex: os 100 eventos da Idade da Pedra)
+            this.seenEvents.clear();
+            unseen = eligible;
+        }
 
+        const chosenRaw = unseen[Math.floor(Math.random() * unseen.length)];
         this.seenEvents.set(chosenRaw.id, age);
 
-        // Limpar memória de eventos antigos se a lista crescer
-        if (this.seenEvents.size > 25) {
+        // Manter limite máximo de memória
+        if (this.seenEvents.size > 80) {
             const oldestKey = this.seenEvents.keys().next().value;
             this.seenEvents.delete(oldestKey);
         }

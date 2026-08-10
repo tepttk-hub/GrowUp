@@ -1174,6 +1174,43 @@ class GrowUpGameEngine {
         return { valid: true };
     }
 
+    checkMortality() {
+        if (!this.state.isAlive) return true;
+
+        const age = this.state.ageYears || 0;
+        const attrs = this.state.attributes || {};
+
+        // 1. Morte por falência de saúde
+        if (attrs.health <= 0) {
+            this.addTimelineLog("💔 Falecimento: Sua saúde esgotou-se completamente.");
+            this.triggerDeath();
+            return true;
+        }
+
+        // 2. Desgaste biológico natural com a idade
+        if (age > 60) {
+            const decay = age >= 80 ? 4 : (age >= 70 ? 2 : 1);
+            attrs.health = Math.max(0, attrs.health - decay);
+            if (attrs.health <= 0) {
+                this.addTimelineLog("🪦 Falecimento: Seu corpo sucumbiu ao desgaste do tempo.");
+                this.triggerDeath();
+                return true;
+            }
+        }
+
+        // 3. Checagem de mortalidade por velhice (65 a 95 anos)
+        if (age >= 65) {
+            const baseDeathProb = (age - 65) * 0.035 + (100 - attrs.health) * 0.005;
+            if (Math.random() < baseDeathProb || age >= 95) {
+                this.addTimelineLog(`🪦 Falecimento Natural por velhice aos ${age} Anos de idade.`);
+                this.triggerDeath();
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     advanceTime(days) {
         if (!this.state.isAlive) return;
 
@@ -1252,13 +1289,23 @@ class GrowUpGameEngine {
                 this.state.year += 1;
                 this.state.ageYears = (this.state.ageYears || 0) + 1;
 
-                this.addTimelineLog(`🎂 Virada de Ano: ${this.state.year}!`);
+                this.addTimelineLog(`🎂 Virada de Ano: ${this.state.year} (Idade: ${this.state.ageYears} Anos)!`);
+
+                if (this.checkMortality()) {
+                    break;
+                }
 
                 if (this.state.currentEra === 'WorldWar2' && this.state.year >= 1945) {
                     this.state.year = 1945;
                     if (!this.state.achievements) this.state.achievements = {};
                     this.state.achievements.achiev_ww2_complete = true;
                     this.triggerWW2EndVictory();
+                    break;
+                }
+
+                // Trigar evento garantido na virada de ano e pausar o avanço se houver decisão pendente
+                this.triggerEventForAge();
+                if (this.state.pendingEvent) {
                     break;
                 }
             }
@@ -1281,23 +1328,24 @@ class GrowUpGameEngine {
             this.renderNewsUI();
         }
 
-        // 3. Densidade Probabilística Temporal
-        let eventChance = 0.25;
-        if (days >= 365) eventChance = 1.0;
-        else if (days >= 180) eventChance = 0.85;
-        else if (days >= 30) eventChance = 0.70;
-        else if (days >= 7) eventChance = 0.40;
+        if (!this.state.pendingEvent && this.state.isAlive) {
+            let eventChance = 0.25;
+            if (days >= 365) eventChance = 1.0;
+            else if (days >= 180) eventChance = 0.85;
+            else if (days >= 30) eventChance = 0.70;
+            else if (days >= 7) eventChance = 0.40;
 
-        if (Math.random() <= eventChance) {
-            this.triggerEventForAge();
-        } else {
-            if (this.narrativeEngine) {
-                const ambientEvt = this.narrativeEngine.generateAmbientMicroEvent(this.state);
-                this.state.pendingEvent = ambientEvt;
-                this.setAdvanceButtonsEnabled(false);
-                this.cardSys.renderCard(ambientEvt);
+            if (Math.random() <= eventChance) {
+                this.triggerEventForAge();
             } else {
-                this.cardSys.renderBlankCard();
+                if (this.narrativeEngine) {
+                    const ambientEvt = this.narrativeEngine.generateAmbientMicroEvent(this.state);
+                    this.state.pendingEvent = ambientEvt;
+                    this.setAdvanceButtonsEnabled(false);
+                    this.cardSys.renderCard(ambientEvt);
+                } else {
+                    this.cardSys.renderBlankCard();
+                }
             }
         }
     }
