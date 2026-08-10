@@ -1237,6 +1237,19 @@ class GrowUpGameEngine {
         }
     }
 
+    updateTimeControlVisibility() {
+        const isWW2 = (this.state.currentEra === 'WorldWar2' || this.state.modeId === 'ww2');
+        const dayWeekMonthGrid = document.getElementById('timeControlsGrid');
+        const extendedGroup = document.getElementById('extendedTimeGroup');
+
+        if (dayWeekMonthGrid) {
+            dayWeekMonthGrid.style.display = isWW2 ? 'grid' : 'none';
+        }
+        if (extendedGroup) {
+            extendedGroup.style.display = isWW2 ? 'none' : 'grid';
+        }
+    }
+
     launchSimulation(welcomeLog) {
         const eraThemeMap = {
             'StoneAge': 'stone_age',
@@ -1253,6 +1266,7 @@ class GrowUpGameEngine {
         this.switchTab('tabLife');
         this.updatePortrait();
         this.renderJobsList();
+        this.updateTimeControlVisibility();
         this.updateUI();
         if (welcomeLog) this.addTimelineLog(welcomeLog);
 
@@ -1355,6 +1369,16 @@ class GrowUpGameEngine {
 
     advanceTime(days) {
         if (!this.state.isAlive) return;
+
+        const isWW2 = (this.state.currentEra === 'WorldWar2' || this.state.modeId === 'ww2');
+        if (!isWW2 && days < 180) {
+            console.warn("Avanços de tempo inferiores a 6 meses são bloqueados fora do modo Segunda Guerra Mundial.");
+            return;
+        }
+        if (isWW2 && days >= 180) {
+            console.warn("Atalhos de 6 meses / 1 ano são bloqueados no modo Segunda Guerra Mundial.");
+            return;
+        }
 
         if (this.state.pendingEvent) {
             if (window.gameModal) {
@@ -1492,6 +1516,21 @@ class GrowUpGameEngine {
         }
     }
 
+    normalizeEraId(era) {
+        if (!era) return 'contemporary_age';
+        const map = {
+            'StoneAge': 'stone_age',
+            'AncientAge': 'ancient_age',
+            'MiddleAges': 'middle_ages',
+            'AgeOfExploration': 'exploration_age',
+            'IndustrialAge': 'modern_age',
+            'ModernAge': 'contemporary_age',
+            'WorldWar1': 'modern_age',
+            'WorldWar2': 'ww2'
+        };
+        return map[era] || era.toLowerCase();
+    }
+
     triggerEventForAge(specificJobReq = null) {
         if (!this.state.isAlive) return;
 
@@ -1499,6 +1538,8 @@ class GrowUpGameEngine {
             const eth = this.state.heritage[Math.floor(Math.random() * this.state.heritage.length)];
             const culturalEvent = this.generateCulturalEvent(eth);
             if (culturalEvent) {
+                this.state.pendingEvent = culturalEvent;
+                this.setAdvanceButtonsEnabled(false);
                 this.cardSys.renderCard(culturalEvent);
                 return;
             }
@@ -1514,9 +1555,17 @@ class GrowUpGameEngine {
             }
         }
 
-        const eligible = this.eventsData.filter(evt => {
-            const ageValid = this.state.ageYears >= (evt.min_age || 0) && this.state.ageYears <= (evt.max_age || 100);
-            const eraValid = evt.era === this.state.currentEra || !evt.era || evt.era === 'ANY';
+        const currentNormEra = this.normalizeEraId(this.state.currentEra || this.state.eraId);
+        const age = this.state.ageYears ?? 0;
+
+        const eligible = (this.eventsData || []).filter(evt => {
+            const minAge = evt.min_age ?? evt.minimumAge ?? 0;
+            const maxAge = evt.max_age ?? evt.maximumAge ?? 100;
+            const ageValid = age >= minAge && age <= maxAge;
+            
+            const evtNormEra = this.normalizeEraId(evt.era || (evt.eraIds && evt.eraIds[0]));
+            const eraValid = !evt.era || evt.era === 'ANY' || evtNormEra === currentNormEra;
+            
             return ageValid && eraValid;
         });
 

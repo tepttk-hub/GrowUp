@@ -145,7 +145,18 @@ export class TimeSimulation {
    * Advance N months. Stops on exact day an event triggers.
    */
   static advanceMonths(gameState, count = 1, options = {}) {
-    return this.advanceDays(gameState, count * 30, options);
+    let totalDays = 0;
+    let currYear = gameState.currentDate.year;
+    let currMonth = gameState.currentDate.month;
+    for (let m = 0; m < count; m++) {
+      totalDays += ExactAgeCalculator.getDaysInMonth(currYear, currMonth);
+      currMonth++;
+      if (currMonth > 12) {
+        currMonth = 1;
+        currYear++;
+      }
+    }
+    return this.advanceDays(gameState, totalDays, options);
   }
 
   /**

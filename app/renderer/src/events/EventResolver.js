@@ -57,11 +57,19 @@ export class EventResolver {
       gameState.seenEvents.push(event.id);
     }
 
-    // Log in timeline
+    // Log in timeline with full occurrence metadata
     gameState.timeline.push({
-      year: gameState.currentDate.year,
-      age: gameState.exactAge.years,
+      id: `evt_${event.id}_${Date.now()}`,
+      eventId: event.id,
+      lifeId: gameState.lifeId,
+      occurredAt: { ...gameState.currentDate },
+      ageAtOccurrence: gameState.exactAge.years,
+      mode: gameState.modeId,
+      era: gameState.eraId,
+      type: event.tone || "event",
       title: event.title,
+      choice: choice.id,
+      result: choice.text,
       description: `Decisão: ${choice.text}`
     });
 
