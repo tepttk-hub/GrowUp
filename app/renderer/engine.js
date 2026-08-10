@@ -1596,7 +1596,19 @@ class GrowUpGameEngine {
         document.getElementById('charFullName').innerText = this.state.playerSurname
             ? `${this.state.playerName} ${this.state.playerSurname}`
             : this.state.playerName;
-        document.getElementById('charSubTitle').innerText = `${this.state.job} | Era: ${this.getEraName(this.state.currentEra)}`;
+
+        let occupationStr = this.state.job;
+        if (!occupationStr || occupationStr === "Nenhum") {
+            if (this.state.ageYears < 6) {
+                occupationStr = "Infância 🧸";
+            } else if (this.state.ageYears < 18 && this.state.schoolState && this.state.schoolState.isEnrolled) {
+                occupationStr = "Estudante 🎓";
+            } else {
+                occupationStr = "Sem Profissão";
+            }
+        }
+
+        document.getElementById('charSubTitle').innerText = `${occupationStr} | Era: ${this.getEraName(this.state.currentEra)}`;
 
         // Identidade expandida (v4.0)
         const heritageEl = document.getElementById('charHeritage');
