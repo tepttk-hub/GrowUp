@@ -638,10 +638,45 @@ class GrowUpGameEngine {
     resetLifeState() {
         this.state.lifeId = `life_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
         this.state.timelineLogs = [];
-        this.state.seenEventIds.clear();
+        this.state.seenEventIds = new Set();
+        this.state.pendingEvent = null;
         this.state.day = 1;
         this.state.month = 1;
         this.state.dayInMonth = 1;
+        this.state.educationHistory = [];
+        this.state.schoolState = null;
+        this.state.financialHistory = [];
+        this.state.newsHistory = [];
+        this.state.militaryState = null;
+        this.state.job = "Nenhum";
+        this.state.jobId = null;
+        this.state.jobLevel = 1;
+        this.state.jobPerformance = 0;
+        this.state.jobSalary = 0;
+        this.state.childrenData = [];
+        this.state.relationships = {};
+        this.state.dailyActivityCounts = {};
+
+        // Initializing the 16 core skills
+        this.state.skills = {
+            literacy: 1,
+            writing: 1,
+            mathematics: 1,
+            navigation: 0,
+            cartography: 0,
+            astronomy: 0,
+            leadership: 1,
+            public_speaking: 1,
+            physical_conditioning: 5,
+            craftsmanship: 1,
+            trading: 1,
+            languages: 1,
+            seamanship: 0,
+            medicine: 0,
+            engineering: 0,
+            artistic_ability: 1
+        };
+        this.state.skillXp = {};
 
         if (this.traitMgr) {
             this.traitMgr = new BehavioralTraitManager();
@@ -651,8 +686,82 @@ class GrowUpGameEngine {
         }
         if (this.narrativeEngine) {
             this.narrativeEngine.delayedConsequences = [];
-            this.narrativeEngine.seenEvents.clear();
+            this.narrativeEngine.seenEvents = new Set();
         }
+    }
+
+    addSkillExperience(skillKey, amount) {
+        if (!this.state.skills) this.state.skills = {};
+        if (!this.state.skillXp) this.state.skillXp = {};
+
+        const currentLvl = this.state.skills[skillKey] || 0;
+        if (currentLvl >= 10) return; // Max level 10
+
+        const currentXp = (this.state.skillXp[skillKey] || 0) + amount;
+        const requiredXp = (currentLvl + 1) * 50;
+
+        if (currentXp >= requiredXp) {
+            this.state.skills[skillKey] = currentLvl + 1;
+            this.state.skillXp[skillKey] = currentXp - requiredXp;
+            this.addTimelineLog(`⭐ SUA HABILIDADE EVOLUIU: ${this.getSkillName(skillKey)} alcançou o Nível ${this.state.skills[skillKey]}!`);
+        } else {
+            this.state.skillXp[skillKey] = currentXp;
+        }
+
+        this.renderSkillsPanel();
+    }
+
+    getSkillName(key) {
+        const names = {
+            literacy: "Alfabetização",
+            writing: "Escrita & Redação",
+            mathematics: "Matemática",
+            navigation: "Navegação Náutica",
+            cartography: "Cartografia & Mapas",
+            astronomy: "Astronomia",
+            leadership: "Liderança",
+            public_speaking: "Oratória",
+            physical_conditioning: "Condicionamento Físico",
+            craftsmanship: "Artesanato & Ofícios",
+            trading: "Comércio & Negociação",
+            languages: "Idiomas & Linguística",
+            seamanship: "Marinharia & Vedações",
+            medicine: "Medicina & Herbologia",
+            engineering: "Engenharia & Mecânica",
+            artistic_ability: "Habilidade Artística"
+        };
+        return names[key] || key;
+    }
+
+    renderSkillsPanel() {
+        const container = document.getElementById('skillsPanelContainer');
+        if (!container) return;
+        container.innerHTML = '';
+
+        const skills = this.state.skills || {};
+        const skillXp = this.state.skillXp || {};
+
+        Object.keys(skills).forEach(key => {
+            const level = skills[key] || 0;
+            const xp = skillXp[key] || 0;
+            const nextReq = (level + 1) * 50;
+            const pct = Math.min(100, Math.round((xp / nextReq) * 100));
+
+            const card = document.createElement('div');
+            card.className = 'card-option-btn';
+            card.style.marginBottom = '8px';
+            card.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                    <b>${this.getSkillName(key)}</b>
+                    <span style="color:var(--accent-gold); font-weight:bold;">Nível ${level}/10</span>
+                </div>
+                <div style="background:rgba(255,255,255,0.1); height:8px; border-radius:4px; overflow:hidden;">
+                    <div style="background:var(--accent-gold); width:${pct}%; height:100%;"></div>
+                </div>
+                <div style="font-size:0.7rem; color:var(--text-muted); text-align:right; margin-top:2px;">XP: ${xp}/${nextReq} (${pct}%)</div>
+            `;
+            container.appendChild(card);
+        });
     }
 
     startDefaultLife() {
@@ -1668,6 +1777,7 @@ class GrowUpGameEngine {
         if (this.educationSystem) this.educationSystem.renderSchoolUI(this.state);
         if (this.financeSystem) this.financeSystem.renderFinanceUI(this.state);
         if (this.jobSystem) this.jobSystem.renderJobsUI(this.state, document.getElementById('jobsListContainer'));
+        this.renderSkillsPanel();
 
         const isWarEra = this.state.currentEra === 'WorldWar1' || this.state.currentEra === 'WorldWar2';
         const isWarYear = (this.state.year >= 1914 && this.state.year <= 1918) || (this.state.year >= 1939 && this.state.year <= 1945);

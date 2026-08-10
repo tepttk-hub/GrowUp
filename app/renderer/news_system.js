@@ -218,6 +218,18 @@ class HistoricalNewsManager {
 // -----------------------------------------------------------------------------
 class HistoricalNewsRenderer {
     static renderEdition(edition, state) {
+        if (state && state.ageYears < 6) {
+            return `
+                <div class="card-option-btn" style="text-align:center; padding:30px;">
+                    <div style="font-size:2.5rem; margin-bottom:10px;">🔒</div>
+                    <b>Notícias Indisponíveis</b>
+                    <div style="font-size:0.85rem; color:var(--text-muted); margin-top:6px;">
+                        Notícias ficam disponíveis a partir dos 6 anos de idade.
+                    </div>
+                </div>
+            `;
+        }
+
         if (!edition || !edition.items || edition.items.length === 0) {
             return `
                 <div style="text-align:center; padding:40px; color:var(--text-muted);">

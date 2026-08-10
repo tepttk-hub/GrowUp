@@ -152,6 +152,26 @@ function migrateSaveData(saveData) {
 const migrated = migrateSaveData(oldSaveData);
 assert(migrated.gameMode === 'WorldWar2' && migrated.pendingEvent === null, 'Save antigo migrado para gameMode="WorldWar2" sem perda de dados', `Modo migrado: ${migrated.gameMode}`);
 
+// --------------------------------------------------------------------------
+// REQUISITO 11: Teste das Habilidades, Notícias aos 6 anos e Isolamento de Vida
+// --------------------------------------------------------------------------
+console.log('\n--- 7. Testes de Habilidades, Notícias e Isolamento de Estado de Vida ---');
+
+const ageExplorationJobs = jobs.filter(j => j.era === 'AgeOfExploration');
+assert(ageExplorationJobs.length >= 20, `Grandes Navegações possui pelo menos 20 vagas de trabalho (Encontradas: ${ageExplorationJobs.length})`, `Contagem: ${ageExplorationJobs.length}`);
+
+const reqSkillJob = jobs.find(j => j.id === 'naval_cartographer');
+assert(reqSkillJob && reqSkillJob.req_skills && reqSkillJob.req_skills.cartography === 3, 'Vaga de Cartógrafo Naval exige habilidade Cartografia Nível 3', 'Falta requisito de habilidade em Cartógrafo Naval.');
+
+// Teste do Bloqueio de Notícias aos 6 anos
+const { HistoricalNewsRenderer } = require('../app/renderer/news_system.js');
+const editionMock = { dateKey: '1500', era: 'AgeOfExploration', items: [{ category: 'Guerra', headline: 'Teste', summary: 'Teste' }] };
+const renderedYoung = HistoricalNewsRenderer.renderEdition(editionMock, { ageYears: 4 });
+assert(renderedYoung.includes('Notícias ficam disponíveis a partir dos 6 anos'), 'Aba Notícias bloqueada para menores de 6 anos', 'Não exibiu aviso de bloqueio aos 4 anos.');
+
+const renderedOld = HistoricalNewsRenderer.renderEdition(editionMock, { ageYears: 8 });
+assert(!renderedOld.includes('Notícias ficam disponíveis a partir dos 6 anos'), 'Aba Notícias desbloqueada para maiores de 6 anos', 'Manteve aviso de bloqueio aos 8 anos.');
+
 console.log('\n==========================================================================');
 console.log(`📊 RESULTADO FINAL DA SUÍTE COMPLETA: Aprovados: ${passed} | Falhas: ${failed}`);
 console.log('==========================================================================');

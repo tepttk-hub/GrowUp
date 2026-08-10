@@ -1,7 +1,7 @@
 /**
- * GROWUP — Education & School System (v4.6)
- * Manages school enrollment, attendance, performance, exams, active school choices,
- * and work vs school schedule conflicts (ages 16–18).
+ * GROWUP — Education, Skills & Habit System (v7.0)
+ * Manages school enrollment, era-adapted apprenticeships, active study actions,
+ * school clubs, daily activity limits, and skill progression.
  */
 class EducationSystem {
     constructor(engine) {
@@ -9,29 +9,11 @@ class EducationSystem {
     }
 
     /**
-     * Process daily school step for enrolled students aged 6 to 18
+     * Process daily school/training step for enrolled students aged 6 to 18
      */
     processSchoolDay(state, dayOfWeek) {
         if (state.ageYears < 6 || state.ageYears > 18) return;
         if (!state.isAlive) return;
-
-        const eduType = typeof HistoricalValidator !== 'undefined'
-            ? HistoricalValidator.getEducationSystemType(state.year, state.birthRegion || 'Brasil', state.socialClass || 'media')
-            : 'FORMAL_SCHOOL';
-
-        // Em eras sem escola formal (ex: Idade da Pedra, Média camponesa), a educação é informal
-        if (eduType !== 'FORMAL_SCHOOL') {
-            if (!state.educationHistory) state.educationHistory = [];
-            if (state.ageYears === 6 && !state.educationHistory.some(h => h.age === 6)) {
-                const desc = HistoricalValidator.getEducationDescription(state.year, state.birthRegion || 'Brasil', state.socialClass || 'media');
-                state.educationHistory.push({
-                    year: state.year,
-                    age: state.ageYears,
-                    action: `${desc.title}`
-                });
-            }
-            return;
-        }
 
         // Initialize school state if not present
         if (!state.schoolState) {
@@ -41,7 +23,7 @@ class EducationSystem {
         const school = state.schoolState;
         if (!school.isEnrolled) return;
 
-        // School operates Monday to Friday (dayOfWeek 1 to 5)
+        // Operate Monday to Friday (dayOfWeek 1 to 5)
         const isSchoolDay = dayOfWeek >= 1 && dayOfWeek <= 5;
         if (!isSchoolDay) return;
 
@@ -74,30 +56,30 @@ class EducationSystem {
         const school = state.schoolState;
         const eventData = {
             id: 'evt_school_work_conflict',
-            title: '⚠️ Conflito de Horário: Escola vs Trabalho',
+            title: '⚠️ Conflito de Horário: Educação vs Trabalho',
             icon: '⏰',
-            description: `Seu turno de trabalho como "${state.job}" coincide exatamente com o horário das aulas de prova da escola hoje. Como deseja proceder?`
+            description: `Seu turno de trabalho como "${state.job}" coincide exatamente com o horário das atividades de treinamento/aulas de hoje. Como deseja proceder?`
         };
 
         const modalOptions = [
             {
-                text: '🏫 Priorizar Aulas e Exame na Escola (Faltar ao Trabalho)',
+                text: '🏫 Priorizar Aulas e Treinamento (Faltar ao Trabalho)',
                 action: () => {
                     school.attendedDays = (school.attendedDays || 0) + 1;
                     school.attendanceRate = Math.round((school.attendedDays / school.totalSchoolDays) * 100);
                     school.performance = Math.min(100, (school.performance || 70) + 5);
                     state.jobPerformance = Math.max(0, (state.jobPerformance || 50) - 15);
-                    this.engine.addTimelineLog(`🏫 Você priorizou as aulas na escola! Desempenho escolar subiu, mas o supervisor do trabalho descontou sua ausência.`);
+                    this.engine.addTimelineLog(`🏫 Você priorizou o treinamento/estudos! O supervisor descontou sua ausência.`);
                 }
             },
             {
-                text: '💼 Priorizar Turno de Trabalho (Faltar à Escola)',
+                text: '💼 Priorizar Turno de Trabalho (Faltar às Aulas)',
                 action: () => {
                     school.attendanceRate = Math.round(((school.attendedDays || 0) / school.totalSchoolDays) * 100);
                     school.performance = Math.max(10, (school.performance || 70) - 8);
                     state.money += state.jobSalary || 50;
                     state.jobPerformance = Math.min(100, (state.jobPerformance || 50) + 10);
-                    this.engine.addTimelineLog(`💼 Você cumpriu seu turno no trabalho! Recebeu +$${state.jobSalary}, mas sua frequência escolar e nota sofreram impacto.`);
+                    this.engine.addTimelineLog(`💼 Você cumpriu seu turno no trabalho! Recebeu +$${state.jobSalary}, mas sua frequência escolar/treinamento sofreu impacto.`);
                 }
             }
         ];
@@ -115,16 +97,37 @@ class EducationSystem {
         }
     }
 
+    getEraEducationTitle(era) {
+        switch (era) {
+            case 'AgeOfExploration': return '⛵ Aprendizado Marítimo & Guildas Náuticas';
+            case 'MiddleAges': return '🏰 Instrução Feudal & Ofícios da Guilda';
+            case 'StoneAge': return '🦣 Tradição Oral & Sobrevivência Tribal';
+            case 'IndustrialAge': return '🏭 Escola Técnica & Instrução Industrial';
+            case 'ModernAge':
+            default: return '🎓 Vida Escolar & Formação Acadêmica';
+        }
+    }
+
     enrollStudent(state) {
         const isSecondary = state.ageYears >= 12;
-        const institution = isSecondary
-            ? (state.currentEra === 'ModernAge' ? 'Colégio Estadual de Ensino Médio' : 'Escola de Formação Secundária')
-            : (state.currentEra === 'ModernAge' ? 'Escola Primária Municipal' : 'Escola Básica Comunitária');
+        let institution = '';
+
+        if (state.currentEra === 'AgeOfExploration') {
+            institution = isSecondary ? 'Escola de Cartografia & Pilotagem da Armada' : 'Instrução Mercante da Casa de Contratação';
+        } else if (state.currentEra === 'MiddleAges') {
+            institution = isSecondary ? 'Guilda de Artesãos & Estudo Hermético' : 'Aprendizado no Monastério da Vila';
+        } else if (state.currentEra === 'StoneAge') {
+            institution = 'Círculo de Tradição Oral da Tribo';
+        } else {
+            institution = isSecondary
+                ? (state.currentEra === 'ModernAge' ? 'Colégio Estadual de Ensino Médio' : 'Escola de Formação Secundária')
+                : (state.currentEra === 'ModernAge' ? 'Escola Primária Municipal' : 'Escola Básica Comunitária');
+        }
 
         state.schoolState = {
             isEnrolled: true,
             institution: institution,
-            gradeLevel: isSecondary ? `${state.ageYears - 11}º Ano do Ensino Médio` : `${state.ageYears - 5}º Ano Primário`,
+            gradeLevel: isSecondary ? `${state.ageYears - 11}º Ano` : `${state.ageYears - 5}º Ano`,
             performance: 75,
             attendanceRate: 100,
             totalSchoolDays: 0,
@@ -152,23 +155,84 @@ class EducationSystem {
         state.educationHistory.push({
             year: state.year,
             age: state.ageYears,
-            action: `Formatura com Diploma do Ensino Médio (Nota Final: ${Math.round(state.schoolState.performance)})`
+            action: `Conclusão da Formação (Nota Final: ${Math.round(state.schoolState.performance)})`
         });
 
         if (window.gameModal) {
             window.gameModal.show({
-                title: '🎓 Formatura Concluída!',
+                title: '🎓 Formação Concluída!',
                 icon: '🎓',
-                description: `Parabéns! Você completou o Ensino Médio aos 18 anos de idade na instituição ${state.schoolState.institution}.`,
-                details: `Nota Final: ${Math.round(state.schoolState.performance)}/100 | Frequência: ${state.schoolState.attendanceRate}%\nAgora você possui o Diploma do Ensino Médio necessário para carreiras qualificadas e de escritório!`,
-                confirmText: 'Celebrar Formatura'
+                description: `Parabéns! Você completou sua formação aos 18 anos de idade na instituição ${state.schoolState.institution}.`,
+                details: `Nota Final: ${Math.round(state.schoolState.performance)}/100 | Frequência: ${state.schoolState.attendanceRate}%\nAgora você possui a formação necessária para carreiras qualificadas!`,
+                confirmText: 'Celebrar Conclusão'
             });
         }
     }
 
+    performActivity(state, actId) {
+        if (!state.attributes) return;
+        if (!state.dailyActivityCounts) state.dailyActivityCounts = {};
+
+        const todayKey = `${state.day}_${actId}`;
+        const count = state.dailyActivityCounts[todayKey] || 0;
+        if (count >= 1) {
+            if (window.gameModal) {
+                window.gameModal.show({
+                    title: '⏳ Cooldown de Atividade',
+                    icon: '⏳',
+                    description: 'Você já praticou esta atividade hoje. Avance o tempo para recuperar energia.',
+                    confirmText: 'Entendido'
+                });
+            }
+            return;
+        }
+
+        const activities = {
+            study_math: { title: 'Estudar Matemática', costEnergy: 10, skill: 'mathematics', xp: 25, desc: 'Pode melhorar Matemática e Raciocínio Lógico.' },
+            study_navigation: { title: 'Estudar Navegação & Cartografia', costEnergy: 12, skill: 'navigation', xp: 30, desc: 'Pode melhorar Navegação Náutica e Cartografia.' },
+            read_literature: { title: 'Ler Literatura & Histórias', costEnergy: 8, skill: 'literacy', xp: 20, desc: 'Pode melhorar Alfabetização e Escrita.' },
+            practice_sports: { title: 'Praticar Esportes / Exercícios', costEnergy: 15, skill: 'physical_conditioning', xp: 30, desc: 'Pode melhorar Condicionamento Físico e Saúde.' },
+            join_debate: { title: 'Clube de Debate & Oratória', costEnergy: 10, skill: 'public_speaking', xp: 25, desc: 'Pode melhorar Oratória e Liderança.' },
+            craft_practice: { title: 'Prática de Artesanato & Ofícios', costEnergy: 12, skill: 'craftsmanship', xp: 25, desc: 'Pode melhorar Artesanato e Engenharia.' }
+        };
+
+        const act = activities[actId];
+        if (!act) return;
+
+        if (state.attributes.energy < act.costEnergy) {
+            if (window.gameModal) {
+                window.gameModal.show({
+                    title: '⚡ Cansaço Acumulado',
+                    icon: '⚡',
+                    description: `Energia insuficiente (Necessário: ${act.costEnergy}%). Avance o tempo para descansar.`,
+                    confirmText: 'Entendido'
+                });
+            }
+            return;
+        }
+
+        state.attributes.energy = Math.max(0, state.attributes.energy - act.costEnergy);
+        state.dailyActivityCounts[todayKey] = count + 1;
+
+        if (this.engine.addSkillExperience) {
+            this.engine.addSkillExperience(act.skill, act.xp);
+        }
+
+        if (state.schoolState && state.schoolState.isEnrolled) {
+            state.schoolState.performance = Math.min(100, (state.schoolState.performance || 70) + 2);
+        }
+
+        this.engine.addTimelineLog(`📝 Atividade Realizada: ${act.title} (${act.desc})`);
+        this.engine.updateUI();
+    }
+
     renderSchoolUI(state) {
         const container = document.getElementById('schoolPanelContainer');
+        const headerEl = document.getElementById('schoolPanelHeader');
         if (!container) return;
+
+        const eraTitle = this.getEraEducationTitle(state.currentEra);
+        if (headerEl) headerEl.innerText = eraTitle;
 
         if (state.ageYears < 6) {
             container.innerHTML = `
@@ -176,35 +240,15 @@ class EducationSystem {
                     <div style="font-size:2.5rem; margin-bottom:10px;">🧸</div>
                     <b>Infância Pré-Escolar</b>
                     <div style="font-size:0.85rem; color:var(--text-muted); margin-top:6px;">
-                        A vida escolar iniciará aos 6 anos de idade (quando disponível na era).
+                        A vida de estudos e treinamento iniciará aos 6 anos de idade.
                     </div>
                 </div>
             `;
             return;
         }
 
-        const eduType = typeof HistoricalValidator !== 'undefined'
-            ? HistoricalValidator.getEducationSystemType(state.year, state.birthRegion || 'Brasil', state.socialClass || 'media')
-            : 'FORMAL_SCHOOL';
-
-        if (eduType !== 'FORMAL_SCHOOL') {
-            const desc = HistoricalValidator.getEducationDescription(state.year, state.birthRegion || 'Brasil', state.socialClass || 'media');
-            container.innerHTML = `
-                <div class="card-option-btn" style="text-align:center; padding:24px; margin-bottom:16px;">
-                    <div style="font-size:2.5rem; margin-bottom:10px;">${desc.icon}</div>
-                    <h3 style="color:var(--accent-gold); margin-bottom:8px;">${desc.title}</h3>
-                    <p style="font-size:0.9rem; color:var(--text-body); line-height:1.5;">${desc.description}</p>
-                </div>
-                <div class="panel-header">📜 Histórico de Aprendizado</div>
-                <div style="background:rgba(0,0,0,0.2); padding:12px; border-radius:8px;">
-                    ${(state.educationHistory || []).map(h => `<div style="font-size:0.8rem; color:var(--text-muted);">• Ano ${h.year} (${h.age} anos): ${h.action}</div>`).join('') || '<div style="font-size:0.8rem; color:var(--text-muted);">Tradição oral e aprendizado diário.</div>'}
-                </div>
-            `;
-            return;
-        }
-
         const school = state.schoolState || {
-            institution: 'Escola Básica',
+            institution: 'Formação Básica',
             gradeLevel: 'Em Andamento',
             performance: 75,
             attendanceRate: 100,
@@ -223,20 +267,48 @@ class EducationSystem {
                         <div style="font-size:0.85rem; color:var(--text-muted);">${school.gradeLevel} ${school.hasGraduated ? '(Concluído 🎓)' : ''}</div>
                     </div>
                     <span class="badge" style="background:var(--accent-gold); color:#000; font-weight:700;">
-                        ${school.hasGraduated ? 'Diploma Obtido' : 'Em Cursamento'}
+                        ${school.hasGraduated ? 'Formação Concluída' : 'Em Cursamento'}
                     </span>
                 </div>
             </div>
 
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px;">
                 <div style="background:rgba(255,255,255,0.04); padding:12px; border-radius:8px; text-align:center;">
-                    <div style="font-size:0.75rem; color:var(--text-muted);">Desempenho Escolar</div>
+                    <div style="font-size:0.75rem; color:var(--text-muted);">Desempenho / Nota</div>
                     <div style="font-size:1.4rem; font-weight:700; color:var(--accent-gold);">${Math.round(school.performance)}/100</div>
                 </div>
                 <div style="background:rgba(255,255,255,0.04); padding:12px; border-radius:8px; text-align:center;">
-                    <div style="font-size:0.75rem; color:var(--text-muted);">Frequência de Aulas</div>
+                    <div style="font-size:0.75rem; color:var(--text-muted);">Frequência / Presença</div>
                     <div style="font-size:1.4rem; font-weight:700; color:#38b2ac;">${Math.round(school.attendanceRate)}%</div>
                 </div>
+            </div>
+
+            <div class="panel-header">📚 Atividades & Estudos Práticos de Hoje</div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:16px;">
+                <button class="card-option-btn btn-act-math" style="text-align:left;">
+                    <b>📐 Estudar Matemática</b>
+                    <div style="font-size:0.75rem; color:var(--text-muted);">Gasta 10% Energia · Melhora Matemática</div>
+                </button>
+                <button class="card-option-btn btn-act-nav" style="text-align:left;">
+                    <b>⛵ Navegação & Cartografia</b>
+                    <div style="font-size:0.75rem; color:var(--text-muted);">Gasta 12% Energia · Melhora Navegação</div>
+                </button>
+                <button class="card-option-btn btn-act-lit" style="text-align:left;">
+                    <b>📖 Ler Literatura</b>
+                    <div style="font-size:0.75rem; color:var(--text-muted);">Gasta 8% Energia · Melhora Alfabetização</div>
+                </button>
+                <button class="card-option-btn btn-act-sport" style="text-align:left;">
+                    <b>⚽ Praticar Esportes</b>
+                    <div style="font-size:0.75rem; color:var(--text-muted);">Gasta 15% Energia · Melhora Físico</div>
+                </button>
+                <button class="card-option-btn btn-act-debate" style="text-align:left;">
+                    <b>🗣️ Clube de Debate</b>
+                    <div style="font-size:0.75rem; color:var(--text-muted);">Gasta 10% Energia · Melhora Oratória</div>
+                </button>
+                <button class="card-option-btn btn-act-craft" style="text-align:left;">
+                    <b>🔨 Prática de Ofícios</b>
+                    <div style="font-size:0.75rem; color:var(--text-muted);">Gasta 12% Energia · Melhora Artesanato</div>
+                </button>
             </div>
 
             <div class="panel-header" style="margin-top:16px;">📜 Histórico Acadêmico</div>
@@ -244,6 +316,13 @@ class EducationSystem {
                 ${historyLines || '<div style="font-size:0.8rem; color:var(--text-muted);">Nenhum registro anterior.</div>'}
             </div>
         `;
+
+        container.querySelector('.btn-act-math').addEventListener('click', () => this.performActivity(state, 'study_math'));
+        container.querySelector('.btn-act-nav').addEventListener('click', () => this.performActivity(state, 'study_navigation'));
+        container.querySelector('.btn-act-lit').addEventListener('click', () => this.performActivity(state, 'read_literature'));
+        container.querySelector('.btn-act-sport').addEventListener('click', () => this.performActivity(state, 'practice_sports'));
+        container.querySelector('.btn-act-debate').addEventListener('click', () => this.performActivity(state, 'join_debate'));
+        container.querySelector('.btn-act-craft').addEventListener('click', () => this.performActivity(state, 'craft_practice'));
     }
 }
 

@@ -247,7 +247,8 @@
         <!-- BARRA DE NAVEGAÇÃO POR ABAS DEDICADAS -->
         <nav class="sim-tab-bar">
             <button class="sim-tab-btn active" data-tab="tabLife">👤 Vida Geral</button>
-            <button class="sim-tab-btn" data-tab="tabSchool">🎓 Vida Escolar</button>
+            <button class="sim-tab-btn" data-tab="tabSchool" id="tabSchoolBtn">🎓 Educação & Treinamento</button>
+            <button class="sim-tab-btn" data-tab="tabSkills" id="tabSkillsBtn">⭐ Habilidades & Hábitos</button>
             <button class="sim-tab-btn" data-tab="tabJob" id="tabJobBtn">💼 Trabalho & Carreira</button>
             <button class="sim-tab-btn" data-tab="tabFamily">👨‍👩‍👧 Família & Relações</button>
             <button class="sim-tab-btn" data-tab="tabFinance">💰 Finanças & Economia</button>
@@ -336,11 +337,19 @@
                     <div id="eventCardBox"></div>
                 </div>
 
-                <!-- ABA 1.5: VIDA ESCOLAR -->
+                <!-- ABA 1.5: VIDA ESCOLAR & TREINAMENTO -->
                 <div class="tab-panel" id="tabSchool">
                     <div class="panel-premium">
-                        <div class="panel-header">🎓 Vida Escolar & Formação Acadêmica</div>
+                        <div class="panel-header" id="schoolPanelHeader">🎓 Educação, Treinamento & Aprendizado</div>
                         <div id="schoolPanelContainer"></div>
+                    </div>
+                </div>
+
+                <!-- ABA 1.6: HABILIDADES & HÁBITOS -->
+                <div class="tab-panel" id="tabSkills">
+                    <div class="panel-premium">
+                        <div class="panel-header">⭐ Habilidades & Hábitos de Longo Prazo</div>
+                        <div id="skillsPanelContainer"></div>
                     </div>
                 </div>
 

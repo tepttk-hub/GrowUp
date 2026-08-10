@@ -1,554 +1,106 @@
 [
-  {
-    "id": "evt_infancy_first_words",
-    "scope": "PERSONAL",
-    "stage": "infancy",
-    "min_age": 1, "max_age": 3,
-    "icon": "👶", "category": "Desenvolvimento Infantil",
-    "title": "As Primeiras Palavras Pronunciadas",
-    "description": "Seus pais e familiares se reúnem ao seu redor no abrigo. Eles tentam incentivar você a dizer sua primeira palavra inteligível.",
-    "options": [
-      {
-        "text": "Tentar balbuciar o nome da sua mãe com um sorriso tímido",
-        "outcomes": [
-          { "weight": 70, "happiness_delta": 10, "log": "Sua mãe chorou de emoção com suas primeiras palavras." }
-        ]
-      },
-      {
-        "text": "Apontar para um objeto curioso e tentar nomeá-lo com clareza",
-        "outcomes": [
-          { "weight": 80, "intelligence_delta": 8, "log": "Sua demonstração de curiosidade impressionou seus parentes." }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "evt_childhood_playground_dispute",
-    "scope": "PERSONAL",
-    "stage": "childhood",
-    "min_age": 6, "max_age": 11,
-    "icon": "🧒", "category": "Escola & Infância",
-    "title": "Conflito no Pátio de Recreio",
-    "description": "Durante o intervalo, um colega acusa você de ter pegado um pertence sem pedir e começa uma discussão diante de outros colegas.",
-    "options": [
-      {
-        "text": "Tentar conversar calmamente para esclarecer o mal-entendido",
-        "outcomes": [
-          { "weight": 70, "happiness_delta": 5, "reputation_delta": 8, "log": "Você explicou com calma a situação e o colega pediu desculpas pelo mal-entendido." }
-        ]
-      },
-      {
-        "text": "Defender-se energicamente com firmeza sem recuar",
-        "outcomes": [
-          { "weight": 70, "discipline_delta": 5, "reputation_delta": 5, "log": "Você manteve sua postura firme perante a turma." }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "evt_school_exam_dilemma",
-    "scope": "PERSONAL",
-    "min_age": 12, "max_age": 17,
-    "icon": "📝", "category": "Escola",
-    "title": "Dilema na Prova Semestral",
-    "description": "Na véspera do exame final de história, um colega oferece uma anotação com o gabarito antecipado das perguntas.",
-    "options": [
-      {
-        "text": "Recusar a cola e estudar até tarde com dedicação",
-        "outcomes": [
-          { "weight": 80, "intelligence_delta": 10, "discipline_delta": 8, "log": "Seu esforço próprio rendeu excelente nota e respeito acadêmico." }
-        ]
-      },
-      {
-        "text": "Aceitar o gabarito para garantir nota máxima sem esforço",
-        "outcomes": [
-          { "weight": 50, "happiness_delta": 5, "log": "Você tirou nota alta, mas sentiu um remorso pela trapaça." },
-          { "weight": 50, "discipline_delta": -10, "reputation_delta": -5, "log": "O professor notou a fraude e aplicou advertência." }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "evt_first_romance_confession",
-    "scope": "PERSONAL",
-    "min_age": 14, "max_age": 22,
-    "icon": "💌", "category": "Relacionamentos",
-    "title": "Confissão do Primeiro Amor",
-    "description": "Uma pessoa próxima com quem você compartilha confidências sugere um passeio a sós ao pôr do sol.",
-    "options": [
-      {
-        "text": "Declarar seus sentimentos abertamente com uma carta ou flor",
-        "outcomes": [
-          { "weight": 75, "happiness_delta": 15, "log": "Sua declaração foi correspondida com carinho e entusiasmo!" }
-        ]
-      },
-      {
-        "text": "Manter a amizade cautelosa sem pressa",
-        "outcomes": [
-          { "weight": 80, "discipline_delta": 5, "log": "Vocês continuaram grandes amigos fortalecendo o vínculo." }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "evt_family_inheritance_dispute",
-    "scope": "PERSONAL",
-    "min_age": 25, "max_age": 60,
-    "icon": "⚖️", "category": "Família & Dinheiro",
-    "title": "Partilha de Bens Familiares",
-    "description": "Durante a leitura de um testamento familiar, surge um impasse sobre a divisão de uma propriedade histórica.",
-    "options": [
-      {
-        "text": "Propor uma divisão justa e conciliadora com mediação",
-        "outcomes": [
-          { "weight": 85, "reputation_delta": 10, "money_delta": 200, "log": "Sua postura justa evitou um processo judicial e preservou a paz familiar." }
-        ]
-      },
-      {
-        "text": "Exigir a maior parte com advogados agressivos",
-        "outcomes": [
-          { "weight": 60, "money_delta": 500, "happiness_delta": -10, "log": "Você obteve mais moedas, mas afastou parentes próximos." }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "evt_health_sudden_illness",
-    "scope": "PERSONAL",
-    "min_age": 10, "max_age": 80,
-    "icon": "🤒", "category": "Saúde",
-    "title": "Mal-Estar Repentino",
-    "description": "Você acorda com febre alta e calafrios intensos no meio da estação fria.",
-    "options": [
-      {
-        "text": "Descansar na cama e tomar chás medicinais e remédios",
-        "outcomes": [
-          { "weight": 90, "health_delta": 10, "energy_delta": 15, "log": "O repouso adequado garantiu sua plena recuperação." }
-        ]
-      },
-      {
-        "text": "Ignorar os sintomas e continuar trabalhando normalmente",
-        "outcomes": [
-          { "weight": 70, "health_delta": -15, "energy_delta": -25, "log": "O esforço excessivo agravou sua saúde exigindo dias de cama." }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "evt_career_unexpected_promotion",
-    "scope": "PERSONAL",
-    "min_age": 20, "max_age": 55,
-    "icon": "💼", "category": "Trabalho",
-    "title": "Oportunidade de Promoção",
-    "description": "Seu supervisor imediato pede demissão e a diretoria chama você para assumir a liderança da equipe.",
-    "options": [
-      {
-        "text": "Aceitar o desafio assumindo mais responsabilidades",
-        "outcomes": [
-          { "weight": 85, "money_delta": 300, "reputation_delta": 12, "log": "Você assumiu o novo cargo com aumento salarial e prestígio!" }
-        ]
-      },
-      {
-        "text": "Recusar educadamente por preferir manter a rotina atual",
-        "outcomes": [
-          { "weight": 90, "happiness_delta": 5, "log": "Você manteve sua rotina equilibrada sem o estresse da gestão." }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "evt_travel_lost_in_journey",
-    "scope": "PERSONAL",
-    "min_age": 16, "max_age": 70,
-    "icon": "🧭", "category": "Viagem",
-    "title": "Desvio na Trajetória",
-    "description": "Durante uma viagem entre povoados, uma forte tempestade apaga as marcações da estrada principal.",
-    "options": [
-      {
-        "text": "Buscar abrigo temporário e aguardar o tempo melhorar",
-        "outcomes": [
-          { "weight": 85, "discipline_delta": 5, "log": "Sua prudência evitou acidentes e você seguiu viagem em segurança." }
-        ]
-      },
-      {
-        "text": "Forçar o caminho no escuro usando apenas a bússola",
-        "outcomes": [
-          { "weight": 50, "intelligence_delta": 5, "log": "Sua orientação foi precisa e você chegou mais cedo." },
-          { "weight": 50, "health_delta": -8, "log": "Você se atolou no lamaçal e perdeu mantimentos." }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "evt_crime_witnessed",
-    "scope": "PERSONAL",
-    "min_age": 16, "max_age": 75,
-    "icon": "🕵️", "category": "Crime & Justiça",
-    "title": "Testemunha Noturna",
-    "description": "Ao retornar para casa tarde da noite, você presencia um roubo a um estabelecimento comercial.",
-    "options": [
-      {
-        "text": "Chamar as autoridades imediatamente e relatar os detalhes",
-        "outcomes": [
-          { "weight": 85, "reputation_delta": 15, "log": "Seu depoimento permitiu recuperar o bem roubado e rendeu gratidão." }
-        ]
-      },
-      {
-        "text": "Afastar-se em silêncio para não se envolver no perigo",
-        "outcomes": [
-          { "weight": 90, "happiness_delta": -2, "log": "Você voltou para casa em segurança sem se expor a riscos." }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "evt_unexpected_found_treasure",
-    "scope": "PERSONAL",
-    "min_age": 8, "max_age": 80,
-    "icon": "🪙", "category": "Situações Inesperadas",
-    "title": "Achado Valioso",
-    "description": "Caminhando por um terreno antigo, você encontra uma caixa metálica soterrada com moedas valiosas.",
-    "options": [
-      {
-        "text": "Entregar o achado ao cartório ou autoridade local",
-        "outcomes": [
-          { "weight": 85, "reputation_delta": 15, "money_delta": 100, "log": "Sua honestidade foi recompensada com uma gratificação oficial!" }
-        ]
-      },
-      {
-        "text": "Guardar as moedas para uso pessoal",
-        "outcomes": [
-          { "weight": 90, "money_delta": 250, "log": "Você reforçou suas reservas financeiras pessoais." }
-        ]
-      }
-    ]
-  },
+  { "id": "evt_infancy_first_words", "scope": "PERSONAL", "stage": "infancy", "min_age": 0, "max_age": 5, "icon": "👶", "category": "Desenvolvimento Infantil", "title": "As Primeiras Palavras Pronunciadas", "description": "Seus pais e familiares se reúnem ao seu redor tentando incentivar suas primeiras palavras.", "options": [ { "text": "Balbuciar palavras afetuosas", "outcomes": [ { "weight": 80, "happiness_delta": 10, "log": "Sua família chorou de emoção!" } ] }, { "text": "Apontar para um objeto e nomeá-lo", "outcomes": [ { "weight": 80, "intelligence_delta": 8, "log": "Sua inteligência chamou atenção." } ] } ] },
+  { "id": "evt_infancy_first_steps", "scope": "PERSONAL", "stage": "infancy", "min_age": 0, "max_age": 5, "icon": "🚼", "category": "Desenvolvimento Infantil", "title": "Primeiros Passos Firme", "description": "Você tenta dar seus primeiros passos sozinhos no recinto.", "options": [ { "text": "Caminhar firme para os braços da mãe", "outcomes": [ { "weight": 85, "health_delta": 5, "log": "Seus passos foram celebrados!" } ] }, { "text": "Explorar o chão ao redor", "outcomes": [ { "weight": 80, "intelligence_delta": 5, "log": "Você explorou o local com sucesso." } ] } ] },
 
-  {
-    "id": "evt_exploration_astrolabe_calibration",
-    "scope": "PERSONAL",
-    "era": "AgeOfExploration",
-    "min_age": 16, "max_age": 60,
-    "icon": "🧭", "category": "Grandes Navegações",
-    "title": "Calibração Náutica do Astrolábio",
-    "description": "Em alto-mar, o capitão solicita auxílio para determinar a latitude exata observando a altura da Estrela Polar.",
-    "options": [
-      {
-        "text": "Realizar medições com o astrolábio de bronze e cruzar com o regimento do sol",
-        "outcomes": [
-          { "weight": 85, "intelligence_delta": 10, "reputation_delta": 8, "log": "Sua leitura náutica evitou um desvio em direção a rochedos!" }
-        ]
-      },
-      {
-        "text": "Consultar as tábuas astronômicas antigas da Casa da Guiné e da Contratação",
-        "outcomes": [
-          { "weight": 80, "discipline_delta": 6, "log": "As tábuas confirmaram o rumo traçado para o porto de escala." }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "evt_exploration_scurvy_outbreak",
-    "scope": "PERSONAL",
-    "era": "AgeOfExploration",
-    "min_age": 16, "max_age": 65,
-    "icon": "🍋", "category": "Vida a Bordo",
-    "title": "Surtos de Escorbuto na Travessia",
-    "description": "Após 40 dias sem aportar, vários marinheiros apresentam gengivas inflamadas e fraqueza devido à falta de suprimentos frescos.",
-    "options": [
-      {
-        "text": "Racionar os estoques de frutas cítricas secas e distribuir o caldeirão de ervas medicinais",
-        "outcomes": [
-          { "weight": 85, "health_delta": 8, "reputation_delta": 12, "log": "Sua intervenção com cítricos estancou o avanço do escorbuto na tripulação." }
-        ]
-      },
-      {
-        "text": "Substituir a ração de carne salgada por caldos aquosos para poupar recursos",
-        "outcomes": [
-          { "weight": 70, "health_delta": -5, "energy_delta": -15, "log": "A ração rala manteve o barco em marcha, mas a fraqueza persistiu." }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "evt_exploration_storm_cape",
-    "scope": "PERSONAL",
-    "era": "AgeOfExploration",
-    "min_age": 18, "max_age": 60,
-    "icon": "🌊", "category": "Navegação Perigosa",
-    "title": "Tempestade na Passagem do Cabo",
-    "description": "Ocorrem rajadas violentas ao contornar o cabo tempestuoso, ameaçando rasgar as velas latinas da caravela.",
-    "options": [
-      {
-        "text": "Subir aos mastros com a marinhagem para amainar as velas sob chuva forte",
-        "outcomes": [
-          { "weight": 80, "discipline_delta": 10, "reputation_delta": 15, "log": "Seu ato corajoso salvou a armação da caravela!" }
-        ]
-      },
-      {
-        "text": "Garantir a amarração da carga no porão impedindo o adernamento",
-        "outcomes": [
-          { "weight": 85, "money_delta": 50, "log": "As mercadorias valiosas foram salvas sem danos de água salgada." }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "evt_exploration_mutiny_tension",
-    "scope": "PERSONAL",
-    "era": "AgeOfExploration",
-    "min_age": 20, "max_age": 60,
-    "icon": "⚔️", "category": "Conflito a Bordo",
-    "title": "Tensão e Conspiração de Mutim",
-    "description": "Marinheiros insatisfeitos com a escassez de água potável murmuram planos de destituir a oficialidade.",
-    "options": [
-      {
-        "text": "Alertar o Capitão-Mor em segredo mantendo a lealdade à carta de navegação",
-        "outcomes": [
-          { "weight": 85, "reputation_delta": 15, "discipline_delta": 10, "log": "O capitão evitou a revolta e recompensou sua fidelidade." }
-        ]
-      },
-      {
-        "text": "Mediar a discussão exigindo aumento da ração de água diretamente aos oficiais",
-        "outcomes": [
-          { "weight": 80, "happiness_delta": 10, "log": "O capitão concordou em abrir um tonel extra de água para acalmar a marinhagem." }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "evt_exploration_pirate_encounter",
-    "scope": "PERSONAL",
-    "era": "AgeOfExploration",
-    "min_age": 18, "max_age": 65,
-    "icon": "🏴‍☠️", "category": "Encontro Marítimo",
-    "title": "Avistamento de Galeão Pirata",
-    "description": "Uma embarcação sem bandeira oficial se aproxima na rota das Antilhas com canhões preparados.",
-    "options": [
-      {
-        "text": "Preparar as bombardas de bombordo e responder à investida em posição de defesa",
-        "outcomes": [
-          { "weight": 75, "reputation_delta": 18, "discipline_delta": 8, "log": "Sua artilharia afugentou o atacante preservando a rota comercial!" }
-        ]
-      },
-      {
-        "text": "Manobrar a caravela aproveitando a velocidade do vento leve para fugir",
-        "outcomes": [
-          { "weight": 85, "intelligence_delta": 10, "log": "Sua habilidade ao leme deixou a nau corsária para trás." }
-        ]
-      }
-    ]
-  },
+  { "id": "evt_stone_failed_hunt", "scope": "PERSONAL", "era": "StoneAge", "min_age": 13, "max_age": 60, "icon": "🦣", "category": "Idade da Pedra", "title": "A Caçada Fracassada", "description": "O grupo de caçadores voltou de mãos vazias e sem alimentos para a tribo.", "options": [ { "text": "Dividir as reservas restantes com cuidado", "outcomes": [ { "weight": 85, "discipline_delta": 8, "log": "O racionamento evitou a fome aguda." } ] }, { "text": "Organizar uma caçada noturna de emergência", "outcomes": [ { "weight": 70, "health_delta": -5, "reputation_delta": 10, "log": "A caça noturna trouxe presas pequenas." } ] }, { "text": "Procurar raízes e tubérculos nas redondezas", "outcomes": [ { "weight": 90, "health_delta": 5, "log": "As raízes garantiram a refeição do grupo." } ] } ] },
+  { "id": "evt_stone_footprints_camp", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 70, "icon": "👣", "category": "Idade da Pedra", "title": "Pegadas Perto do Acampamento", "description": "Marcas misteriosas de passos foram encontradas próximo ao abrigo principal.", "options": [ { "text": "Investigar os rastros no matagal", "outcomes": [ { "weight": 80, "intelligence_delta": 8, "log": "Você descobriu rastros de uma tribo vizinha." } ] }, { "text": "Reforçar a defesa e estacar o acampamento", "outcomes": [ { "weight": 85, "discipline_delta": 8, "log": "O acampamento ficou seguro contra invasores." } ] }, { "text": "Abandonar o local e procurar nova clareira", "outcomes": [ { "weight": 75, "happiness_delta": -5, "log": "A mudança evitou conflitos imediatos." } ] } ] },
+  { "id": "evt_stone_lost_child", "scope": "PERSONAL", "era": "StoneAge", "min_age": 16, "max_age": 65, "req_children": true, "icon": "🧒", "category": "Idade da Pedra", "title": "A Criança Perdida", "description": "Uma criança do grupo se afastou durante a coleta e não retornou ao anoitecer.", "options": [ { "text": "Procurá-la imediatamente na mata escura", "outcomes": [ { "weight": 80, "reputation_delta": 15, "log": "Você encontrou a criança ilesa perto do rio!" } ] }, { "text": "Organizar um grupo de busca estruturado", "outcomes": [ { "weight": 85, "discipline_delta": 10, "log": "A busca coordenada resgatou a criança." } ] }, { "text": "Proteger o acampamento contra predadores", "outcomes": [ { "weight": 70, "health_delta": 5, "log": "O abrigo permaneceu protegido durante a noite." } ] } ] },
+  { "id": "evt_stone_occupied_cave", "scope": "PERSONAL", "era": "StoneAge", "min_age": 16, "max_age": 70, "icon": "🏔️", "category": "Idade da Pedra", "title": "A Caverna Ocupada", "description": "Ao buscar abrigo contra o vento, você encontra outra família instalada no local.", "options": [ { "text": "Negociar a divisão amigável do espaço", "outcomes": [ { "weight": 85, "reputation_delta": 10, "log": "A convivência foi pacífica entre os grupos." } ] }, { "text": "Dividir o abrigo mediante trocas de caça", "outcomes": [ { "weight": 80, "trading_delta": 8, "log": "A troca de alimentos garantiu o abrigo." } ] }, { "text": "Expulsar a outra família à força", "outcomes": [ { "weight": 60, "health_delta": -10, "reputation_delta": -10, "log": "O confronto deixou feridos de ambos os lados." } ] } ] },
+  { "id": "evt_stone_broken_spear", "scope": "PERSONAL", "era": "StoneAge", "min_age": 13, "max_age": 60, "icon": "🗡️", "category": "Idade da Pedra", "title": "A Lança Quebrada", "description": "Sua principal lança de madeira e pedra se parte no meio do confronto com uma fera.", "options": [ { "text": "Enfrentar o animal com a haste pontiaguda restante", "outcomes": [ { "weight": 70, "health_delta": -8, "reputation_delta": 12, "log": "Você repeliu a fera com bravura corajosa!" } ] }, { "text": "Recuar rapidamente para trás das pedras", "outcomes": [ { "weight": 85, "health_delta": 5, "log": "Seu recuo prudente salvou sua vida." } ] }, { "text": "Improvisar uma armadilha com galhos caídos", "outcomes": [ { "weight": 80, "intelligence_delta": 10, "log": "A armadilha improvisada deteve o predador." } ] } ] },
+  { "id": "evt_stone_last_meat_piece", "scope": "PERSONAL", "era": "StoneAge", "min_age": 20, "max_age": 40, "icon": "🥩", "category": "Idade da Pedra", "title": "O Último Pedaço de Carne", "description": "Restou apenas uma porção de alimento secado no rigor do inverno.", "options": [ { "text": "Alimentar a criança da família", "outcomes": [ { "weight": 85, "reputation_delta": 12, "happiness_delta": 10, "log": "A criança fortaleceu-se sob seus cuidados." } ] }, { "text": "Alimentar o ancião conselheiro do grupo", "outcomes": [ { "weight": 85, "reputation_delta": 15, "log": "O ancião abençoou sua sabedoria e respeito." } ] }, { "text": "Consumir o alimento para manter sua energia de caça", "outcomes": [ { "weight": 80, "health_delta": 10, "log": "Sua energia foi mantida para a próxima jornada." } ] } ] },
+  { "id": "evt_stone_hail_stone_storm", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 70, "icon": "🌩️", "category": "Idade da Pedra", "title": "Tempestade de Pedras", "description": "Granizo violento e queda de rochas atingem a encosta da montanha.", "options": [ { "text": "Proteger e salvar o estoque de alimentos", "outcomes": [ { "weight": 85, "discipline_delta": 8, "log": "As reservas alimentares ficaram intactas." } ] }, { "text": "Proteger as ferramentas e armas de sílex", "outcomes": [ { "weight": 85, "craftsmanship_delta": 8, "log": "Seu ferramental valioso foi preservado." } ] }, { "text": "Resgatar uma pessoa ferida na encosta", "outcomes": [ { "weight": 80, "reputation_delta": 15, "health_delta": -5, "log": "Seu ato heroico salvou uma vida!" } ] } ] },
+  { "id": "evt_stone_unknown_fruits", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 70, "icon": "🍇", "category": "Idade da Pedra", "title": "Frutos Desconhecidos", "description": "Você encontra arbustos repletos de bagas brilhantes de cor arroxeada.", "options": [ { "text": "Experimentar os frutos imediatamente", "outcomes": [ { "weight": 50, "health_delta": -15, "log": "Os frutos causaram forte mal-estar stomachal." }, { "weight": 50, "health_delta": 10, "log": "Os frutos eram saborosos e nutritivos!" } ] }, { "text": "Realizar um teste cuidadoso na pele antes de comer", "outcomes": [ { "weight": 85, "intelligence_delta": 8, "log": "O teste revelou que as bagas eram medicinais!" } ] }, { "text": "Ignorar os frutos e seguir caminho", "outcomes": [ { "weight": 90, "discipline_delta": 5, "log": "Você evitou riscos desnecessários." } ] } ] },
+  { "id": "evt_stone_river_overflow", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 70, "icon": "🌊", "category": "Idade da Pedra", "title": "O Rio Transbordou", "description": "Fortes chuvas na cabeceira inundam as margens do rio próximo ao acampamento.", "options": [ { "text": "Migrar a comunidade para as colinas altas", "outcomes": [ { "weight": 85, "health_delta": 8, "log": "A migração preveniu perdas na inundação." } ] }, { "text": "Construir uma barreira de troncos e terra", "outcomes": [ { "weight": 75, "discipline_delta": 8, "log": "A barreira conteve parte da água." } ] }, { "text": "Procurar terreno elevado para abrigo rápido", "outcomes": [ { "weight": 85, "intelligence_delta": 6, "log": "O terreno elevado manteve o grupo seguro." } ] } ] },
+  { "id": "evt_stone_injured_hunter", "scope": "PERSONAL", "era": "StoneAge", "min_age": 13, "max_age": 60, "icon": "🩹", "category": "Idade da Pedra", "title": "O Caçador Ferido", "description": "Um companheiro de caça torceu o tornozelo após a investida contra um bisão.", "options": [ { "text": "Carregá-lo nas costas até o acampamento", "outcomes": [ { "weight": 80, "health_delta": -5, "reputation_delta": 12, "log": "Seu esforço trouxe o caçador em segurança." } ] }, { "text": "Improvisar uma maca de madeira e peles", "outcomes": [ { "weight": 85, "craftsmanship_delta": 8, "log": "A maca facilitou o transporte do companheiro." } ] }, { "text": "Deixá-lo abrigado enquanto busca reforços", "outcomes": [ { "weight": 75, "discipline_delta": 5, "log": "Os reforços chegaram para auxiliar no resgate." } ] } ] },
+  { "id": "evt_stone_new_water_source", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 70, "icon": "💧", "category": "Idade da Pedra", "title": "Uma Nova Fonte de Água", "description": "Uma nascente cristalina surge entre as fendas de rocha calcária.", "options": [ { "text": "Utilizar a água imediatamente para a tribo", "outcomes": [ { "weight": 85, "health_delta": 8, "log": "A água pura renovou as energias do grupo!" } ] }, { "text": "Vigiar o local primeiro procurando vestígios de feras", "outcomes": [ { "weight": 85, "intelligence_delta": 6, "log": "A vigília garantiu o acesso seguro à fonte." } ] }, { "text": "Procurar outra fonte por precaução", "outcomes": [ { "weight": 80, "discipline_delta": 5, "log": "Você encontrou outro riacho nas proximidades." } ] } ] },
+  { "id": "evt_stone_extinguished_fire", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 70, "icon": "🔥", "category": "Idade da Pedra", "title": "Fogo Apagado", "description": "Uma tempestade noturna apagou as brasas centrais do acampamento.", "options": [ { "text": "Procurar uma tribo vizinha para pedir brasas", "outcomes": [ { "weight": 80, "trading_delta": 8, "log": "A tribo vizinha cedeu brasas mediante trocas." } ] }, { "text": "Fritar gravetos e pedra de sílex para reacender", "outcomes": [ { "weight": 85, "craftsmanship_delta": 10, "log": "Você reacendeu a chama com maestria!" } ] }, { "text": "Sobreviver o frio sem fogo cobrindo-se de peles", "outcomes": [ { "weight": 75, "health_delta": -4, "log": "As peles ajudaram a suportar o frio intenso." } ] } ] },
+  { "id": "evt_stone_secret_of_fire", "scope": "PERSONAL", "era": "StoneAge", "min_age": 13, "max_age": 70, "icon": "🪨", "category": "Idade da Pedra", "title": "O Segredo do Fogo", "description": "Você domina a técnica de fricção de moscovita e madeira seca.", "options": [ { "text": "Compartilhar a técnica abertamente com o clã", "outcomes": [ { "weight": 85, "reputation_delta": 15, "log": "Sua generosidade tornou o clã autosuficiente!" } ] }, { "text": "Guardar a técnica em segredo como prestígio", "outcomes": [ { "weight": 80, "leadership_delta": 10, "log": "Você tornou-se o guardião exclusivo do fogo." } ] }, { "text": "Trocar a técnica por recursos com outros grupos", "outcomes": [ { "weight": 80, "trading_delta": 12, "log": "A troca rendeu ferramentas e peles finas." } ] } ] },
+  { "id": "evt_stone_spoiled_meat", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 70, "icon": "🥩", "category": "Idade da Pedra", "title": "Carne Estragada", "description": "O estoque de caça começa a apresentar cheiro forte devido ao calor.", "options": [ { "text": "Consumir pequenas porções com cautela", "outcomes": [ { "weight": 60, "health_delta": -8, "log": "A refeição causou enjoo temporário." } ] }, { "text": "Descartar a carne estragada para evitar doenças", "outcomes": [ { "weight": 85, "discipline_delta": 6, "log": "O descarte preveniu contaminações graves." } ] }, { "text": "Tentar cozinhá-la intensamente sobre o fogo", "outcomes": [ { "weight": 75, "health_delta": -2, "log": "O cozimento reduziu os riscos da carne." } ] } ] },
+  { "id": "evt_stone_starving_tribe", "scope": "PERSONAL", "era": "StoneAge", "min_age": 18, "max_age": 65, "icon": "👥", "category": "Idade da Pedra", "title": "A Tribo Faminta", "description": "Um grupo nômade debilitado se aproxima solicitando auxílio alimentar.", "options": [ { "text": "Ajudar oferecendo parte dos estoques de caça", "outcomes": [ { "weight": 85, "reputation_delta": 15, "log": "Sua compaixão rendeu aliança duradoura!" } ] }, { "text": "Recusar educadamente para proteger seu clã", "outcomes": [ { "weight": 80, "discipline_delta": 5, "log": "As reservas da sua família foram mantidas." } ] }, { "text": "Negociar trocas de ferramentas por comida", "outcomes": [ { "weight": 85, "trading_delta": 10, "log": "A negociação trouxe machados de pedra valiosos." } ] } ] },
+  { "id": "evt_stone_abandoned_pup", "scope": "PERSONAL", "era": "StoneAge", "min_age": 5, "max_age": 50, "icon": "🐺", "category": "Idade da Pedra", "title": "O Filhote Abandonado", "description": "Um filhote de lobo selvagem foi encontrado ganindo perto da toca.", "options": [ { "text": "Criar o lobinho alimentando-o no acampamento", "outcomes": [ { "weight": 85, "happiness_delta": 10, "reputation_delta": 8, "log": "O lobinho afeiçoou-se a você e à família!" } ] }, { "text": "Afastá-lo para a floresta em segurança", "outcomes": [ { "weight": 85, "discipline_delta": 5, "log": "O filhote retornou ao seu habitat natural." } ] }, { "text": "Transformá-lo em alimento e pele", "outcomes": [ { "weight": 70, "health_delta": 5, "log": "O recurso foi utilizado para a sobrevivência." } ] } ] },
+  { "id": "evt_stone_great_mammoth", "scope": "PERSONAL", "era": "StoneAge", "min_age": 16, "max_age": 50, "icon": "🐘", "category": "Idade da Pedra", "title": "O Grande Mamute", "description": "Um gigantesco mamute solitário caminha na ravina próxima.", "options": [ { "text": "Organizar uma caçada perigosa com o clã", "outcomes": [ { "weight": 75, "reputation_delta": 20, "health_delta": -5, "log": "A caçada épica abasteceu a tribo por meses!" } ] }, { "text": "Procurar presas menores com menor risco", "outcomes": [ { "weight": 85, "health_delta": 5, "log": "A caça de cervos garantiu refeição segura." } ] } ] },
+  { "id": "evt_stone_natural_bridge", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 60, "icon": "🪵", "category": "Idade da Pedra", "title": "A Ponte Natural", "description": "Um grande tronco caído cruza o desfiladeiro sobre o rio tempestuoso.", "options": [ { "text": "Atravessar o tronco com agilidade", "outcomes": [ { "weight": 80, "health_delta": 5, "log": "Você cruzou o desfiladeiro com sucesso!" } ] }, { "text": "Testar a firmeza do tronco primeiro", "outcomes": [ { "weight": 85, "intelligence_delta": 6, "log": "Sua cautela evitou uma queda perigosa." } ] }, { "text": "Procurar outro caminho contornando a montanha", "outcomes": [ { "weight": 85, "discipline_delta": 5, "log": "O contorno foi seguro e tranquilo." } ] } ] },
+  { "id": "evt_stone_unusual_bone", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 70, "icon": "🦴", "category": "Idade da Pedra", "title": "O Osso Diferente", "description": "Você encontra um osso longo e resistente de mamute.", "options": [ { "text": "Produzir uma agulha fina para costura de peles", "outcomes": [ { "weight": 85, "craftsmanship_delta": 8, "log": "A agulha melhorou a confecção de vestimentas!" } ] }, { "text": "Esculpir uma ponta de lança reforçada", "outcomes": [ { "weight": 85, "craftsmanship_delta": 10, "log": "A lança de osso ficou afiada e letal." } ] }, { "text": "Confeccionar um anzol para pesca no rio", "outcomes": [ { "weight": 85, "seamanship_delta": 8, "log": "O anzol rendeu excelentes pescarias!" } ] } ] },
+  { "id": "evt_stone_mysterious_illness", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 70, "icon": "🤒", "category": "Idade da Pedra", "title": "A Doença Misteriosa", "description": "Membros da tribo apresentam febre e manchas avermelhadas na pele.", "options": [ { "text": "Isolar os doentes em uma caverna separada", "outcomes": [ { "weight": 85, "discipline_delta": 8, "log": "O isolamento contive a contaminação do clã." } ] }, { "text": "Seguir viagem buscando ar puro nas colinas", "outcomes": [ { "weight": 80, "health_delta": 5, "log": "O clima da montanha ajudou na recuperação." } ] }, { "text": "Buscar plantas medicinais na mata alta", "outcomes": [ { "weight": 85, "medicine_delta": 10, "log": "As ervas medicinais aliviaram a febre!" } ] } ] },
+  { "id": "evt_stone_rival_healer", "scope": "PERSONAL", "era": "StoneAge", "min_age": 25, "max_age": 70, "icon": "🌿", "category": "Idade da Pedra", "title": "O Curandeiro Rival", "description": "Um herbalista de outro bando propõe um tratamento alternativo para o clã.", "options": [ { "text": "Seguir seu tratamento com infusões de raiz", "outcomes": [ { "weight": 80, "medicine_delta": 8, "log": "O tratamento curativo funcionou muito bem." } ] }, { "text": "Manter os remédios tradicionais da família", "outcomes": [ { "weight": 85, "discipline_delta": 5, "log": "A tradição manteve a estabilidade do grupo." } ] }, { "text": "Combinar ambos os métodos de cura", "outcomes": [ { "weight": 85, "intelligence_delta": 10, "log": "A combinação acelerou a recuperação do doente!" } ] } ] },
+  { "id": "evt_stone_birth_during_migration", "scope": "PERSONAL", "era": "StoneAge", "min_age": 16, "max_age": 50, "icon": "👶", "category": "Idade da Pedra", "title": "Nascimento Durante a Migração", "description": "Uma mulher do clã entra em trabalho de parto em plena caminhada.", "options": [ { "text": "Parar a migração e montar acampamento de parto", "outcomes": [ { "weight": 85, "reputation_delta": 12, "happiness_delta": 10, "log": "O nascimento correu com saúde e celebração!" } ] }, { "text": "Continuar a caminhada em ritmo lento", "outcomes": [ { "weight": 75, "health_delta": 5, "log": "O grupo avançou mantendo o cuidado." } ] }, { "text": "Separar parte do grupo para acompanhar a mãe", "outcomes": [ { "weight": 80, "leadership_delta": 8, "log": "O destacamento protegeu a nova família." } ] } ] },
+  { "id": "evt_stone_early_winter", "scope": "PERSONAL", "era": "StoneAge", "min_age": 12, "max_age": 70, "icon": "❄️", "category": "Idade da Pedra", "title": "O Inverno Antecipado", "description": "As primeiras neves caem semanas antes do período esperado.", "options": [ { "text": "Intensificar a caça de animais de grande porte", "outcomes": [ { "weight": 80, "health_delta": 5, "log": "O estoque de carne manteve o clã aquecido." } ] }, { "text": "Racionar rigorosamente a comida estocada", "outcomes": [ { "weight": 85, "discipline_delta": 8, "log": "O racionamento rigoroso garantiu a sobrevivência." } ] }, { "text": "Migrar para o sul em busca de climas amenos", "outcomes": [ { "weight": 85, "health_delta": 8, "log": "A migração evitou o rigor da neve extrema." } ] } ] },
+  { "id": "evt_stone_trapped_animal", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 60, "icon": "🦌", "category": "Idade da Pedra", "title": "O Animal Preso", "description": "Um jovem cervo ficou preso em raízes retorcidas perto do igarapé.", "options": [ { "text": "Abater o cervo para suprimento de carne", "outcomes": [ { "weight": 85, "health_delta": 8, "log": "A caça reforçou o suprimento do acampamento." } ] }, { "text": "Capturá-lo vivo para o cerco do acampamento", "outcomes": [ { "weight": 80, "trading_delta": 6, "log": "O cervo permaneceu no cercado da tribo." } ] }, { "text": "Libertar o animal das raízes", "outcomes": [ { "weight": 85, "happiness_delta": 8, "reputation_delta": 5, "log": "Sua compaixão foi admirada pelo grupo." } ] } ] },
+  { "id": "evt_stone_distant_smoke", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 70, "icon": "💨", "category": "Idade da Pedra", "title": "A Fumaça Distante", "description": "Uma coluna de fumaça cinzenta sobe além da crista do vale.", "options": [ { "text": "Aproximar-se abertamente para contato", "outcomes": [ { "weight": 75, "reputation_delta": 8, "log": "Você fez contato com nômades amigáveis." } ] }, { "text": "Observar escondido entre os arbustos", "outcomes": [ { "weight": 85, "intelligence_delta": 6, "log": "Sua observação revelou os hábitos da tribo." } ] }, { "text": "Evitar o local e mudar a rota do clã", "outcomes": [ { "weight": 85, "discipline_delta": 5, "log": "O desvio garantiu a segurança da marcha." } ] } ] },
+  { "id": "evt_stone_rare_stone", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 70, "icon": "💎", "category": "Idade da Pedra", "title": "Pedra Rara", "description": "Você descobre uma pedra reluzente de obsidiana negra.", "options": [ { "text": "Dividir o material com os artesãos do clã", "outcomes": [ { "weight": 85, "reputation_delta": 10, "log": "A partilha rendeu ótimas ferramentas de corte!" } ] }, { "text": "Esconder a pedra para uso pessoal futuro", "outcomes": [ { "weight": 80, "trading_delta": 8, "log": "Você guardou um recurso de alto valor." } ] }, { "text": "Transformar o material em raspadores afiados", "outcomes": [ { "weight": 85, "craftsmanship_delta": 10, "log": "A obsidiana produziu lâminas afiadíssimas!" } ] } ] },
+  { "id": "evt_stone_leadership_dispute", "scope": "PERSONAL", "era": "StoneAge", "min_age": 25, "max_age": 60, "req_chief": true, "icon": "👑", "category": "Liderança Tribal", "title": "A Disputa pela Liderança", "description": "Membros influentes da tribo questionam a condução das rotas de caça.", "options": [ { "text": "Apoiar a proposta de outro guerreiro respeitado", "outcomes": [ { "weight": 85, "reputation_delta": 10, "log": "O apoio manteve a paz e união do clã." } ] }, { "text": "Propor uma decisão coletiva no conselho", "outcomes": [ { "weight": 85, "leadership_delta": 12, "log": "O conselho aprovou sua gestão democrática!" } ] }, { "text": "Assumir o comando absoluto com firmeza", "outcomes": [ { "weight": 75, "leadership_delta": 15, "log": "Sua liderança firme consolidou a autoridade!" } ] } ] },
+  { "id": "evt_stone_theft_accusation", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 60, "icon": "⚖️", "category": "Idade da Pedra", "title": "A Acusação de Roubo", "description": "Ferramentas de pedra sumiram e suspeitam de um membro da família.", "options": [ { "text": "Defender o familiar perante o conselho", "outcomes": [ { "weight": 80, "reputation_delta": 8, "log": "Sua defesa leal manteve a honra da família." } ] }, { "text": "Investigar os fatos buscando a verdade", "outcomes": [ { "weight": 85, "intelligence_delta": 10, "log": "Você descobriu que as ferramentas foram perdidas no rio!" } ] }, { "text": "Aceitar a punição e repor as ferramentas", "outcomes": [ { "weight": 85, "discipline_delta": 6, "log": "A reposição encerrou a disputa na vila." } ] } ] },
+  { "id": "evt_stone_sacred_animal", "scope": "PERSONAL", "era": "StoneAge", "min_age": 13, "max_age": 70, "icon": "🦅", "category": "Idade da Pedra", "title": "O Animal Sagrado", "description": "Uma águia dourada considerada símbolo sagrado pousa no topo do abrigo.", "options": [ { "text": "Respeitar a tradição realizando uma oferenda", "outcomes": [ { "weight": 85, "reputation_delta": 10, "log": "O ritual trouxe serenidade e fé ao clã." } ] }, { "text": "Caçá-lo para obter penas e alimento", "outcomes": [ { "weight": 65, "reputation_delta": -10, "health_delta": 5, "log": "A caça gerou controvérsia entre os anciãos." } ] }, { "text": "Tentar mudar a regra autorizando a convivência", "outcomes": [ { "weight": 80, "leadership_delta": 8, "log": "A ave tornou-se símbolo de proteção." } ] } ] },
+  { "id": "evt_stone_cave_painting", "scope": "PERSONAL", "era": "StoneAge", "min_age": 5, "max_age": 80, "icon": "🎨", "category": "Idade da Pedra", "title": "A Pintura na Caverna", "description": "Paredes de rocha plana oferecem espaço para gravuras com ocre vermelho.", "options": [ { "text": "Registrar a grande caçada de mamutes", "outcomes": [ { "weight": 85, "artistic_ability_delta": 10, "log": "A pintura da caçada tornou-se lendária!" } ] }, { "text": "Desenhar a história da sua família", "outcomes": [ { "weight": 85, "happiness_delta": 10, "log": "O registro familiar emocionou o clã." } ] }, { "text": "Desenhar um aviso sobre perigos da mata", "outcomes": [ { "weight": 85, "intelligence_delta": 8, "log": "O aviso orientou os jovens caçadores." } ] } ] },
+  { "id": "evt_stone_leader_funeral", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 80, "icon": "🪦", "category": "Idade da Pedra", "title": "O Funeral do Líder", "description": "O ancião da tribo faleceu após longos anos guiando a comunidade.", "options": [ { "text": "Enterrar seus objetos pessoais com ele", "outcomes": [ { "weight": 85, "reputation_delta": 12, "log": "O ritual tradicional honrou a memória do líder." } ] }, { "text": "Preservar suas armas para o novo líder", "outcomes": [ { "weight": 85, "leadership_delta": 8, "log": "As armas herdadas simbolizaram a continuidade." } ] }, { "text": "Distribuir seus pertences entre os necessitados", "outcomes": [ { "weight": 85, "happiness_delta": 10, "log": "A partilha fortaleceu a união do clã." } ] } ] },
+  { "id": "evt_stone_curious_child", "scope": "PERSONAL", "era": "StoneAge", "min_age": 20, "max_age": 55, "req_children": true, "icon": "👶", "category": "Idade da Pedra", "title": "A Criança Curiosa", "description": "Seu filho insiste em acompanhar o grupo na expedição de caça.", "options": [ { "text": "Permitir que acompanhe sob supervisão atenta", "outcomes": [ { "weight": 80, "intelligence_delta": 8, "log": "A criança aprendeu técnicas valiosas de caça!" } ] }, { "text": "Proibir sua participação para garantir segurança", "outcomes": [ { "weight": 85, "discipline_delta": 5, "log": "A criança permaneceu segura no acampamento." } ] }, { "text": "Oferecer treinamento seguro no recinto", "outcomes": [ { "weight": 85, "craftsmanship_delta": 8, "log": "O treinamento prático desenvolveu o filho." } ] } ] },
+  { "id": "evt_stone_narrow_gorge", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 65, "icon": "⛰️", "category": "Idade da Pedra", "title": "O Desfiladeiro Estreito", "description": "O caminho para os vales de caça passa por um corredor de pedras altas.", "options": [ { "text": "Atravessar rapidamente em fila indiana", "outcomes": [ { "weight": 85, "discipline_delta": 5, "log": "A travessia rápida correu sem acidentes." } ] }, { "text": "Procurar sinais de emboscada nas rochas", "outcomes": [ { "weight": 85, "intelligence_delta": 8, "log": "Sua varredura garantiu uma passagem segura." } ] }, { "text": "Escolher outro caminho pelas encostas", "outcomes": [ { "weight": 80, "health_delta": 5, "log": "O caminho alternativo foi seguro." } ] } ] },
+  { "id": "evt_stone_lightning_tree", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 70, "icon": "⚡", "category": "Idade da Pedra", "title": "A Árvore Atingida", "description": "Um raio atingiu o carvalho seco perto do acampamento iniciando chamas.", "options": [ { "text": "Preservar o fogo coletando brasas acesas", "outcomes": [ { "weight": 85, "craftsmanship_delta": 10, "log": "Você garantiu fogo renovado para a tribo!" } ] }, { "text": "Fugir imediatamente para local seguro", "outcomes": [ { "weight": 85, "health_delta": 5, "log": "A fuga evitou a fumaça tóxica." } ] }, { "text": "Salvar os suprimentos do acampamento", "outcomes": [ { "weight": 80, "discipline_delta": 8, "log": "Os suprimentos foram salvos com sucesso." } ] } ] },
+  { "id": "evt_stone_venomous_bite", "scope": "PERSONAL", "era": "StoneAge", "min_age": 5, "max_age": 70, "icon": "🐍", "category": "Idade da Pedra", "title": "A Mordida Venenosa", "description": "Uma serpente camuflada picou o tornozelo durante a caminhada.", "options": [ { "text": "Usar plantas medicinais e compressas de argila", "outcomes": [ { "weight": 85, "medicine_delta": 10, "health_delta": 5, "log": "O tratamento de ervas neutralizou o veneno!" } ] }, { "text": "Procurar ajuda imediata do curandeiro do clã", "outcomes": [ { "weight": 80, "reputation_delta": 8, "log": "O curandeiro aplicou cataplasmas eficazes." } ] }, { "text": "Fazer uma pequena incisão para drenar a ferida", "outcomes": [ { "weight": 70, "health_delta": -2, "log": "A drenagem conteve o veneno." } ] } ] },
+  { "id": "evt_stone_old_storyteller", "scope": "PERSONAL", "era": "StoneAge", "min_age": 5, "max_age": 69, "icon": "🧓", "category": "Idade da Pedra", "title": "O Velho Contador de Histórias", "description": "O ancião da tribo senta-se ao redor da fogueira para narrar lendas ancestrais.", "options": [ { "text": "Escutá-lo com atenção aprendendo os segredos", "outcomes": [ { "weight": 85, "intelligence_delta": 8, "log": "As histórias enriqueceram seu conhecimento ancestral!" } ] }, { "text": "Manter-se focado no trabalho de confecção de armas", "outcomes": [ { "weight": 85, "craftsmanship_delta": 6, "log": "Você adiantou o trabalho da noite." } ] }, { "text": "Pedir que ele ensine as crianças pequenas", "outcomes": [ { "weight": 85, "happiness_delta": 8, "log": "As crianças ficaram fascinadas com o ancião." } ] } ] },
+  { "id": "evt_stone_stolen_tool", "scope": "PERSONAL", "era": "StoneAge", "min_age": 13, "max_age": 65, "icon": "🪓", "category": "Idade da Pedra", "title": "A Ferramenta Roubada", "description": "Seu machado de pedra polida desapareceu da sua tenda.", "options": [ { "text": "Exigir sua devolução no conselho da vila", "outcomes": [ { "weight": 80, "reputation_delta": 8, "log": "O conselho intermediou e devolveu seu machado." } ] }, { "text": "Negociar com o suspeito trocando por pele", "outcomes": [ { "weight": 85, "trading_delta": 8, "log": "A negociação encerrou a disputa sem brigas." } ] }, { "text": "Confeccionar um novo machado ainda mais forte", "outcomes": [ { "weight": 85, "craftsmanship_delta": 10, "log": "Você fabricou uma ferramenta superior!" } ] } ] },
+  { "id": "evt_stone_river_crossing_bridge", "scope": "PERSONAL", "era": "StoneAge", "min_age": 16, "max_age": 60, "icon": "🪵", "category": "Idade da Pedra", "title": "A Passagem sobre o Rio", "description": "Construir uma ponte de troncos amarrados facilitaria a rota da tribo.", "options": [ { "text": "Liderar a construção da ponte de madeira", "outcomes": [ { "weight": 85, "engineering_delta": 10, "log": "A ponte facilitou as travessias do clã!" } ] }, { "text": "Usar os trabalhadores em tarefas mais urgentes de caça", "outcomes": [ { "weight": 85, "health_delta": 5, "log": "A caça trouxe estoques imediatos." } ] } ] },
+  { "id": "evt_stone_hunt_during_pregnancy", "scope": "PERSONAL", "era": "StoneAge", "min_age": 16, "max_age": 45, "icon": "🤰", "category": "Idade da Pedra", "title": "A Caça Durante a Gestação", "description": "Uma caçadora gestante deseja decidir seu papel na próxima expedição.", "options": [ { "text": "Participar na retaguarda dando suporte", "outcomes": [ { "weight": 80, "reputation_delta": 10, "log": "O suporte foi fundamental sem expor a mãe." } ] }, { "text": "Permanecer no acampamento cuidando do abrigo", "outcomes": [ { "weight": 85, "health_delta": 8, "log": "O descanso preservou a saúde da mãe e do bebê." } ] }, { "text": "Assumir a função de preparo de alimentos", "outcomes": [ { "weight": 85, "discipline_delta": 6, "log": "O preparo de suprimentos manteve a rotina." } ] } ] },
+  { "id": "evt_stone_defiant_youth", "scope": "PERSONAL", "era": "StoneAge", "min_age": 25, "max_age": 65, "icon": "🤼", "category": "Idade da Pedra", "title": "O Jovem Desafiador", "description": "Um jovem destemido quer enfrentar um urso selvagem para provar valor.", "options": [ { "text": "Impedi-lo para proteger sua vida", "outcomes": [ { "weight": 85, "reputation_delta": 10, "log": "Você evitou uma tragédia na floresta." } ] }, { "text": "Acompanhá-lo para garantir apoio na caça", "outcomes": [ { "weight": 80, "leadership_delta": 10, "log": "A caça conjunta foi vitoriosa e segura!" } ] }, { "text": "Permitir que enfrente o predador sob conselhos", "outcomes": [ { "weight": 70, "discipline_delta": 5, "log": "O jovem aprendeu com a experiência." } ] } ] },
+  { "id": "evt_stone_divided_tribe", "scope": "PERSONAL", "era": "StoneAge", "min_age": 18, "max_age": 70, "icon": "🏕️", "category": "Idade da Pedra", "title": "A Tribo Dividida", "description": "Opiniões opostas dividem a tribo sobre permanecer no vale ou migrar.", "options": [ { "text": "Liderar a migração para novas terras", "outcomes": [ { "weight": 85, "leadership_delta": 12, "log": "A migração abriu vales férteis!" } ] }, { "text": "Permanecer na caverna atual fortalecendo o abrigo", "outcomes": [ { "weight": 85, "discipline_delta": 8, "log": "O abrigo fortificado manteve a estabilidade." } ] }, { "text": "Tentar manter o grupo unido propondo consenso", "outcomes": [ { "weight": 85, "reputation_delta": 15, "log": "Seu consenso manteve a tribo unida." } ] } ] },
+  { "id": "evt_stone_fertile_valley", "scope": "PERSONAL", "era": "StoneAge", "min_age": 12, "max_age": 70, "icon": "🏞️", "category": "Idade da Pedra", "title": "O Vale Fértil", "description": "Uma planície verdejante com rios abundantes é descoberta na expedição.", "options": [ { "text": "Ocupar o vale imediatamente e instalar o acampamento", "outcomes": [ { "weight": 85, "happiness_delta": 10, "log": "O vale trouxe fartura de água e caça!" } ] }, { "text": "Observar primeiro para checar presenças de predadores", "outcomes": [ { "weight": 85, "intelligence_delta": 8, "log": "A observação confirmou que o vale é seguro." } ] }, { "text": "Procurar os possíveis habitantes locais", "outcomes": [ { "weight": 80, "trading_delta": 8, "log": "Você estabeleceu relações com os locais." } ] } ] },
+  { "id": "evt_stone_moonless_night", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 70, "icon": "🌌", "category": "Idade da Pedra", "title": "A Noite sem Lua", "description": "Escuridão profunda envolve a mata e ruídos estranhos ecoam ao redor.", "options": [ { "text": "Acender fogueiras altas ao redor do abrigo", "outcomes": [ { "weight": 85, "discipline_delta": 8, "log": "O fogo afugentou as feras da noite." } ] }, { "text": "Permanecer em silêncio absoluto no abrigo", "outcomes": [ { "weight": 85, "health_delta": 5, "log": "O silêncio manteve o acampamento despercebido." } ] }, { "text": "Investigar os sons acompanhado de caçadores", "outcomes": [ { "weight": 75, "leadership_delta": 8, "log": "A investigação confirmou que eram apenas cervos." } ] } ] },
+  { "id": "evt_stone_giant_fish", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 60, "icon": "🐟", "category": "Idade da Pedra", "title": "O Peixe Gigantesco", "description": "Um enorme peixe-siluro é avistado nas águas rasas do lago.", "options": [ { "text": "Usar rede de fibras trançadas para captura", "outcomes": [ { "weight": 85, "craftsmanship_delta": 8, "log": "A rede capturou o grande peixe!" } ] }, { "text": "Arpontoar com lança de osso afiada", "outcomes": [ { "weight": 80, "health_delta": 5, "log": "O golpe certeiro garantiu o peixe." } ] }, { "text": "Montar uma armadilha de pedras na margem", "outcomes": [ { "weight": 85, "intelligence_delta": 8, "log": "A armadilha de pedras funcionou perfeitamente." } ] } ] },
+  { "id": "evt_stone_deep_cave", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 60, "icon": "🕳️", "category": "Idade da Pedra", "title": "A Caverna Profunda", "description": "Uma fenda nas pedras conduz a uma câmara subterrânea desconhecida.", "options": [ { "text": "Explorar o interior guiando-se por tochas", "outcomes": [ { "weight": 80, "intelligence_delta": 10, "log": "Você descobriu cristais e água pura!" } ] }, { "text": "Marcar o caminho com ocre vermelho antes de entrar", "outcomes": [ { "weight": 85, "discipline_delta": 8, "log": "As marcas garantiram retorno seguro." } ] }, { "text": "Desistir devido ao risco de desabamento", "outcomes": [ { "weight": 85, "health_delta": 5, "log": "Sua cautela preservou sua integridade." } ] } ] },
+  { "id": "evt_stone_first_boat", "scope": "PERSONAL", "era": "StoneAge", "min_age": 13, "max_age": 55, "icon": "🛶", "category": "Idade da Pedra", "title": "A Primeira Embarcação", "description": "Troncos escavados com fogo podem flutuar e cruzar o grande lago.", "options": [ { "text": "Testar a piroga nas águas tranquilas", "outcomes": [ { "weight": 85, "navigation_delta": 10, "log": "A piroga flutuou com perfeita estabilidade!" } ] }, { "text": "Reforçar as bordas com resina de árvore", "outcomes": [ { "weight": 85, "craftsmanship_delta": 10, "log": "A vedação de resina tornou a embarcação segura." } ] }, { "text": "Abandonar o projeto para focar na caça terrestre", "outcomes": [ { "weight": 80, "discipline_delta": 5, "log": "A caça terrestre continuou como prioridade." } ] } ] },
+  { "id": "evt_stone_intertribal_marriage", "scope": "PERSONAL", "era": "StoneAge", "min_age": 15, "max_age": 45, "icon": "👩‍❤️‍👨", "category": "Idade da Pedra", "title": "O Casamento entre Tribos", "description": "Um acordo de união entre famílias de clãs vizinhos é proposto na celebração.", "options": [ { "text": "Aceitar a união selando a aliança", "outcomes": [ { "weight": 85, "reputation_delta": 15, "happiness_delta": 10, "log": "A união trouxe paz duradoura entre as tribos!" } ] }, { "text": "Recusar mantendo a independência do clã", "outcomes": [ { "weight": 80, "discipline_delta": 5, "log": "O clã manteve suas tradições próprias." } ] }, { "text": "Negociar trocas de ferramentas antes do acordo", "outcomes": [ { "weight": 85, "trading_delta": 10, "log": "A negociação enriqueceu ambas as famílias." } ] } ] },
+  { "id": "evt_stone_hidden_food", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 70, "icon": "🏺", "category": "Idade da Pedra", "title": "O Alimento Escondido", "description": "Você encontra um reservatório de sementes e carne seca escondido nas rochas.", "options": [ { "text": "Revelar as reservas ao conselho da tribo", "outcomes": [ { "weight": 85, "reputation_delta": 15, "log": "Sua honestidade foi celebrada por todos!" } ] }, { "text": "Guardar o segredo para momentos de escassez", "outcomes": [ { "weight": 80, "discipline_delta": 6, "log": "Você garantiu um recurso secreto." } ] }, { "text": "Investigar quem escondeu os suprimentos", "outcomes": [ { "weight": 85, "intelligence_delta": 8, "log": "Você identificou a reserva preventiva do ancião." } ] } ] },
+  { "id": "evt_stone_prolonged_drought", "scope": "PERSONAL", "era": "StoneAge", "min_age": 15, "max_age": 70, "icon": "☀️", "category": "Idade da Pedra", "title": "A Seca Prolongada", "description": "O riacho local secou e a vegetação está amarelada no vale.", "options": [ { "text": "Racionar a água estocada em potes de argila", "outcomes": [ { "weight": 85, "discipline_delta": 8, "log": "O racionamento rigoroso combateu a sede." } ] }, { "text": "Seguir a migração das grandes manadas", "outcomes": [ { "weight": 85, "health_delta": 8, "log": "A caminhada encontrou novos rios abundantes." } ] }, { "text": "Disputar uma fonte distante com outro grupo", "outcomes": [ { "weight": 70, "health_delta": -5, "log": "A disputa garantiu acesso parcial à água." } ] } ] },
+  { "id": "evt_stone_human_trap", "scope": "PERSONAL", "era": "StoneAge", "min_age": 12, "max_age": 65, "icon": "🕸️", "category": "Idade da Pedra", "title": "A Armadilha Humana", "description": "Um viajante desconhecido caiu em um fosso de caça no vale.", "options": [ { "text": "Libertar o desconhecido ajudando-o a subir", "outcomes": [ { "weight": 85, "reputation_delta": 12, "log": "O viajante resgatado tornou-se um grande aliado!" } ] }, { "text": "Interrogá-lo primeiro sobre sua origem", "outcomes": [ { "weight": 85, "intelligence_delta": 8, "log": "O viajante revelou mapas de caminhos seguros." } ] }, { "text": "Deixá-lo preso e avisar os guardas do acampamento", "outcomes": [ { "weight": 75, "discipline_delta": 5, "log": "A guarda assumiu o controle da situação." } ] } ] },
+  { "id": "evt_stone_avalanche", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 65, "icon": "🏔️", "category": "Idade da Pedra", "title": "A Avalanche", "description": "Deslizamento de pedras e neve desce velozmente pela vertente.", "options": [ { "text": "Salvar sua família guiando-os para a caverna", "outcomes": [ { "weight": 85, "happiness_delta": 10, "health_delta": 5, "log": "Sua família ficou a salvo do deslizamento!" } ] }, { "text": "Proteger os estoques de suprimentos", "outcomes": [ { "weight": 80, "discipline_delta": 8, "log": "As reservas foram preservadas sob as pedras." } ] }, { "text": "Resgatar as ferramentas de trabalho do grupo", "outcomes": [ { "weight": 85, "craftsmanship_delta": 8, "log": "As ferramentas foram recuperadas intactas." } ] } ] },
+  { "id": "evt_stone_impatient_apprentice", "scope": "PERSONAL", "era": "StoneAge", "min_age": 20, "max_age": 60, "req_apprentice": true, "icon": "🏹", "category": "Idade da Pedra", "title": "O Aprendiz Impaciente", "description": "Seu jovem aprendiz quer participar da caça de feras sem concluir os treinos.", "options": [ { "text": "Entregar-lhe uma arma simples e supervisionar", "outcomes": [ { "weight": 80, "leadership_delta": 8, "log": "O aprendiz agiu com bravura sob seus conselhos!" } ] }, { "text": "Prolongar o treinamento de arremesso no acampamento", "outcomes": [ { "weight": 85, "discipline_delta": 8, "log": "O treino reforçou a precisão do jovem." } ] }, { "text": "Expulsá-lo das sessões por desobediência", "outcomes": [ { "weight": 70, "reputation_delta": -5, "log": "O jovem retirou-se emburrado." } ] } ] },
+  { "id": "evt_stone_stone_markings", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 70, "icon": "🗺️", "category": "Idade da Pedra", "title": "A Marca na Pedra", "description": "Símbolos gravados em um rochedo alto indicam caminhos e fontes.", "options": [ { "text": "Interpretá-la como limitação de território", "outcomes": [ { "weight": 85, "intelligence_delta": 8, "log": "Você respeitou as marcações territoriais." } ] }, { "text": "Interpretar como aviso sobre fauna perigosa", "outcomes": [ { "weight": 85, "discipline_delta": 6, "log": "O aviso evitou o ataque de matilhas." } ] }, { "text": "Interpretar como indicação de mina de sílex", "outcomes": [ { "weight": 85, "craftsmanship_delta": 10, "log": "Você encontrou uma jazida excelente de pedra!" } ] } ] },
+  { "id": "evt_stone_tamed_animal", "scope": "PERSONAL", "era": "StoneAge", "min_age": 16, "max_age": 55, "icon": "🐕", "category": "Idade da Pedra", "title": "O Animal Domesticado", "description": "O lobo criado pelo clã tornou-se um cão de guarda leal ao acampamento.", "options": [ { "text": "Manter o cão junto ao abrigo da família", "outcomes": [ { "weight": 85, "happiness_delta": 10, "log": "O cão protegeu o abrigo contra invasores!" } ] }, { "text": "Treiná-lo em matilhas para a caça de cervos", "outcomes": [ { "weight": 85, "health_delta": 8, "log": "O cão de caça facilitou as expedições!" } ] }, { "text": "Afastá-lo das crianças menores por cautela", "outcomes": [ { "weight": 85, "discipline_delta": 5, "log": "O cão permaneceu na guarda externa." } ] } ] },
+  { "id": "evt_stone_beehive", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 60, "icon": "🐝", "category": "Idade da Pedra", "title": "A Colmeia", "description": "Uma grande colmeia recheada de mel está pendurada em uma rocha alta.", "options": [ { "text": "Usar fumaça de folhas secas para espantar as abelhas", "outcomes": [ { "weight": 85, "intelligence_delta": 10, "happiness_delta": 10, "log": "O mel puro foi colhido sem picadas!" } ] }, { "text": "Tentar retirar o favo com varas de madeira", "outcomes": [ { "weight": 65, "health_delta": -5, "log": "As abelhas defenderam a colmeia." } ] }, { "text": "Abandonar a colmeia para evitar riscos", "outcomes": [ { "weight": 85, "discipline_delta": 5, "log": "Você evitou picadas desagradáveis." } ] } ] },
+  { "id": "evt_stone_unfair_trade", "scope": "PERSONAL", "era": "StoneAge", "min_age": 16, "max_age": 65, "icon": "⚖️", "category": "Idade da Pedra", "title": "A Troca Injusta", "description": "Um bando nômade oferece peles velhas em troca de machados de primeira linha.", "options": [ { "text": "Aceitar a troca para manter a boa vizinhança", "outcomes": [ { "weight": 80, "reputation_delta": 8, "log": "A troca amigável evitou tensões na região." } ] }, { "text": "Recusar a proposta exigindo itens equivalentes", "outcomes": [ { "weight": 85, "trading_delta": 10, "log": "Sua firmeza garantiu uma negociação justa." } ] }, { "text": "Enganar o bando oferecendo ferramentas desgastadas", "outcomes": [ { "weight": 65, "trading_delta": 5, "reputation_delta": -8, "log": "A astúcia funcionou, mas gerou desconfiança." } ] } ] },
+  { "id": "evt_stone_hunter_lies", "scope": "PERSONAL", "era": "StoneAge", "min_age": 13, "max_age": 60, "icon": "🗣️", "category": "Idade da Pedra", "title": "A Mentira do Caçador", "description": "Um caçador afirma ter derrotado um urso gigante sozinho, mas você sabe que ele mentiu.", "options": [ { "text": "Denunciá-lo perante o conselho do clã", "outcomes": [ { "weight": 80, "reputation_delta": 10, "log": "A verdade foi revelada e o conselho restabeleceu a honra." } ] }, { "text": "Conversar em particular exigindo honestidade", "outcomes": [ { "weight": 85, "discipline_delta": 8, "log": "O caçador reconheceu o erro e agradeceu o conselho." } ] }, { "text": "Esconder a verdade para preservar a moral do grupo", "outcomes": [ { "weight": 80, "happiness_delta": 5, "log": "O grupo comemorou a suposta vitória." } ] } ] },
+  { "id": "evt_stone_leader_illness", "scope": "PERSONAL", "era": "StoneAge", "min_age": 20, "max_age": 70, "req_chief": true, "icon": "👑", "category": "Liderança Tribal", "title": "A Doença do Líder", "description": "O líder atual adoece gravemente na época das grandes migrações.", "options": [ { "text": "Revelar sua condição e organizar uma sucessão", "outcomes": [ { "weight": 85, "leadership_delta": 12, "log": "A sucessão organizada manteve o clã seguro." } ] }, { "text": "Esconder a condição cuidando dele em segredo", "outcomes": [ { "weight": 80, "discipline_delta": 8, "log": "O segredo evitou o pânico entre os membros." } ] }, { "text": "Preparar infusões de cura de emergência", "outcomes": [ { "weight": 85, "medicine_delta": 10, "log": "As ervas medicinais restauraram a saúde do líder!" } ] } ] },
+  { "id": "evt_stone_twin_birth", "scope": "PERSONAL", "era": "StoneAge", "min_age": 16, "max_age": 45, "icon": "👶👶", "category": "Idade da Pedra", "title": "O Nascimento de Gêmeos", "description": "Gêmeos nasceram no clã durante o período de chuvas.", "options": [ { "text": "Dividir recursos para garantir o sustento de ambos", "outcomes": [ { "weight": 85, "happiness_delta": 12, "reputation_delta": 10, "log": "Os gêmeos cresceram fortes e amados pelo clã!" } ] }, { "text": "Pedir ajuda e solidariedade das famílias vizinhas", "outcomes": [ { "weight": 85, "reputation_delta": 12, "log": "A comunidade uniu-se para apoiar o berçário." } ] }, { "text": "Deixar outra família sem filhos adotar um dos bebês", "outcomes": [ { "weight": 80, "happiness_delta": 8, "log": "A adoção deu amor e abundância aos dois bebês." } ] } ] },
+  { "id": "evt_stone_eclipse", "scope": "PERSONAL", "era": "StoneAge", "min_age": 5, "max_age": 80, "icon": "🌒", "category": "Idade da Pedra", "title": "O Eclipse Sol", "description": "O sol é encoberto no meio do dia gerando escuridão e espanto.", "options": [ { "text": "Acalmar o grupo explicando o fenômeno natural", "outcomes": [ { "weight": 85, "intelligence_delta": 10, "log": "Sua calma evitou o pânico e o medo no clã." } ] }, { "text": "Participar do ritual sagrado com tambores", "outcomes": [ { "weight": 85, "reputation_delta": 10, "log": "O ritual fortaleceu os laços espirituais." } ] }, { "text": "Usar a autoridade do momento para guiar o grupo", "outcomes": [ { "weight": 80, "leadership_delta": 12, "log": "Sua liderança destacou-se no momento épico!" } ] } ] },
+  { "id": "evt_stone_silent_forest", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 70, "icon": "🌲", "category": "Idade da Pedra", "title": "A Floresta Silenciosa", "description": "O canto dos pássaros cessa subitamente na caminhada pela mata.", "options": [ { "text": "Investigar a causa da quietude com armas a postos", "outcomes": [ { "weight": 80, "discipline_delta": 8, "log": "Você descobriu um felino à espreita a tempo!" } ] }, { "text": "Permanecer imóvel aguardando os acontecimentos", "outcomes": [ { "weight": 85, "health_delta": 5, "log": "A cautela manteve o grupo protegido." } ] }, { "text": "Fugir em direção à clareira do acampamento", "outcomes": [ { "weight": 85, "health_delta": 5, "log": "A retração evitou qualquer emboscada." } ] } ] },
+  { "id": "evt_stone_embedded_spear", "scope": "PERSONAL", "era": "StoneAge", "min_age": 13, "max_age": 65, "icon": "🩹", "category": "Idade da Pedra", "title": "A Lança no Corpo", "description": "Um caçador regressa com uma ponta de pedra cravada na perna.", "options": [ { "text": "Removê-la com firmeza e estancar o sangue", "outcomes": [ { "weight": 80, "medicine_delta": 10, "log": "A extração rápida salvou a perna do caçador!" } ] }, { "text": "Estabilizar o ferimento com faixas de pele", "outcomes": [ { "weight": 85, "medicine_delta": 8, "log": "A estabilização evitou complicações graves." } ] }, { "text": "Procurar o curandeiro experiente do bando", "outcomes": [ { "weight": 85, "reputation_delta": 8, "log": "O curandeiro cuidou da recuperação do ferido." } ] } ] },
+  { "id": "evt_stone_stone_map", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 70, "icon": "🗺️", "category": "Idade da Pedra", "title": "O Mapa de Pedras", "description": "Gu pebbles e pedras dispostas no chão marcam rotas de migração.", "options": [ { "text": "Criar um sistema de sinalização para fontes de água", "outcomes": [ { "weight": 85, "cartography_delta": 10, "log": "Seu mapa de pedras orientou as rotas do clã!" } ] }, { "text": "Mapear territórios de caça de grandes animais", "outcomes": [ { "weight": 85, "cartography_delta": 10, "log": "O mapa facilitou as expedições de caça." } ] } ] },
+  { "id": "evt_stone_flood_separated", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 70, "icon": "🌊", "category": "Idade da Pedra", "title": "A Enchente Separou o Grupo", "description": "Uma tromba d'água dividiu a expedição em duas margens do rio.", "options": [ { "text": "Procurar os desaparecidos ao longo da margem", "outcomes": [ { "weight": 85, "reputation_delta": 12, "log": "A busca reuniu o grupo com sucesso!" } ] }, { "text": "Proteger os sobreviventes e montar acampamento provisório", "outcomes": [ { "weight": 85, "leadership_delta": 8, "log": "O abrigo provisório garantiu a segurança." } ] } ] },
+  { "id": "evt_stone_food_debt", "scope": "PERSONAL", "era": "StoneAge", "min_age": 18, "max_age": 65, "icon": "🤝", "category": "Idade da Pedra", "title": "A Dívida de Alimento", "description": "Uma família vizinha cobra o pagamento de carne emprestada no inverno.", "options": [ { "text": "Pagar a dívida com porções da recente caçada", "outcomes": [ { "weight": 85, "reputation_delta": 10, "log": "O pagamento honrou sua palavra no clã." } ] }, { "text": "Negociar a entrega em ferramentas de pedra", "outcomes": [ { "weight": 85, "trading_delta": 8, "log": "A troca de ferramentas satisfez o credor." } ] }, { "text": "Negar a dívida alegando que foi uma doação", "outcomes": [ { "weight": 65, "reputation_delta": -8, "log": "A recusa gerou desavença com os vizinhos." } ] } ] },
+  { "id": "evt_stone_forbidden_fire", "scope": "PERSONAL", "era": "StoneAge", "min_age": 13, "max_age": 70, "icon": "🔥", "category": "Idade da Pedra", "title": "O Fogo Proibido", "description": "O líder proíbe fogueiras durante a noite para evitar ser notado por rivais.", "options": [ { "text": "Obedecer ao líder suportando o frio", "outcomes": [ { "weight": 85, "discipline_delta": 8, "log": "A disciplina evitou a detecção do abrigo." } ] }, { "text": "Enfrentá-lo argumentando a necessidade do calor", "outcomes": [ { "weight": 75, "leadership_delta": 8, "log": "Sua argumentação convenceu o conselho." } ] }, { "text": "Ensinar a técnica de abrigar brasas secretamente", "outcomes": [ { "weight": 85, "craftsmanship_delta": 8, "log": "As brasas cobertas mantiveram o calor sem fumaça!" } ] } ] },
+  { "id": "evt_stone_enemy_child", "scope": "PERSONAL", "era": "StoneAge", "min_age": 15, "max_age": 65, "icon": "👶", "category": "Idade da Pedra", "title": "A Criança do Inimigo", "description": "Uma criança perdida de um bando rival foi encontrada na mata.", "options": [ { "text": "Devolvê-la com segurança à tribo de origem", "outcomes": [ { "weight": 85, "reputation_delta": 15, "log": "A devolução abriu trégua de paz entre as tribos!" } ] }, { "text": "Acolhê-la e criá-la como membro da família", "outcomes": [ { "weight": 85, "happiness_delta": 10, "log": "A criança foi integrada com amor à família." } ] }, { "text": "Usá-la em uma negociação de limites territoriais", "outcomes": [ { "weight": 70, "trading_delta": 8, "log": "A negociação definiu territórios de caça." } ] } ] },
+  { "id": "evt_stone_injured_predator", "scope": "PERSONAL", "era": "StoneAge", "min_age": 13, "max_age": 60, "icon": "🐅", "category": "Idade da Pedra", "title": "O Predador Ferido", "description": "Um tigre-dente-de-sabres ferido ruge acuado em uma ravina.", "options": [ { "text": "Matá-lo para obter pele e dentes ornamentais", "outcomes": [ { "weight": 80, "health_delta": 5, "reputation_delta": 10, "log": "A abate rendeu um troféu magnífico de caça!" } ] }, { "text": "Afastá-lo do caminho sem confrontá-lo", "outcomes": [ { "weight": 85, "discipline_delta": 6, "log": "O predador afastou-se sem ferir ninguém." } ] }, { "text": "Usá-lo como isca para atrair outras presas", "outcomes": [ { "weight": 75, "intelligence_delta": 8, "log": "A tática de isca funcionou com sucesso." } ] } ] },
+  { "id": "evt_stone_unknown_beach", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 70, "icon": "🏖️", "category": "Idade da Pedra", "title": "A Praia Desconhecida", "description": "Ao seguir a costa, o clã avista o oceano infinito e conchas brilhantes.", "options": [ { "text": "Explorar o litoral recolhendo moluscos e sal", "outcomes": [ { "weight": 85, "health_delta": 8, "log": "Os frutos do mar reforçaram a nutrição do clã!" } ] }, { "text": "Recolher conchas para artesanato e adornos", "outcomes": [ { "weight": 85, "craftsmanship_delta": 8, "log": "As conchas viraram colares valiosos." } ] }, { "text": "Evitar a praia e retornar às matas internas", "outcomes": [ { "weight": 85, "discipline_delta": 5, "log": "O retorno à mata manteve a rotina segura." } ] } ] },
+  { "id": "evt_stone_accidental_crop", "scope": "PERSONAL", "era": "StoneAge", "min_age": 12, "max_age": 70, "icon": "🌾", "category": "Idade da Pedra", "title": "A Primeira Plantação Acidental", "description": "Sementes de gramíneas descartadas junto ao acampamento germinaram em abundância.", "options": [ { "text": "Proteger as plantas e colher os grãos", "outcomes": [ { "weight": 85, "intelligence_delta": 12, "log": "A colheita de grãos marcou o início do cultivo!" } ] }, { "text": "Experimentar cultivar mais sementes no solo", "outcomes": [ { "weight": 85, "craftsmanship_delta": 10, "log": "O experimento de plantio foi vitorioso!" } ] }, { "text": "Ignorar a descoberta mantendo a coleta selvagem", "outcomes": [ { "weight": 80, "discipline_delta": 5, "log": "A coleta tradicional continuou como de hábito." } ] } ] },
 
-  {
-    "id": "evt_stoneage_beast_attack",
-    "scope": "PERSONAL",
-    "era": "StoneAge",
-    "min_age": 14, "max_age": 60,
-    "icon": "🦣", "category": "Sobrevivência",
-    "title": "Aproximação da Grande Fera",
-    "description": "Um tigre de dentes-de-sabre ronda os arredores do acampamento tribal durante a noite.",
-    "options": [
-      {
-        "text": "Erguer tochas de fogo e assustar o predador em grupo",
-        "outcomes": [
-          { "weight": 85, "reputation_delta": 10, "health_delta": 5, "log": "O fogo colocou a fera em fuga salvando a tribo!" }
-        ]
-      },
-      {
-        "text": "Aguardar em silêncio absoluto no fundo da caverna",
-        "outcomes": [
-          { "weight": 80, "discipline_delta": 5, "log": "O predador passou sem notar a presença do grupo." }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "evt_middleages_tournament_invitation",
-    "scope": "PERSONAL",
-    "era": "MiddleAges",
-    "min_age": 16, "max_age": 50,
-    "icon": "⚔️", "category": "Cultura Feudal",
-    "title": "Torneio de Justas do Feudo",
-    "description": "O Senhor Feudal anuncia um torneio de cavaleiros na praça do castelo.",
-    "options": [
-      {
-        "text": "Inscrever-se para competir na arena",
-        "outcomes": [
-          { "weight": 60, "reputation_delta": 20, "money_delta": 150, "log": "Você venceu a justa e recebeu prêmio em moedas de ouro!" },
-          { "weight": 40, "health_delta": -10, "log": "Sua lança se partiu e você sofreu uma queda honrosa." }
-        ]
-      },
-      {
-        "text": "Assistir da arquibancada vibrando com o povo",
-        "outcomes": [
-          { "weight": 90, "happiness_delta": 10, "log": "Você apreciou o festejo festivo do feudo." }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "evt_industrial_steam_engine_malfunction",
-    "scope": "PERSONAL",
-    "era": "IndustrialAge",
-    "min_age": 16, "max_age": 60,
-    "icon": "⚙️", "category": "Tecnologia Industrial",
-    "title": "Pressão Crítica na Caldeira",
-    "description": "A manômetro da caldeira a vapor da oficina dispara indicando risco de explosão.",
-    "options": [
-      {
-        "text": "Puxar a válvula de alívio manual com luvas de proteção",
-        "outcomes": [
-          { "weight": 85, "intelligence_delta": 8, "reputation_delta": 10, "log": "Você aliviou o vapor a tempo e evitou o acidente fabril!" }
-        ]
-      },
-      {
-        "text": "Evacuar o prédio e avisar os bombeiros urbanos",
-        "outcomes": [
-          { "weight": 90, "discipline_delta": 5, "log": "A evacuação ordenada protegeu a integridade de todos." }
-        ]
-      }
-    ]
-  },
-
-  {
-    "id": "evt_ww2_france_occupation_rationing",
-    "scope": "PERSONAL",
-    "era": "WorldWar2",
-    "country_req": "france",
-    "min_age": 18, "max_age": 60,
-    "icon": "🇫🇷", "category": "França sob Ocupação",
-    "title": "Racionamento em Paris Ocupada",
-    "description": "Sob o domínio militar alemão, os cupons de racionamento de pão e combustível estão escassos na capital.",
-    "options": [
-      {
-        "text": "Ajudar o mercado negro comunitário a distribuir alimentos para famílias necessitadas",
-        "outcomes": [
-          { "weight": 80, "reputation_delta": 12, "happiness_delta": 8, "log": "Sua ajuda alimentou crianças do bairro parisiense sob ocupação." }
-        ]
-      },
-      {
-        "text": "Cultivar uma horta comunitária discreta no quintal",
-        "outcomes": [
-          { "weight": 85, "health_delta": 8, "discipline_delta": 6, "log": "Os vegetais frescos mantiveram sua família saudável durante a escassez." }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "evt_ww2_france_maquis_sabotage",
-    "scope": "PERSONAL",
-    "era": "WorldWar2",
-    "country_req": "france",
-    "min_age": 18, "max_age": 55,
-    "icon": "🌲", "category": "Resistência Francesa (Maquis)",
-    "title": "Operação de Sabotagem Ferroviária",
-    "description": "Os partisanos da Resistência Maquis nos Alpes convidam você para neutralizar um comboio de suprimentos do Eixo.",
-    "options": [
-      {
-        "text": "Instalar os trilhos de descarrilamento no desfiladeiro à meia-noite",
-        "outcomes": [
-          { "weight": 75, "reputation_delta": 20, "intelligence_delta": 10, "log": "A operação da Resistência atrasou o avanço militar inimigo!" }
-        ]
-      },
-      {
-        "text": "Operar o rádio clandestino transmitindo códigos para Londres",
-        "outcomes": [
-          { "weight": 85, "intelligence_delta": 12, "log": "Suas transmissões informaram a inteligência dos Aliados com precisão." }
-        ]
-      }
-    ]
-  },
-
-  {
-    "id": "evt_ww2_germany_regime",
-    "scope": "PERSONAL", "era": "WorldWar2", "country_req": "germany", "min_age": 18, "max_age": 60,
-    "icon": "🇩🇪", "category": "Dilema Histórico", "title": "Pressão de Conformidade Militar",
-    "description": "Patrulhas exigem juramentos de fidelidade e alistamento nas linhas de defesa em Berlim.",
-    "options": [
-      { "text": "Ajudar famílias perseguidas em porões clandestinos", "outcomes": [ { "weight": 80, "reputation_delta": 15, "log": "Você salvou vidas arriscando sua própria segurança." } ] },
-      { "text": "Trabalhar na linha de produção fabril civil em silêncio", "outcomes": [ { "weight": 85, "discipline_delta": 5, "log": "Você evitou os fronts de combate direto mantendo-se produtivo." } ] }
-    ]
-  },
-  {
-    "id": "evt_ww2_italy_partisans",
-    "scope": "PERSONAL", "era": "WorldWar2", "country_req": "italy", "min_age": 18, "max_age": 60,
-    "icon": "🇮🇹", "category": "Dilema Histórico", "title": "A Aliança das Montanhas",
-    "description": "Partisanos italianos solicitam abrigo e mapas das patrulhas nas colinas do norte.",
-    "options": [
-      { "text": "Fornecer suprimentos e rotas de fuga aos partisans", "outcomes": [ { "weight": 85, "reputation_delta": 15, "log": "Sua ajuda fortaleceu a resistência italiana contra o regime." } ] },
-      { "text": "Permanecer na vila rural cuidando das lavouras de alimentos", "outcomes": [ { "weight": 90, "health_delta": 5, "log": "Você manteve o abastecimento da sua comunidade rural." } ] }
-    ]
-  },
-  {
-    "id": "evt_ww2_brazil_feb",
-    "scope": "PERSONAL", "era": "WorldWar2", "country_req": "brazil", "min_age": 18, "max_age": 60,
-    "icon": "🇧🇷", "category": "Dilema Histórico", "title": "A Cobra Vai Fumar: Convocação da FEB",
-    "description": "O Brasil envia a Força Expedicionária Brasileira (FEB) para combater nos Apeninos italianos.",
-    "options": [
-      { "text": "Alistar-se como pracinheiro da FEB na Tomada de Monte Castello", "outcomes": [ { "weight": 80, "reputation_delta": 20, "log": "Sua bravura em Monte Castello foi condecorada com honras!" } ] },
-      { "text": "Trabalhar na campanha da borracha para abastecimento aliado", "outcomes": [ { "weight": 85, "money_delta": 150, "log": "Seu trabalho na produção fortaleceu a logística dos Aliados." } ] }
-    ]
-  },
-  {
-    "id": "evt_ww2_usa_pearlharbor",
-    "scope": "PERSONAL", "era": "WorldWar2", "country_req": "usa", "min_age": 18, "max_age": 60,
-    "icon": "🇺🇸", "category": "Dilema Histórico", "title": "Arsenal da Democracia",
-    "description": "Após o ataque a Pearl Harbor, os EUA convocam voluntários e ampliam a produção de navios Liberty.",
-    "options": [
-      { "text": "Ingressar na Marinha do Pacífico nas operações do Atol de Midway", "outcomes": [ { "weight": 80, "reputation_delta": 18, "log": "Sua atuação no Pacífico fortaleceu a frota naval." } ] },
-      { "text": "Trabalhar no estaleiro naval aumentando a cadência de produção", "outcomes": [ { "weight": 85, "money_delta": 200, "log": "Sua produtividade no estaleiro ajudou a erguer a frota militar." } ] }
-    ]
-  },
-  {
-    "id": "evt_ww2_ussr_stalingrad",
-    "scope": "PERSONAL", "era": "WorldWar2", "country_req": "ussr", "min_age": 18, "max_age": 60,
-    "icon": "🇷🇺", "category": "Dilema Histórico", "title": "A Defesa do Volga",
-    "description": "Em Stalingrado, civis e soldados organizam a resistência rua por rua nas fábricas da cidade.",
-    "options": [
-      { "text": "Defender a Usina de Tratores reestruturando o maquinário", "outcomes": [ { "weight": 80, "reputation_delta": 20, "log": "Sua coragem na defesa da usina impediu o avanço inimigo!" } ] },
-      { "text": "Operar a linha de produção nos Urais fabricando tanques T-34", "outcomes": [ { "weight": 85, "discipline_delta": 10, "log": "Os tanques produzidos sob seu turno lideraram a virada no front." } ] }
-    ]
-  },
-  {
-    "id": "evt_ww2_china_resistance",
-    "scope": "PERSONAL", "era": "WorldWar2", "country_req": "china", "min_age": 18, "max_age": 60,
-    "icon": "🇨🇳", "category": "Dilema Histórico", "title": "A Rota da Birmânia",
-    "description": "Voluntários trabalham sem cessar na construção da Rota da Birmânia para transporte de insumos.",
-    "options": [
-      { "text": "Transportar suprimentos médicos pelas estradas de montanha", "outcomes": [ { "weight": 80, "reputation_delta": 15, "log": "Os medicamentos entregues salvaram postos no interior." } ] },
-      { "text": "Organizar redes de agricultura comunitária nos vales do interior", "outcomes": [ { "weight": 85, "health_delta": 8, "log": "A safra preservou o abastecimento do povoado." } ] }
-    ]
-  },
-  {
-    "id": "evt_ww2_uk_blitz",
-    "scope": "PERSONAL", "era": "WorldWar2", "country_req": "uk", "min_age": 18, "max_age": 60,
-    "icon": "🇬🇧", "category": "Dilema Histórico", "title": "Resistência no Blitz de Londres",
-    "description": "Sereias de ataque aéreo soam em Londres durante as noites de bombardeio da Luftwaffe.",
-    "options": [
-      { "text": "Atuar na defesa civil apagando incêndios e guiando os abrigos", "outcomes": [ { "weight": 85, "reputation_delta": 15, "log": "Sua atuação no corpo de resgate salvou vizinhos durante o Blitz!" } ] },
-      { "text": "Trabalhar na equipe da BBC transmitindo mensagens de coragem", "outcomes": [ { "weight": 85, "intelligence_delta": 10, "log": "Sua voz no rádio manteve o moral da nação elevado." } ] }
-    ]
-  },
-  {
-    "id": "evt_ww2_japan_pacific",
-    "scope": "PERSONAL", "era": "WorldWar2", "country_req": "japan", "min_age": 18, "max_age": 60,
-    "icon": "🇯🇵", "category": "Dilema Histórico", "title": "Defesa Insular e Racionamento",
-    "description": "As frotas navais solicitam apoio cívico e contenção rigorosa de mantimentos em Tóquio.",
-    "options": [
-      { "text": "Organizar a contenção de recursos e redistribuição nas vilas", "outcomes": [ { "weight": 85, "discipline_delta": 10, "log": "Sua disciplina manteve a ordem e o apoio às famílias." } ] },
-      { "text": "Trabalhar nas oficinas de manutenção naval dos estaleiros", "outcomes": [ { "weight": 85, "intelligence_delta": 8, "log": "Seu trabalho garantiu o reparo de embarcações." } ] }
-    ]
-  },
-
-  {
-    "id": "evt_modern_ai_breakthrough",
-    "scope": "PERSONAL", "era": "ModernAge", "min_age": 18, "max_age": 65,
-    "icon": "💻", "category": "Tecnologia Moderna", "title": "Descoberta em Inteligência Artificial",
-    "description": "Seu laboratório descobre um algoritmo eficiente de otimização energética.",
-    "options": [
-      { "text": "Publicar a descoberta em código aberto para a comunidade global", "outcomes": [ { "weight": 85, "reputation_delta": 20, "intelligence_delta": 12, "log": "Sua generosidade científica foi ovacionada mundialmente!" } ] },
-      { "text": "Patentear a tecnologia com investidores privados", "outcomes": [ { "weight": 85, "money_delta": 600, "log": "Você obteve grande retorno financeiro pela inovação." } ] }
-    ]
-  }
+  { "id": "evt_funny_late_dinosaur", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 60, "icon": "😂", "category": "Eventos de Resenha", "title": "O Dinossauro Atrasado", "description": "Um dinossauro visivelmente fora de época e desorientado aparece pastando no acampamento.", "options": [ { "text": "Fugir correndo para as cavernas de resenha", "outcomes": [ { "weight": 85, "health_delta": 5, "log": "Você correu rápido e escapou da fera da resenha!" } ] }, { "text": "Fingir-se de morto no chão de pedras", "outcomes": [ { "weight": 85, "happiness_delta": 8, "log": "O dinossauro apenas cheirou você e foi embora rindo!" } ] }, { "text": "Tentar domesticá-lo oferecendo uma folha de mamona", "outcomes": [ { "weight": 40, "health_delta": -15, "log": "O dinossauro não gostou da folha e deu uma rasteira em você!" }, { "weight": 60, "happiness_delta": 15, "log": "O dinossauro virou o mascote mais comédia da tribo!" } ] } ] },
+  { "id": "evt_funny_cellphone_stone", "scope": "PERSONAL", "era": "StoneAge", "min_age": 5, "max_age": 80, "icon": "📱", "category": "Eventos de Resenha", "title": "A Pedra com Sinal Estranho", "description": "Você encontra um retângulo de granito perfeitamente liso com um símbolo de maçã mordida.", "options": [ { "text": "Tentar usá-la como celular encostando no ouvido", "outcomes": [ { "weight": 85, "happiness_delta": 10, "log": "Você fingiu mandar um áudio de resenha para a tribo!" } ] }, { "text": "Usá-la como ferramenta para quebrar nozes", "outcomes": [ { "weight": 85, "craftsmanship_delta": 5, "log": "A pedra quebrou nozes com excelente precisão!" } ] }, { "text": "Venerá-la como objeto sagrado da maçã", "outcomes": [ { "weight": 85, "reputation_delta": 8, "log": "A tribo declarou o retângulo como relicário comédia." } ] } ] },
+  { "id": "evt_funny_time_traveler", "scope": "PERSONAL", "era": "StoneAge", "min_age": 6, "max_age": 80, "icon": "🥤", "category": "Eventos de Resenha", "title": "O Viajante do Futuro", "description": "Um homem de roupas esquisitas surge de um clarão oferecendo uma lata gelada de refrigerante.", "options": [ { "text": "Beber o refrigerante gaseificado de uma vez", "outcomes": [ { "weight": 85, "happiness_delta": 12, "log": "O gás fez você soltar o maior grunhido da história da tribo!" } ] }, { "text": "Usá-lo como remédio mágico da tribo", "outcomes": [ { "weight": 85, "medicine_delta": 5, "log": "O refrigerante virou a atração curativa da vila!" } ] }, { "text": "Recusar a lata desconfiando de feitiçaria", "outcomes": [ { "weight": 90, "discipline_delta": 5, "log": "Você recusou com prudência a bebida do futuro." } ] } ] },
+  { "id": "evt_funny_stone_gym", "scope": "PERSONAL", "era": "StoneAge", "min_age": 13, "max_age": 60, "icon": "🏋️", "category": "Eventos de Resenha", "title": "A Primeira Academia", "description": "Um forte caçador cobra 2 frutas para ensinar a 'maromba de pedras' no topo do morro.", "options": [ { "text": "Pagar as frutas e levantar pedras gigantescas", "outcomes": [ { "weight": 85, "physical_conditioning_delta": 12, "log": "Seus bíceps de pedra impressionaram todo o clã!" } ] }, { "text": "Treinar sozinho levantando troncos no quintal", "outcomes": [ { "weight": 85, "physical_conditioning_delta": 8, "log": "O treino solo poupou suas frutas e deu resultado!" } ] }, { "text": "Desafiar o instrutor para uma luta de grunhidos", "outcomes": [ { "weight": 80, "reputation_delta": 10, "log": "O desafio de resenha virou a festa da noite!" } ] } ] },
+  { "id": "evt_funny_influencer_mammoth", "scope": "PERSONAL", "era": "StoneAge", "min_age": 5, "max_age": 80, "icon": "🦣", "category": "Eventos de Resenha", "title": "O Mamute Influencer", "description": "Um mamute estiloso com topete de lama faz sucesso atraindo a atenção de todos os caçadores.", "options": [ { "text": "Copiar seu penteado usando lama e argila", "outcomes": [ { "weight": 85, "artistic_ability_delta": 8, "happiness_delta": 10, "log": "Seu topete de lama virou tendência na Idade da Pedra!" } ] }, { "text": "Caçá-lo para garantir o churrasco da tribo", "outcomes": [ { "weight": 75, "health_delta": 8, "log": "A caça rendeu um churrasco inesquecível." } ] }, { "text": "Transformá-lo no símbolo oficial do clã", "outcomes": [ { "weight": 85, "reputation_delta": 10, "log": "O mamute estiloso virou a mascote da vila!" } ] } ] },
+  { "id": "evt_funny_square_wheel", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 75, "icon": "🛞", "category": "Eventos de Resenha", "title": "A Roda Quadrada", "description": "Um inventor orgulhoso apresenta sua nova criação: uma roda de pedra em formato quadrado.", "options": [ { "text": "Investir frutas na invenção e tentar rodar", "outcomes": [ { "weight": 85, "happiness_delta": 8, "log": "A roda deu trancos hilários e fez todos rirem!" } ] }, { "text": "Corrigir o formato lapidando as pontas até arredondar", "outcomes": [ { "weight": 90, "engineering_delta": 12, "log": "Você inventou a verdadeira roda redonda da história!" } ] }, { "text": "Expulsar o inventor por criar algo que só chacoalha", "outcomes": [ { "weight": 80, "discipline_delta": 5, "log": "O inventor foi tentar a sorte na tribo vizinha." } ] } ] },
+  { "id": "evt_funny_time_burger", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 80, "icon": "🍔", "category": "Eventos de Resenha", "title": "O Hambúrguer Temporal", "description": "Um pacote misterioso cai do céu contendo um hambúrguer duplo com queijo derretido.", "options": [ { "text": "Comer o hambúrguer de uma só vez", "outcomes": [ { "weight": 90, "happiness_delta": 15, "health_delta": 5, "log": "Foi a refeição mais deliciosa da sua vida pré-histórica!" } ] }, { "text": "Analisar os ingredientes para tentar replicar", "outcomes": [ { "weight": 85, "intelligence_delta": 8, "log": "Você tentou reproduzir o hambúrguer com carne de bisão!" } ] }, { "text": "Acusar o viajante do céu de feitiçaria saborosa", "outcomes": [ { "weight": 80, "reputation_delta": 8, "log": "A tribo fez um banquete ao redor do mistério!" } ] } ] },
+  { "id": "evt_funny_wifi_cave", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 80, "icon": "📶", "category": "Eventos de Resenha", "title": "A Caverna com Wi-Fi", "description": "Uma rocha reluzente exibe um símbolo de ondas e a inscrição 'Senha: Mamute123'.", "options": [ { "text": "Procurar a senha gritando 'Mamute123' na caverna", "outcomes": [ { "weight": 85, "happiness_delta": 10, "log": "O eco na caverna fez a tribo dançar de alegria!" } ] }, { "text": "Quebrar a placa por não entender os pontinhos", "outcomes": [ { "weight": 85, "craftsmanship_delta": 5, "log": "A rocha virou lascas de sílex úteis!" } ] }, { "text": "Oferecer sacrifícios de frutas ao roteador de pedra", "outcomes": [ { "weight": 85, "reputation_delta": 8, "log": "O altar do roteador virou ponto turístico da vila!" } ] } ] },
+  { "id": "evt_funny_first_tax", "scope": "PERSONAL", "era": "StoneAge", "min_age": 16, "max_age": 70, "icon": "🪙", "category": "Eventos de Resenha", "title": "O Primeiro Imposto", "description": "Um caçador folgado exige 1 banana de cada membro do clã como 'taxa de proteção da caverna'.", "options": [ { "text": "Pagar a fruta para evitar dor de cabeça", "outcomes": [ { "weight": 85, "discipline_delta": 5, "log": "Você pagou a taxa e manteve a paz." } ] }, { "text": "Protestar na praça criando a primeira greve", "outcomes": [ { "weight": 85, "public_speaking_delta": 10, "log": "Seu discurso cancelou o imposto da banana!" } ] }, { "text": "Criar seu próprio imposto de pedras polidas", "outcomes": [ { "weight": 80, "trading_delta": 10, "log": "Sua cobrança paralela gerou gargalhadas!" } ] } ] },
+  { "id": "evt_funny_pet_rock", "scope": "PERSONAL", "era": "StoneAge", "min_age": 4, "max_age": 15, "icon": "🪨", "category": "Eventos de Resenha", "title": "A Pedra de Estimação", "description": "Você encontra um cascalho perfeitamente redondo e decide adotá-lo como seu pet oficial.", "options": [ { "text": "Alimentá-la com folhas e dar banho no riacho", "outcomes": [ { "weight": 85, "happiness_delta": 10, "log": "Sua pedra de estimação ficou limpinha e brilhante!" } ] }, { "text": "Libertá-la na natureza rolando-a montanha abaixo", "outcomes": [ { "weight": 85, "discipline_delta": 5, "log": "A pedra rolou feliz em direção ao vale." } ] }, { "text": "Trocar por outra pedra mais colorida com um amigo", "outcomes": [ { "weight": 85, "trading_delta": 8, "log": "A troca de pets de pedra foi um sucesso!" } ] } ] },
+  { "id": "evt_funny_invented_monday", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 80, "icon": "📅", "category": "Eventos de Resenha", "title": "O Homem que Inventou a Segunda-Feira", "description": "Um sujeito rabugento declara que a partir de hoje existe um dia chato chamado 'Segunda-Feira'.", "options": [ { "text": "Expulsá-lo da tribo para banir o desânimo", "outcomes": [ { "weight": 85, "reputation_delta": 10, "log": "A tribo comemorou o banimento da segunda-feira!" } ] }, { "text": "Cancelar a invenção decretando todos os dias como Sexta", "outcomes": [ { "weight": 90, "happiness_delta": 15, "log": "O decreto da Sexta-Feira Eterna virou festa!" } ] }, { "text": "Criar o fim de semana com descanso obrigatório", "outcomes": [ { "weight": 85, "leadership_delta": 10, "log": "Você oficializou o descanso de sábado e domingo!" } ] } ] },
+  { "id": "evt_funny_painted_mammoth", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 70, "icon": "🎨", "category": "Eventos de Resenha", "title": "O Mamute Pintado", "description": "Descobrem que o 'raro mamute cor-de-rosa' era apenas uma anta pintada com fruta esmagada.", "options": [ { "text": "Revelar a fraude rindo com toda a comunidade", "outcomes": [ { "weight": 85, "happiness_delta": 10, "log": "A revelação da anta pintada virou piada da vila!" } ] }, { "text": "Ajudar na pintura para manter a atração turística", "outcomes": [ { "weight": 85, "artistic_ability_delta": 8, "log": "A pintura de frutas ficou super caprichada." } ] }, { "text": "Vender ingressos de conchas para ver a anta", "outcomes": [ { "weight": 80, "trading_delta": 10, "log": "Sua bilheteria de resenha arrecadou muitas conchas!" } ] } ] },
+  { "id": "evt_funny_forbidden_barbecue", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 70, "icon": "🍖", "category": "Eventos de Resenha", "title": "O Churrasco Proibido", "description": "Um churrasco noturno escondido soltou uma fumaça de temperos irresistível pelo vale.", "options": [ { "text": "Apagar o fogo rapidamente ao ouvir passos", "outcomes": [ { "weight": 85, "discipline_delta": 6, "log": "Você abafou o fogo a tempo." } ] }, { "text": "Continuar a festa e convidar quem chegar", "outcomes": [ { "weight": 90, "happiness_delta": 12, "reputation_delta": 10, "log": "O churrasco surpresa reuniu a tribo inteira!" } ] }, { "text": "Preparar uma defesa contra predadores esfomeados", "outcomes": [ { "weight": 80, "health_delta": 5, "log": "A defesa garantiu o consumo da picanha de bisão." } ] } ] },
+  { "id": "evt_funny_food_critic", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 70, "icon": "🍲", "category": "Eventos de Resenha", "title": "O Primeiro Crítico Gastronômico", "description": "Um membro do clã reclama que a carne assada na brasa está 'sem sal e um pouco passada'.", "options": [ { "text": "Aceitar a crítica e adicionar ervas aromáticas", "outcomes": [ { "weight": 85, "craftsmanship_delta": 8, "log": "O tempero de ervas agradou o paladar do crítico!" } ] }, { "text": "Expulsá-lo do banquete mandando comer folhas", "outcomes": [ { "weight": 80, "reputation_delta": 5, "log": "O crítico foi comer raízes no mato." } ] }, { "text": "Exigir que ele cozinhe a próxima refeição", "outcomes": [ { "weight": 85, "happiness_delta": 8, "log": "O crítico queimou a carne e passou vergonha!" } ] } ] },
+  { "id": "evt_funny_weather_forecast", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 75, "icon": "🌤️", "category": "Eventos de Resenha", "title": "A Previsão do Tempo", "description": "Um curandeiro prevê tempestade observando o vôo de um joaninha de pedras.", "options": [ { "text": "Confiar no especialista e reforçar o teto da tenda", "outcomes": [ { "weight": 85, "discipline_delta": 6, "log": "O teto ficou firme para as chuvas." } ] }, { "text": "Observar o céu e fazer sua própria previsão", "outcomes": [ { "weight": 85, "intelligence_delta": 8, "log": "Sua leitura das nuvens foi certeira!" } ] }, { "text": "Preparar-se para tudo guardando mantimentos", "outcomes": [ { "weight": 85, "health_delta": 5, "log": "O estoque garantiu conforto no abrigo." } ] } ] },
+  { "id": "evt_funny_rain_dance", "scope": "PERSONAL", "era": "StoneAge", "min_age": 5, "max_age": 80, "icon": "💃", "category": "Eventos de Resenha", "title": "A Dança para Fazer Chover", "description": "A tribo organiza um batuque ritmado para atrair nuvens de chuva.", "options": [ { "text": "Continuar dançando com passos engrenados", "outcomes": [ { "weight": 90, "happiness_delta": 12, "log": "A dança animou a noite e choveu de verdade!" } ] }, { "text": "Mudar o ritual introduzindo palmas ritmadas", "outcomes": [ { "weight": 85, "artistic_ability_delta": 8, "log": "O novo ritmo virou o hit da temporada!" } ] }, { "text": "Vender ingressos de conchas para os espectadores", "outcomes": [ { "weight": 80, "trading_delta": 8, "log": "A bilheteria da dança foi rentável." } ] } ] },
+  { "id": "evt_funny_fake_healer", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 75, "icon": "🧪", "category": "Eventos de Resenha", "title": "O Falso Curandeiro", "description": "Um charlatão vende 'pedras mágicas de cura' que na verdade são apenas seixos pintados.", "options": [ { "text": "Aceitar a pedra medicinal para testar", "outcomes": [ { "weight": 70, "happiness_delta": 5, "log": "A pedra era bonita, mas não curava nada!" } ] }, { "text": "Denunciá-lo abertamente na praça do clã", "outcomes": [ { "weight": 85, "reputation_delta": 12, "log": "Você desmascarou a fraude com aplausos!" } ] }, { "text": "Entrar no negócio como sócio da resenha", "outcomes": [ { "weight": 80, "trading_delta": 10, "log": "Vocês venderam pedrinhas decorativas!" } ] } ] },
+  { "id": "evt_funny_conspiracy_theory", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 80, "icon": "🦅", "category": "Eventos de Resenha", "title": "A Primeira Teoria da Conspiração", "description": "Um membro da tribo jura que os pássaros não são reais e sim espiões de outra tribo.", "options": [ { "text": "Investigar os pássaros com uma lupa de cristal", "outcomes": [ { "weight": 85, "intelligence_delta": 6, "log": "Você provou que os pássaros eram 100% reais!" } ] }, { "text": "Ignorar a teoria e focar na caça", "outcomes": [ { "weight": 85, "discipline_delta": 5, "log": "Você evitou perder tempo com bobagens." } ] }, { "text": "Criar uma teoria ainda maior sobre os mamutes", "outcomes": [ { "weight": 85, "happiness_delta": 10, "log": "Sua nova teoria virou o assunto do banquete!" } ] } ] },
+  { "id": "evt_funny_grunt_contest", "scope": "PERSONAL", "era": "StoneAge", "min_age": 6, "max_age": 60, "icon": "📢", "category": "Eventos de Resenha", "title": "O Concurso de Grunhidos", "description": "Organizam o primeiro campeonato anual do grunhido mais alto e cavernoso.", "options": [ { "text": "Participar soltando um grunhido ensurdecedor", "outcomes": [ { "weight": 85, "public_speaking_delta": 10, "happiness_delta": 10, "log": "Seu grunhido ecoou no vale e você venceu!" } ] }, { "text": "Impedir a barulheira para não atrair feras", "outcomes": [ { "weight": 85, "discipline_delta": 6, "log": "O silêncio restabeleceu a ordem na caverna." } ] }, { "text": "Usar o concurso para atrair presas na mata", "outcomes": [ { "weight": 80, "health_delta": 8, "log": "Os grunhidos atraíram presas curiosas!" } ] } ] },
+  { "id": "evt_funny_stone_vegetarian", "scope": "PERSONAL", "era": "StoneAge", "min_age": 13, "max_age": 70, "icon": "🥗", "category": "Eventos de Resenha", "title": "O Vegetariano da Idade da Pedra", "description": "Um caçador recusa carne e declara que viverá apenas de raízes, amor e cogumelos.", "options": [ { "text": "Ajudá-lo a identificar plantas comestíveis", "outcomes": [ { "weight": 85, "medicine_delta": 8, "log": "Você ajudou o amigo a montar saladas da mata!" } ] }, { "text": "Oferecer um pedaço de costela de mamute suculenta", "outcomes": [ { "weight": 80, "happiness_delta": 8, "log": "Ele não resistiu ao cheiro e comeu um pedaço!" } ] }, { "text": "Experimentar sua dieta de raízes por uma semana", "outcomes": [ { "weight": 80, "health_delta": 5, "log": "A dieta leve purificou seu organismo!" } ] } ] },
+  { "id": "evt_funny_secret_cave_club", "scope": "PERSONAL", "era": "StoneAge", "min_age": 6, "max_age": 25, "icon": "🏕️", "category": "Eventos de Resenha", "title": "O Clube Secreto da Caverna", "description": "Jovens criam uma sociedade secreta na gruta e exigem um teste de entrada.", "options": [ { "text": "Imitar um mamute furioso para passar no teste", "outcomes": [ { "weight": 85, "happiness_delta": 10, "log": "Sua imitação foi perfeita e você virou o líder!" } ] }, { "text": "Recusar o teste infantil e brincar na praia", "outcomes": [ { "weight": 85, "discipline_delta": 5, "log": "Você preferiu aproveitar o sol no lago." } ] }, { "text": "Criar um clube rival ainda mais legal", "outcomes": [ { "weight": 85, "leadership_delta": 8, "log": "Seu clube rival atraiu todo o pessoal da vila!" } ] } ] },
+  { "id": "evt_funny_first_scam", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 80, "icon": "💎", "category": "Eventos de Resenha", "title": "O Primeiro Golpe Comercial", "description": "Um vendedor ambulante cobra 5 peixes por uma 'pedra premium que atrai sorte'.", "options": [ { "text": "Comprar a pedra premium de resenha", "outcomes": [ { "weight": 70, "happiness_delta": 5, "log": "A pedra era comum, mas trouxe boas risadas!" } ] }, { "text": "Denunciar o vendedor ao conselho do clã", "outcomes": [ { "weight": 85, "reputation_delta": 10, "log": "O conselho baniu o golpista da vila!" } ] }, { "text": "Copiar o golpe vendendo cascalhos coloridos", "outcomes": [ { "weight": 80, "trading_delta": 10, "log": "Sua venda de cascalhos virou sucesso no comércio!" } ] } ] },
+  { "id": "evt_funny_future_delivery", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 80, "icon": "📦", "category": "Eventos de Resenha", "title": "A Entrega do Futuro", "description": "Um entregador de uniforme azul surge de um portal procurando por 'Sr. Silva da Caverna 4'.", "options": [ { "text": "Inventar um endereço e receber a caixa misteriosa", "outcomes": [ { "weight": 85, "happiness_delta": 12, "log": "A caixa tinha meias quentinhas do futuro!" } ] }, { "text": "Recusar o pedido por não ser o Sr. Silva", "outcomes": [ { "weight": 85, "discipline_delta": 5, "log": "O entregador voltou para o portal desapontado." } ] }, { "text": "Pagar a entrega com 3 conchas do mar", "outcomes": [ { "weight": 80, "trading_delta": 8, "log": "O entregador aceitou as conchas achando retrô!" } ] } ] },
+  { "id": "evt_funny_frozen_sage", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 80, "icon": "🧊", "category": "Eventos de Resenha", "title": "O Sábio Congelado", "description": "Um homem antigo é descongelado de um bloco de gelo e começa a dar palpites de vida.", "options": [ { "text": "Escutar suas previsões Malucas sobre o futuro", "outcomes": [ { "weight": 85, "intelligence_delta": 8, "log": "As histórias do sábio congelado foram hilárias!" } ] }, { "text": "Congelá-lo novamente até a próxima era", "outcomes": [ { "weight": 80, "discipline_delta": 5, "log": "O sábio voltou ao bloco de gelo em paz." } ] }, { "text": "Pedir números da sorte para a caçada", "outcomes": [ { "weight": 85, "happiness_delta": 10, "log": "Os números ajudaram na contagem das armas!" } ] } ] },
+  { "id": "evt_funny_monster_rabbit", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 60, "icon": "🐇", "category": "Eventos de Resenha", "title": "A Caça ao Coelho Monstruoso", "description": "Um coelho selvagem do tamanho de um urso é visto pulando perto do milharal.", "options": [ { "text": "Atacá-lo com lanças de resenha", "outcomes": [ { "weight": 75, "health_delta": 5, "log": "O coelho gigante deu um salto e fugiu sorrindo!" } ] }, { "text": "Fugir assustado do tamanho das orelhas", "outcomes": [ { "weight": 85, "health_delta": 5, "log": "Sua fuga evitou encarar a fera orelhuda." } ] }, { "text": "Oferecer uma cenoura gigante de oferenda", "outcomes": [ { "weight": 85, "happiness_delta": 10, "log": "O coelho aceitou a cenoura e virou amigo do clã!" } ] } ] },
+  { "id": "evt_funny_first_haircut", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 70, "icon": "✂️", "category": "Eventos de Resenha", "title": "O Primeiro Corte de Cabelo", "description": "Um caçador usando pedras afiadas oferece o primeiro 'corte de cabelo moderno' da história.", "options": [ { "text": "Aceitar o corte de cabelo na moda da pedra", "outcomes": [ { "weight": 85, "artistic_ability_delta": 8, "happiness_delta": 10, "log": "Seu novo corte moicano de lama fez sucesso!" } ] }, { "text": "Fugir correndo para manter o cabelo comprido", "outcomes": [ { "weight": 85, "discipline_delta": 5, "log": "Você manteve sua cabeleira selvagem intacta." } ] }, { "text": "Exigir que o barbeiro teste o corte nele mesmo", "outcomes": [ { "weight": 85, "reputation_delta": 8, "log": "O barbeiro ficou careca e a vila gargalhou!" } ] } ] },
+  { "id": "evt_funny_toilet_spirit", "scope": "PERSONAL", "era": "StoneAge", "min_age": 5, "max_age": 80, "icon": "🪴", "category": "Eventos de Resenha", "title": "O Espírito do Banheiro", "description": "Acham que um arbusto espinhoso é habitado pelo 'Espírito da Limpeza'.", "options": [ { "text": "Respeitar o arbusto sagrado deixando oferendas", "outcomes": [ { "weight": 85, "happiness_delta": 8, "log": "O arbusto sagrado foi respeitado por todos." } ] }, { "text": "Investigar e provar que era apenas um ninho de passarinhos", "outcomes": [ { "weight": 85, "intelligence_delta": 8, "log": "Sua descoberta encerrou o mistério do arbusto!" } ] }, { "text": "Criar outro banheiro reservado mais distante", "outcomes": [ { "weight": 85, "discipline_delta": 5, "log": "A nova instalação melhorou a higiene da vila." } ] } ] },
+  { "id": "evt_funny_talking_stone", "scope": "PERSONAL", "era": "StoneAge", "min_age": 8, "max_age": 80, "icon": "🗿", "category": "Eventos de Resenha", "title": "A Pedra que Fala", "description": "Um papagaio escondido atrás da rocha faz parecer que a pedra responde às pessoas.", "options": [ { "text": "Responder à pedra e fazer perguntas filosóficas", "outcomes": [ { "weight": 85, "happiness_delta": 10, "log": "A pedra respondeu piadas engraçadíssimas!" } ] }, { "text": "Quebrar a pedra para ver o que tem dentro", "outcomes": [ { "weight": 80, "intelligence_delta": 6, "log": "O papagaio voou rindo e revelou o truque!" } ] }, { "text": "Fugir assustado da voz misteriosa", "outcomes": [ { "weight": 85, "health_delta": 5, "log": "Sua corrida garantiu boa forma física!" } ] } ] },
+  { "id": "evt_funny_mammoth_race", "scope": "PERSONAL", "era": "StoneAge", "min_age": 13, "max_age": 45, "icon": "🏃", "category": "Eventos de Resenha", "title": "A Corrida contra Mamutes", "description": "Organizam a primeira maratona veloz de corrida ao lado de um bando de mamutes.", "options": [ { "text": "Participar correndo em alta velocidade", "outcomes": [ { "weight": 85, "physical_conditioning_delta": 12, "log": "Você venceu a corrida e ganhou o troféu de pedra!" } ] }, { "text": "Sabotar a largada jogando cascas de banana", "outcomes": [ { "weight": 75, "happiness_delta": 10, "log": "A escorregada dos mamutes virou a piada do ano!" } ] }, { "text": "Apostar 2 conchas no competidor mais forte", "outcomes": [ { "weight": 85, "trading_delta": 8, "log": "Sua aposta rendeu conchas extras!" } ] } ] },
+  { "id": "evt_funny_glowing_portal", "scope": "PERSONAL", "era": "StoneAge", "min_age": 10, "max_age": 65, "icon": "🌀", "category": "Eventos de Resenha", "title": "O Portal Brilhante", "description": "Um anel de luz azulada flutua no ar perto da caverna emitindo um zumbido elétrico.", "options": [ { "text": "Entrar no portal para ver o que acontece", "outcomes": [ { "weight": 80, "happiness_delta": 15, "log": "Você viajou no espaço e voltou com um boné estiloso!" } ] }, { "text": "Jogar uma noz primeiro para testar a reação", "outcomes": [ { "weight": 85, "intelligence_delta": 8, "log": "A noz voltou descascada e pronta para comer!" } ] }, { "text": "Fechar o portal jogando uma pedra pesada", "outcomes": [ { "weight": 85, "discipline_delta": 6, "log": "O portal fechou-se com um estalo comédia!" } ] } ] }
 ]

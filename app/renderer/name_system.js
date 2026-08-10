@@ -589,25 +589,35 @@ class DemographicEngine {
 
     // ─── Seleção de nome próprio ──────────────────────────────────────────────
     selectFirstName(origin, gender, year, usedNames = new Set(), allowGlobal = false) {
+        const maleFallbacks = ["Lucas", "Gabriel", "Matheus", "Pedro", "Felipe", "Guilherme", "Rafael", "Rodrigo", "Bernardo", "Enzo", "Miguel", "Thiago", "Vinicius", "Diego", "Eduardo", "Gustavo", "Leonardo", "Bruno", "Caio", "Henrique"];
+        const femaleFallbacks = ["Sophia", "Alice", "Julia", "Isabella", "Manuela", "Laura", "Luiza", "Valentina", "Giovanna", "Beatriz", "Mariana", "Camila", "Carolina", "Gabriela", "Lara", "Letícia", "Rafaela", "Clara", "Lívia", "Fernanda"];
+
         if (!this.data || !this.data.ModernEra || !this.data.ModernEra.name_database) {
-            return gender === 'masculino' ? "João" : "Maria";
+            const fallbackList = gender === 'masculino' ? maleFallbacks : femaleFallbacks;
+            const unused = fallbackList.filter(n => !usedNames.has(n));
+            const pick = unused.length > 0 ? unused[Math.floor(Math.random() * unused.length)] : fallbackList[Math.floor(Math.random() * fallbackList.length)];
+            usedNames.add(pick);
+            return pick;
         }
 
         let namePool = this.data.ModernEra.name_database.filter(n => n.gender === gender);
+        let availablePool = namePool.filter(n => !usedNames.has(n.name));
+        if (availablePool.length === 0) availablePool = namePool;
+
         if (!allowGlobal) {
-            const originPool = namePool.filter(n => n.origin === origin);
-            if (originPool.length > 0) namePool = originPool;
+            const originPool = availablePool.filter(n => n.origin === origin);
+            if (originPool.length > 0) availablePool = originPool;
         }
 
-        const glob   = GlobalizationSystem.getGlobalizationIndex(year);
-        const chosen = this.weightedRandomChoice(namePool, (n) => {
+        const glob = GlobalizationSystem.getGlobalizationIndex(year);
+        const chosen = this.weightedRandomChoice(availablePool, (n) => {
             let score = 1.0;
             if (n.origin === origin) {
                 score *= 5.0;
             } else if (allowGlobal) {
                 score *= (n.internationality || 0.5) * (0.2 + glob * 1.5);
             } else {
-                score *= 0.001;
+                score *= 0.1;
             }
             if (n.periods) {
                 let pk = "2020";
@@ -618,10 +628,16 @@ class DemographicEngine {
                 score *= (n.periods[pk] !== undefined ? n.periods[pk] : 0.5);
             }
             if (usedNames.has(n.name)) score *= 0.001;
-            return score;
+            return Math.max(0.01, score);
         });
 
-        const firstName = chosen ? chosen.name : (gender === 'masculino' ? "Arthur" : "Helena");
+        let firstName = chosen ? chosen.name : null;
+        if (!firstName) {
+            const fallbackList = gender === 'masculino' ? maleFallbacks : femaleFallbacks;
+            const unused = fallbackList.filter(n => !usedNames.has(n));
+            firstName = unused.length > 0 ? unused[Math.floor(Math.random() * unused.length)] : fallbackList[Math.floor(Math.random() * fallbackList.length)];
+        }
+
         usedNames.add(firstName);
         return firstName;
     }

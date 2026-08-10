@@ -33,7 +33,19 @@ class JobSystem {
             return { allowed: false, reason: 'Esta profissão exige Diploma do Ensino Médio. Conclua seus estudos aos 18 anos.' };
         }
 
-        // 4. Attribute checks
+        // 4. Skill prerequisite check
+        if (job.req_skills) {
+            const userSkills = state.skills || {};
+            for (const [sk, reqLvl] of Object.entries(job.req_skills)) {
+                const userLvl = userSkills[sk] || 0;
+                if (userLvl < reqLvl) {
+                    const skillName = this.engine.getSkillName ? this.engine.getSkillName(sk) : sk;
+                    return { allowed: false, reason: `Exige a habilidade ${skillName} no Nível ${reqLvl} (Seu nível atual: ${userLvl}).` };
+                }
+            }
+        }
+
+        // 5. Attribute checks
         const attrs = state.attributes || {};
         if (job.min_health && (attrs.health || 0) < job.min_health) {
             return { allowed: false, reason: `Saúde insuficiente (Mínimo: ${job.min_health}).` };
@@ -230,6 +242,14 @@ class JobSystem {
             const isCurrent = state.job === job.title;
             const eligibility = this.canApply(state, job);
 
+            let reqSkillStr = '';
+            if (job.req_skills) {
+                reqSkillStr = Object.entries(job.req_skills).map(([sk, lvl]) => {
+                    const skName = this.engine.getSkillName ? this.engine.getSkillName(sk) : sk;
+                    return `${skName} Nível ${lvl}`;
+                }).join(' · ');
+            }
+
             const card = document.createElement('div');
             card.className = 'card-option-btn';
             card.style.marginBottom = '10px';
@@ -239,6 +259,8 @@ class JobSystem {
                         <b>${job.title}</b> ${isCurrent ? '<span style="color:var(--accent-gold); font-size:0.75rem;">(Cargo Atual)</span>' : ''}
                         <div style="font-size:0.75rem; color:var(--text-muted);">${job.description || ''}</div>
                         ${job.req_education ? `<div style="font-size:0.7rem; color:#ecc94b; margin-top:2px;">Exige: Diploma Ensino Médio</div>` : ''}
+                        ${reqSkillStr ? `<div style="font-size:0.7rem; color:#e67e22; margin-top:2px;">Requer Habilidades: ${reqSkillStr}</div>` : ''}
+                        ${!isCurrent && !eligibility.allowed ? `<div style="font-size:0.7rem; color:#e74c3c; margin-top:2px;">🔒 ${eligibility.reason}</div>` : ''}
                     </div>
                     <div style="text-align:right;">
                         <span style="color:var(--accent-gold); font-weight:700;">+$${job.daily_salary || job.salary}/dia</span>

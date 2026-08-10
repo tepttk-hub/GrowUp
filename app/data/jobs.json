@@ -1,280 +1,137 @@
 [
-  { 
-    "id": "mammoth_hunter", "title": "Caçador de Mamutes", "era": "StoneAge", "category": "Manual", "min_age": 16, "daily_salary": 35, "energy_cost": 20, "description": "Lidere investidas contra grandes feras para abastecer a tribo.", "min_health": 50, "min_discipline": 30, "work_days": [1, 2, 3, 4, 5] 
-  },
-  { 
-    "id": "fruit_gatherer", "title": "Coletor de Frutas", "era": "StoneAge", "category": "Manual", "min_age": 16, "daily_salary": 18, "energy_cost": 10, "description": "Percorra os vales coletando ervas medicinais e frutos frescos.", "min_health": 20, "min_discipline": 10, "work_days": [1, 2, 3, 4, 5] 
-  },
-  { 
-    "id": "stone_craftsman", "title": "Artesão de Pedra", "era": "StoneAge", "category": "Manual", "min_age": 16, "daily_salary": 28, "energy_cost": 15, "description": "Molde machados de sílex e ferramentas polidas.", "min_intelligence": 40, "min_discipline": 25, "work_days": [1, 2, 3, 4, 5] 
-  },
-  { 
-    "id": "tribal_shaman", "title": "Xamã Tribais", "era": "StoneAge", "category": "Public", "min_age": 18, "daily_salary": 45, "energy_cost": 12, "description": "Interprete os sinais da natureza e cuide da saúde espiritual.", "min_intelligence": 60, "min_reputation": 50, "work_days": [1, 2, 3, 4, 5] 
-  },
+  { "id": "mammoth_hunter", "title": "Caçador de Mamutes", "era": "StoneAge", "category": "Manual", "min_age": 16, "daily_salary": 35, "energy_cost": 20, "description": "Lidere investidas contra grandes feras para abastecer a tribo.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "fruit_gatherer", "title": "Coletor de Frutas", "era": "StoneAge", "category": "Manual", "min_age": 16, "daily_salary": 18, "energy_cost": 10, "description": "Percorra os vales coletando ervas medicinais e frutos frescos.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "stone_craftsman", "title": "Artesão de Pedra", "era": "StoneAge", "category": "Manual", "min_age": 16, "daily_salary": 28, "energy_cost": 15, "description": "Molde machados de sílex e ferramentas polidas.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "tribal_shaman", "title": "Xamã Tribais", "era": "StoneAge", "category": "Public", "min_age": 18, "daily_salary": 45, "energy_cost": 12, "description": "Interprete os sinais da natureza e cuide da saúde espiritual.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "shelter_builder", "title": "Construtor de Abrigos", "era": "StoneAge", "category": "Manual", "min_age": 16, "daily_salary": 25, "energy_cost": 18, "description": "Erga tendas de pele e fortifique cavernas contra a geada.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "fire_keeper", "title": "Guardião do Fogo", "era": "StoneAge", "category": "Public", "min_age": 16, "daily_salary": 22, "energy_cost": 10, "description": "Mantenha a fogueira central acesa noite e dia.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "flint_knapper", "title": "Talhador de Sílex", "era": "StoneAge", "category": "Manual", "min_age": 16, "daily_salary": 30, "energy_cost": 14, "description": "Fabrique pontas de lança e raspadores de pedra.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "hide_tanner", "title": "Curtidor de Peles", "era": "StoneAge", "category": "Manual", "min_age": 16, "daily_salary": 24, "energy_cost": 16, "description": "Trate mantos de pele de urso e mamute.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "cave_painter", "title": "Pintor Rupestre", "era": "StoneAge", "category": "Arts", "min_age": 16, "daily_salary": 32, "energy_cost": 12, "description": "Registre caçadas nas paredes de rocha com pigmentos naturais.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "scout_runner", "title": "Batedor de Trilha", "era": "StoneAge", "category": "Manual", "min_age": 16, "daily_salary": 34, "energy_cost": 18, "description": "Explore vales distantes procurando pistas de caça.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "fisherman_spear", "title": "Pescador de Lança", "era": "StoneAge", "category": "Manual", "min_age": 16, "daily_salary": 26, "energy_cost": 14, "description": "Capture peixes nos riachos rasos com arpões de osso.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "herbalist_healer", "title": "Herbanário Tribal", "era": "StoneAge", "category": "Health", "min_age": 16, "daily_salary": 38, "energy_cost": 12, "description": "Aplique cataplasmas de ervas em ferimentos de caça.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "trapper_small", "title": "Armadilheiro de Pequenas Feras", "era": "StoneAge", "category": "Manual", "min_age": 16, "daily_salary": 20, "energy_cost": 12, "description": "Instale laços de fibra vegetal nos matagais.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "bone_carver", "title": "Esculptor de Ossos", "era": "StoneAge", "category": "Arts", "min_age": 16, "daily_salary": 28, "energy_cost": 12, "description": "Entalhe agulhas de osso e amuletos de marfim.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "chief_advisor", "title": "Conselheiro do Ancião", "era": "StoneAge", "category": "Public", "min_age": 18, "daily_salary": 50, "energy_cost": 10, "description": "Oriente o conselho da tribo nas decisões de migração.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "tracker_wild", "title": "Rastejador de Pegadas", "era": "StoneAge", "category": "Manual", "min_age": 16, "daily_salary": 36, "energy_cost": 16, "description": "Siga rastros de grandes manadas pelo vale.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "potter_clay", "title": "Moldador de Argila", "era": "StoneAge", "category": "Manual", "min_age": 16, "daily_salary": 22, "energy_cost": 14, "description": "Modele vasos primitivos para armazenamento de água.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "storyteller", "title": "Contador de Mitos", "era": "StoneAge", "category": "Public", "min_age": 16, "daily_salary": 30, "energy_cost": 10, "description": "Transmita lendas e memórias da tribo aos jovens.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "drummer_ritual", "title": "Baterista de Rituais", "era": "StoneAge", "category": "Arts", "min_age": 16, "daily_salary": 24, "energy_cost": 12, "description": "Toque tambores de tronco em cerimônias de caça.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "camp_guard", "title": "Guarda de Acampamento", "era": "StoneAge", "category": "Military", "min_age": 16, "daily_salary": 32, "energy_cost": 16, "description": "Vigie as entradas do acampamento contra predadores.", "work_days": [1, 2, 3, 4, 5] },
 
-  { 
-    "id": "royal_alchemist", "title": "Alquimista Real", "era": "MiddleAges", "category": "Health", "min_age": 18, "req_education": "secondary", "daily_salary": 65, "energy_cost": 15, "description": "Destile elixires e pesquise a pedra filosofal nos castelos.", "min_intelligence": 65, "min_discipline": 40, "work_days": [1, 2, 3, 4, 5],
-    "interview_questions": [
-      {
-        "question": "1. O Grão-Mestre Alquimista pergunta: 'Como você reage quando um experimento liberta vapores desconhecidos no laboratório?'",
-        "options": [
-          { "text": "Isolar o recipiente, regular a ventilação e registrar a alteração no diário com precisão", "points": 40 },
-          { "text": "Cobrir o vaso com pano úmido e aguardar o vapor dissipar antes de prosseguir", "points": 25 },
-          { "text": "Abandonar o laboratório às pressas sem fechar os registros de ventilação", "points": 10 }
-        ]
-      },
-      {
-        "question": "2. O Conselho pergunta: 'Qual a ética na manipulação de elixires medicinais para a corte?'",
-        "options": [
-          { "text": "Testar rigorosamente em frascos de controle garantindo segurança antes de entregar à corte", "points": 40 },
-          { "text": "Oferecer o tônico com recomendações de dosagem moderada", "points": 25 },
-          { "text": "Apressar a entrega da mistura sem validar a estabilidade dos compostos", "points": 10 }
-        ]
-      },
-      {
-        "question": "3. O Bispo pergunta: 'Como conciliar a pesquisa herbal com os dogmas e tradições reais?'",
-        "options": [
-          { "text": "Documentar a utilidade natural das plantas fundamentando a pesquisa em benefícios públicos", "points": 40 },
-          { "text": "Evitar experimentos controversos em horários de visitação da catedral", "points": 25 },
-          { "text": "Desafiar abertamente os conselheiros sem apresentar provas acadêmicas", "points": 10 }
-        ]
-      }
-    ]
-  },
-  { 
-    "id": "feudal_knight", "title": "Cavaleiro Feudal", "era": "MiddleAges", "category": "Military", "min_age": 18, "daily_salary": 80, "energy_cost": 22, "description": "Patrulhe os feudos armados de malha de ferro e lança.", "min_health": 60, "min_reputation": 50, "work_days": [1, 2, 3, 4, 5],
-    "interview_questions": [
-      {
-        "question": "1. O Comandante da Guarda pergunta: 'Em caso de emboscada noturna na fronteira, qual a primeira ordem à patrulha?'",
-        "options": [
-          { "text": "Formar quadrado defensivo com escudos erguidos e enviar sinalizador ao castelo", "points": 40 },
-          { "text": "Manter a linha de patrulha unida e recuar devagar até o posto avançado", "points": 25 },
-          { "text": "Carga solo de cavalaria no escuro contra o inimigo sem cobertura", "points": 10 }
-        ]
-      },
-      {
-        "question": "2. O Comandante pergunta: 'Como tratar os aldeões durante a arrecadação do tributo feudal?'",
-        "options": [
-          { "text": "Manter a disciplina militar com justiça, evitando abusos e protegendo as colheitas", "points": 40 },
-          { "text": "Recolher o tributo estipulado sem se envolver em disputas locais", "points": 25 },
-          { "text": "Confiscar mantimentos além da cota permitida sem autorização do feudo", "points": 10 }
-        ]
-      },
-      {
-        "question": "3. O Senhor Feudal pergunta: 'Qual seu compromisso caso o feudo vizinho declare cerco?'",
-        "options": [
-          { "text": "Liderar a guarnição na muralha até a chegada dos reforços da aliança", "points": 40 },
-          { "text": "Reforçar as portas do portão principal com trabucos defensivos", "points": 25 },
-          { "text": "Abandonar a guarnição sem dar o alarme para a população civil", "points": 10 }
-        ]
-      }
-    ]
-  },
+  { "id": "royal_alchemist", "title": "Alquimista Real", "era": "MiddleAges", "category": "Health", "min_age": 18, "req_education": "secondary", "daily_salary": 65, "energy_cost": 15, "description": "Destile elixires e pesquise a pedra filosofal nos castelos.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "feudal_knight", "title": "Cavaleiro Feudal", "era": "MiddleAges", "category": "Military", "min_age": 18, "daily_salary": 80, "energy_cost": 22, "description": "Patrulhe os feudos armados de malha de ferro e lança.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "blacksmith_feudal", "title": "Ferreiro de Armaduras", "era": "MiddleAges", "category": "Manual", "min_age": 16, "daily_salary": 55, "energy_cost": 18, "description": "Forje espadas de aço e armaduras para a guarda.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "plague_doctor", "title": "Médico da Peste", "era": "MiddleAges", "category": "Health", "min_age": 18, "req_education": "secondary", "daily_salary": 75, "energy_cost": 16, "description": "Trate vilarejos afetados com infusões de ervas.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "scribe_monastery", "title": "Monge Copista", "era": "MiddleAges", "category": "Office", "min_age": 16, "req_education": "secondary", "daily_salary": 50, "energy_cost": 12, "description": "Traduza e ilumine manuscritos antigos nas bibliotecas.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "bard_traveler", "title": "Bardo Itinerante", "era": "MiddleAges", "category": "Arts", "min_age": 16, "daily_salary": 45, "energy_cost": 14, "description": "Recite poesias líricas e canções nas estalagens.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "castle_guard", "title": "Guarda de Muralha", "era": "MiddleAges", "category": "Military", "min_age": 16, "daily_salary": 48, "energy_cost": 16, "description": "Vigie as ameias dos castelos e portões de ferro.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "baker_guild", "title": "Padeiro da Guilda", "era": "MiddleAges", "category": "Manual", "min_age": 16, "daily_salary": 42, "energy_cost": 14, "description": "Asse pães de trigo no forno comunitário da vila.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "stonemason_cathedral", "title": "Pedreiro de Catedral", "era": "MiddleAges", "category": "Manual", "min_age": 16, "daily_salary": 58, "energy_cost": 18, "description": "Molde arcos ogivais e gárgulas em pedra calcária.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "carpenter_feudal", "title": "Carpinteiro do Feudo", "era": "MiddleAges", "category": "Manual", "min_age": 16, "daily_salary": 46, "energy_cost": 16, "description": "Construa carroças, pontes de madeira e vigas.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "merchant_town", "title": "Mercador da Praça", "era": "MiddleAges", "category": "Retail", "min_age": 16, "daily_salary": 60, "energy_cost": 12, "description": "Comercialize tecidos finos e especiarias nas feiras.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "shoemaker_guild", "title": "Sapateiro da Vila", "era": "MiddleAges", "category": "Manual", "min_age": 16, "daily_salary": 40, "energy_cost": 14, "description": "Confeccione botas de couro para nobres e plebeus.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "falconer_royal", "title": "Falcoeiro da Corte", "era": "MiddleAges", "category": "Public", "min_age": 16, "daily_salary": 52, "energy_cost": 14, "description": "Adestre falcões para a caça real dos lordes.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "herald_officer", "title": "Heraldo do Feudo", "era": "MiddleAges", "category": "Public", "min_age": 16, "daily_salary": 50, "energy_cost": 12, "description": "Anuncie os decretos do Senhor Feudal na praça.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "weathervane_maker", "title": "Armeiro de Arcos", "era": "MiddleAges", "category": "Manual", "min_age": 16, "daily_salary": 44, "energy_cost": 14, "description": "Fabrique arcos longos e flechas pontiagudas.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "miller_grain", "title": "Moleiro de Moinho", "era": "MiddleAges", "category": "Manual", "min_age": 16, "daily_salary": 48, "energy_cost": 16, "description": "Opere as mós de pedra movidas a água ou vento.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "innkeeper_feudal", "title": "Estalajadeiro", "era": "MiddleAges", "category": "Retail", "min_age": 18, "daily_salary": 54, "energy_cost": 14, "description": "Administre alojamento e refeições para viajantes.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "cooper_barrel", "title": "Tanoeiro da Vila", "era": "MiddleAges", "category": "Manual", "min_age": 16, "daily_salary": 42, "energy_cost": 16, "description": "Monte barris de madeira para cerveja e vinho.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "tax_collector_lord", "title": "Coletor de Dízimo Feudal", "era": "MiddleAges", "category": "Public", "min_age": 18, "daily_salary": 65, "energy_cost": 12, "description": "Recolha a cota de grãos e tributos para o castelo.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "tutor_noble", "title": "Preceptor Nobre", "era": "MiddleAges", "category": "Education", "min_age": 18, "req_education": "secondary", "daily_salary": 70, "energy_cost": 12, "description": "Ensine latim e filosofia aos herdeiros feudais.", "work_days": [1, 2, 3, 4, 5] },
 
-  { 
-    "id": "naval_cartographer", "title": "Cartógrafo Naval", "era": "AgeOfExploration", "category": "Office", "min_age": 16, "req_education": "secondary", "daily_salary": 70, "energy_cost": 14, "description": "Desenhe portulanos e mapas de navegação transoceânica para caravelas.", "min_intelligence": 60, "min_discipline": 40, "work_days": [1, 2, 3, 4, 5],
-    "interview_questions": [
-      {
-        "question": "1. O Piloto-Mestre da Esquadra pergunta: 'Ao avistar uma nova costa desconhecida, como registrar as declinações no portulano?'",
-        "options": [
-          { "text": "Cruzar medições do astrolábio e da bússola magnética antes de traçar as linhas de rumo", "points": 40 },
-          { "text": "Anotar o contorno visível na caderneta e revisar ao chegar no porto de apoio", "points": 25 },
-          { "text": "Desenhar monstrengos marinhos e estimar as distâncias sem conferir o quadrante", "points": 10 }
-        ]
-      },
-      {
-        "question": "2. O Capitão pergunta: 'Como preservar os pergaminhos náuticos durante tempestades em alto-mar?'",
-        "options": [
-          { "text": "Guardar os mapas em estojos de couro encerado e selados com cera de abelha no porão seco", "points": 40 },
-          { "text": "Manter os pergaminhos dobrados no armário da cabine do capitão", "points": 25 },
-          { "text": "Deixar as cartas náuticas expostas sobre a mesa de navegação ao relento", "points": 10 }
-        ]
-      },
-      {
-        "question": "3. O Provedor da Armada pergunta: 'Qual sua atitude caso encontre discrepâncias entre mapas antigos e a rota real?'",
-        "options": [
-          { "text": "Corrigir os dados com medições empíricas e avisar a armada oficial", "points": 40 },
-          { "text": "Registrar a margem de erro como nota de rodapé no portulano", "points": 25 },
-          { "text": "Rasurar a carta náutica omitindo a rota corrigida dos navegadores", "points": 10 }
-        ]
-      }
-    ]
-  },
-  { 
-    "id": "caravel_pilot", "title": "Piloto de Caravela", "era": "AgeOfExploration", "category": "Manual", "min_age": 18, "daily_salary": 85, "energy_cost": 20, "description": "Manobre velas latinas e conduza embarcações através de tempestades oceânicas.", "min_health": 55, "min_discipline": 50, "work_days": [1, 2, 3, 4, 5],
-    "interview_questions": [
-      {
-        "question": "1. O Capitão da Armada pergunta: 'Ao enfrentar ventos contrários em mar aberto, qual a manobra com velas latinas?'",
-        "options": [
-          { "text": "Executar a bolina alternando os bordos para avançar contra o vento com precisão", "points": 40 },
-          { "text": "Recolher as velas superiores e manter o leme firme na correnteza marinha", "points": 25 },
-          { "text": "Soltar todas as adriças e deixar a embarcação à deriva no temporal", "points": 10 }
-        ]
-      },
-      {
-        "question": "2. O Imediato pergunta: 'Como agir caso a tripulação demonstre inquietação após semanas sem avistar terra?'",
-        "options": [
-          { "text": "Manter a disciplina com transparência, apresentando a rota calculada e racionando a água", "points": 40 },
-          { "text": "Aumentar a vigilância no mastro de gávea oferecendo bonificação à primeira vista de terra", "points": 25 },
-          { "text": "Prometer tesouros falsos e ocultar os mantimentos restantes da marinhagem", "points": 10 }
-        ]
-      },
-      {
-        "question": "3. O Comandante pergunta: 'Como agir ao navegar perto de recifes de corais em águas rasas?'",
-        "options": [
-          { "text": "Lançar o prumo de mão continuamente e enviar o escaler à frente para sondar a profundidade", "points": 40 },
-          { "text": "Reduzir a velame e navegar apenas durante a luz do dia", "points": 25 },
-          { "text": "Acelerar a caravela em velocidade máxima para atravessar o canal sem medições", "points": 10 }
-        ]
-      }
-    ]
-  },
+  { "id": "cabin_boy", "title": "Grumete Marítimo", "era": "AgeOfExploration", "category": "Manual", "min_age": 12, "daily_salary": 25, "energy_cost": 14, "description": "Auxilie a marinhagem nos trabalhos do convés.", "req_skills": { "seamanship": 0 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "deckhand", "title": "Marinheiro de Convés", "era": "AgeOfExploration", "category": "Manual", "min_age": 16, "daily_salary": 45, "energy_cost": 16, "description": "Opere adriças, amarras e mastros em mar aberto.", "req_skills": { "seamanship": 1 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "sailor", "title": "Marinheiro de Alta-Mar", "era": "AgeOfExploration", "category": "Manual", "min_age": 16, "daily_salary": 60, "energy_cost": 18, "description": "Enfrente travessias atlánticas em caravelas.", "req_skills": { "seamanship": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "navigator", "title": "Navegador de Frota", "era": "AgeOfExploration", "category": "Office", "min_age": 18, "daily_salary": 90, "energy_cost": 14, "description": "Trace rumos magnéticos usando o astrolábio.", "req_skills": { "navigation": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "caravel_pilot", "title": "Piloto de Caravela", "era": "AgeOfExploration", "category": "Manual", "min_age": 18, "daily_salary": 110, "energy_cost": 18, "description": "Manobre leme e velas latinas em tempestades.", "req_skills": { "navigation": 3, "seamanship": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "naval_cartographer", "title": "Cartógrafo Naval", "era": "AgeOfExploration", "category": "Office", "min_age": 16, "req_education": "secondary", "daily_salary": 85, "energy_cost": 12, "description": "Desenhe portulanos e mapas de expedição.", "req_skills": { "cartography": 3, "writing": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "map_illustrator", "title": "Ilustrador de Portulanos", "era": "AgeOfExploration", "category": "Arts", "min_age": 16, "daily_salary": 70, "energy_cost": 12, "description": "Ilustre rosas dos ventos e litoral nos mapas.", "req_skills": { "artistic_ability": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "ship_carpenter", "title": "Carpinteiro Naval", "era": "AgeOfExploration", "category": "Manual", "min_age": 16, "daily_salary": 75, "energy_cost": 18, "description": "Repare vigas, mastros e estruturas do casco.", "req_skills": { "craftsmanship": 3 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "sailmaker", "title": "Mestre Velheiro", "era": "AgeOfExploration", "category": "Manual", "min_age": 16, "daily_salary": 65, "energy_cost": 16, "description": "Cosa e alinhave velas de linho reforçado.", "req_skills": { "craftsmanship": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "rope_maker", "title": "Fabricante de Cordoaria", "era": "AgeOfExploration", "category": "Manual", "min_age": 16, "daily_salary": 50, "energy_cost": 16, "description": "Trance cabos de Cânhamo para amarras marítimas.", "req_skills": { "craftsmanship": 1 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "dock_worker", "title": "Estiva do Porto", "era": "AgeOfExploration", "category": "Manual", "min_age": 16, "daily_salary": 48, "energy_cost": 20, "description": "Carregue caixotes de carga nos entrepostos.", "req_skills": { "physical_conditioning": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "fisher_exploration", "title": "Pescador Costeiro", "era": "AgeOfExploration", "category": "Manual", "min_age": 16, "daily_salary": 40, "energy_cost": 14, "description": "Abasteça as cidades portuárias com pescado fresco.", "req_skills": { "physical_conditioning": 1 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "merchant_apprentice", "title": "Aprendiz de Comerciante", "era": "AgeOfExploration", "category": "Retail", "min_age": 16, "daily_salary": 55, "energy_cost": 12, "description": "Aprenda contabilidade comercial na feitoria.", "req_skills": { "trading": 1 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "merchant_oceanic", "title": "Comerciante Transoceânico", "era": "AgeOfExploration", "category": "Retail", "min_age": 18, "daily_salary": 120, "energy_cost": 14, "description": "Negocie especiarias e seda com frotas ultramarinas.", "req_skills": { "trading": 3, "mathematics": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "interpreter_feitoria", "title": "Intérprete de Feitoria", "era": "AgeOfExploration", "category": "Office", "min_age": 18, "req_education": "secondary", "daily_salary": 95, "energy_cost": 12, "description": "Traduza negociações diplomáticas e acordos.", "req_skills": { "languages": 3, "literacy": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "scribe_board", "title": "Escrivão de Bordo", "era": "AgeOfExploration", "category": "Office", "min_age": 16, "req_education": "secondary", "daily_salary": 75, "energy_cost": 12, "description": "Registre os diários de navegação da esquadra.", "req_skills": { "writing": 3, "literacy": 3 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "bookkeeper_feitoria", "title": "Contador da Feitoria", "era": "AgeOfExploration", "category": "Office", "min_age": 18, "req_education": "secondary", "daily_salary": 90, "energy_cost": 12, "description": "Controle o inventário de ouro, especiarias e seda.", "req_skills": { "mathematics": 3, "writing": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "apothecary_assistant", "title": "Auxiliar de Boticário", "era": "AgeOfExploration", "category": "Health", "min_age": 16, "daily_salary": 50, "energy_cost": 12, "description": "Prepare unguentos de plantas medicinais exóticas.", "req_skills": { "medicine": 1 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "apothecary_fleet", "title": "Boticário da Frota", "era": "AgeOfExploration", "category": "Health", "min_age": 18, "req_education": "secondary", "daily_salary": 85, "energy_cost": 14, "description": "Administre tônicos para conter surtos de escorbuto.", "req_skills": { "medicine": 3 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "barber_surgeon", "title": "Barbeiro-Cirurgião", "era": "AgeOfExploration", "category": "Health", "min_age": 18, "daily_salary": 80, "energy_cost": 16, "description": "Realize procedimentos médicos e extrações no mar.", "req_skills": { "medicine": 2, "craftsmanship": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "ship_cook", "title": "Cozinheiro de Bordo", "era": "AgeOfExploration", "category": "Manual", "min_age": 16, "daily_salary": 52, "energy_cost": 14, "description": "Prepare as refeições diárias da marinhagem.", "req_skills": { "craftsmanship": 1 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "soldier_infantry", "title": "Soldado de Arcabuz", "era": "AgeOfExploration", "category": "Military", "min_age": 18, "daily_salary": 75, "energy_cost": 18, "description": "Defenda entrepostos e caravelas contra saques.", "req_skills": { "physical_conditioning": 3 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "naval_officer", "title": "Oficial da Armada", "era": "AgeOfExploration", "category": "Military", "min_age": 18, "req_education": "secondary", "daily_salary": 110, "energy_cost": 16, "description": "Comande seções da tripulação na linha de combate.", "req_skills": { "leadership": 3, "navigation": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "ship_captain", "title": "Capitão de Caravela", "era": "AgeOfExploration", "category": "Military", "min_age": 20, "req_education": "secondary", "daily_salary": 160, "energy_cost": 18, "description": "Comande a expedição transoceânica e a armada.", "req_skills": { "leadership": 4, "navigation": 4, "seamanship": 3 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "harbor_official", "title": "Fiscal da Casa de Contratação", "era": "AgeOfExploration", "category": "Public", "min_age": 18, "req_education": "secondary", "daily_salary": 100, "energy_cost": 12, "description": "Inspecione mercadorias desembarcadas na alfândega.", "req_skills": { "trading": 2, "writing": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "blacksmith_naval", "title": "Ferreiro da Armada", "era": "AgeOfExploration", "category": "Manual", "min_age": 16, "daily_salary": 65, "energy_cost": 18, "description": "Forje correntes, ancoradouros e canhões.", "req_skills": { "craftsmanship": 3 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "missionary_clerk", "title": "Secretário de Missão", "era": "AgeOfExploration", "category": "Public", "min_age": 18, "req_education": "secondary", "daily_salary": 70, "energy_cost": 12, "description": "Redija correspondências de expedições confessionais.", "req_skills": { "literacy": 3, "writing": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "court_assistant", "title": "Assistente da Corte Real", "era": "AgeOfExploration", "category": "Public", "min_age": 18, "req_education": "secondary", "daily_salary": 115, "energy_cost": 12, "description": "Assessore os decretos do Conselho Ultramarino.", "req_skills": { "literacy": 3, "leadership": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "astronomer_advisor", "title": "Astrônomo de Navegação", "era": "AgeOfExploration", "category": "Office", "min_age": 18, "req_education": "secondary", "daily_salary": 125, "energy_cost": 12, "description": "Calcule posições celestes para rotas marítimas.", "req_skills": { "astronomy": 3, "mathematics": 3 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "trade_agent", "title": "Feitor de Entreposto", "era": "AgeOfExploration", "category": "Retail", "min_age": 18, "req_education": "secondary", "daily_salary": 130, "energy_cost": 14, "description": "Administre a rota de expedições mercantes.", "req_skills": { "trading": 4, "languages": 2 }, "work_days": [1, 2, 3, 4, 5] },
 
-  { 
-    "id": "factory_worker", "title": "Operário de Fábrica", "era": "IndustrialAge", "category": "Manual", "min_age": 16, "daily_salary": 45, "energy_cost": 18, "description": "Opere teares mecânicos sob o fuligem das chaminés industriais.", "min_health": 35, "min_discipline": 30, "work_days": [1, 2, 3, 4, 5],
-    "interview_questions": [
-      {
-        "question": "1. O Gerente de Produção pergunta: 'Como você lida com o aquecimento das engrenagens no meio do turno?'",
-        "options": [
-          { "text": "Aplicar lubrificante nos eixos com cuidado sem interromper a esteira", "points": 40 },
-          { "text": "Diminuir temporariamente a rotação do motor a vapor da linha", "points": 25 },
-          { "text": "Ignorar o ruído de atrito até o término do expediente", "points": 10 }
-        ]
-      },
-      {
-        "question": "2. O Engenheiro da Usina pergunta: 'Qual o procedimento ao identificar vazamento no duto de vapor?'",
-        "options": [
-          { "text": "Isolar a válvula da seção afetada e avisar a equipe de manutenção mecânica", "points": 40 },
-          { "text": "Sinalizar a área com placas de alerta e diminuir a pressão", "points": 25 },
-          { "text": "Tentar estancar a tubulação fervente com pano seco sem proteção", "points": 10 }
-        ]
-      },
-      {
-        "question": "3. O Supervisor da Fábrica pergunta: 'Como manter o ritmo produtivo em jornadas longas?'",
-        "options": [
-          { "text": "Manter postura focada, respeitando os turnos e normas de segurança interna", "points": 40 },
-          { "text": "Organizar os materiais da bancada antes do início da montagem", "points": 25 },
-          { "text": "Operar os maquinários pesados conversando sem olhar para os teares", "points": 10 }
-        ]
-      }
-    ]
-  },
+  { "id": "factory_worker", "title": "Operário de Fábrica", "era": "IndustrialAge", "category": "Manual", "min_age": 16, "daily_salary": 45, "energy_cost": 18, "description": "Opere teares mecânicos sob o fuligem das chaminés.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "telegraph_operator", "title": "Operador de Telégrafo", "era": "IndustrialAge", "category": "Office", "min_age": 16, "req_education": "secondary", "daily_salary": 55, "energy_cost": 12, "description": "Transmita mensagens em código Morse.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "train_driver", "title": "Maquinista de Trem", "era": "IndustrialAge", "category": "Manual", "min_age": 18, "daily_salary": 75, "energy_cost": 16, "description": "Conduza locomotivas a vapor nas ferrovias.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "print_journalist", "title": "Jornalista da Imprensa", "era": "IndustrialAge", "category": "Arts", "min_age": 18, "req_education": "secondary", "daily_salary": 70, "energy_cost": 14, "description": "Escreva reportagens para a gazeta diária.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "shipbuilder_steam", "title": "Construtor Naval a Vapor", "era": "IndustrialAge", "category": "Manual", "min_age": 18, "daily_salary": 80, "energy_cost": 18, "description": "Monte cascos metálicos para vapores mercantes.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "steam_inventor", "title": "Engenheiro a Vapor", "era": "IndustrialAge", "category": "Technology", "min_age": 18, "req_education": "secondary", "daily_salary": 110, "energy_cost": 15, "description": "Projete caldeiras de alta pressão para usinas.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "coal_miner", "title": "Mineiro de Carvão", "era": "IndustrialAge", "category": "Manual", "min_age": 16, "daily_salary": 50, "energy_cost": 22, "description": "Extraia carvão mineral em galerias subterrâneas.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "textile_weaver", "title": "Tecelão Industrial", "era": "IndustrialAge", "category": "Manual", "min_age": 16, "daily_salary": 40, "energy_cost": 16, "description": "Supervisione teares automáticos de algodão.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "railway_worker", "title": "Trabalhador de Linha Férrea", "era": "IndustrialAge", "category": "Manual", "min_age": 16, "daily_salary": 48, "energy_cost": 20, "description": "Assente trilhos de ferro no interior.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "typist_office", "title": "Datilógrafo de Escritório", "era": "IndustrialAge", "category": "Office", "min_age": 16, "req_education": "secondary", "daily_salary": 52, "energy_cost": 12, "description": "Transcreva cartas comerciais em máquinas de escrever.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "foundry_smith", "title": "Fundidor de Ferro", "era": "IndustrialAge", "category": "Manual", "min_age": 16, "daily_salary": 58, "energy_cost": 20, "description": "Lide com lingotes de ferro fundido na usina.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "bank_cashier_industrial", "title": "Caixa Bancário", "era": "IndustrialAge", "category": "Office", "min_age": 18, "req_education": "secondary", "daily_salary": 68, "energy_cost": 12, "description": "Gerencie depósitos e letras de câmbio.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "chemist_industrial", "title": "Químico Industrial", "era": "IndustrialAge", "category": "Technology", "min_age": 18, "req_education": "secondary", "daily_salary": 95, "energy_cost": 14, "description": "Desenvolva corantes sintéticos e fertilizantes.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "postman_city", "title": "Carteiro Urbano", "era": "IndustrialAge", "category": "Public", "min_age": 16, "daily_salary": 46, "energy_cost": 16, "description": "Entregue cartas e telegramas no centro urbano.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "pharmacist_city", "title": "Farmacêutico Urbano", "era": "IndustrialAge", "category": "Health", "min_age": 18, "req_education": "secondary", "daily_salary": 78, "energy_cost": 14, "description": "Manipule fórmulas de xaropes e comprimidos.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "clockmaker", "title": "Relojoeiro de Precisão", "era": "IndustrialAge", "category": "Manual", "min_age": 16, "daily_salary": 62, "energy_cost": 14, "description": "Conserte relógios de bolso e engrenagens finas.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "gas_lamp_lighter", "title": "Acendedor de Lâmpadas a Gás", "era": "IndustrialAge", "category": "Public", "min_age": 16, "daily_salary": 42, "energy_cost": 14, "description": "Acenda a iluminação pública ao anoitecer.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "dock_crane_operator", "title": "Operador de Guindaste a Vapor", "era": "IndustrialAge", "category": "Manual", "min_age": 18, "daily_salary": 72, "energy_cost": 16, "description": "Opere guindastes de carga nas docas fluviais.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "architect_city", "title": "Arquiteto Urbano", "era": "IndustrialAge", "category": "Office", "min_age": 18, "req_education": "secondary", "daily_salary": 105, "energy_cost": 14, "description": "Projete avenidas e prédios industriais de tijolos.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "customs_inspector_ind", "title": "Inspetor Alfandegário", "era": "IndustrialAge", "category": "Public", "min_age": 18, "req_education": "secondary", "daily_salary": 85, "energy_cost": 12, "description": "Fiscalize cargas de importação nos portos marítimos.", "work_days": [1, 2, 3, 4, 5] },
 
-  { 
-    "id": "fighter_pilot", "title": "Piloto de Caça", "era": "WorldWar2", "category": "Military", "min_age": 18, "req_education": "secondary", "daily_salary": 120, "energy_cost": 22, "description": "Conduza missões de interceptação aérea em alta velocidade.", "min_health": 65, "min_intelligence": 60, "work_days": [1, 2, 3, 4, 5],
-    "interview_questions": [
-      {
-        "question": "1. O Comandante da Esquadrilha pergunta: 'Ao ser perseguido por caça inimigo em altitude inferior, qual a manobra?'",
-        "options": [
-          { "text": "Puxar curva de subida acentuada usando a posição do sol para ofuscar o perseguidor", "points": 40 },
-          { "text": "Entrar em mergulho controlado para ganhar velocidade de evasão", "points": 25 },
-          { "text": "Nivelar as asas e manter velocidade em linha reta tornando-se alvo fácil", "points": 10 }
-        ]
-      },
-      {
-        "question": "2. O Instrutor de Voo pergunta: 'Qual a prioridade quando o indicador de combustível entrar no reservatório de reserva?'",
-        "options": [
-          { "text": "Informar a formação por rádio e retornar imediatamente à base de pouso mais próxima", "points": 40 },
-          { "text": "Reduzir a mistura de combustível e ajustar a hélice para alcance máximo", "points": 25 },
-          { "text": "Engajar novo combate distante sem calcular o consumo de retorno", "points": 10 }
-        ]
-      },
-      {
-        "question": "3. O Comandante da Base pergunta: 'Como proceder ao proteger os aviões bombardeiros da esquadra?'",
-        "options": [
-          { "text": "Manter a cobertura superior em formação cerrada repelindo interceptadores inimigos", "points": 40 },
-          { "text": "Patrulhar as flanqueadas em altitude de suporte visual", "points": 25 },
-          { "text": "Abandonar a escolta dos bombardeiros para caçar alvos isolados", "points": 10 }
-        ]
-      }
-    ]
-  },
+  { "id": "fighter_pilot", "title": "Piloto de Caça", "era": "WorldWar2", "category": "Military", "min_age": 18, "req_education": "secondary", "daily_salary": 120, "energy_cost": 22, "description": "Conduza missões de interceptação aérea em alta velocidade.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "red_cross_medic", "title": "Socorrista da Cruz Vermelha", "era": "WorldWar2", "category": "Health", "min_age": 18, "req_education": "secondary", "daily_salary": 85, "energy_cost": 18, "description": "Preste primeiros socorros em hospitais de campanha.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "radio_operator_war", "title": "Radioperador Militar", "era": "WorldWar2", "category": "Military", "min_age": 18, "req_education": "secondary", "daily_salary": 90, "energy_cost": 14, "description": "Transmita relatórios cifrados ao comando.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "tank_driver", "title": "Comandante de Tanque", "era": "WorldWar2", "category": "Military", "min_age": 18, "daily_salary": 100, "energy_cost": 20, "description": "Conduza blindados nas frentes de combate.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "war_correspondent", "title": "Correspondente de Guerra", "era": "WorldWar2", "category": "Arts", "min_age": 18, "req_education": "secondary", "daily_salary": 95, "energy_cost": 16, "description": "Relate notícias do front para o público civil.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "munitions_factory_worker", "title": "Operário de Usina de Munição", "era": "WorldWar2", "category": "Manual", "min_age": 16, "daily_salary": 70, "energy_cost": 18, "description": "Monte cartuchos e projéteis para o exército.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "military_nurse", "title": "Enfermeiro do Hospital Militar", "era": "WorldWar2", "category": "Health", "min_age": 18, "req_education": "secondary", "daily_salary": 80, "energy_cost": 16, "description": "Cuide de feridos de guerra na retaguarda.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "field_engineer", "title": "Engenheiro de Campo Militar", "era": "WorldWar2", "category": "Technology", "min_age": 18, "req_education": "secondary", "daily_salary": 110, "energy_cost": 18, "description": "Construa pontes provisórias e desative minas.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "radar_operator", "title": "Técnico de Radar", "era": "WorldWar2", "category": "Technology", "min_age": 18, "req_education": "secondary", "daily_salary": 105, "energy_cost": 14, "description": "Monitore alertas de ataque aéreo nas telas de radar.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "civil_defense_warden", "title": "Inspetor de Defesa Civil", "era": "WorldWar2", "category": "Public", "min_age": 18, "daily_salary": 65, "energy_cost": 14, "description": "Coordene sirenes de blackout e abrigos anti-bomba.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "supply_truck_driver", "title": "Motorista de Comboio", "era": "WorldWar2", "category": "Manual", "min_age": 18, "daily_salary": 75, "energy_cost": 18, "description": "Transporte mantimentos pelas rotas militares.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "cryptographer_assistant", "title": "Criptógrafo de Códigos", "era": "WorldWar2", "category": "Office", "min_age": 18, "req_education": "secondary", "daily_salary": 115, "energy_cost": 12, "description": "Decifre mensagens criptografadas de inteligência.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "submariner", "title": "Marinheiro de Submarino", "era": "WorldWar2", "category": "Military", "min_age": 18, "daily_salary": 105, "energy_cost": 20, "description": "Participe de patrulhas submersas de longo alcance.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "aircraft_mechanic", "title": "Mecânico da Força Aérea", "era": "WorldWar2", "category": "Manual", "min_age": 16, "daily_salary": 78, "energy_cost": 16, "description": "Faça manutenção nos motores dos caças de combate.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "coast_guard_scout", "title": "Vigia da Guarda Costeira", "era": "WorldWar2", "category": "Military", "min_age": 18, "daily_salary": 70, "energy_cost": 16, "description": "Patrulhe o litoral procurando vestígios de invasão.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "army_cook_war", "title": "Cozinheiro de Quartel", "era": "WorldWar2", "category": "Manual", "min_age": 16, "daily_salary": 60, "energy_cost": 14, "description": "Prepare rações de combate para as tropas.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "paratrooper", "title": "Paraquedista de Elite", "era": "WorldWar2", "category": "Military", "min_age": 18, "daily_salary": 130, "energy_cost": 22, "description": "Execute saltos em territórios de retaguarda inimiga.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "logistics_quartermaster", "title": "Almoxarife do Exército", "era": "WorldWar2", "category": "Office", "min_age": 18, "req_education": "secondary", "daily_salary": 88, "energy_cost": 12, "description": "Gerencie a distribuição de fardamentos e munição.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "shipyard_welder", "title": "Soldador de Estaleiro Militar", "era": "WorldWar2", "category": "Manual", "min_age": 16, "daily_salary": 82, "energy_cost": 18, "description": "Solde chapeamentos de aço em destróieres.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "military_police_officer", "title": "Policial Militar da Base", "era": "WorldWar2", "category": "Military", "min_age": 18, "daily_salary": 85, "energy_cost": 16, "description": "Manter a segurança e patrulhamento nas instalações militares.", "work_days": [1, 2, 3, 4, 5] },
 
-  { 
-    "id": "store_assistant", "title": "Atendente de Loja", "era": "ModernAge", "category": "Retail", "min_age": 16, "daily_salary": 120, "energy_cost": 14, "description": "Atenda clientes no balcão, organize estoques e opere o caixa.", "min_intelligence": 30, "min_discipline": 30, "work_days": [1, 2, 3, 4, 5],
-    "interview_questions": [
-      {
-        "question": "1. O Gerente pergunta: 'Um cliente insatisfeito exige a troca de um produto sem nota fiscal. Como proceder?'",
-        "options": [
-          { "text": "Ouvir com paciência, verificar a compra pelo sistema e consultar o supervisor", "points": 40 },
-          { "text": "Explicar as políticas da empresa educadamente oferecendo crédito na loja", "points": 25 },
-          { "text": "Discutir asperamente no balcão apontando a ausência da nota fiscal", "points": 10 }
-        ]
-      },
-      {
-        "question": "2. O Supervisor pergunta: 'Como você organiza a reposição de produtos nas prateleiras?'",
-        "options": [
-          { "text": "Aplicar o método FIFO colocando os produtos com vencimento próximo à frente", "points": 40 },
-          { "text": "Empilhar os novos produtos nas prateleiras de forma organizada", "points": 25 },
-          { "text": "Deixar caixas de estoque nos corredores atrapalhando a passagem dos clientes", "points": 10 }
-        ]
-      },
-      {
-        "question": "3. O Gerente Comercial pergunta: 'O que você faz se detectar uma divergência de troco no caixa?'",
-        "options": [
-          { "text": "Conferir o relatório de vendas, identificar a diferença e reportar imediatamente à gerência", "points": 40 },
-          { "text": "Recontar as notas do gaveteiro no término do expediente", "points": 25 },
-          { "text": "Ignorar a diferença e fechar o caixa sem avisar a contabilidade", "points": 10 }
-        ]
-      }
-    ]
-  },
-  { 
-    "id": "office_clerk", "title": "Escriturário Administrativo", "era": "ModernAge", "category": "Office", "min_age": 16, "req_education": "secondary", "daily_salary": 140, "energy_cost": 12, "description": "Gerencie relatórios em planilhas, arquivos corporativos e correspondências.", "min_intelligence": 55, "min_discipline": 45, "work_days": [1, 2, 3, 4, 5],
-    "interview_questions": [
-      {
-        "question": "1. O Diretor Administrativo pergunta: 'Como priorizar tarefas ao receber múltiplos relatórios urgentes?'",
-        "options": [
-          { "text": "Classificar por prazos de entrega e impacto financeiro, alinhando com os departamentos", "points": 40 },
-          { "text": "Executar os relatórios mais curtos primeiro para reduzir a lista de pendências", "points": 25 },
-          { "text": "Deixar as solicitações acumularem na caixa de entrada sem responder aos prazos", "points": 10 }
-        ]
-      },
-      {
-        "question": "2. O Gerente Operacional pergunta: 'Como garantir a confidencialidade de documentos da empresa?'",
-        "options": [
-          { "text": "Armazenar arquivos em pastas protegidas com senha e acesso restrito", "points": 40 },
-          { "text": "Manter os relatórios guardados em gavetas trancadas na mesa de trabalho", "points": 25 },
-          { "text": "Deixar documentos financeiros impressos sobre a mesa receptiva da recepção", "points": 10 }
-        ]
-      },
-      {
-        "question": "3. O Chefe de Departamento pergunta: 'Como agir se encontrar um erro de fórmula numa planilha aprovada?'",
-        "options": [
-          { "text": "Identificar a origem da divergência, corrigir os valores e notificar a supervisão", "points": 40 },
-          { "text": "Ajustar o resultado final manualmente no relatório da reunião", "points": 25 },
-          { "text": "Ocultar a planilha e culpar o estagiário pela falha de digitação", "points": 10 }
-        ]
-      }
-    ]
-  },
-  { 
-    "id": "ai_developer", "title": "Desenvolvedor de IA", "era": "ModernAge", "category": "Technology", "min_age": 18, "req_education": "secondary", "daily_salary": 220, "energy_cost": 15, "description": "Treine modelos neurais avançados e arquiteturas de código.", "min_intelligence": 80, "min_discipline": 45, "work_days": [1, 2, 3, 4, 5],
-    "interview_questions": [
-      {
-        "question": "1. O Tech Lead pergunta: 'Seu modelo neural apresenta overfitting nos dados de treino. Como agir?'",
-        "options": [
-          { "text": "Aplicar Dropout, Data Augmentation e regularização L2 com validação cruzada", "points": 40 },
-          { "text": "Reduzir a complexidade da arquitetura de camadas ocultas da rede", "points": 25 },
-          { "text": "Treinar por mais 1000 épocas com os mesmos dados de treino sem alterar parâmetros", "points": 10 }
-        ]
-      },
-      {
-        "question": "2. O Engenheiro Principal pergunta: 'Como garantir a latência ideal da API de inferência em produção?'",
-        "options": [
-          { "text": "Quantizar o modelo para ONNX/TensorRT e implementar rotas de cache distribuído", "points": 40 },
-          { "text": "Configurar auto-scaling de instâncias de GPU no provedor de nuvem", "points": 25 },
-          { "text": "Remover os testes de carga e implantar a versão pesada direto em ambiente final", "points": 10 }
-        ]
-      },
-      {
-        "question": "3. O Diretor de Tecnologia pergunta: 'Como abordar o viés ético em modelos de dados de contratação?'",
-        "options": [
-          { "text": "Auditar o dataset, remover variáveis sensíveis e aplicar métricas de equidade", "points": 40 },
-          { "text": "Aumentar a amostragem de validação em subgrupos populacionais", "points": 25 },
-          { "text": "Ignorar a distribuição dos dados e confiar cegamente nos pesos neurais", "points": 10 }
-        ]
-      }
-    ]
-  }
+  { "id": "store_assistant", "title": "Atendente de Loja", "era": "ModernAge", "category": "Retail", "min_age": 16, "daily_salary": 120, "energy_cost": 14, "description": "Atenda clientes no balcão, organize estoques e opere o caixa.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "office_clerk", "title": "Escriturário Administrativo", "era": "ModernAge", "category": "Office", "min_age": 16, "req_education": "secondary", "daily_salary": 140, "energy_cost": 12, "description": "Gerencie relatórios corporativos e arquivos digitais.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "school_teacher", "title": "Professor do Ensino Fundamental", "era": "ModernAge", "category": "Education", "min_age": 18, "req_education": "secondary", "daily_salary": 150, "energy_cost": 15, "description": "Lecione alfabetização e ciências para turmas jovens.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "ai_developer", "title": "Desenvolvedor de IA", "era": "ModernAge", "category": "Technology", "min_age": 18, "req_education": "secondary", "daily_salary": 220, "energy_cost": 15, "description": "Treine modelos neurais avançados e código na nuvem.", "req_skills": { "engineering": 3, "mathematics": 3 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "delivery_courier", "title": "Motoboy de Entregas", "era": "ModernAge", "category": "Manual", "min_age": 18, "daily_salary": 110, "energy_cost": 18, "description": "Realize entregas rápidas de pacotes na metrópole.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "digital_influencer", "title": "Criador de Conteúdo Digital", "era": "ModernAge", "category": "Arts", "min_age": 16, "daily_salary": 130, "energy_cost": 14, "description": "Produza vídeos e transmissões de entretenimento.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "nurse_hospital", "title": "Enfermeiro de Hospital", "era": "ModernAge", "category": "Health", "min_age": 18, "req_education": "secondary", "daily_salary": 160, "energy_cost": 16, "description": "Preste cuidados de emergência e medicação.", "req_skills": { "medicine": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "bank_analyst", "title": "Analista Financeiro", "era": "ModernAge", "category": "Office", "min_age": 18, "req_education": "secondary", "daily_salary": 180, "energy_cost": 14, "description": "Analise investimentos, crédito e renda fixa.", "req_skills": { "mathematics": 3, "trading": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "barista_cafe", "title": "Barista de Cafeteria", "era": "ModernAge", "category": "Retail", "min_age": 16, "daily_salary": 115, "energy_cost": 14, "description": "Prepare cafés especiais e atenda clientes de estilo.", "work_days": [1, 2, 3, 4, 5] },
+  { "id": "graphic_designer", "title": "Designer Gráfico", "era": "ModernAge", "category": "Arts", "min_age": 16, "req_education": "secondary", "daily_salary": 145, "energy_cost": 12, "description": "Crie identidades visuais e marcas para redes sociais.", "req_skills": { "artistic_ability": 3 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "logistics_manager", "title": "Gerente de Logística", "era": "ModernAge", "category": "Office", "min_age": 18, "req_education": "secondary", "daily_salary": 190, "energy_cost": 14, "description": "Coordene frotas de distribuição e estoques regionais.", "req_skills": { "leadership": 3 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "civil_engineer_mod", "title": "Engenheiro Civil", "era": "ModernAge", "category": "Technology", "min_age": 18, "req_education": "secondary", "daily_salary": 210, "energy_cost": 16, "description": "Gerencie a construção de edifícios sustentáveis.", "req_skills": { "engineering": 4, "mathematics": 3 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "social_media_manager", "title": "Gestor de Redes Sociais", "era": "ModernAge", "category": "Arts", "min_age": 16, "req_education": "secondary", "daily_salary": 140, "energy_cost": 12, "description": "Gerencie campanhas de marketing digital de empresas.", "req_skills": { "writing": 2, "public_speaking": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "solar_panel_installer", "title": "Instalador de Painéis Solares", "era": "ModernAge", "category": "Manual", "min_age": 18, "daily_salary": 135, "energy_cost": 18, "description": "Instale sistemas fotovoltaicos em telhados.", "req_skills": { "engineering": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "veterinarian_pet", "title": "Médico Veterinário", "era": "ModernAge", "category": "Health", "min_age": 18, "req_education": "secondary", "daily_salary": 175, "energy_cost": 14, "description": "Trate animais de estimação e consultas clínicas.", "req_skills": { "medicine": 3 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "cybersecurity_analyst", "title": "Analista de Cibersegurança", "era": "ModernAge", "category": "Technology", "min_age": 18, "req_education": "secondary", "daily_salary": 230, "energy_cost": 14, "description": "Proteja redes corporativas contra ataques crackers.", "req_skills": { "engineering": 3 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "fitness_personal_trainer", "title": "Personal Trainer", "era": "ModernAge", "category": "Health", "min_age": 18, "daily_salary": 150, "energy_cost": 18, "description": "Oriente rotinas de musculação e condicionamento.", "req_skills": { "physical_conditioning": 4 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "flight_attendant", "title": "Comissário de Bordo", "era": "ModernAge", "category": "Retail", "min_age": 18, "req_education": "secondary", "daily_salary": 165, "energy_cost": 14, "description": "Atenda passageiros em voos internacionais.", "req_skills": { "languages": 3, "public_speaking": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "architect_modern", "title": "Arquiteto de Interiores", "era": "ModernAge", "category": "Arts", "min_age": 18, "req_education": "secondary", "daily_salary": 185, "energy_cost": 12, "description": "Projete ambientes modernos e maquetes 3D.", "req_skills": { "artistic_ability": 3, "engineering": 2 }, "work_days": [1, 2, 3, 4, 5] },
+  { "id": "event_planner_mod", "title": "Organizador de Eventos", "era": "ModernAge", "category": "Public", "min_age": 18, "daily_salary": 155, "energy_cost": 16, "description": "Planeje feiras, congressos e shows musicais.", "req_skills": { "leadership": 3, "public_speaking": 2 }, "work_days": [1, 2, 3, 4, 5] }
 ]

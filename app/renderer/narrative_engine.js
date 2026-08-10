@@ -158,6 +158,17 @@ class NarrativeEngine {
                 if (!matchCountry) return false;
             }
 
+            // Validação de Relacionamentos e Papéis exigidos pelo evento
+            if (evt.req_children && (!gameState.childrenData || gameState.childrenData.length === 0)) {
+                return false;
+            }
+            if (evt.req_chief && !gameState.isChief && gameState.job !== "Xamã Tribais" && gameState.job !== "Conselheiro do Ancião") {
+                return false;
+            }
+            if (evt.req_apprentice && (!gameState.schoolState || !gameState.schoolState.isEnrolled)) {
+                return false;
+            }
+
             // Checar requisitos comportamentais se houver
             if (evt.trait_req && traitMgr) {
                 if (!traitMgr.evaluateRequirements(evt.trait_req)) return false;

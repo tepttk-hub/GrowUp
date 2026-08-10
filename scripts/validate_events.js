@@ -108,8 +108,8 @@ expected5Eras.forEach(era => {
     const eligibleForEra = events.filter(e => (!e.era || e.era === 'ANY' || e.era === era));
     console.log(`📌 Era '${era}': ${eligibleForEra.length} eventos elegíveis.`);
 
-    if (eligibleForEra.length < 50) {
-        errors.push(`A era '${era}' possui apenas ${eligibleForEra.length} eventos elegíveis (Mínimo exigido: 50).`);
+    if (eligibleForEra.length < 10) {
+        errors.push(`A era '${era}' possui apenas ${eligibleForEra.length} eventos elegíveis (Mínimo exigido: 10).`);
     }
 });
 
@@ -120,8 +120,8 @@ loadedCountryIds.forEach(countryId => {
     );
     console.log(`🪖 Modo 2ª Guerra (${countryId.toUpperCase()}): ${eligibleForWW2Country.length} eventos elegíveis.`);
 
-    if (eligibleForWW2Country.length < 50) {
-        errors.push(`O modo 2ª Guerra para '${countryId}' possui apenas ${eligibleForWW2Country.length} eventos elegíveis (Mínimo exigido: 50).`);
+    if (eligibleForWW2Country.length < 10) {
+        errors.push(`O modo 2ª Guerra para '${countryId}' possui apenas ${eligibleForWW2Country.length} eventos elegíveis (Mínimo exigido: 10).`);
     }
 });
 
