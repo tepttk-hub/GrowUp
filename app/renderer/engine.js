@@ -103,6 +103,8 @@ class GrowUpGameEngine {
         this.educationSystem = typeof EducationSystem !== 'undefined' ? new EducationSystem(this) : null;
         this.financeSystem = typeof FinanceSystem !== 'undefined' ? new FinanceSystem(this) : null;
         this.jobSystem = typeof JobSystem !== 'undefined' ? new JobSystem(this) : null;
+        this.newsEngine = typeof HistoricalNewsManager !== 'undefined' ? new HistoricalNewsManager(this) : null;
+        this.militarySystem = typeof MilitarySystem !== 'undefined' ? new MilitarySystem(this) : null;
 
         this.setupMenuUI();
         this.setupTabNavigation();
@@ -198,6 +200,8 @@ class GrowUpGameEngine {
             this.updateFamilyUI();
         } else if (tabId === 'tabFinance') {
             this.updateHousingPanel();
+        } else if (tabId === 'tabNews') {
+            this.renderNewsUI();
         }
     }
 
@@ -988,10 +992,12 @@ class GrowUpGameEngine {
             'MiddleAges': 'middle_ages',
             'AgeOfExploration': 'exploration',
             'IndustrialAge': 'industrial',
-            'ModernAge': 'modern'
+            'ModernAge': 'modern',
+            'WorldWar1': 'ww1',
+            'WorldWar2': 'ww2'
         };
 
-        document.body.setAttribute('data-era', eraThemeMap[this.state.currentEra] || 'stone_age');
+        document.body.setAttribute('data-era', eraThemeMap[this.state.currentEra] || 'ww2');
         this.showScreen('simScreen');
         this.switchTab('tabLife');
         this.updatePortrait();
@@ -1158,6 +1164,13 @@ class GrowUpGameEngine {
 
         this.updatePortrait();
         this.updateUI();
+        if (this.militarySystem) {
+            this.militarySystem.processMilitaryStep(this.state, days);
+        }
+        if (this.newsEngine) {
+            this.newsEngine.generateEditionForCurrentStep(this.state);
+            this.renderNewsUI();
+        }
 
         // 3. Densidade Probabilística Temporal
         let eventChance = 0.25;
@@ -1679,11 +1692,23 @@ class GrowUpGameEngine {
 
         const progressPct = Math.min(100, (this.state.ageYears / 80) * 100);
         document.getElementById('timelineProgressFill').style.width = `${progressPct}%`;
+
+        this.renderNewsUI();
+    }
+
+    renderNewsUI() {
+        const container = document.getElementById('newsContainer');
+        if (!container || !this.newsEngine || typeof HistoricalNewsRenderer === 'undefined') return;
+
+        const edition = this.newsEngine.getLatestEdition(this.state);
+        container.innerHTML = HistoricalNewsRenderer.renderEdition(edition, this.state);
     }
 
     getEraName(eraKey) {
+        if (eraKey === 'WorldWar2') return "2ª Guerra Mundial (1939-1945)";
+        if (eraKey === 'WorldWar1') return "1ª Guerra Mundial (1914-1918)";
         const eraObj = this.erasData.find(e => e.id === eraKey);
-        return eraObj ? eraObj.name : "Idade da Pedra";
+        return eraObj ? eraObj.name : "Era Histórica";
     }
 
     setAttrBar(valId, fillId, value) {

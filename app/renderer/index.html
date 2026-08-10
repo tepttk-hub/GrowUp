@@ -251,6 +251,7 @@
             <button class="sim-tab-btn" data-tab="tabJob" id="tabJobBtn">💼 Trabalho & Carreira</button>
             <button class="sim-tab-btn" data-tab="tabFamily">👨‍👩‍👧 Família & Relações</button>
             <button class="sim-tab-btn" data-tab="tabFinance">💰 Finanças & Economia</button>
+            <button class="sim-tab-btn" data-tab="tabNews" id="tabNewsBtn">📰 Notícias & Jornal</button>
             <button class="sim-tab-btn" data-tab="tabHistory">📜 Histórico da Vida</button>
         </nav>
 
@@ -430,6 +431,14 @@
                     </div>
                 </div>
 
+                <!-- ABA 6: NOTÍCIAS & JORNAL HISTÓRICO -->
+                <div class="tab-panel" id="tabNews">
+                    <div class="panel-premium">
+                        <div class="panel-header">📰 Notícias & Registros do Mundo</div>
+                        <div id="newsContainer" style="min-height:380px;"></div>
+                    </div>
+                </div>
+
             </section>
 
             <!-- Coluna 3: Avanço de Tempo & Resumo do Log -->
@@ -477,6 +486,8 @@
     <script src="behavioral_traits.js"></script>
     <script src="npc_system.js"></script>
     <script src="narrative_engine.js"></script>
+    <script src="news_system.js"></script>
+    <script src="military_system.js"></script>
     <script src="dialogue.js"></script>
     <script src="name_system.js"></script>
     <script src="ai_interview.js"></script>
