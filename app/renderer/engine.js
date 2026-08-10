@@ -569,36 +569,62 @@ class GrowUpGameEngine {
         // 3. Incrementar Geração
         this.state.generationCount = (this.state.generationCount || 1) + 1;
 
-        // 4. Transicionar Estado para o Filho
+        // 4. Transicionar Estado para o Filho Herdeiro
         const prevPlayerFull = `${this.state.playerName} ${this.state.playerSurname}`;
+        const childAge = Math.max(0, child.age);
+        const childBirthYear = this.state.year - childAge;
+
         this.state.playerName = child.name;
         this.state.playerSurname = child.surname;
         this.state.gender = child.gender;
-        this.state.ageYears = Math.max(0, child.age);
-        this.state.birthRegion = child.birthRegion;
-        this.state.heritage = [...child.heritage];
+        this.state.ageYears = childAge;
+        this.state.birthYear = childBirthYear;
+        this.state.birthMonth = Math.floor(Math.random() * 12) + 1;
+        this.state.birthDay = Math.floor(Math.random() * 28) + 1;
+        this.state.day = 1;
+        this.state.characterId = `NPC_${Math.random().toString(36).substr(2, 9)}_${childBirthYear}`;
+        this.state.birthRegion = child.birthRegion || this.state.birthRegion || "Brasil";
+        this.state.heritage = child.heritage ? [...child.heritage] : ["Brasileiros"];
         this.state.money = Math.max(50, inheritedMoney);
         this.state.job = "Nenhum";
         this.state.jobPerformance = 0;
         this.state.jobSalary = 0;
         this.state.attributes = { ...child.attributes };
-        this.state.attributes.reputation = Math.min(100, this.state.attributes.reputation + repBonus);
+        this.state.attributes.reputation = Math.min(100, (this.state.attributes.reputation || 50) + repBonus);
 
-        // Os pais da nova geracao passam a ser o antepassado falecido
+        // Os pais da nova geração passam a ser o antepassado falecido
+        const fatherBirthYear = Math.max(-10000, childBirthYear - 25);
         this.state.parents = {
-            father: { origin: child.heritage[0] || "Brasileiros", name: prevPlayerFull, surname: child.surname, full: prevPlayerFull },
-            mother: { origin: child.heritage[1] || child.heritage[0] || "Brasileiros", name: "Mãe", surname: child.surname, full: `Mãe ${child.surname}` }
+            father: { characterId: `NPC_father_${Date.now()}`, origin: child.heritage ? child.heritage[0] : "Brasileiros", name: prevPlayerFull, surname: child.surname, full: prevPlayerFull, birthYear: fatherBirthYear },
+            mother: { characterId: `NPC_mother_${Date.now()}`, origin: (child.heritage && child.heritage[1]) || "Brasileiros", name: "Mãe", surname: child.surname, full: `Mãe ${child.surname}`, birthYear: fatherBirthYear }
+        };
+
+        // Reconstrução dos Avós para a Nova Geração
+        this.state.grandparents = {
+            paternal: {
+                grandfather: { characterId: `NPC_pat_gf_${Date.now()}`, full: `Avô Paterno ${child.surname}`, birthYear: fatherBirthYear - 25 },
+                grandmother: { characterId: `NPC_pat_gm_${Date.now()}`, full: `Avó Paterna ${child.surname}`, birthYear: fatherBirthYear - 23 }
+            },
+            maternal: {
+                grandfather: { characterId: `NPC_mat_gf_${Date.now()}`, full: `Avô Materno ${child.surname}`, birthYear: fatherBirthYear - 26 },
+                grandmother: { characterId: `NPC_mat_gm_${Date.now()}`, full: `Avó Materna ${child.surname}`, birthYear: fatherBirthYear - 24 }
+            }
         };
 
         // Remover o filho encarnado dos filhos vivos
-        this.state.childrenData = this.state.childrenData.filter((_, idx) => idx !== childIndex);
+        this.state.childrenData = (this.state.childrenData || []).filter((_, idx) => idx !== childIndex);
         this.state.relationship = { isMarried: false, spouseName: null, childrenCount: this.state.childrenData.length };
         this.state.isAlive = true;
+
+        // Reiniciar Timeline para a Nova Geração
+        if (typeof TimelineSystem !== 'undefined') {
+            this.timelineSys = new TimelineSystem();
+        }
 
         // Fechar modal de morte
         this.closeModal('deathModal');
 
-        const logMsg = `🏛️ DINASTIA (Geração ${this.state.generationCount}): ${child.full} assumiu a liderança da dinastia ${child.surname} herdando $${inheritedMoney} moedas!`;
+        const logMsg = `🏛️ DINASTIA (Geração ${this.state.generationCount}): ${child.full} assumiu a liderança da dinastia ${child.surname} herdando $${inheritedMoney} moedas aos ${childAge} anos!`;
         this.launchSimulation(logMsg);
     }
 
@@ -992,20 +1018,22 @@ class GrowUpGameEngine {
         document.getElementById('btnTime6Months').addEventListener('click', () => this.advanceTime(180));
         document.getElementById('btnTimeYear').addEventListener('click', () => this.advanceTime(365));
 
-        const autoBtn = document.getElementById('btnAutoPlay');
-        autoBtn.addEventListener('click', () => this.toggleAutoPlay(autoBtn));
-
         document.getElementById('btnWorkShiftDedicated').addEventListener('click', () => {
+            if (!this.state.isAlive) return;
             const currentJobObj = this.jobsData.find(j => j.title === this.state.job);
             if (currentJobObj) this.workShift(currentJobObj);
         });
 
         const reunionBtn = document.getElementById('btnFamilyReunion');
         if (reunionBtn) {
-            reunionBtn.addEventListener('click', () => this.organizeFamilyReunion());
+            reunionBtn.addEventListener('click', () => {
+                if (!this.state.isAlive) return;
+                this.organizeFamilyReunion();
+            });
         }
 
         document.getElementById('btnResignJob').addEventListener('click', () => {
+            if (!this.state.isAlive) return;
             if (confirm("Deseja mesmo pedir demissão da sua profissão atual?")) {
                 this.addTimelineLog(`🚪 Você pediu demissão do cargo de ${this.state.job}.`);
                 this.state.job = "Nenhum";
@@ -1142,20 +1170,6 @@ class GrowUpGameEngine {
             this.triggerEventForAge();
         } else {
             this.cardSys.renderBlankCard();
-        }
-    }
-
-    toggleAutoPlay(btnEl) {
-        if (this.state.isAutoPlaying) {
-            clearInterval(this.autoInterval);
-            this.state.isAutoPlaying = false;
-            btnEl.innerText = "▶️ Auto-Avançar";
-        } else {
-            this.state.isAutoPlaying = true;
-            btnEl.innerText = "⏸️ Pausar";
-            this.autoInterval = setInterval(() => {
-                this.advanceTime(this.state.currentEra === 'WorldWar2' ? 7 : 30);
-            }, 650);
         }
     }
 

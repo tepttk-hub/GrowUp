@@ -185,7 +185,16 @@ class JobSystem {
             return;
         }
 
-        const eraJobs = (this.engine.jobsData || []).filter(j => j.era === state.currentEra);
+        const eraJobs = (this.engine.jobsData || []).filter(j => {
+            if (j.era !== state.currentEra) return false;
+            if (typeof HistoricalValidator !== 'undefined') {
+                const jobKey = j.id || j.title;
+                if (!HistoricalValidator.isAvailable(jobKey, state.year, state.socialClass || 'media', state.birthRegion || 'Brasil')) {
+                    return false;
+                }
+            }
+            return true;
+        });
         if (eraJobs.length === 0) {
             containerEl.innerHTML = '<div style="color:var(--text-muted);">Nenhuma vaga aberta nesta era.</div>';
             return;

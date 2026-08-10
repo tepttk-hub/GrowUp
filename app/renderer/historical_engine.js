@@ -203,13 +203,100 @@ class TimelineSystem {
     }
 }
 
+// -----------------------------------------------------------------------------
+// SISTEMA DE VALIDAÇÃO DE CONSISTÊNCIA DE JOGO (GameConsistencyValidator)
+// -----------------------------------------------------------------------------
+class GameConsistencyValidator {
+    /**
+     * Valida o estado completo do personagem principal em tempo de execução
+     */
+    static validateCharacter(state) {
+        const issues = [];
+        if (!state) return { valid: false, issues: ['Estado nulo'] };
+
+        if (typeof state.ageYears !== 'number' || isNaN(state.ageYears) || state.ageYears < 0) {
+            issues.push(`Idade inválida (${state.ageYears})`);
+        }
+
+        if (typeof state.year !== 'number' || isNaN(state.year)) {
+            issues.push(`Ano inválido (${state.year})`);
+        }
+
+        if (typeof state.birthYear === 'number' && !isNaN(state.birthYear)) {
+            const expectedAge = state.year - state.birthYear;
+            if (Math.abs(expectedAge - state.ageYears) > 1) {
+                issues.push(`Desincronização de ano de nascimento: birthYear=${state.birthYear}, year=${state.year}, ageYears=${state.ageYears}`);
+            }
+        }
+
+        if (!state.characterId) {
+            issues.push('Personagem sem characterId único');
+        }
+
+        return { valid: issues.length === 0, issues };
+    }
+
+    /**
+     * Valida a integridade da família e datas de nascimento dos antepassados
+     */
+    static validateFamily(state) {
+        const issues = [];
+        if (!state || !state.parents) return { valid: true, issues: [] };
+
+        const p = state.parents;
+        if (p.father && p.father.birthYear) {
+            if (p.father.birthYear >= state.birthYear) {
+                issues.push(`Pai nasceu depois ou no mesmo ano que o filho (Pai: ${p.father.birthYear}, Filho: ${state.birthYear})`);
+            }
+        }
+
+        if (p.mother && p.mother.birthYear) {
+            if (p.mother.birthYear >= state.birthYear) {
+                issues.push(`Mãe nasceu depois ou no mesmo ano que o filho (Mãe: ${p.mother.birthYear}, Filho: ${state.birthYear})`);
+            }
+        }
+
+        if (state.grandparents) {
+            const gp = state.grandparents;
+            if (gp.paternal && gp.paternal.grandfather && gp.paternal.grandfather.birthYear && p.father && p.father.birthYear) {
+                if (gp.paternal.grandfather.birthYear >= p.father.birthYear) {
+                    issues.push(`Avô paterno nasceu depois do pai`);
+                }
+            }
+        }
+
+        return { valid: issues.length === 0, issues };
+    }
+
+    /**
+     * Valida a linha do tempo para evitar eventos com data nula ou no futuro
+     */
+    static validateTimeline(timelineSys, currentYear) {
+        const issues = [];
+        if (!timelineSys) return { valid: true, issues: [] };
+
+        const events = timelineSys.getEvents();
+        events.forEach(evt => {
+            if (!evt.dateString && !evt.year) {
+                issues.push(`Evento sem data na timeline: ${evt.title}`);
+            }
+            if (evt.year > currentYear) {
+                issues.push(`Evento no futuro na timeline (${evt.year} > ${currentYear}): ${evt.title}`);
+            }
+        });
+
+        return { valid: issues.length === 0, issues };
+    }
+}
+
 // Exportações Globais
 if (typeof window !== 'undefined') {
     window.GameDate = GameDate;
     window.HistoricalValidator = HistoricalValidator;
     window.TimelineSystem = TimelineSystem;
+    window.GameConsistencyValidator = GameConsistencyValidator;
 }
 
 if (typeof module !== 'undefined') {
-    module.exports = { GameDate, HistoricalValidator, TimelineSystem };
+    module.exports = { GameDate, HistoricalValidator, TimelineSystem, GameConsistencyValidator };
 }

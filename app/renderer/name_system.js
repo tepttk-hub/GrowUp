@@ -818,10 +818,28 @@ class DemographicEngine {
             assimilationLevel: 1.0,
             namingTradition: fData.convention || "FirstName",
             migrationHistory: [],
-            lineage: null,
+            migrationHistory: [],
+            lineage: {
+                grandparents: {
+                    paternal: {
+                        grandfather: { characterId: `NPC_gf_pat_${Date.now()}_${year - 50}`, origin: fatherOrg, firstName: fFirst, surname: fSurname, full: fSurname ? `Avô ${fFirst} ${fSurname}` : `Avô ${fFirst}`, birthCountry: region, birthYear: year - 55 },
+                        grandmother: { characterId: `NPC_gm_pat_${Date.now()}_${year - 48}`, origin: fatherOrg, firstName: mFirst, surname: fSurname, full: fSurname ? `Avó ${mFirst} ${fSurname}` : `Avó ${mFirst}`, birthCountry: region, birthYear: year - 53 }
+                    },
+                    maternal: {
+                        grandfather: { characterId: `NPC_gf_mat_${Date.now()}_${year - 52}`, origin: motherOrg, firstName: fFirst, surname: mSurname, full: mSurname ? `Avô ${fFirst} ${mSurname}` : `Avô ${fFirst}`, birthCountry: region, birthYear: year - 54 },
+                        grandmother: { characterId: `NPC_gm_mat_${Date.now()}_${year - 49}`, origin: motherOrg, firstName: mFirst, surname: mSurname, full: mSurname ? `Avó ${mFirst} ${mSurname}` : `Avó ${mFirst}`, birthCountry: region, birthYear: year - 52 }
+                    }
+                }
+            },
             grandparents: {
-                paternal: { grandfather: null, grandmother: null },
-                maternal: { grandfather: null, grandmother: null }
+                paternal: {
+                    grandfather: { characterId: `NPC_gf_pat_${Date.now()}_${year - 50}`, origin: fatherOrg, firstName: fFirst, surname: fSurname, full: fSurname ? `Avô ${fFirst} ${fSurname}` : `Avô ${fFirst}`, birthCountry: region, birthYear: year - 55 },
+                    grandmother: { characterId: `NPC_gm_pat_${Date.now()}_${year - 48}`, origin: fatherOrg, firstName: mFirst, surname: fSurname, full: fSurname ? `Avó ${mFirst} ${fSurname}` : `Avó ${mFirst}`, birthCountry: region, birthYear: year - 53 }
+                },
+                maternal: {
+                    grandfather: { characterId: `NPC_gf_mat_${Date.now()}_${year - 52}`, origin: motherOrg, firstName: fFirst, surname: mSurname, full: mSurname ? `Avô ${fFirst} ${mSurname}` : `Avô ${mFirst}`, birthCountry: region, birthYear: year - 54 },
+                    grandmother: { characterId: `NPC_gm_mat_${Date.now()}_${year - 49}`, origin: motherOrg, firstName: mFirst, surname: mSurname, full: mSurname ? `Avó ${mFirst} ${mSurname}` : `Avó ${mFirst}`, birthCountry: region, birthYear: year - 52 }
+                }
             },
             parents: {
                 father: { origin: fatherOrg, name: fFirst, surname: fSurname, full: fSurname ? `${fFirst} ${fSurname}` : fFirst, birthCountry: region, birthYear: year - 28 },
