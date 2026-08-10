@@ -609,6 +609,9 @@ class GrowUpGameEngine {
         this.state.lifeId = `life_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
         this.state.timelineLogs = [];
         this.state.seenEventIds.clear();
+        this.state.day = 1;
+        this.state.month = 1;
+        this.state.dayInMonth = 1;
 
         if (this.traitMgr) {
             this.traitMgr = new BehavioralTraitManager();
@@ -632,6 +635,10 @@ class GrowUpGameEngine {
         this._applyDemoToState(demo, gender);
         this.state.ageYears = startAge;
         this.state.year = this.getStartYearForEra(this.state.currentEra);
+        this.state.day = 1;
+        this.state.birthYear = this.state.year - startAge;
+        this.state.birthMonth = Math.floor(Math.random() * 12) + 1;
+        this.state.birthDay = Math.floor(Math.random() * 28) + 1;
         this.state.isAlive = true;
         this.state.job = "Nenhum";
         this.state.jobPerformance = 0;
@@ -1092,11 +1099,15 @@ class GrowUpGameEngine {
         for (let d = 0; d < days; d++) {
             if (!this.state.isAlive) break;
 
+            if (typeof this.state.day !== 'number' || isNaN(this.state.day)) {
+                this.state.day = 1;
+            }
+
             this.state.day += 1;
             if (this.state.day > 365) {
                 this.state.day = 1;
                 this.state.year += 1;
-                this.state.ageYears += 1;
+                this.state.ageYears = (this.state.ageYears || 0) + 1;
 
                 this.addTimelineLog(`🎂 Virada de Ano: ${this.state.year}!`);
 
