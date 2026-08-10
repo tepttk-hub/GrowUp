@@ -86,10 +86,11 @@ class GrowUpGameEngine {
         this.selectedCandidateJob = null;
         this.aiEvaluator = typeof AIInterviewEvaluator !== 'undefined' ? new AIInterviewEvaluator() : null;
 
-        // Novos Motores Narrativos e de Personalidade
+        // Novos Motores Narrativos, de Personalidade e Históricos
         this.traitMgr = typeof BehavioralTraitManager !== 'undefined' ? new BehavioralTraitManager() : null;
         this.npcMgr = typeof NPCManager !== 'undefined' ? new NPCManager() : null;
         this.narrativeEngine = typeof NarrativeEngine !== 'undefined' ? new NarrativeEngine() : null;
+        this.timelineSys = typeof TimelineSystem !== 'undefined' ? new TimelineSystem() : null;
     }
 
     async init() {
@@ -2104,9 +2105,38 @@ class GrowUpGameEngine {
         return culturalPool[ethnicGroup] || null;
     }
 
-    addTimelineLog(msg) {
-        this.state.timelineLogs.unshift(msg);
-        if (this.state.timelineLogs.length > 50) this.state.timelineLogs.pop();
+    addTimelineLog(msg, type = 'general', importance = 'normal') {
+        if (!this.timelineSys && typeof TimelineSystem !== 'undefined') {
+            this.timelineSys = new TimelineSystem();
+        }
+
+        if (this.timelineSys) {
+            const dateStr = typeof GameDate !== 'undefined'
+                ? GameDate.formatDateString(this.state.year, this.state.month || 1, this.state.dayInMonth || 1)
+                : `Ano ${this.state.year}`;
+
+            const eventObj = {
+                characterId: this.state.characterId || 'CHAR_PLAYER',
+                year: this.state.year,
+                month: this.state.month || 1,
+                day: this.state.dayInMonth || 1,
+                dateString: dateStr,
+                type: type,
+                title: msg,
+                description: `Registrado aos ${this.state.ageYears} anos de idade.`,
+                importance: importance
+            };
+
+            const added = this.timelineSys.addEvent(eventObj);
+            if (added) {
+                this.state.timelineLogs = this.timelineSys.getFormattedLogs();
+            }
+        } else {
+            if (!this.state.timelineLogs.includes(msg)) {
+                this.state.timelineLogs.unshift(msg);
+                if (this.state.timelineLogs.length > 50) this.state.timelineLogs.pop();
+            }
+        }
 
         const feed = document.getElementById('logFeed');
         const feedFull = document.getElementById('logFeedFull');

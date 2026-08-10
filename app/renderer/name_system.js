@@ -209,7 +209,10 @@ class FamilyLineageSystem {
             migrationCause = this._pickMigrationCause(origin, liveCountry, birthYear);
         }
 
+        const characterId = `NPC_${Math.random().toString(36).substr(2, 9)}_${birthYear}`;
+
         return {
+            characterId,
             origin,
             gender,
             birthYear,

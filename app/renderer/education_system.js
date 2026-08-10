@@ -15,6 +15,24 @@ class EducationSystem {
         if (state.ageYears < 6 || state.ageYears > 18) return;
         if (!state.isAlive) return;
 
+        const eduType = typeof HistoricalValidator !== 'undefined'
+            ? HistoricalValidator.getEducationSystemType(state.year, state.birthRegion || 'Brasil', state.socialClass || 'media')
+            : 'FORMAL_SCHOOL';
+
+        // Em eras sem escola formal (ex: Idade da Pedra, Média camponesa), a educação é informal
+        if (eduType !== 'FORMAL_SCHOOL') {
+            if (!state.educationHistory) state.educationHistory = [];
+            if (state.ageYears === 6 && !state.educationHistory.some(h => h.age === 6)) {
+                const desc = HistoricalValidator.getEducationDescription(state.year, state.birthRegion || 'Brasil', state.socialClass || 'media');
+                state.educationHistory.push({
+                    year: state.year,
+                    age: state.ageYears,
+                    action: `${desc.title}`
+                });
+            }
+            return;
+        }
+
         // Initialize school state if not present
         if (!state.schoolState) {
             this.enrollStudent(state);
@@ -31,7 +49,6 @@ class EducationSystem {
 
         // Check for Schedule Conflict if character is working (ages 16–18)
         if (state.ageYears >= 16 && state.job && state.job !== "Nenhum") {
-            // 20% chance of conflicting shift with school day
             if (Math.random() < 0.20) {
                 this.triggerWorkSchoolConflict(state);
                 return;
@@ -159,8 +176,28 @@ class EducationSystem {
                     <div style="font-size:2.5rem; margin-bottom:10px;">🧸</div>
                     <b>Infância Pré-Escolar</b>
                     <div style="font-size:0.85rem; color:var(--text-muted); margin-top:6px;">
-                        A vida escolar iniciará aos 6 anos de idade.
+                        A vida escolar iniciará aos 6 anos de idade (quando disponível na era).
                     </div>
+                </div>
+            `;
+            return;
+        }
+
+        const eduType = typeof HistoricalValidator !== 'undefined'
+            ? HistoricalValidator.getEducationSystemType(state.year, state.birthRegion || 'Brasil', state.socialClass || 'media')
+            : 'FORMAL_SCHOOL';
+
+        if (eduType !== 'FORMAL_SCHOOL') {
+            const desc = HistoricalValidator.getEducationDescription(state.year, state.birthRegion || 'Brasil', state.socialClass || 'media');
+            container.innerHTML = `
+                <div class="card-option-btn" style="text-align:center; padding:24px; margin-bottom:16px;">
+                    <div style="font-size:2.5rem; margin-bottom:10px;">${desc.icon}</div>
+                    <h3 style="color:var(--accent-gold); margin-bottom:8px;">${desc.title}</h3>
+                    <p style="font-size:0.9rem; color:var(--text-body); line-height:1.5;">${desc.description}</p>
+                </div>
+                <div class="panel-header">📜 Histórico de Aprendizado</div>
+                <div style="background:rgba(0,0,0,0.2); padding:12px; border-radius:8px;">
+                    ${(state.educationHistory || []).map(h => `<div style="font-size:0.8rem; color:var(--text-muted);">• Ano ${h.year} (${h.age} anos): ${h.action}</div>`).join('') || '<div style="font-size:0.8rem; color:var(--text-muted);">Tradição oral e aprendizado diário.</div>'}
                 </div>
             `;
             return;
