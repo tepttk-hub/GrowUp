@@ -4,3 +4,7 @@ app/node_modules/
 app/dist/
 .DS_Store
 *.log
+Unity/Library/
+Unity/Temp/
+Unity/Obj/
+Unity/Logs/

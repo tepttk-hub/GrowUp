@@ -157,7 +157,7 @@ class PortraitManager {
         if (isBaby0) {
             ctx.fillStyle = '#38B2AC';
             ctx.beginPath();
-            ctx.arc(0, headCenterY + 9, 6, 0, Math.PI * 2);
+            ctx.arc(0, headCenterY + 9 * headScale, 6 * headScale, 0, Math.PI * 2);
             ctx.fill();
         }
 
@@ -165,11 +165,11 @@ class PortraitManager {
         if (this.config.hasChild && age >= 18 && age <= 42) {
             ctx.fillStyle = this.config.skinColor || '#FFE0BD';
             ctx.beginPath();
-            ctx.arc(22, 16, 9, 0, Math.PI * 2);
+            ctx.arc(22 * headScale, 16 * headScale, 9 * headScale, 0, Math.PI * 2);
             ctx.fill();
             ctx.fillStyle = '#E2E8F0';
             ctx.beginPath();
-            ctx.arc(22, 16, 9, Math.PI, Math.PI * 2);
+            ctx.arc(22 * headScale, 16 * headScale, 9 * headScale, Math.PI, Math.PI * 2);
             ctx.fill();
         }
 
@@ -179,9 +179,9 @@ class PortraitManager {
             ctx.beginPath();
             const crownY = headCenterY - headRadius;
             ctx.moveTo(-20 * headScale, crownY);
-            ctx.lineTo(-10 * headScale, crownY + 10);
-            ctx.lineTo(0, crownY - 15);
-            ctx.lineTo(10 * headScale, crownY + 10);
+            ctx.lineTo(-10 * headScale, crownY + 10 * headScale);
+            ctx.lineTo(0, crownY - 15 * headScale);
+            ctx.lineTo(10 * headScale, crownY + 10 * headScale);
             ctx.lineTo(20 * headScale, crownY);
             ctx.closePath();
             ctx.fill();
@@ -223,34 +223,36 @@ class PortraitManager {
         // Crianças muito novas (0 a 2 anos) não usam chapéus de adulto
         if (age < 3) {
             ctx.beginPath();
-            ctx.arc(0, headCenterY - 4 * headScale, headRadius + 2, Math.PI * 0.9, Math.PI * 2.1);
+            ctx.arc(0, headCenterY - 4 * headScale, headRadius + 2 * headScale, Math.PI * 0.9, Math.PI * 2.1);
             ctx.fill();
             return;
         }
 
-        // Desenhar chapéus/capacetes perfeitamente ancorados no scalpTopY
+        // Desenhar chapéus/capacetes perfeitamente ancorados no scalpTopY com escala headScale
         if (this.config.era === 'WorldWar1' || this.config.era === 'WorldWar2') {
             ctx.fillStyle = '#4A5568'; // Capacete militar cobrindo o topo
             ctx.beginPath();
-            ctx.arc(0, headCenterY, headRadius + 3, Math.PI * 0.85, Math.PI * 2.15);
+            ctx.arc(0, headCenterY, headRadius + 3 * headScale, Math.PI * 0.85, Math.PI * 2.15);
             ctx.fill();
 
             // Aba do Capacete
             ctx.fillStyle = '#2D3748';
-            ctx.fillRect(-headRadius - 4, headCenterY - 4, (headRadius * 2) + 8, 4);
+            const brimWidth = headRadius * 2 + 8 * headScale;
+            ctx.fillRect(-brimWidth / 2, headCenterY - 4 * headScale, brimWidth, 4 * headScale);
         } else if (this.config.era === 'IndustrialAge') {
             ctx.fillStyle = '#1A202C'; // Cartola perfeitamente ancorada
             const hatWidth = headRadius * 1.6;
             const hatHeight = 24 * headScale;
-            ctx.fillRect(-hatWidth / 2, scalpTopY - hatHeight + 4, hatWidth, hatHeight);
-            ctx.fillRect(-headRadius - 6, scalpTopY + 2, (headRadius * 2) + 12, 5);
+            ctx.fillRect(-hatWidth / 2, scalpTopY - hatHeight + 4 * headScale, hatWidth, hatHeight);
+            const brimWidth = headRadius * 2 + 12 * headScale;
+            ctx.fillRect(-brimWidth / 2, scalpTopY + 2 * headScale, brimWidth, 5 * headScale);
         } else {
             // Cabelo Padrão
             ctx.beginPath();
             if (this.config.gender === 'feminino') {
-                ctx.arc(0, headCenterY, headRadius + 2, Math.PI * 0.8, Math.PI * 2.2);
+                ctx.arc(0, headCenterY, headRadius + 2 * headScale, Math.PI * 0.8, Math.PI * 2.2);
             } else {
-                ctx.arc(0, headCenterY, headRadius + 2, Math.PI, Math.PI * 2);
+                ctx.arc(0, headCenterY, headRadius + 2 * headScale, Math.PI, Math.PI * 2);
             }
             ctx.fill();
         }

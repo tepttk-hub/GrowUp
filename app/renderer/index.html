@@ -22,7 +22,7 @@
                     <span>🎮</span> JOGAR
                 </button>
                 <button class="btn-menu-secondary" id="btnOpenEras">
-                    <span>📜</span> CATÁLOGO DAS 6 ERAS
+                    <span>📜</span> CATÁLOGO DAS 5 ERAS
                 </button>
                 <button class="btn-menu-secondary" id="btnOpenFigures">
                     <span>👑</span> PERSONAGENS HISTÓRICOS
@@ -45,6 +45,9 @@
                 <button class="btn-menu-primary" id="btnRandomLife">
                     🎲 Vida Aleatória (Qualquer Era)
                 </button>
+                <button class="btn-menu-secondary" id="btnWW2Mode">
+                    💥 Modo 2ª Guerra Mundial (1939-1945)
+                </button>
                 <button class="btn-menu-secondary" id="btnCustomLife">
                     🎨 Criar Minha Vida (Customizada)
                 </button>
@@ -52,11 +55,25 @@
         </div>
     </div>
 
-    <!-- MODAL DAS 6 ERAS -->
+    <!-- MODAL DO MODO 2ª GUERRA MUNDIAL -->
+    <div class="modal-overlay" id="ww2Modal">
+        <div class="modal-box" style="max-width: 680px;">
+            <div class="modal-header">
+                <h3 class="modal-title">💥 Modo 2ª Guerra Mundial (1939 - 1945)</h3>
+                <button class="btn-time" id="btnCloseWW2">✕</button>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 15px;">
+                Selecione um dos 9 países participantes para iniciar sua trajetória militar/civil durante a Segunda Guerra Mundial:
+            </p>
+            <div class="ww2-countries-grid" id="ww2CountriesGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; max-height: 420px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+    <!-- MODAL DAS 5 ERAS -->
     <div class="modal-overlay" id="erasModal">
         <div class="modal-box" style="max-width: 780px;">
             <div class="modal-header">
-                <h3 class="modal-title">📜 Catálogo das 6 Eras da Humanidade</h3>
+                <h3 class="modal-title">📜 Catálogo das 5 Eras da Humanidade</h3>
                 <button class="btn-time" id="btnCloseEras">✕</button>
             </div>
             <div class="eras-catalog-grid" id="erasCatalogGrid"></div>
@@ -113,9 +130,9 @@
                 <div class="form-group">
                     <label for="selectSocialClass">Classe Social Inicial</label>
                     <select id="selectSocialClass" class="select-premium">
-                        <option value="pobre">Pobre / Camponês ($15 Moedas)</option>
-                        <option value="media" selected>Classe Média ($50 Moedas)</option>
-                        <option value="rica">Nobreza / Elite ($300 Moedas)</option>
+                        <option value="pobre">Pobre / Camponês (Recursos Modestos)</option>
+                        <option value="media" selected>Classe Média (Recursos Moderados)</option>
+                        <option value="rica">Nobreza / Elite (entre 100.000 e 1.000.000 Moedas)</option>
                     </select>
                 </div>
 
@@ -229,8 +246,9 @@
 
         <!-- BARRA DE NAVEGAÇÃO POR ABAS DEDICADAS -->
         <nav class="sim-tab-bar">
-            <button class="sim-tab-btn active" data-tab="tabLife">👤 Vida General</button>
-            <button class="sim-tab-btn" data-tab="tabJob">💼 Trabalho & Carreira</button>
+            <button class="sim-tab-btn active" data-tab="tabLife">👤 Vida Geral</button>
+            <button class="sim-tab-btn" data-tab="tabSchool">🎓 Vida Escolar</button>
+            <button class="sim-tab-btn" data-tab="tabJob" id="tabJobBtn">💼 Trabalho & Carreira</button>
             <button class="sim-tab-btn" data-tab="tabFamily">👨‍👩‍👧 Família & Relações</button>
             <button class="sim-tab-btn" data-tab="tabFinance">💰 Finanças & Economia</button>
             <button class="sim-tab-btn" data-tab="tabHistory">📜 Histórico da Vida</button>
@@ -317,6 +335,14 @@
                     <div id="eventCardBox"></div>
                 </div>
 
+                <!-- ABA 1.5: VIDA ESCOLAR -->
+                <div class="tab-panel" id="tabSchool">
+                    <div class="panel-premium">
+                        <div class="panel-header">🎓 Vida Escolar & Formação Acadêmica</div>
+                        <div id="schoolPanelContainer"></div>
+                    </div>
+                </div>
+
                 <!-- ABA 2: TRABALHO & CARREIRA (DEDICADO) -->
                 <div class="tab-panel" id="tabJob">
                     <div class="panel-premium">
@@ -348,7 +374,7 @@
                             </button>
                         </div>
 
-                        <!-- BANNER DE COOLDOWN DE EMPREGO (REQUISITO 10) -->
+                        <!-- BANNER DE COOLDOWN DE EMPREGO -->
                         <div id="jobCooldownBanner" style="display:none; background:rgba(231, 76, 60, 0.15); border:1px solid var(--accent-red); border-radius:12px; padding:12px; font-size:0.85rem; color:#ff7675; text-align:center; margin-bottom: 12px;">
                             ⏳ <b>Intervalo Ativo:</b> Você poderá procurar outro emprego em <span id="jobCooldownDaysVal">3</span> dias.
                         </div>
@@ -374,8 +400,8 @@
                 <!-- ABA 4: FINANÇAS & ECONOMIA -->
                 <div class="tab-panel" id="tabFinance">
                     <div class="panel-premium">
-                        <div class="panel-header">💰 Balanço Patrimonial</div>
-                        <div style="background:var(--bg-card); padding:16px; border-radius:12px; border:1px solid var(--border-color); margin-bottom:16px;">
+                        <div id="financePanelContainer"></div>
+                        <div style="background:var(--bg-card); padding:16px; border-radius:12px; border:1px solid var(--border-color); margin-bottom:16px; margin-top:16px;">
                             <p style="margin-bottom:8px;">• <b>Classe Social:</b> <span id="finSocialClass">Classe Média</span></p>
                             <p style="margin-bottom:8px;">• <b>Patrimônio em Moedas:</b> <span id="finMoney">$50</span></p>
                             <p style="margin-bottom:8px;">• <b>Moradia Atual:</b> <span id="finCurrentHousing" style="color:var(--accent-gold); font-weight:700;">Nenhuma</span></p>
@@ -445,6 +471,10 @@
     </div>
 
     <!-- Engine Scripts -->
+    <script src="modal_system.js"></script>
+    <script src="education_system.js"></script>
+    <script src="finance_system.js"></script>
+    <script src="job_system.js"></script>
     <script src="portrait.js"></script>
     <script src="event_cards.js"></script>
     <script src="behavioral_traits.js"></script>

@@ -466,5 +466,271 @@
         ]
       }
     ]
+  },
+  {
+    "id": "evt_ww2_germany_regime",
+    "era": "WorldWar2",
+    "country_req": "Alemanha",
+    "min_age": 18, "max_age": 45,
+    "icon": "🇩🇪", "category": "2ª Guerra Mundial: Alemanha",
+    "title": "O Dilema Moral do Regime em Berlim (1939-1944)",
+    "description": "Com a conflagração da guerra na Europa, a administração militar exige adesão total dos cidadãos. Você enfrenta a decisão mais difícil da sua vida.",
+    "options": [
+      {
+        "text": "Unir-se clandestinamente à rede de resistência antiautoritária para salvar perseguidos",
+        "behavioral_delta": { "coragem": 10, "empatia": 9, "risco": 8 },
+        "outcomes": [
+          { "weight": 70, "reputation_delta": 30, "happiness_delta": 15, "log": "Você arriscou sua vida e salvou famílias perseguidas pela resistência clandestina!" },
+          { "weight": 30, "health_delta": -25, "risk": 15, "log": "A polícia secreta suspeitou de suas atividades e você precisou mudar de esconderijo." }
+        ]
+      },
+      {
+        "text": "Servir no exército regular por obrigação da convocação militar",
+        "behavioral_delta": { "disciplina": 8, "responsabilidade": 6 },
+        "outcomes": [
+          { "weight": 60, "reputation_delta": 10, "money_delta": 100, "log": "Você cumpriu o serviço de infantaria regular na frente de batalha." },
+          { "weight": 40, "health_delta": -20, "log": "Sua unidade enfrentou combates severos nas linhas de suprimento." }
+        ]
+      },
+      {
+        "text": "Permanecer na produção fabril civil para evitar o front e proteger a família",
+        "behavioral_delta": { "cautela": 9, "lealdade": 7 },
+        "outcomes": [
+          { "weight": 85, "happiness_delta": 10, "money_delta": 50, "log": "Você trabalhou na usina mecânica civil garantindo a segurança de sua família." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ww2_italy_partisans",
+    "era": "WorldWar2",
+    "country_req": "Itália",
+    "min_age": 18, "max_age": 45,
+    "icon": "🇮🇹", "category": "2ª Guerra Mundial: Itália",
+    "title": "A Fratura Política e a Resistência Partisana (1940-1944)",
+    "description": "Nas montanhas do norte e em Roma, a população se divide entre as ordens do regime e as brigadas clandestinas de libertação partisana.",
+    "options": [
+      {
+        "text": "Alistar-se nas brigadas partisanas clandestinas antifascistas nas montanhas",
+        "behavioral_delta": { "coragem": 10, "lealdade": 9, "risco": 8 },
+        "outcomes": [
+          { "weight": 75, "reputation_delta": 35, "happiness_delta": 20, "log": "Sua brigada partisana libertou vilarejos nas montanhas com grande heroísmo!" },
+          { "weight": 25, "health_delta": -20, "log": "Embates contra patrulhas nas montanhas deixaram ferimentos graves." }
+        ]
+      },
+      {
+        "text": "Apoiar formalmente a convocação do exército regular em Roma",
+        "behavioral_delta": { "disciplina": 7, "responsabilidade": 5 },
+        "outcomes": [
+          { "weight": 70, "money_delta": 120, "reputation_delta": 10, "log": "Você serviu no batalhão regular italiano." }
+        ]
+      },
+      {
+        "text": "Refugiar-se nas áreas rurais e focar no sustento da família",
+        "behavioral_delta": { "cautela": 8, "generosidade": 6 },
+        "outcomes": [
+          { "weight": 90, "happiness_delta": 12, "log": "Você manteve sua família protegida no campo durante o colapso do regime." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ww2_brazil_feb",
+    "era": "WorldWar2",
+    "country_req": "Brasil",
+    "min_age": 18, "max_age": 45,
+    "icon": "🇧🇷", "category": "2ª Guerra Mundial: Brasil",
+    "title": "O Chamado da Cobra Fumante e a FEB (1942-1944)",
+    "description": "O Brasil entra na Segunda Guerra Mundial. A Força Expedicionária Brasileira (FEB) convoca pracinhas para os combates decisivos na Itália.",
+    "options": [
+      {
+        "text": "Alistar-se como pracinha da FEB na tomada de Monte Castello na Itália",
+        "behavioral_delta": { "coragem": 10, "sociabilidade": 8 },
+        "outcomes": [
+          { "weight": 80, "reputation_delta": 40, "happiness_delta": 25, "log": "A Cobra Fumou! Sua atuação na tomada de Monte Castello foi celebrada como histórica!" },
+          { "weight": 20, "health_delta": -15, "log": "O rigoroso inverno dos Apeninos testou a resistência dos pracinhas." }
+        ]
+      },
+      {
+        "text": "Servir na Patrulha Marítima do Atlântico protegendo comboios contra U-Boats",
+        "behavioral_delta": { "disciplina": 8, "cautela": 6 },
+        "outcomes": [
+          { "weight": 85, "money_delta": 150, "reputation_delta": 20, "log": "Sua patrulha garantiu a segurança da rota marítima no Atlântico Sul." }
+        ]
+      },
+      {
+        "text": "Trabalhar no esforço nacional de produção de borracha e suprimentos",
+        "behavioral_delta": { "responsabilidade": 8, "trabalhoEquipe": 7 },
+        "outcomes": [
+          { "weight": 90, "money_delta": 80, "happiness_delta": 10, "log": "Seu trabalho garantiu matérias-primas vitais para a vitória aliada." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ww2_usa_pearlharbor",
+    "era": "WorldWar2",
+    "country_req": "EUA",
+    "min_age": 18, "max_age": 45,
+    "icon": "🇺🇸", "category": "2ª Guerra Mundial: EUA",
+    "title": "Mobilização Nacional Após Pearl Harbor (1941-1944)",
+    "description": "O ataque a Pearl Harbor unifica a sociedade americana. As Forças Armadas e as indústrias fabris iniciam a maior mobilização da história.",
+    "options": [
+      {
+        "text": "Alistar-se nas Forças Armadas no Pacífico e desembarque na Europa",
+        "behavioral_delta": { "coragem": 9, "lideranca": 8 },
+        "outcomes": [
+          { "weight": 75, "reputation_delta": 35, "money_delta": 200, "log": "Sua atuação no front de batalha trouxe condecorações militares." },
+          { "weight": 25, "health_delta": -20, "log": "Você combateu sob severo fogo inimigo nas operações de desembarque." }
+        ]
+      },
+      {
+        "text": "Trabalhar no esforço fabril do 'Arsenal da Democracia' produzindo tanques e aviões",
+        "behavioral_delta": { "disciplina": 9, "responsabilidade": 8 },
+        "outcomes": [
+          { "weight": 90, "money_delta": 300, "happiness_delta": 15, "log": "Suas horas de trabalho nas linhas de montagem ajudaram a suprir as tropas aliadas." }
+        ]
+      },
+      {
+        "text": "Atuar no corpo médico e suporte logístico para salvar feridos",
+        "behavioral_delta": { "empatia": 10, "altruismo": 9 },
+        "outcomes": [
+          { "weight": 85, "reputation_delta": 30, "happiness_delta": 20, "log": "Seu trabalho como paramédico salvou dezenas de soldados no campo de batalha." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ww2_ussr_stalingrad",
+    "era": "WorldWar2",
+    "country_req": "Rússia",
+    "min_age": 18, "max_age": 45,
+    "icon": "🇷🇺", "category": "2ª Guerra Mundial: URSS/Rússia",
+    "title": "A Grande Guerra Patriótica e o Front Oriental (1941-1943)",
+    "description": "O avanço das tropas inimigas ameaça Stalingrado e Moscou. A nação inteira se une no esforço total de resistência.",
+    "options": [
+      {
+        "text": "Unir-se à linha de frente do Exército Vermelho na defesa de Stalingrado",
+        "behavioral_delta": { "coragem": 10, "resistencia": 9 },
+        "outcomes": [
+          { "weight": 70, "reputation_delta": 40, "happiness_delta": 20, "log": "Sua unidade resistiu em Stalingrado e virou o rumo da Segunda Guerra Mundial!" },
+          { "weight": 30, "health_delta": -25, "log": "As temperaturas congelantes e batalhas urbanas exigiram sacrifício extremo." }
+        ]
+      },
+      {
+        "text": "Trabalhar dia e noite nos complexos fabris industriais dos Urais",
+        "behavioral_delta": { "disciplina": 10, "responsabilidade": 8 },
+        "outcomes": [
+          { "weight": 90, "money_delta": 100, "reputation_delta": 20, "log": "Você produziu blindados vitais para o contra-ataque soviético." }
+        ]
+      },
+      {
+        "text": "Alistar-se nas guerrilhas partisanas nas florestas ocupadas",
+        "behavioral_delta": { "furtividade": 9, "coragem": 9 },
+        "outcomes": [
+          { "weight": 80, "reputation_delta": 30, "log": "Sua brigada partisana sabotou linhas de suprimento inimigas com sucesso." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ww2_china_resistance",
+    "era": "WorldWar2",
+    "country_req": "China",
+    "min_age": 18, "max_age": 45,
+    "icon": "🇨🇳", "category": "2ª Guerra Mundial: China",
+    "title": "A Guerra de Resistência Territorial (1939-1944)",
+    "description": "As frentes de ocupação avançam no território. Comunidades organizam comitês de defesa, transporte e rotas de refugiados.",
+    "options": [
+      {
+        "text": "Organizar milícias cívicas de defesa local e resistência",
+        "behavioral_delta": { "coragem": 10, "lideranca": 8 },
+        "outcomes": [
+          { "weight": 75, "reputation_delta": 35, "happiness_delta": 15, "log": "Sua milícia defendeu a vila e garantiu a segurança da população civil." },
+          { "weight": 25, "health_delta": -18, "log": "Os combates de defesa territorial exigiram recuos táticos severos." }
+        ]
+      },
+      {
+        "text": "Manter rotas de abastecimento de comida e transporte para civis refugiados",
+        "behavioral_delta": { "empatia": 9, "trabalhoEquipe": 8 },
+        "outcomes": [
+          { "weight": 85, "reputation_delta": 25, "happiness_delta": 20, "log": "Seu trabalho na rota de suprimentos salvou centenas de refugiados." }
+        ]
+      },
+      {
+        "text": "Recuar para o interior com a comunidade mantendo a agricultura sustentável",
+        "behavioral_delta": { "cautela": 8, "resistencia": 7 },
+        "outcomes": [
+          { "weight": 90, "money_delta": 60, "happiness_delta": 10, "log": "Sua comunidade manteve a produção de grãos no interior." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ww2_uk_blitz",
+    "era": "WorldWar2",
+    "country_req": "Reino Unido",
+    "min_age": 18, "max_age": 45,
+    "icon": "🇬🇧", "category": "2ª Guerra Mundial: Reino Unido",
+    "title": "Resistência no Blitz e a Batalha da Grã-Bretanha (1940-1943)",
+    "description": "Os bombardeios Blitz da Luftwaffe atingem Londres. O povo britânico resiste com firmeza e bravura moral.",
+    "options": [
+      {
+        "text": "Alistar-se como piloto da Força Aérea Real (RAF)",
+        "behavioral_delta": { "coragem": 10, "lideranca": 9 },
+        "outcomes": [
+          { "weight": 75, "reputation_delta": 40, "happiness_delta": 20, "log": "Jamais tantos deveram tanto a tão poucos! Sua atuação na RAF foi heroica!" },
+          { "weight": 25, "health_delta": -22, "log": "Seu caça foi atingido em combate aéreo e você realizou um pouso forçado." }
+        ]
+      },
+      {
+        "text": "Servir nos bombeiros voluntários e defesa civil comunitária durante os ataques",
+        "behavioral_delta": { "altruismo": 9, "empatia": 8 },
+        "outcomes": [
+          { "weight": 85, "reputation_delta": 30, "happiness_delta": 15, "log": "Você trabalhou nos resgates dos escombros durante as noites de bombardeio." }
+        ]
+      },
+      {
+        "text": "Trabalhar na inteligência e criptografia em Bletchley Park / Rádio BBC",
+        "behavioral_delta": { "inteligencia": 10, "disciplina": 8 },
+        "outcomes": [
+          { "weight": 90, "money_delta": 150, "reputation_delta": 25, "log": "Seu trabalho de inteligência ajudou a decifrar códigos inimigos vitais." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ww2_japan_pacific",
+    "era": "WorldWar2",
+    "country_req": "Japão",
+    "min_age": 18, "max_age": 45,
+    "icon": "🇯🇵", "category": "2ª Guerra Mundial: Japão",
+    "title": "A Campanha Insular e o Racionamento no Pacífico (1941-1944)",
+    "description": "A frota opera em alto-mar no Pacífico enquanto as ilhas enfrentam intenso racionamento doméstico.",
+    "options": [
+      {
+        "text": "Alistar-se no serviço da frota naval de transporte e combate no Pacífico",
+        "behavioral_delta": { "coragem": 9, "disciplina": 9 },
+        "outcomes": [
+          { "weight": 70, "reputation_delta": 35, "money_delta": 120, "log": "Você cumpriu missões navais difíceis no oceano Pacífico." },
+          { "weight": 30, "health_delta": -20, "log": "A frota enfrentou tempestades e ataques navais severos." }
+        ]
+      },
+      {
+        "text": "Trabalhar no complexo industrial de construção naval civil",
+        "behavioral_delta": { "disciplina": 9, "responsabilidade": 8 },
+        "outcomes": [
+          { "weight": 85, "money_delta": 100, "reputation_delta": 15, "log": "Seu trabalho nos estaleiros garantiu a manutenção dos navios." }
+        ]
+      },
+      {
+        "text": "Liderar o comitê comunitário local de proteção civil e racionamento familiar",
+        "behavioral_delta": { "lealdade": 8, "cautela": 7 },
+        "outcomes": [
+          { "weight": 90, "happiness_delta": 12, "log": "Você garantiu a distribuição de alimentos para a vizinhança." }
+        ]
+      }
+    ]
   }
 ]
+

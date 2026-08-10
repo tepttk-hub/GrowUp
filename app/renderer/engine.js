@@ -98,6 +98,10 @@ class GrowUpGameEngine {
         this.portraitMgr = new PortraitManager('portraitCanvas');
         this.cardSys = new EventCardSystem('eventCardBox', (opt, evt) => this.onEventOptionChosen(opt, evt));
         this.dialogueMgr = new DialogueManager('dialogueModal', (effects, log, behDelta, relDelta) => this.applyDialogueEffects(effects, log, behDelta, relDelta));
+        
+        this.educationSystem = typeof EducationSystem !== 'undefined' ? new EducationSystem(this) : null;
+        this.financeSystem = typeof FinanceSystem !== 'undefined' ? new FinanceSystem(this) : null;
+        this.jobSystem = typeof JobSystem !== 'undefined' ? new JobSystem(this) : null;
 
         this.setupMenuUI();
         this.setupTabNavigation();
@@ -111,24 +115,34 @@ class GrowUpGameEngine {
 
     async loadJSONData() {
         try {
-            const erasRes = await fetch('../../data/eras.json');
+            const erasRes = await fetch('../data/eras.json');
             this.erasData = await erasRes.json();
             
-            const eventsRes = await fetch('../../data/events.json');
+            const eventsRes = await fetch('../data/events.json');
             this.eventsData = await eventsRes.json();
 
             if (this.narrativeEngine) {
                 this.narrativeEngine.setEventsData(this.eventsData);
             }
 
-            const jobsRes = await fetch('../../data/jobs.json');
+            const jobsRes = await fetch('../data/jobs.json');
             this.jobsData = await jobsRes.json();
 
-            const figuresRes = await fetch('../../data/historical_figures.json');
+            const figuresRes = await fetch('../data/historical_figures.json');
             this.figuresData = await figuresRes.json();
 
-            const demoRes = await fetch('../../data/demographics.json');
+            const demoRes = await fetch('../data/demographics.json');
             this.demographicsData = await demoRes.json();
+
+            try {
+                const ww2Res = await fetch('../data/ww2_countries.json');
+                this.ww2CountriesData = await ww2Res.json();
+            } catch (e) {}
+
+            try {
+                const cfgRes = await fetch('../data/game_config.json');
+                this.gameConfig = await cfgRes.json();
+            } catch (e) {}
 
             if (typeof DemographicEngine !== 'undefined') {
                 this.demoEngine = new DemographicEngine(this.demographicsData);
@@ -218,10 +232,22 @@ class GrowUpGameEngine {
             this.startRandomLife();
         });
 
+        const btnWW2 = document.getElementById('btnWW2Mode');
+        if (btnWW2) {
+            btnWW2.addEventListener('click', () => {
+                this.closeModal('startSubmenuModal');
+                this.renderWW2Catalog();
+                this.openModal('ww2Modal');
+            });
+        }
+
+        const btnCloseWW2 = document.getElementById('btnCloseWW2');
+        if (btnCloseWW2) {
+            btnCloseWW2.addEventListener('click', () => this.closeModal('ww2Modal'));
+        }
 
         document.getElementById('btnCustomLife').addEventListener('click', () => {
             this.closeModal('startSubmenuModal');
-            // Popula regiões com base na era selecionada ao abrir o modal
             const eraSelect = document.getElementById('selectEra');
             if (eraSelect) this.populateRegionSelect(eraSelect.value);
             this.openModal('customLifeModal');
@@ -333,6 +359,27 @@ class GrowUpGameEngine {
         randomOption.textContent = '🎲 Sorteado Aleatoriamente (Recomendado)';
         select.appendChild(randomOption);
 
+        if (eraId === 'WorldWar2') {
+            const ww2Countries = [
+                { val: "EUA", name: "🇺🇸 Estados Unidos" },
+                { val: "Alemanha", name: "🇩🇪 Alemanha" },
+                { val: "Rússia", name: "🇷🇺 União Soviética / Rússia" },
+                { val: "China", name: "🇨🇳 China" },
+                { val: "Reino Unido", name: "🇬🇧 Reino Unido" },
+                { val: "Brasil", name: "🇧🇷 Brasil" },
+                { val: "Japão", name: "🇯🇵 Japão" },
+                { val: "Itália", name: "🇮🇹 Itália" },
+                { val: "França", name: "🇫🇷 França" }
+            ];
+            ww2Countries.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.val;
+                opt.textContent = c.name;
+                select.appendChild(opt);
+            });
+            return;
+        }
+
         if (!this.demographicsData) return;
 
         // Mapeia eras do jogo para chaves do demographics.json
@@ -341,7 +388,6 @@ class GrowUpGameEngine {
             'MiddleAges': 'MiddleAges',
             'IndustrialAge': 'ModernEra',
             'WorldWar1': 'ModernEra',
-            'WorldWar2': 'ModernEra',
             'ModernAge': 'ModernEra'
         };
         const demoKey = eraKeyMap[eraId] || 'ModernEra';
@@ -601,41 +647,169 @@ class GrowUpGameEngine {
         this.launchSimulation(logMsg);
     }
 
+    setRandomStartingAttributes() {
+        const attrCfg = this.gameConfig?.starting_attributes || {
+            health: { min: 70, max: 100 },
+            intelligence: { min: 40, max: 80 },
+            happiness: { min: 50, max: 90 },
+            appearance: { min: 40, max: 80 },
+            reputation: { min: 30, max: 70 },
+            discipline: { min: 30, max: 70 },
+            luck: { min: 30, max: 80 }
+        };
+
+        const getRnd = (key) => {
+            const c = attrCfg[key] || { min: 40, max: 80 };
+            return Math.floor(Math.random() * (c.max - c.min + 1)) + c.min;
+        };
+
+        this.state.attributes = {
+            health: getRnd('health'),
+            intelligence: getRnd('intelligence'),
+            happiness: getRnd('happiness'),
+            appearance: getRnd('appearance'),
+            energy: 100,
+            reputation: getRnd('reputation'),
+            discipline: getRnd('discipline'),
+            luck: getRnd('luck')
+        };
+    }
+
+    renderWW2Catalog() {
+        const grid = document.getElementById('ww2CountriesGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        const countries = (this.ww2CountriesData && this.ww2CountriesData.length >= 9)
+            ? this.ww2CountriesData
+            : [
+                { id: "japan", name: "Japão", flag: "🇯🇵", side: "Eixo", description: "Participe das estratégias navais no Pacífico, racionamento insular e aviação." },
+                { id: "germany", name: "Alemanha", flag: "🇩🇪", side: "Eixo", description: "Enfrente dilemas morais entre apoiar, resistir clandestinamente ou evitar o regime nazista." },
+                { id: "italy", name: "Itália", flag: "🇮🇹", side: "Eixo / Partisans", description: "Escolha entre a fidelidade ao regime fascista ou a aliança secreta com os partisanos italianos." },
+                { id: "brazil", name: "Brasil", flag: "🇧🇷", side: "Aliados", description: "Integre a Força Expedicionária Brasileira (FEB) nos combates da Itália (Monte Castello) e patrulha do Atlântico." },
+                { id: "uk", name: "Reino Unido", flag: "🇬🇧", side: "Aliados", description: "Resista aos bombardeios Blitz da Luftwaffe, operações da RAF e transmissão de rádio da BBC." },
+                { id: "usa", name: "Estados Unidos", flag: "🇺🇸", side: "Aliados", description: "Lidere a produção fabril e operações navais no Pacífico e desembarques na Europa." },
+                { id: "china", name: "China", flag: "🇨🇳", side: "Aliados", description: "Defenda o território contra a ocupação na Ásia em frentes de resistência cívica." },
+                { id: "ussr", name: "União Soviética / Rússia", flag: "🇷🇺", side: "Aliados", description: "Participe da defesa heroica no front oriental, batalhas urbanas e esforço fabril nos Urais." },
+                { id: "france", name: "França", flag: "🇫🇷", side: "Aliados / Resistência", description: "Enfrente os anos de ocupação, a Resistência Francesa (Maquis), as Forças da França Livre e a Libertação." }
+            ];
+
+        countries.forEach(c => {
+            const card = document.createElement('div');
+            card.className = 'era-card';
+            card.style.cursor = 'pointer';
+            card.innerHTML = `
+                <div style="font-size: 1.3rem; margin-bottom: 6px; font-weight: bold;">${c.flag} ${c.name}</div>
+                <div style="font-size: 0.75rem; color: var(--accent-gold); font-weight: 700; text-transform: uppercase; margin-bottom: 8px;">
+                    Lado: ${c.side}
+                </div>
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">${c.description}</p>
+                <button class="btn-menu-primary btn-select-ww2-country" style="width: 100%; padding: 8px; font-size: 0.85rem;" data-country="${c.id}">
+                    🚀 Jogar pela ${c.name}
+                </button>
+            `;
+            card.querySelector('.btn-select-ww2-country').addEventListener('click', () => {
+                this.startWW2Life(c.id);
+            });
+            grid.appendChild(card);
+        });
+    }
+
+    startWW2Life(countryId) {
+        this.resetLifeState();
+        this.state.gameMode = 'WorldWar2';
+        this.state.currentEra = 'WorldWar2';
+        this.state.year = 1939;
+        this.state.day = 1;
+        this.state.birthYear = 1921;
+        this.state.birthMonth = 1;
+        this.state.birthDay = 1;
+        this.state.ageYears = 18;
+
+        const countryMap = {
+            'usa': 'EUA',
+            'germany': 'Alemanha',
+            'ussr': 'Rússia',
+            'china': 'China',
+            'uk': 'Reino Unido',
+            'brazil': 'Brasil',
+            'japan': 'Japão',
+            'italy': 'Itália',
+            'france': 'França'
+        };
+        const targetCountry = countryMap[countryId] || 'Brasil';
+        const gender = Math.random() > 0.5 ? 'masculino' : 'feminino';
+
+        const demo = this.generateDemographics('WorldWar2', targetCountry, gender);
+        this._applyDemoToState(demo, gender);
+
+        this.state.currentEra = 'WorldWar2';
+        this.state.year = 1939;
+        this.state.ageYears = 18;
+        this.state.isAlive = true;
+        this.state.job = "Nenhum";
+        this.state.jobPerformance = 0;
+        this.state.jobSalary = 0;
+
+        const socialClass = 'media';
+        const cfg = this.gameConfig?.social_classes?.[socialClass];
+        const minM = cfg ? cfg.money_min : 100;
+        const maxM = cfg ? cfg.money_max : 500;
+        this.state.money = Math.floor(Math.random() * (maxM - minM + 1)) + minM;
+
+        this.setRandomStartingAttributes();
+
+        this.state.relationship = { isMarried: false, spouseName: null, childrenCount: 0 };
+        this.state.isChief = false;
+        this.state.isHistorical = false;
+        this.state.figureId = null;
+        this.state.characterId = "ww2_person";
+
+        this.closeModal('ww2Modal');
+        this.closeModal('startSubmenuModal');
+        this.launchSimulation(`💥 MODO 2ª GUERRA MUNDIAL: Sorteado ${this.state.playerName} (${this.state.nationality || targetCountry}) aos 18 Anos em 1939!`);
+    }
+
     startRandomLife() {
         this.resetLifeState();
-        const eras = ["StoneAge", "MiddleAges", "IndustrialAge", "WorldWar1", "WorldWar2", "ModernAge"];
+        const eras = ["StoneAge", "MiddleAges", "AgeOfExploration", "IndustrialAge", "ModernAge"];
         const randEra = eras[Math.floor(Math.random() * eras.length)];
 
-        if (Math.random() < 0.30 && this.figuresData.length > 0) {
-            const fig = this.figuresData[Math.floor(Math.random() * this.figuresData.length)];
-            this.startHistoricalLife(fig.id);
-            return;
-        }
-
+        // Personagens fictícios e anônimos apenas (sem figuras históricas famosas)
         const isWW2 = randEra === 'WorldWar2';
         const startAge = isWW2 ? 18 : 0;
         const gender = Math.random() > 0.5 ? 'masculino' : 'feminino';
-        const demo = this.generateDemographics(randEra, null, gender);
+
+        let targetRegion = null;
+        if (isWW2) {
+            const ww2Countries = ["EUA", "Alemanha", "Rússia", "China", "Reino Unido", "Brasil", "Japão", "Itália"];
+            targetRegion = ww2Countries[Math.floor(Math.random() * ww2Countries.length)];
+        }
+
+        const demo = this.generateDemographics(randEra, targetRegion, gender);
 
         this._applyDemoToState(demo, gender);
         this.state.currentEra = randEra;
         this.state.ageYears = startAge;
         this.state.year = this.getStartYearForEra(randEra);
+        this.state.day = 1;
+        this.state.birthYear = this.state.year - startAge;
+        this.state.birthMonth = Math.floor(Math.random() * 12) + 1;
+        this.state.birthDay = Math.floor(Math.random() * 28) + 1;
+
         this.state.isAlive = true;
         this.state.job = "Nenhum";
         this.state.jobPerformance = 0;
         this.state.jobSalary = 0;
-        this.state.money = Math.floor(Math.random() * 100 + 20);
-        this.state.attributes = {
-            health: Math.floor(Math.random() * 30 + 70),
-            intelligence: Math.floor(Math.random() * 40 + 40),
-            happiness: Math.floor(Math.random() * 40 + 50),
-            appearance: Math.floor(Math.random() * 40 + 40),
-            energy: 100,
-            reputation: Math.floor(Math.random() * 30 + 40),
-            discipline: Math.floor(Math.random() * 40 + 30),
-            luck: Math.floor(Math.random() * 50 + 30)
-        };
+
+        const socialClass = 'media';
+        const cfg = this.gameConfig?.social_classes?.[socialClass];
+        const minM = cfg ? cfg.money_min : 100;
+        const maxM = cfg ? cfg.money_max : 500;
+        this.state.money = Math.floor(Math.random() * (maxM - minM + 1)) + minM;
+
+        this.setRandomStartingAttributes();
+
         this.state.relationship = { isMarried: false, spouseName: null, childrenCount: 0 };
         this.state.isChief = false;
         this.state.isHistorical = false;
@@ -660,12 +834,23 @@ class GrowUpGameEngine {
         const familyType = document.getElementById('selectFamily').value;
         const skin = document.getElementById('selectSkin').value;
 
-        const inputRegion = document.getElementById('selectRegion') ? document.getElementById('selectRegion').value : null;
+        let inputRegion = document.getElementById('selectRegion') ? document.getElementById('selectRegion').value : null;
+        if (isWW2 && (!inputRegion || inputRegion === 'random')) {
+            const ww2Countries = ["EUA", "Alemanha", "Rússia", "China", "Reino Unido", "Brasil", "Japão", "Itália"];
+            inputRegion = ww2Countries[Math.floor(Math.random() * ww2Countries.length)];
+        }
+
         const demo = this.generateDemographics(selectedEra, inputRegion !== 'random' ? inputRegion : null, gender);
 
+        const scConfig = this.gameConfig?.social_classes?.[socialClass];
         let initialMoney = 50;
-        if (socialClass === 'pobre') initialMoney = 15;
-        if (socialClass === 'rica') initialMoney = 300;
+        if (scConfig) {
+            initialMoney = Math.floor(Math.random() * (scConfig.money_max - scConfig.money_min + 1)) + scConfig.money_min;
+        } else {
+            if (socialClass === 'pobre') initialMoney = Math.floor(Math.random() * 41) + 10;
+            else if (socialClass === 'rica') initialMoney = Math.floor(Math.random() * 900001) + 100000;
+            else initialMoney = Math.floor(Math.random() * 401) + 100;
+        }
 
         this._applyDemoToState(demo, gender);
         this.state.socialClass = socialClass;
@@ -673,16 +858,19 @@ class GrowUpGameEngine {
         this.state.skinColor = skin;
         this.state.ageYears = startAge;
         this.state.year = this.getStartYearForEra(this.state.currentEra);
+        this.state.day = 1;
+        this.state.birthYear = this.state.year - startAge;
+        this.state.birthMonth = Math.floor(Math.random() * 12) + 1;
+        this.state.birthDay = Math.floor(Math.random() * 28) + 1;
+
         this.state.isAlive = true;
         this.state.job = "Nenhum";
         this.state.jobPerformance = 0;
         this.state.jobSalary = 0;
         this.state.money = initialMoney;
-        this.state.attributes = {
-            health: 100, intelligence: 60, happiness: 85,
-            appearance: 65, energy: 100, reputation: 50,
-            discipline: 50, luck: 50
-        };
+
+        this.setRandomStartingAttributes();
+
         this.state.relationship = { isMarried: false, spouseName: null, childrenCount: 0 };
         this.state.isChief = false;
         this.state.isHistorical = false;
@@ -753,9 +941,8 @@ class GrowUpGameEngine {
         switch (eraKey) {
             case 'StoneAge': return -10000;
             case 'MiddleAges': return 1347;
+            case 'AgeOfExploration': return 1500;
             case 'IndustrialAge': return 1850;
-            case 'WorldWar1': return 1914;
-            case 'WorldWar2': return 1939;
             case 'ModernAge':
             default: return 2026;
         }
@@ -765,9 +952,8 @@ class GrowUpGameEngine {
         const eraThemeMap = {
             'StoneAge': 'stone_age',
             'MiddleAges': 'middle_ages',
+            'AgeOfExploration': 'exploration',
             'IndustrialAge': 'industrial',
-            'WorldWar1': 'ww1',
-            'WorldWar2': 'ww2',
             'ModernAge': 'modern'
         };
 
@@ -777,8 +963,15 @@ class GrowUpGameEngine {
         this.updatePortrait();
         this.renderJobsList();
         this.updateUI();
-        this.addTimelineLog(welcomeLog);
-        this.triggerEventForAge();
+        if (welcomeLog) this.addTimelineLog(welcomeLog);
+
+        if (this.state.pendingEvent) {
+            this.setAdvanceButtonsEnabled(false);
+            this.cardSys.renderCard(this.state.pendingEvent);
+        } else {
+            this.setAdvanceButtonsEnabled(true);
+            this.triggerEventForAge();
+        }
     }
 
     // ==========================================================================
@@ -833,6 +1026,23 @@ class GrowUpGameEngine {
     advanceTime(days) {
         if (!this.state.isAlive) return;
 
+        if (this.state.pendingEvent) {
+            if (window.gameModal) {
+                window.gameModal.show({
+                    title: '🛑 Decisão Pendente',
+                    icon: '🛑',
+                    description: 'Você precisa tomar uma decisão no evento ativo antes de avançar o tempo!',
+                    confirmText: 'Entendido'
+                });
+            }
+            return;
+        }
+
+        if (this.state.currentEra === 'WorldWar2' && this.state.year >= 1945) {
+            this.triggerWW2EndVictory();
+            return;
+        }
+
         // Decrementar Cooldown de Candidatura a Emprego
         if (this.state.jobCooldownDays > 0) {
             this.state.jobCooldownDays = Math.max(0, this.state.jobCooldownDays - days);
@@ -841,7 +1051,14 @@ class GrowUpGameEngine {
         // 1. Validação de Tempo de Guerra no Backend
         const skipValidation = this.validateTimeSkip(this.state.year, this.state.currentEra, days);
         if (!skipValidation.valid) {
-            alert(skipValidation.reason);
+            if (window.gameModal) {
+                window.gameModal.show({
+                    title: '⏳ Avanço Temporal Restrito',
+                    icon: '💥',
+                    description: skipValidation.reason,
+                    confirmText: 'Entendido'
+                });
+            }
             this.addTimelineLog(skipValidation.reason);
             return;
         }
@@ -870,54 +1087,32 @@ class GrowUpGameEngine {
             return;
         }
 
-        this.state.day += days;
-        this.state.attributes.energy = Math.min(100, this.state.attributes.energy + Math.floor(days / 10));
+        // Execução do Pipeline Unificado de Simulação Diária
+        for (let d = 0; d < days; d++) {
+            if (!this.state.isAlive) break;
 
-        if (this.state.day >= 365) {
-            const yearsPassed = Math.floor(this.state.day / 365);
-            this.state.ageYears += yearsPassed;
-            this.state.year += yearsPassed;
-            this.state.day %= 365;
+            this.state.day += 1;
+            if (this.state.day > 365) {
+                this.state.day = 1;
+                this.state.year += 1;
+                this.state.ageYears += 1;
 
-            // Atualizar idades dos filhos
-            if (this.state.childrenData) {
-                this.state.childrenData.forEach(c => {
-                    c.age = Math.max(0, this.state.year - c.birthYear);
-                });
-            }
+                this.addTimelineLog(`🎂 Virada de Ano: ${this.state.year}!`);
 
-            this.addTimelineLog(`🎂 Virada de Ano: ${this.state.year}!`);
-
-            // Conclusão da 2ª Guerra Mundial em 1945
-            if (this.state.currentEra === 'WorldWar2' && this.state.year >= 1945 && !this.state.achievements?.achiev_ww2_complete) {
-                if (!this.state.achievements) this.state.achievements = {};
-                this.state.achievements.achiev_ww2_complete = true;
-                this.triggerWW2EndVictory();
-                return;
-            }
-
-            this.addTimelineLog(`🎂 Você completou ${this.state.ageYears} anos de idade (Ano ${this.state.year}).`);
-
-            // Sorteio de nascimento de filhos na fase adulta (20 a 42 anos)
-            if (this.state.ageYears >= 20 && this.state.ageYears <= 42) {
-                const currentChildren = this.state.childrenData ? this.state.childrenData.length : 0;
-                if (currentChildren < 3 && Math.random() < 0.25) {
-                    this.generateChild();
+                if (this.state.currentEra === 'WorldWar2' && this.state.year >= 1945) {
+                    this.state.year = 1945;
+                    if (!this.state.achievements) this.state.achievements = {};
+                    this.state.achievements.achiev_ww2_complete = true;
+                    this.triggerWW2EndVictory();
+                    break;
                 }
             }
 
-            // Atualização autônoma da vida de NPCs conhecidos
-            if (this.npcMgr) {
-                const npcEvents = this.npcMgr.stepAll(this.state.year);
-                npcEvents.forEach(evtMsg => this.addTimelineLog(`👤 ${evtMsg}`));
-            }
-
-            if (this.state.ageYears > 60) {
-                const chance = (this.state.ageYears - 60) * 4;
-                if (Math.random() * 100 < chance || this.state.attributes.health <= 0) {
-                    this.triggerDeath();
-                    return;
-                }
+            const dayOfWeek = ((this.state.day - 1) % 7) + 1;
+            if (this.educationSystem) this.educationSystem.processSchoolDay(this.state, dayOfWeek);
+            if (this.financeSystem) {
+                this.financeSystem.processDailyShift(this.state, dayOfWeek);
+                this.financeSystem.processDailyLivingExpenses(this.state);
             }
         }
 
@@ -967,6 +1162,8 @@ class GrowUpGameEngine {
         if (this.narrativeEngine) {
             const contextualEvt = this.narrativeEngine.selectContextualEvent(this.state, this.traitMgr, this.npcMgr);
             if (contextualEvt) {
+                this.state.pendingEvent = contextualEvt;
+                this.setAdvanceButtonsEnabled(false);
                 this.cardSys.renderCard(contextualEvt);
                 return;
             }
@@ -974,7 +1171,7 @@ class GrowUpGameEngine {
 
         const eligible = this.eventsData.filter(evt => {
             const ageValid = this.state.ageYears >= (evt.min_age || 0) && this.state.ageYears <= (evt.max_age || 100);
-            const eraValid = evt.era === this.state.currentEra || !evt.era;
+            const eraValid = evt.era === this.state.currentEra || !evt.era || evt.era === 'ANY';
             return ageValid && eraValid;
         });
 
@@ -984,10 +1181,22 @@ class GrowUpGameEngine {
         }
 
         const chosen = eligible[Math.floor(Math.random() * eligible.length)];
+        this.state.pendingEvent = chosen;
+        this.setAdvanceButtonsEnabled(false);
         this.cardSys.renderCard(chosen);
     }
 
+    setAdvanceButtonsEnabled(enabled) {
+        ['btnAdvanceDay', 'btnAdvanceWeek', 'btnAdvanceMonth', 'btnAdvance6Months', 'btnAdvanceYear', 'btnAutoPlay'].forEach(id => {
+            const btn = document.getElementById(id);
+            if (btn) btn.disabled = !enabled;
+        });
+    }
+
     onEventOptionChosen(option, eventData) {
+        this.state.pendingEvent = null;
+        this.setAdvanceButtonsEnabled(true);
+
         let outcome = option;
         if (this.narrativeEngine && option.outcomes) {
             outcome = this.narrativeEngine.evaluateChoiceOutcome(option, eventData, this.state, this.traitMgr, eventData ? eventData.targetNPC : null);
@@ -1088,20 +1297,28 @@ class GrowUpGameEngine {
     }
 
     applyForJob(job) {
+        if (this.jobSystem) {
+            return this.jobSystem.applyForJob(this.state, job);
+        }
         if (this.state.jobCooldownDays > 0) {
-            alert(`⏳ Aguarde! Você poderá procurar outro emprego em ${this.state.jobCooldownDays} dias.`);
+            if (window.gameModal) {
+                window.gameModal.show({
+                    title: '⏳ Intervalo Ativo',
+                    icon: '⏳',
+                    description: `Aguarde! Você poderá procurar outro emprego em ${this.state.jobCooldownDays} dias.`,
+                    confirmText: 'Entendido'
+                });
+            }
             return;
         }
 
         this.selectedCandidateJob = job;
 
-        // Idade da Pedra: Contratação tribal direta se requisitos mínimos forem atingidos
         if (this.state.currentEra === 'StoneAge') {
             this.hireJob(job);
             return;
         }
 
-        // Demais Eras: Aciona o Modal de Entrevista / Mini-Prova Prática
         const titleEl = document.getElementById('interviewJobTitle');
         const eraBadgeEl = document.getElementById('interviewEraBadge');
         const questionTextEl = document.getElementById('interviewQuestionText');
@@ -1129,10 +1346,24 @@ class GrowUpGameEngine {
                     this.closeModal('jobInterviewModal');
                     const evalResult = this.aiEvaluator ? await this.aiEvaluator.evaluateInterview(job, this.state, null, idx) : { approved: opt.correct, feedback: opt.correct ? "Aprovado!" : "Reprovado!" };
                     if (evalResult.approved) {
-                        alert(`✅ APROVADO NA ENTREVISTA!\n${evalResult.feedback}`);
+                        if (window.gameModal) {
+                            window.gameModal.show({
+                                title: '✅ Aprovado na Entrevista!',
+                                icon: '🎉',
+                                description: evalResult.feedback,
+                                confirmText: 'Começar a Trabalhar'
+                            });
+                        }
                         this.hireJob(job, 15);
                     } else {
-                        alert(`❌ REPROVADO NA ENTREVISTA.\n${evalResult.feedback}`);
+                        if (window.gameModal) {
+                            window.gameModal.show({
+                                title: '❌ Reprovado na Entrevista',
+                                icon: '💼',
+                                description: evalResult.feedback,
+                                confirmText: 'Entendido'
+                            });
+                        }
                         this.applyJobCooldown();
                     }
                 });
@@ -1149,10 +1380,24 @@ class GrowUpGameEngine {
                     this.closeModal('jobInterviewModal');
                     const evalResult = this.aiEvaluator ? await this.aiEvaluator.evaluateInterview(job, this.state, text, null) : { approved: false, feedback: "IA Indisponível" };
                     if (evalResult.approved) {
-                        alert(`✅ APROVADO NA ENTREVISTA!\n${evalResult.feedback}`);
+                        if (window.gameModal) {
+                            window.gameModal.show({
+                                title: '✅ Aprovado na Entrevista!',
+                                icon: '🎉',
+                                description: evalResult.feedback,
+                                confirmText: 'Começar a Trabalhar'
+                            });
+                        }
                         this.hireJob(job, 15);
                     } else {
-                        alert(`❌ REPROVADO NA ENTREVISTA.\n${evalResult.feedback}`);
+                        if (window.gameModal) {
+                            window.gameModal.show({
+                                title: '❌ Reprovado na Entrevista',
+                                icon: '💼',
+                                description: evalResult.feedback,
+                                confirmText: 'Entendido'
+                            });
+                        }
                         this.applyJobCooldown();
                     }
                 };
@@ -1180,7 +1425,14 @@ class GrowUpGameEngine {
 
     workShift(job) {
         if (this.state.attributes.energy < job.energy_cost) {
-            alert("⚠️ Energia insuficiente! Avance o tempo para recuperar sua energia.");
+            if (window.gameModal) {
+                window.gameModal.show({
+                    title: '⚠️ Cansaço Acumulado',
+                    icon: '⚡',
+                    description: 'Energia insuficiente! Avance o tempo para recuperar sua energia.',
+                    confirmText: 'Entendido'
+                });
+            }
             return;
         }
 
@@ -1251,6 +1503,69 @@ class GrowUpGameEngine {
         });
     }
 
+    getDaysInMonth(year, month) {
+        const absYear = Math.abs(year);
+        const isLeap = (absYear % 4 === 0 && absYear % 100 !== 0) || (absYear % 400 === 0);
+        const monthDays = [31, isLeap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+        return monthDays[Math.max(0, Math.min(11, month - 1))];
+    }
+
+    getExactCurrentDate() {
+        let year = this.state.year;
+        let dayOfYear = Math.max(1, this.state.day || 1);
+        let month = 1;
+        let dayOfMonth = dayOfYear;
+
+        for (let m = 1; m <= 12; m++) {
+            const dim = this.getDaysInMonth(year, m);
+            if (dayOfMonth <= dim) {
+                month = m;
+                break;
+            }
+            dayOfMonth -= dim;
+        }
+        if (month > 12) month = 12;
+        return { year, month, day: dayOfMonth };
+    }
+
+    calculateExactAge() {
+        const birthDate = {
+            year: (typeof this.state.birthYear === 'number') ? this.state.birthYear : (this.state.year - (this.state.ageYears || 0)),
+            month: this.state.birthMonth || 1,
+            day: this.state.birthDay || 1
+        };
+        const currentDate = this.getExactCurrentDate();
+
+        let years = currentDate.year - birthDate.year;
+        let months = currentDate.month - birthDate.month;
+        let days = currentDate.day - birthDate.day;
+
+        if (days < 0) {
+            months -= 1;
+            let prevMonth = currentDate.month - 1;
+            let prevMonthYear = currentDate.year;
+            if (prevMonth < 1) {
+                prevMonth = 12;
+                prevMonthYear -= 1;
+            }
+            const dim = this.getDaysInMonth(prevMonthYear, prevMonth);
+            days += dim;
+        }
+
+        if (months < 0) {
+            years -= 1;
+            months += 12;
+        }
+
+        if (years < 0) {
+            years = 0;
+            months = 0;
+            days = 0;
+        }
+
+        return { years, months, days, year: currentDate.year };
+    }
+
     updateUI() {
         document.getElementById('charFullName').innerText = this.state.playerSurname
             ? `${this.state.playerName} ${this.state.playerSurname}`
@@ -1275,9 +1590,19 @@ class GrowUpGameEngine {
             heritageEl.innerText = idLine;
         }
 
-        document.getElementById('charAgeYearBadge').innerText = `${this.state.ageYears} Anos | Ano ${this.state.year}`;
+        const exactAge = this.calculateExactAge();
+        const isEn = this.state.settings && this.state.settings.language === 'en';
+        const ageStr = isEn
+            ? `Year: ${exactAge.year} | Age: ${exactAge.years} years, ${exactAge.months} months, and ${exactAge.days} days`
+            : `Ano: ${exactAge.year} | Idade: ${exactAge.years} anos, ${exactAge.months} meses e ${exactAge.days} dias`;
+        const badge = document.getElementById('charAgeYearBadge');
+        if (badge) badge.innerText = ageStr;
 
         this.updateFamilyUI();
+
+        if (this.educationSystem) this.educationSystem.renderSchoolUI(this.state);
+        if (this.financeSystem) this.financeSystem.renderFinanceUI(this.state);
+        if (this.jobSystem) this.jobSystem.renderJobsUI(this.state, document.getElementById('jobsListContainer'));
 
         const isWarEra = this.state.currentEra === 'WorldWar1' || this.state.currentEra === 'WorldWar2';
         const isWarYear = (this.state.year >= 1914 && this.state.year <= 1918) || (this.state.year >= 1939 && this.state.year <= 1945);

@@ -144,6 +144,20 @@ class NarrativeEngine {
                 return false;
             }
 
+            if (evt.country_req) {
+                const playerCountry = gameState.nationality || gameState.birthRegion || '';
+                const matchCountry = (evt.country_req === playerCountry) ||
+                    (evt.country_req === 'Alemanha' && (playerCountry === 'Alemanha' || playerCountry === 'Germany')) ||
+                    (evt.country_req === 'Itália' && (playerCountry === 'Itália' || playerCountry === 'Italy')) ||
+                    (evt.country_req === 'Brasil' && (playerCountry === 'Brasil' || playerCountry === 'Brazil')) ||
+                    (evt.country_req === 'EUA' && (playerCountry === 'EUA' || playerCountry === 'Estados Unidos' || playerCountry === 'USA')) ||
+                    (evt.country_req === 'Rússia' && (playerCountry === 'Rússia' || playerCountry === 'União Soviética' || playerCountry === 'União Soviética / Rússia' || playerCountry === 'USSR')) ||
+                    (evt.country_req === 'China' && (playerCountry === 'China')) ||
+                    (evt.country_req === 'Reino Unido' && (playerCountry === 'Reino Unido' || playerCountry === 'UK')) ||
+                    (evt.country_req === 'Japão' && (playerCountry === 'Japão' || playerCountry === 'Japan'));
+                if (!matchCountry) return false;
+            }
+
             // Checar requisitos comportamentais se houver
             if (evt.trait_req && traitMgr) {
                 if (!traitMgr.evaluateRequirements(evt.trait_req)) return false;

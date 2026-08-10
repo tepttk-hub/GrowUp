@@ -1,0 +1,32 @@
+{
+  "social_classes": {
+    "pobre": {
+      "name": "Pobre / Camponês",
+      "money_min": 10,
+      "money_max": 50,
+      "description": "Recursos modestos para sobrevivência básica."
+    },
+    "media": {
+      "name": "Classe Média",
+      "money_min": 100,
+      "money_max": 500,
+      "description": "Faixa equilibrada de recursos e ferramentas."
+    },
+    "rica": {
+      "name": "Nobreza / Elite",
+      "money_min": 100000,
+      "money_max": 1000000,
+      "description": "Grande patrimônio acumulado (100.000 a 1.000.000 de moedas)."
+    }
+  },
+  "starting_attributes": {
+    "health": { "min": 70, "max": 100 },
+    "intelligence": { "min": 40, "max": 80 },
+    "happiness": { "min": 50, "max": 90 },
+    "appearance": { "min": 40, "max": 80 },
+    "reputation": { "min": 30, "max": 70 },
+    "discipline": { "min": 30, "max": 70 },
+    "luck": { "min": 30, "max": 80 }
+  }
+}
+

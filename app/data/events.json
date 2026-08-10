@@ -1,0 +1,554 @@
+[
+  {
+    "id": "evt_infancy_first_words",
+    "scope": "PERSONAL",
+    "stage": "infancy",
+    "min_age": 1, "max_age": 3,
+    "icon": "👶", "category": "Desenvolvimento Infantil",
+    "title": "As Primeiras Palavras Pronunciadas",
+    "description": "Seus pais e familiares se reúnem ao seu redor no abrigo. Eles tentam incentivar você a dizer sua primeira palavra inteligível.",
+    "options": [
+      {
+        "text": "Tentar balbuciar o nome da sua mãe com um sorriso tímido",
+        "outcomes": [
+          { "weight": 70, "happiness_delta": 10, "log": "Sua mãe chorou de emoção com suas primeiras palavras." }
+        ]
+      },
+      {
+        "text": "Apontar para um objeto curioso e tentar nomeá-lo com clareza",
+        "outcomes": [
+          { "weight": 80, "intelligence_delta": 8, "log": "Sua demonstração de curiosidade impressionou seus parentes." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_childhood_playground_dispute",
+    "scope": "PERSONAL",
+    "stage": "childhood",
+    "min_age": 6, "max_age": 11,
+    "icon": "🧒", "category": "Escola & Infância",
+    "title": "Conflito no Pátio de Recreio",
+    "description": "Durante o intervalo, um colega acusa você de ter pegado um pertence sem pedir e começa uma discussão diante de outros colegas.",
+    "options": [
+      {
+        "text": "Tentar conversar calmamente para esclarecer o mal-entendido",
+        "outcomes": [
+          { "weight": 70, "happiness_delta": 5, "reputation_delta": 8, "log": "Você explicou com calma a situação e o colega pediu desculpas pelo mal-entendido." }
+        ]
+      },
+      {
+        "text": "Defender-se energicamente com firmeza sem recuar",
+        "outcomes": [
+          { "weight": 70, "discipline_delta": 5, "reputation_delta": 5, "log": "Você manteve sua postura firme perante a turma." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_school_exam_dilemma",
+    "scope": "PERSONAL",
+    "min_age": 12, "max_age": 17,
+    "icon": "📝", "category": "Escola",
+    "title": "Dilema na Prova Semestral",
+    "description": "Na véspera do exame final de história, um colega oferece uma anotação com o gabarito antecipado das perguntas.",
+    "options": [
+      {
+        "text": "Recusar a cola e estudar até tarde com dedicação",
+        "outcomes": [
+          { "weight": 80, "intelligence_delta": 10, "discipline_delta": 8, "log": "Seu esforço próprio rendeu excelente nota e respeito acadêmico." }
+        ]
+      },
+      {
+        "text": "Aceitar o gabarito para garantir nota máxima sem esforço",
+        "outcomes": [
+          { "weight": 50, "happiness_delta": 5, "log": "Você tirou nota alta, mas sentiu um remorso pela trapaça." },
+          { "weight": 50, "discipline_delta": -10, "reputation_delta": -5, "log": "O professor notou a fraude e aplicou advertência." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_first_romance_confession",
+    "scope": "PERSONAL",
+    "min_age": 14, "max_age": 22,
+    "icon": "💌", "category": "Relacionamentos",
+    "title": "Confissão do Primeiro Amor",
+    "description": "Uma pessoa próxima com quem você compartilha confidências sugere um passeio a sós ao pôr do sol.",
+    "options": [
+      {
+        "text": "Declarar seus sentimentos abertamente com uma carta ou flor",
+        "outcomes": [
+          { "weight": 75, "happiness_delta": 15, "log": "Sua declaração foi correspondida com carinho e entusiasmo!" }
+        ]
+      },
+      {
+        "text": "Manter a amizade cautelosa sem pressa",
+        "outcomes": [
+          { "weight": 80, "discipline_delta": 5, "log": "Vocês continuaram grandes amigos fortalecendo o vínculo." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_family_inheritance_dispute",
+    "scope": "PERSONAL",
+    "min_age": 25, "max_age": 60,
+    "icon": "⚖️", "category": "Família & Dinheiro",
+    "title": "Partilha de Bens Familiares",
+    "description": "Durante a leitura de um testamento familiar, surge um impasse sobre a divisão de uma propriedade histórica.",
+    "options": [
+      {
+        "text": "Propor uma divisão justa e conciliadora com mediação",
+        "outcomes": [
+          { "weight": 85, "reputation_delta": 10, "money_delta": 200, "log": "Sua postura justa evitou um processo judicial e preservou a paz familiar." }
+        ]
+      },
+      {
+        "text": "Exigir a maior parte com advogados agressivos",
+        "outcomes": [
+          { "weight": 60, "money_delta": 500, "happiness_delta": -10, "log": "Você obteve mais moedas, mas afastou parentes próximos." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_health_sudden_illness",
+    "scope": "PERSONAL",
+    "min_age": 10, "max_age": 80,
+    "icon": "🤒", "category": "Saúde",
+    "title": "Mal-Estar Repentino",
+    "description": "Você acorda com febre alta e calafrios intensos no meio da estação fria.",
+    "options": [
+      {
+        "text": "Descansar na cama e tomar chás medicinais e remédios",
+        "outcomes": [
+          { "weight": 90, "health_delta": 10, "energy_delta": 15, "log": "O repouso adequado garantiu sua plena recuperação." }
+        ]
+      },
+      {
+        "text": "Ignorar os sintomas e continuar trabalhando normalmente",
+        "outcomes": [
+          { "weight": 70, "health_delta": -15, "energy_delta": -25, "log": "O esforço excessivo agravou sua saúde exigindo dias de cama." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_career_unexpected_promotion",
+    "scope": "PERSONAL",
+    "min_age": 20, "max_age": 55,
+    "icon": "💼", "category": "Trabalho",
+    "title": "Oportunidade de Promoção",
+    "description": "Seu supervisor imediato pede demissão e a diretoria chama você para assumir a liderança da equipe.",
+    "options": [
+      {
+        "text": "Aceitar o desafio assumindo mais responsabilidades",
+        "outcomes": [
+          { "weight": 85, "money_delta": 300, "reputation_delta": 12, "log": "Você assumiu o novo cargo com aumento salarial e prestígio!" }
+        ]
+      },
+      {
+        "text": "Recusar educadamente por preferir manter a rotina atual",
+        "outcomes": [
+          { "weight": 90, "happiness_delta": 5, "log": "Você manteve sua rotina equilibrada sem o estresse da gestão." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_travel_lost_in_journey",
+    "scope": "PERSONAL",
+    "min_age": 16, "max_age": 70,
+    "icon": "🧭", "category": "Viagem",
+    "title": "Desvio na Trajetória",
+    "description": "Durante uma viagem entre povoados, uma forte tempestade apaga as marcações da estrada principal.",
+    "options": [
+      {
+        "text": "Buscar abrigo temporário e aguardar o tempo melhorar",
+        "outcomes": [
+          { "weight": 85, "discipline_delta": 5, "log": "Sua prudência evitou acidentes e você seguiu viagem em segurança." }
+        ]
+      },
+      {
+        "text": "Forçar o caminho no escuro usando apenas a bússola",
+        "outcomes": [
+          { "weight": 50, "intelligence_delta": 5, "log": "Sua orientação foi precisa e você chegou mais cedo." },
+          { "weight": 50, "health_delta": -8, "log": "Você se atolou no lamaçal e perdeu mantimentos." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_crime_witnessed",
+    "scope": "PERSONAL",
+    "min_age": 16, "max_age": 75,
+    "icon": "🕵️", "category": "Crime & Justiça",
+    "title": "Testemunha Noturna",
+    "description": "Ao retornar para casa tarde da noite, você presencia um roubo a um estabelecimento comercial.",
+    "options": [
+      {
+        "text": "Chamar as autoridades imediatamente e relatar os detalhes",
+        "outcomes": [
+          { "weight": 85, "reputation_delta": 15, "log": "Seu depoimento permitiu recuperar o bem roubado e rendeu gratidão." }
+        ]
+      },
+      {
+        "text": "Afastar-se em silêncio para não se envolver no perigo",
+        "outcomes": [
+          { "weight": 90, "happiness_delta": -2, "log": "Você voltou para casa em segurança sem se expor a riscos." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_unexpected_found_treasure",
+    "scope": "PERSONAL",
+    "min_age": 8, "max_age": 80,
+    "icon": "🪙", "category": "Situações Inesperadas",
+    "title": "Achado Valioso",
+    "description": "Caminhando por um terreno antigo, você encontra uma caixa metálica soterrada com moedas valiosas.",
+    "options": [
+      {
+        "text": "Entregar o achado ao cartório ou autoridade local",
+        "outcomes": [
+          { "weight": 85, "reputation_delta": 15, "money_delta": 100, "log": "Sua honestidade foi recompensada com uma gratificação oficial!" }
+        ]
+      },
+      {
+        "text": "Guardar as moedas para uso pessoal",
+        "outcomes": [
+          { "weight": 90, "money_delta": 250, "log": "Você reforçou suas reservas financeiras pessoais." }
+        ]
+      }
+    ]
+  },
+
+  {
+    "id": "evt_exploration_astrolabe_calibration",
+    "scope": "PERSONAL",
+    "era": "AgeOfExploration",
+    "min_age": 16, "max_age": 60,
+    "icon": "🧭", "category": "Grandes Navegações",
+    "title": "Calibração Náutica do Astrolábio",
+    "description": "Em alto-mar, o capitão solicita auxílio para determinar a latitude exata observando a altura da Estrela Polar.",
+    "options": [
+      {
+        "text": "Realizar medições com o astrolábio de bronze e cruzar com o regimento do sol",
+        "outcomes": [
+          { "weight": 85, "intelligence_delta": 10, "reputation_delta": 8, "log": "Sua leitura náutica evitou um desvio em direção a rochedos!" }
+        ]
+      },
+      {
+        "text": "Consultar as tábuas astronômicas antigas da Casa da Guiné e da Contratação",
+        "outcomes": [
+          { "weight": 80, "discipline_delta": 6, "log": "As tábuas confirmaram o rumo traçado para o porto de escala." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_exploration_scurvy_outbreak",
+    "scope": "PERSONAL",
+    "era": "AgeOfExploration",
+    "min_age": 16, "max_age": 65,
+    "icon": "🍋", "category": "Vida a Bordo",
+    "title": "Surtos de Escorbuto na Travessia",
+    "description": "Após 40 dias sem aportar, vários marinheiros apresentam gengivas inflamadas e fraqueza devido à falta de suprimentos frescos.",
+    "options": [
+      {
+        "text": "Racionar os estoques de frutas cítricas secas e distribuir o caldeirão de ervas medicinais",
+        "outcomes": [
+          { "weight": 85, "health_delta": 8, "reputation_delta": 12, "log": "Sua intervenção com cítricos estancou o avanço do escorbuto na tripulação." }
+        ]
+      },
+      {
+        "text": "Substituir a ração de carne salgada por caldos aquosos para poupar recursos",
+        "outcomes": [
+          { "weight": 70, "health_delta": -5, "energy_delta": -15, "log": "A ração rala manteve o barco em marcha, mas a fraqueza persistiu." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_exploration_storm_cape",
+    "scope": "PERSONAL",
+    "era": "AgeOfExploration",
+    "min_age": 18, "max_age": 60,
+    "icon": "🌊", "category": "Navegação Perigosa",
+    "title": "Tempestade na Passagem do Cabo",
+    "description": "Ocorrem rajadas violentas ao contornar o cabo tempestuoso, ameaçando rasgar as velas latinas da caravela.",
+    "options": [
+      {
+        "text": "Subir aos mastros com a marinhagem para amainar as velas sob chuva forte",
+        "outcomes": [
+          { "weight": 80, "discipline_delta": 10, "reputation_delta": 15, "log": "Seu ato corajoso salvou a armação da caravela!" }
+        ]
+      },
+      {
+        "text": "Garantir a amarração da carga no porão impedindo o adernamento",
+        "outcomes": [
+          { "weight": 85, "money_delta": 50, "log": "As mercadorias valiosas foram salvas sem danos de água salgada." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_exploration_mutiny_tension",
+    "scope": "PERSONAL",
+    "era": "AgeOfExploration",
+    "min_age": 20, "max_age": 60,
+    "icon": "⚔️", "category": "Conflito a Bordo",
+    "title": "Tensão e Conspiração de Mutim",
+    "description": "Marinheiros insatisfeitos com a escassez de água potável murmuram planos de destituir a oficialidade.",
+    "options": [
+      {
+        "text": "Alertar o Capitão-Mor em segredo mantendo a lealdade à carta de navegação",
+        "outcomes": [
+          { "weight": 85, "reputation_delta": 15, "discipline_delta": 10, "log": "O capitão evitou a revolta e recompensou sua fidelidade." }
+        ]
+      },
+      {
+        "text": "Mediar a discussão exigindo aumento da ração de água diretamente aos oficiais",
+        "outcomes": [
+          { "weight": 80, "happiness_delta": 10, "log": "O capitão concordou em abrir um tonel extra de água para acalmar a marinhagem." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_exploration_pirate_encounter",
+    "scope": "PERSONAL",
+    "era": "AgeOfExploration",
+    "min_age": 18, "max_age": 65,
+    "icon": "🏴‍☠️", "category": "Encontro Marítimo",
+    "title": "Avistamento de Galeão Pirata",
+    "description": "Uma embarcação sem bandeira oficial se aproxima na rota das Antilhas com canhões preparados.",
+    "options": [
+      {
+        "text": "Preparar as bombardas de bombordo e responder à investida em posição de defesa",
+        "outcomes": [
+          { "weight": 75, "reputation_delta": 18, "discipline_delta": 8, "log": "Sua artilharia afugentou o atacante preservando a rota comercial!" }
+        ]
+      },
+      {
+        "text": "Manobrar a caravela aproveitando a velocidade do vento leve para fugir",
+        "outcomes": [
+          { "weight": 85, "intelligence_delta": 10, "log": "Sua habilidade ao leme deixou a nau corsária para trás." }
+        ]
+      }
+    ]
+  },
+
+  {
+    "id": "evt_stoneage_beast_attack",
+    "scope": "PERSONAL",
+    "era": "StoneAge",
+    "min_age": 14, "max_age": 60,
+    "icon": "🦣", "category": "Sobrevivência",
+    "title": "Aproximação da Grande Fera",
+    "description": "Um tigre de dentes-de-sabre ronda os arredores do acampamento tribal durante a noite.",
+    "options": [
+      {
+        "text": "Erguer tochas de fogo e assustar o predador em grupo",
+        "outcomes": [
+          { "weight": 85, "reputation_delta": 10, "health_delta": 5, "log": "O fogo colocou a fera em fuga salvando a tribo!" }
+        ]
+      },
+      {
+        "text": "Aguardar em silêncio absoluto no fundo da caverna",
+        "outcomes": [
+          { "weight": 80, "discipline_delta": 5, "log": "O predador passou sem notar a presença do grupo." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_middleages_tournament_invitation",
+    "scope": "PERSONAL",
+    "era": "MiddleAges",
+    "min_age": 16, "max_age": 50,
+    "icon": "⚔️", "category": "Cultura Feudal",
+    "title": "Torneio de Justas do Feudo",
+    "description": "O Senhor Feudal anuncia um torneio de cavaleiros na praça do castelo.",
+    "options": [
+      {
+        "text": "Inscrever-se para competir na arena",
+        "outcomes": [
+          { "weight": 60, "reputation_delta": 20, "money_delta": 150, "log": "Você venceu a justa e recebeu prêmio em moedas de ouro!" },
+          { "weight": 40, "health_delta": -10, "log": "Sua lança se partiu e você sofreu uma queda honrosa." }
+        ]
+      },
+      {
+        "text": "Assistir da arquibancada vibrando com o povo",
+        "outcomes": [
+          { "weight": 90, "happiness_delta": 10, "log": "Você apreciou o festejo festivo do feudo." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_industrial_steam_engine_malfunction",
+    "scope": "PERSONAL",
+    "era": "IndustrialAge",
+    "min_age": 16, "max_age": 60,
+    "icon": "⚙️", "category": "Tecnologia Industrial",
+    "title": "Pressão Crítica na Caldeira",
+    "description": "A manômetro da caldeira a vapor da oficina dispara indicando risco de explosão.",
+    "options": [
+      {
+        "text": "Puxar a válvula de alívio manual com luvas de proteção",
+        "outcomes": [
+          { "weight": 85, "intelligence_delta": 8, "reputation_delta": 10, "log": "Você aliviou o vapor a tempo e evitou o acidente fabril!" }
+        ]
+      },
+      {
+        "text": "Evacuar o prédio e avisar os bombeiros urbanos",
+        "outcomes": [
+          { "weight": 90, "discipline_delta": 5, "log": "A evacuação ordenada protegeu a integridade de todos." }
+        ]
+      }
+    ]
+  },
+
+  {
+    "id": "evt_ww2_france_occupation_rationing",
+    "scope": "PERSONAL",
+    "era": "WorldWar2",
+    "country_req": "france",
+    "min_age": 18, "max_age": 60,
+    "icon": "🇫🇷", "category": "França sob Ocupação",
+    "title": "Racionamento em Paris Ocupada",
+    "description": "Sob o domínio militar alemão, os cupons de racionamento de pão e combustível estão escassos na capital.",
+    "options": [
+      {
+        "text": "Ajudar o mercado negro comunitário a distribuir alimentos para famílias necessitadas",
+        "outcomes": [
+          { "weight": 80, "reputation_delta": 12, "happiness_delta": 8, "log": "Sua ajuda alimentou crianças do bairro parisiense sob ocupação." }
+        ]
+      },
+      {
+        "text": "Cultivar uma horta comunitária discreta no quintal",
+        "outcomes": [
+          { "weight": 85, "health_delta": 8, "discipline_delta": 6, "log": "Os vegetais frescos mantiveram sua família saudável durante a escassez." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evt_ww2_france_maquis_sabotage",
+    "scope": "PERSONAL",
+    "era": "WorldWar2",
+    "country_req": "france",
+    "min_age": 18, "max_age": 55,
+    "icon": "🌲", "category": "Resistência Francesa (Maquis)",
+    "title": "Operação de Sabotagem Ferroviária",
+    "description": "Os partisanos da Resistência Maquis nos Alpes convidam você para neutralizar um comboio de suprimentos do Eixo.",
+    "options": [
+      {
+        "text": "Instalar os trilhos de descarrilamento no desfiladeiro à meia-noite",
+        "outcomes": [
+          { "weight": 75, "reputation_delta": 20, "intelligence_delta": 10, "log": "A operação da Resistência atrasou o avanço militar inimigo!" }
+        ]
+      },
+      {
+        "text": "Operar o rádio clandestino transmitindo códigos para Londres",
+        "outcomes": [
+          { "weight": 85, "intelligence_delta": 12, "log": "Suas transmissões informaram a inteligência dos Aliados com precisão." }
+        ]
+      }
+    ]
+  },
+
+  {
+    "id": "evt_ww2_germany_regime",
+    "scope": "PERSONAL", "era": "WorldWar2", "country_req": "germany", "min_age": 18, "max_age": 60,
+    "icon": "🇩🇪", "category": "Dilema Histórico", "title": "Pressão de Conformidade Militar",
+    "description": "Patrulhas exigem juramentos de fidelidade e alistamento nas linhas de defesa em Berlim.",
+    "options": [
+      { "text": "Ajudar famílias perseguidas em porões clandestinos", "outcomes": [ { "weight": 80, "reputation_delta": 15, "log": "Você salvou vidas arriscando sua própria segurança." } ] },
+      { "text": "Trabalhar na linha de produção fabril civil em silêncio", "outcomes": [ { "weight": 85, "discipline_delta": 5, "log": "Você evitou os fronts de combate direto mantendo-se produtivo." } ] }
+    ]
+  },
+  {
+    "id": "evt_ww2_italy_partisans",
+    "scope": "PERSONAL", "era": "WorldWar2", "country_req": "italy", "min_age": 18, "max_age": 60,
+    "icon": "🇮🇹", "category": "Dilema Histórico", "title": "A Aliança das Montanhas",
+    "description": "Partisanos italianos solicitam abrigo e mapas das patrulhas nas colinas do norte.",
+    "options": [
+      { "text": "Fornecer suprimentos e rotas de fuga aos partisans", "outcomes": [ { "weight": 85, "reputation_delta": 15, "log": "Sua ajuda fortaleceu a resistência italiana contra o regime." } ] },
+      { "text": "Permanecer na vila rural cuidando das lavouras de alimentos", "outcomes": [ { "weight": 90, "health_delta": 5, "log": "Você manteve o abastecimento da sua comunidade rural." } ] }
+    ]
+  },
+  {
+    "id": "evt_ww2_brazil_feb",
+    "scope": "PERSONAL", "era": "WorldWar2", "country_req": "brazil", "min_age": 18, "max_age": 60,
+    "icon": "🇧🇷", "category": "Dilema Histórico", "title": "A Cobra Vai Fumar: Convocação da FEB",
+    "description": "O Brasil envia a Força Expedicionária Brasileira (FEB) para combater nos Apeninos italianos.",
+    "options": [
+      { "text": "Alistar-se como pracinheiro da FEB na Tomada de Monte Castello", "outcomes": [ { "weight": 80, "reputation_delta": 20, "log": "Sua bravura em Monte Castello foi condecorada com honras!" } ] },
+      { "text": "Trabalhar na campanha da borracha para abastecimento aliado", "outcomes": [ { "weight": 85, "money_delta": 150, "log": "Seu trabalho na produção fortaleceu a logística dos Aliados." } ] }
+    ]
+  },
+  {
+    "id": "evt_ww2_usa_pearlharbor",
+    "scope": "PERSONAL", "era": "WorldWar2", "country_req": "usa", "min_age": 18, "max_age": 60,
+    "icon": "🇺🇸", "category": "Dilema Histórico", "title": "Arsenal da Democracia",
+    "description": "Após o ataque a Pearl Harbor, os EUA convocam voluntários e ampliam a produção de navios Liberty.",
+    "options": [
+      { "text": "Ingressar na Marinha do Pacífico nas operações do Atol de Midway", "outcomes": [ { "weight": 80, "reputation_delta": 18, "log": "Sua atuação no Pacífico fortaleceu a frota naval." } ] },
+      { "text": "Trabalhar no estaleiro naval aumentando a cadência de produção", "outcomes": [ { "weight": 85, "money_delta": 200, "log": "Sua produtividade no estaleiro ajudou a erguer a frota militar." } ] }
+    ]
+  },
+  {
+    "id": "evt_ww2_ussr_stalingrad",
+    "scope": "PERSONAL", "era": "WorldWar2", "country_req": "ussr", "min_age": 18, "max_age": 60,
+    "icon": "🇷🇺", "category": "Dilema Histórico", "title": "A Defesa do Volga",
+    "description": "Em Stalingrado, civis e soldados organizam a resistência rua por rua nas fábricas da cidade.",
+    "options": [
+      { "text": "Defender a Usina de Tratores reestruturando o maquinário", "outcomes": [ { "weight": 80, "reputation_delta": 20, "log": "Sua coragem na defesa da usina impediu o avanço inimigo!" } ] },
+      { "text": "Operar a linha de produção nos Urais fabricando tanques T-34", "outcomes": [ { "weight": 85, "discipline_delta": 10, "log": "Os tanques produzidos sob seu turno lideraram a virada no front." } ] }
+    ]
+  },
+  {
+    "id": "evt_ww2_china_resistance",
+    "scope": "PERSONAL", "era": "WorldWar2", "country_req": "china", "min_age": 18, "max_age": 60,
+    "icon": "🇨🇳", "category": "Dilema Histórico", "title": "A Rota da Birmânia",
+    "description": "Voluntários trabalham sem cessar na construção da Rota da Birmânia para transporte de insumos.",
+    "options": [
+      { "text": "Transportar suprimentos médicos pelas estradas de montanha", "outcomes": [ { "weight": 80, "reputation_delta": 15, "log": "Os medicamentos entregues salvaram postos no interior." } ] },
+      { "text": "Organizar redes de agricultura comunitária nos vales do interior", "outcomes": [ { "weight": 85, "health_delta": 8, "log": "A safra preservou o abastecimento do povoado." } ] }
+    ]
+  },
+  {
+    "id": "evt_ww2_uk_blitz",
+    "scope": "PERSONAL", "era": "WorldWar2", "country_req": "uk", "min_age": 18, "max_age": 60,
+    "icon": "🇬🇧", "category": "Dilema Histórico", "title": "Resistência no Blitz de Londres",
+    "description": "Sereias de ataque aéreo soam em Londres durante as noites de bombardeio da Luftwaffe.",
+    "options": [
+      { "text": "Atuar na defesa civil apagando incêndios e guiando os abrigos", "outcomes": [ { "weight": 85, "reputation_delta": 15, "log": "Sua atuação no corpo de resgate salvou vizinhos durante o Blitz!" } ] },
+      { "text": "Trabalhar na equipe da BBC transmitindo mensagens de coragem", "outcomes": [ { "weight": 85, "intelligence_delta": 10, "log": "Sua voz no rádio manteve o moral da nação elevado." } ] }
+    ]
+  },
+  {
+    "id": "evt_ww2_japan_pacific",
+    "scope": "PERSONAL", "era": "WorldWar2", "country_req": "japan", "min_age": 18, "max_age": 60,
+    "icon": "🇯🇵", "category": "Dilema Histórico", "title": "Defesa Insular e Racionamento",
+    "description": "As frotas navais solicitam apoio cívico e contenção rigorosa de mantimentos em Tóquio.",
+    "options": [
+      { "text": "Organizar a contenção de recursos e redistribuição nas vilas", "outcomes": [ { "weight": 85, "discipline_delta": 10, "log": "Sua disciplina manteve a ordem e o apoio às famílias." } ] },
+      { "text": "Trabalhar nas oficinas de manutenção naval dos estaleiros", "outcomes": [ { "weight": 85, "intelligence_delta": 8, "log": "Seu trabalho garantiu o reparo de embarcações." } ] }
+    ]
+  },
+
+  {
+    "id": "evt_modern_ai_breakthrough",
+    "scope": "PERSONAL", "era": "ModernAge", "min_age": 18, "max_age": 65,
+    "icon": "💻", "category": "Tecnologia Moderna", "title": "Descoberta em Inteligência Artificial",
+    "description": "Seu laboratório descobre um algoritmo eficiente de otimização energética.",
+    "options": [
+      { "text": "Publicar a descoberta em código aberto para a comunidade global", "outcomes": [ { "weight": 85, "reputation_delta": 20, "intelligence_delta": 12, "log": "Sua generosidade científica foi ovacionada mundialmente!" } ] },
+      { "text": "Patentear a tecnologia com investidores privados", "outcomes": [ { "weight": 85, "money_delta": 600, "log": "Você obteve grande retorno financeiro pela inovação." } ] }
+    ]
+  }
+]

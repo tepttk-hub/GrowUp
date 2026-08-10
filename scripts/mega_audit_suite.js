@@ -2,11 +2,11 @@ const fs = require('fs');
 const path = require('path');
 
 // Carregar Dados do Jogo
-const demoData = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/demographics.json'), 'utf8'));
-const erasData = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/eras.json'), 'utf8'));
-const eventsData = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/events.json'), 'utf8'));
-const jobsData = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/jobs.json'), 'utf8'));
-const figuresData = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/historical_figures.json'), 'utf8'));
+const demoData = JSON.parse(fs.readFileSync(path.join(__dirname, '../app/data/demographics.json'), 'utf8'));
+const erasData = JSON.parse(fs.readFileSync(path.join(__dirname, '../app/data/eras.json'), 'utf8'));
+const eventsData = JSON.parse(fs.readFileSync(path.join(__dirname, '../app/data/events.json'), 'utf8'));
+const jobsData = JSON.parse(fs.readFileSync(path.join(__dirname, '../app/data/jobs.json'), 'utf8'));
+const figuresData = JSON.parse(fs.readFileSync(path.join(__dirname, '../app/data/historical_figures.json'), 'utf8'));
 
 // Carregar name_system.js
 const { DemographicEngine, GlobalizationSystem, AssimilationSystem } = require('../app/renderer/name_system.js');

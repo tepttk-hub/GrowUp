@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 
 // Carrega os dados de demografia
-const demoData = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'demographics.json'), 'utf8'));
+const demoData = JSON.parse(fs.readFileSync(path.join(__dirname, 'app', 'data', 'demographics.json'), 'utf8'));
 
 // Simula o ambiente do browser para as classes do sistema de nomes
 globalThis.window = globalThis;

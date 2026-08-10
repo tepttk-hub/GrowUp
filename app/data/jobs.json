@@ -1,0 +1,280 @@
+[
+  { 
+    "id": "mammoth_hunter", "title": "Caçador de Mamutes", "era": "StoneAge", "category": "Manual", "min_age": 16, "daily_salary": 35, "energy_cost": 20, "description": "Lidere investidas contra grandes feras para abastecer a tribo.", "min_health": 50, "min_discipline": 30, "work_days": [1, 2, 3, 4, 5] 
+  },
+  { 
+    "id": "fruit_gatherer", "title": "Coletor de Frutas", "era": "StoneAge", "category": "Manual", "min_age": 16, "daily_salary": 18, "energy_cost": 10, "description": "Percorra os vales coletando ervas medicinais e frutos frescos.", "min_health": 20, "min_discipline": 10, "work_days": [1, 2, 3, 4, 5] 
+  },
+  { 
+    "id": "stone_craftsman", "title": "Artesão de Pedra", "era": "StoneAge", "category": "Manual", "min_age": 16, "daily_salary": 28, "energy_cost": 15, "description": "Molde machados de sílex e ferramentas polidas.", "min_intelligence": 40, "min_discipline": 25, "work_days": [1, 2, 3, 4, 5] 
+  },
+  { 
+    "id": "tribal_shaman", "title": "Xamã Tribais", "era": "StoneAge", "category": "Public", "min_age": 18, "daily_salary": 45, "energy_cost": 12, "description": "Interprete os sinais da natureza e cuide da saúde espiritual.", "min_intelligence": 60, "min_reputation": 50, "work_days": [1, 2, 3, 4, 5] 
+  },
+
+  { 
+    "id": "royal_alchemist", "title": "Alquimista Real", "era": "MiddleAges", "category": "Health", "min_age": 18, "req_education": "secondary", "daily_salary": 65, "energy_cost": 15, "description": "Destile elixires e pesquise a pedra filosofal nos castelos.", "min_intelligence": 65, "min_discipline": 40, "work_days": [1, 2, 3, 4, 5],
+    "interview_questions": [
+      {
+        "question": "1. O Grão-Mestre Alquimista pergunta: 'Como você reage quando um experimento liberta vapores desconhecidos no laboratório?'",
+        "options": [
+          { "text": "Isolar o recipiente, regular a ventilação e registrar a alteração no diário com precisão", "points": 40 },
+          { "text": "Cobrir o vaso com pano úmido e aguardar o vapor dissipar antes de prosseguir", "points": 25 },
+          { "text": "Abandonar o laboratório às pressas sem fechar os registros de ventilação", "points": 10 }
+        ]
+      },
+      {
+        "question": "2. O Conselho pergunta: 'Qual a ética na manipulação de elixires medicinais para a corte?'",
+        "options": [
+          { "text": "Testar rigorosamente em frascos de controle garantindo segurança antes de entregar à corte", "points": 40 },
+          { "text": "Oferecer o tônico com recomendações de dosagem moderada", "points": 25 },
+          { "text": "Apressar a entrega da mistura sem validar a estabilidade dos compostos", "points": 10 }
+        ]
+      },
+      {
+        "question": "3. O Bispo pergunta: 'Como conciliar a pesquisa herbal com os dogmas e tradições reais?'",
+        "options": [
+          { "text": "Documentar a utilidade natural das plantas fundamentando a pesquisa em benefícios públicos", "points": 40 },
+          { "text": "Evitar experimentos controversos em horários de visitação da catedral", "points": 25 },
+          { "text": "Desafiar abertamente os conselheiros sem apresentar provas acadêmicas", "points": 10 }
+        ]
+      }
+    ]
+  },
+  { 
+    "id": "feudal_knight", "title": "Cavaleiro Feudal", "era": "MiddleAges", "category": "Military", "min_age": 18, "daily_salary": 80, "energy_cost": 22, "description": "Patrulhe os feudos armados de malha de ferro e lança.", "min_health": 60, "min_reputation": 50, "work_days": [1, 2, 3, 4, 5],
+    "interview_questions": [
+      {
+        "question": "1. O Comandante da Guarda pergunta: 'Em caso de emboscada noturna na fronteira, qual a primeira ordem à patrulha?'",
+        "options": [
+          { "text": "Formar quadrado defensivo com escudos erguidos e enviar sinalizador ao castelo", "points": 40 },
+          { "text": "Manter a linha de patrulha unida e recuar devagar até o posto avançado", "points": 25 },
+          { "text": "Carga solo de cavalaria no escuro contra o inimigo sem cobertura", "points": 10 }
+        ]
+      },
+      {
+        "question": "2. O Comandante pergunta: 'Como tratar os aldeões durante a arrecadação do tributo feudal?'",
+        "options": [
+          { "text": "Manter a disciplina militar com justiça, evitando abusos e protegendo as colheitas", "points": 40 },
+          { "text": "Recolher o tributo estipulado sem se envolver em disputas locais", "points": 25 },
+          { "text": "Confiscar mantimentos além da cota permitida sem autorização do feudo", "points": 10 }
+        ]
+      },
+      {
+        "question": "3. O Senhor Feudal pergunta: 'Qual seu compromisso caso o feudo vizinho declare cerco?'",
+        "options": [
+          { "text": "Liderar a guarnição na muralha até a chegada dos reforços da aliança", "points": 40 },
+          { "text": "Reforçar as portas do portão principal com trabucos defensivos", "points": 25 },
+          { "text": "Abandonar a guarnição sem dar o alarme para a população civil", "points": 10 }
+        ]
+      }
+    ]
+  },
+
+  { 
+    "id": "naval_cartographer", "title": "Cartógrafo Naval", "era": "AgeOfExploration", "category": "Office", "min_age": 16, "req_education": "secondary", "daily_salary": 70, "energy_cost": 14, "description": "Desenhe portulanos e mapas de navegação transoceânica para caravelas.", "min_intelligence": 60, "min_discipline": 40, "work_days": [1, 2, 3, 4, 5],
+    "interview_questions": [
+      {
+        "question": "1. O Piloto-Mestre da Esquadra pergunta: 'Ao avistar uma nova costa desconhecida, como registrar as declinações no portulano?'",
+        "options": [
+          { "text": "Cruzar medições do astrolábio e da bússola magnética antes de traçar as linhas de rumo", "points": 40 },
+          { "text": "Anotar o contorno visível na caderneta e revisar ao chegar no porto de apoio", "points": 25 },
+          { "text": "Desenhar monstrengos marinhos e estimar as distâncias sem conferir o quadrante", "points": 10 }
+        ]
+      },
+      {
+        "question": "2. O Capitão pergunta: 'Como preservar os pergaminhos náuticos durante tempestades em alto-mar?'",
+        "options": [
+          { "text": "Guardar os mapas em estojos de couro encerado e selados com cera de abelha no porão seco", "points": 40 },
+          { "text": "Manter os pergaminhos dobrados no armário da cabine do capitão", "points": 25 },
+          { "text": "Deixar as cartas náuticas expostas sobre a mesa de navegação ao relento", "points": 10 }
+        ]
+      },
+      {
+        "question": "3. O Provedor da Armada pergunta: 'Qual sua atitude caso encontre discrepâncias entre mapas antigos e a rota real?'",
+        "options": [
+          { "text": "Corrigir os dados com medições empíricas e avisar a armada oficial", "points": 40 },
+          { "text": "Registrar a margem de erro como nota de rodapé no portulano", "points": 25 },
+          { "text": "Rasurar a carta náutica omitindo a rota corrigida dos navegadores", "points": 10 }
+        ]
+      }
+    ]
+  },
+  { 
+    "id": "caravel_pilot", "title": "Piloto de Caravela", "era": "AgeOfExploration", "category": "Manual", "min_age": 18, "daily_salary": 85, "energy_cost": 20, "description": "Manobre velas latinas e conduza embarcações através de tempestades oceânicas.", "min_health": 55, "min_discipline": 50, "work_days": [1, 2, 3, 4, 5],
+    "interview_questions": [
+      {
+        "question": "1. O Capitão da Armada pergunta: 'Ao enfrentar ventos contrários em mar aberto, qual a manobra com velas latinas?'",
+        "options": [
+          { "text": "Executar a bolina alternando os bordos para avançar contra o vento com precisão", "points": 40 },
+          { "text": "Recolher as velas superiores e manter o leme firme na correnteza marinha", "points": 25 },
+          { "text": "Soltar todas as adriças e deixar a embarcação à deriva no temporal", "points": 10 }
+        ]
+      },
+      {
+        "question": "2. O Imediato pergunta: 'Como agir caso a tripulação demonstre inquietação após semanas sem avistar terra?'",
+        "options": [
+          { "text": "Manter a disciplina com transparência, apresentando a rota calculada e racionando a água", "points": 40 },
+          { "text": "Aumentar a vigilância no mastro de gávea oferecendo bonificação à primeira vista de terra", "points": 25 },
+          { "text": "Prometer tesouros falsos e ocultar os mantimentos restantes da marinhagem", "points": 10 }
+        ]
+      },
+      {
+        "question": "3. O Comandante pergunta: 'Como agir ao navegar perto de recifes de corais em águas rasas?'",
+        "options": [
+          { "text": "Lançar o prumo de mão continuamente e enviar o escaler à frente para sondar a profundidade", "points": 40 },
+          { "text": "Reduzir a velame e navegar apenas durante a luz do dia", "points": 25 },
+          { "text": "Acelerar a caravela em velocidade máxima para atravessar o canal sem medições", "points": 10 }
+        ]
+      }
+    ]
+  },
+
+  { 
+    "id": "factory_worker", "title": "Operário de Fábrica", "era": "IndustrialAge", "category": "Manual", "min_age": 16, "daily_salary": 45, "energy_cost": 18, "description": "Opere teares mecânicos sob o fuligem das chaminés industriais.", "min_health": 35, "min_discipline": 30, "work_days": [1, 2, 3, 4, 5],
+    "interview_questions": [
+      {
+        "question": "1. O Gerente de Produção pergunta: 'Como você lida com o aquecimento das engrenagens no meio do turno?'",
+        "options": [
+          { "text": "Aplicar lubrificante nos eixos com cuidado sem interromper a esteira", "points": 40 },
+          { "text": "Diminuir temporariamente a rotação do motor a vapor da linha", "points": 25 },
+          { "text": "Ignorar o ruído de atrito até o término do expediente", "points": 10 }
+        ]
+      },
+      {
+        "question": "2. O Engenheiro da Usina pergunta: 'Qual o procedimento ao identificar vazamento no duto de vapor?'",
+        "options": [
+          { "text": "Isolar a válvula da seção afetada e avisar a equipe de manutenção mecânica", "points": 40 },
+          { "text": "Sinalizar a área com placas de alerta e diminuir a pressão", "points": 25 },
+          { "text": "Tentar estancar a tubulação fervente com pano seco sem proteção", "points": 10 }
+        ]
+      },
+      {
+        "question": "3. O Supervisor da Fábrica pergunta: 'Como manter o ritmo produtivo em jornadas longas?'",
+        "options": [
+          { "text": "Manter postura focada, respeitando os turnos e normas de segurança interna", "points": 40 },
+          { "text": "Organizar os materiais da bancada antes do início da montagem", "points": 25 },
+          { "text": "Operar os maquinários pesados conversando sem olhar para os teares", "points": 10 }
+        ]
+      }
+    ]
+  },
+
+  { 
+    "id": "fighter_pilot", "title": "Piloto de Caça", "era": "WorldWar2", "category": "Military", "min_age": 18, "req_education": "secondary", "daily_salary": 120, "energy_cost": 22, "description": "Conduza missões de interceptação aérea em alta velocidade.", "min_health": 65, "min_intelligence": 60, "work_days": [1, 2, 3, 4, 5],
+    "interview_questions": [
+      {
+        "question": "1. O Comandante da Esquadrilha pergunta: 'Ao ser perseguido por caça inimigo em altitude inferior, qual a manobra?'",
+        "options": [
+          { "text": "Puxar curva de subida acentuada usando a posição do sol para ofuscar o perseguidor", "points": 40 },
+          { "text": "Entrar em mergulho controlado para ganhar velocidade de evasão", "points": 25 },
+          { "text": "Nivelar as asas e manter velocidade em linha reta tornando-se alvo fácil", "points": 10 }
+        ]
+      },
+      {
+        "question": "2. O Instrutor de Voo pergunta: 'Qual a prioridade quando o indicador de combustível entrar no reservatório de reserva?'",
+        "options": [
+          { "text": "Informar a formação por rádio e retornar imediatamente à base de pouso mais próxima", "points": 40 },
+          { "text": "Reduzir a mistura de combustível e ajustar a hélice para alcance máximo", "points": 25 },
+          { "text": "Engajar novo combate distante sem calcular o consumo de retorno", "points": 10 }
+        ]
+      },
+      {
+        "question": "3. O Comandante da Base pergunta: 'Como proceder ao proteger os aviões bombardeiros da esquadra?'",
+        "options": [
+          { "text": "Manter a cobertura superior em formação cerrada repelindo interceptadores inimigos", "points": 40 },
+          { "text": "Patrulhar as flanqueadas em altitude de suporte visual", "points": 25 },
+          { "text": "Abandonar a escolta dos bombardeiros para caçar alvos isolados", "points": 10 }
+        ]
+      }
+    ]
+  },
+
+  { 
+    "id": "store_assistant", "title": "Atendente de Loja", "era": "ModernAge", "category": "Retail", "min_age": 16, "daily_salary": 120, "energy_cost": 14, "description": "Atenda clientes no balcão, organize estoques e opere o caixa.", "min_intelligence": 30, "min_discipline": 30, "work_days": [1, 2, 3, 4, 5],
+    "interview_questions": [
+      {
+        "question": "1. O Gerente pergunta: 'Um cliente insatisfeito exige a troca de um produto sem nota fiscal. Como proceder?'",
+        "options": [
+          { "text": "Ouvir com paciência, verificar a compra pelo sistema e consultar o supervisor", "points": 40 },
+          { "text": "Explicar as políticas da empresa educadamente oferecendo crédito na loja", "points": 25 },
+          { "text": "Discutir asperamente no balcão apontando a ausência da nota fiscal", "points": 10 }
+        ]
+      },
+      {
+        "question": "2. O Supervisor pergunta: 'Como você organiza a reposição de produtos nas prateleiras?'",
+        "options": [
+          { "text": "Aplicar o método FIFO colocando os produtos com vencimento próximo à frente", "points": 40 },
+          { "text": "Empilhar os novos produtos nas prateleiras de forma organizada", "points": 25 },
+          { "text": "Deixar caixas de estoque nos corredores atrapalhando a passagem dos clientes", "points": 10 }
+        ]
+      },
+      {
+        "question": "3. O Gerente Comercial pergunta: 'O que você faz se detectar uma divergência de troco no caixa?'",
+        "options": [
+          { "text": "Conferir o relatório de vendas, identificar a diferença e reportar imediatamente à gerência", "points": 40 },
+          { "text": "Recontar as notas do gaveteiro no término do expediente", "points": 25 },
+          { "text": "Ignorar a diferença e fechar o caixa sem avisar a contabilidade", "points": 10 }
+        ]
+      }
+    ]
+  },
+  { 
+    "id": "office_clerk", "title": "Escriturário Administrativo", "era": "ModernAge", "category": "Office", "min_age": 16, "req_education": "secondary", "daily_salary": 140, "energy_cost": 12, "description": "Gerencie relatórios em planilhas, arquivos corporativos e correspondências.", "min_intelligence": 55, "min_discipline": 45, "work_days": [1, 2, 3, 4, 5],
+    "interview_questions": [
+      {
+        "question": "1. O Diretor Administrativo pergunta: 'Como priorizar tarefas ao receber múltiplos relatórios urgentes?'",
+        "options": [
+          { "text": "Classificar por prazos de entrega e impacto financeiro, alinhando com os departamentos", "points": 40 },
+          { "text": "Executar os relatórios mais curtos primeiro para reduzir a lista de pendências", "points": 25 },
+          { "text": "Deixar as solicitações acumularem na caixa de entrada sem responder aos prazos", "points": 10 }
+        ]
+      },
+      {
+        "question": "2. O Gerente Operacional pergunta: 'Como garantir a confidencialidade de documentos da empresa?'",
+        "options": [
+          { "text": "Armazenar arquivos em pastas protegidas com senha e acesso restrito", "points": 40 },
+          { "text": "Manter os relatórios guardados em gavetas trancadas na mesa de trabalho", "points": 25 },
+          { "text": "Deixar documentos financeiros impressos sobre a mesa receptiva da recepção", "points": 10 }
+        ]
+      },
+      {
+        "question": "3. O Chefe de Departamento pergunta: 'Como agir se encontrar um erro de fórmula numa planilha aprovada?'",
+        "options": [
+          { "text": "Identificar a origem da divergência, corrigir os valores e notificar a supervisão", "points": 40 },
+          { "text": "Ajustar o resultado final manualmente no relatório da reunião", "points": 25 },
+          { "text": "Ocultar a planilha e culpar o estagiário pela falha de digitação", "points": 10 }
+        ]
+      }
+    ]
+  },
+  { 
+    "id": "ai_developer", "title": "Desenvolvedor de IA", "era": "ModernAge", "category": "Technology", "min_age": 18, "req_education": "secondary", "daily_salary": 220, "energy_cost": 15, "description": "Treine modelos neurais avançados e arquiteturas de código.", "min_intelligence": 80, "min_discipline": 45, "work_days": [1, 2, 3, 4, 5],
+    "interview_questions": [
+      {
+        "question": "1. O Tech Lead pergunta: 'Seu modelo neural apresenta overfitting nos dados de treino. Como agir?'",
+        "options": [
+          { "text": "Aplicar Dropout, Data Augmentation e regularização L2 com validação cruzada", "points": 40 },
+          { "text": "Reduzir a complexidade da arquitetura de camadas ocultas da rede", "points": 25 },
+          { "text": "Treinar por mais 1000 épocas com os mesmos dados de treino sem alterar parâmetros", "points": 10 }
+        ]
+      },
+      {
+        "question": "2. O Engenheiro Principal pergunta: 'Como garantir a latência ideal da API de inferência em produção?'",
+        "options": [
+          { "text": "Quantizar o modelo para ONNX/TensorRT e implementar rotas de cache distribuído", "points": 40 },
+          { "text": "Configurar auto-scaling de instâncias de GPU no provedor de nuvem", "points": 25 },
+          { "text": "Remover os testes de carga e implantar a versão pesada direto em ambiente final", "points": 10 }
+        ]
+      },
+      {
+        "question": "3. O Diretor de Tecnologia pergunta: 'Como abordar o viés ético em modelos de dados de contratação?'",
+        "options": [
+          { "text": "Auditar o dataset, remover variáveis sensíveis e aplicar métricas de equidade", "points": 40 },
+          { "text": "Aumentar a amostragem de validação em subgrupos populacionais", "points": 25 },
+          { "text": "Ignorar a distribuição dos dados e confiar cegamente nos pesos neurais", "points": 10 }
+        ]
+      }
+    ]
+  }
+]
