@@ -243,243 +243,174 @@
     <!-- ==========================================================================
          2. TELA PRINCIPAL DE SIMULAÇÃO (SISTEMA DE ABAS)
          ========================================================================== -->
-    <section class="screen" id="simScreen">
-        <header class="app-header">
-            <div class="header-brand" id="headerLogoBtn" style="cursor: pointer;">
-                <span>📜 GROWUP</span>
+    <!-- ==========================================================================
+         2. TELA PRINCIPAL DE SIMULAÇÃO (MOCK-MATCHING 3-COLUMN SLEEK LAYOUT)
+         ========================================================================== -->
+    <section class="screen" id="simScreen" style="background:#f1f5f9; min-height:100vh;">
+        <!-- TOP HEADER NAV BAR -->
+        <header class="layout-header-nav">
+            <div class="layout-brand" id="headerLogoBtn" style="cursor: pointer;">
+                <span>GROW UP 🌱</span>
             </div>
-            <div style="font-size:0.85rem; color:var(--accent-gold); font-weight:600;" id="charAgeYearBadge">
-                0 Anos | Ano -10.000
+            
+            <div class="layout-header-user-summary">
+                <span id="layoutHeaderName"><b>Alex Morgan</b> 📝</span>
+                <span id="layoutHeaderDetails">Age: 27 years • Male • Single • New York, United States 🇺🇸</span>
+            </div>
+
+            <div class="layout-header-right">
+                <div class="bank-balance-display">
+                    <span class="bank-balance-amount" id="layoutBankBalance">$184,250</span>
+                    <span class="bank-balance-label">Bank Balance</span>
+                </div>
+                <div style="display:flex; gap:12px; font-size:1.2rem; cursor:pointer;">
+                    <span id="btnNotificationsBadge" title="Notificações" style="position:relative;">🔔<span style="position:absolute; top:-4px; right:-6px; background:#dc2626; color:#fff; font-size:0.65rem; padding:1px 5px; border-radius:10px; font-weight:700;">3</span></span>
+                    <span id="btnAchievementsTop" title="Conquistas">🏆</span>
+                    <span id="btnOpenConfigTop" title="Configurações">⚙️</span>
+                </div>
             </div>
         </header>
 
-        <!-- BARRA DE NAVEGAÇÃO POR ABAS DEDICADAS -->
-        <nav class="sim-tab-bar">
-            <button class="sim-tab-btn active" data-tab="tabLife">👤 Vida Geral</button>
-            <button class="sim-tab-btn" data-tab="tabSchool" id="tabSchoolBtn">🎓 Educação & Treinamento</button>
-            <button class="sim-tab-btn" data-tab="tabSkills" id="tabSkillsBtn">⭐ Habilidades & Hábitos</button>
-            <button class="sim-tab-btn" data-tab="tabJob" id="tabJobBtn">💼 Trabalho & Carreira</button>
-            <button class="sim-tab-btn" data-tab="tabFamily">👨‍👩‍👧 Família & Relações</button>
-            <button class="sim-tab-btn" data-tab="tabFinance">💰 Finanças & Economia</button>
-            <button class="sim-tab-btn" data-tab="tabNews" id="tabNewsBtn">📰 Notícias & Jornal</button>
-            <button class="sim-tab-btn" data-tab="tabHistory">📜 Histórico da Vida</button>
-        </nav>
+        <!-- MAIN 3-COLUMN GRID -->
+        <div class="layout-main-grid">
+            
+            <!-- LEFT SIDEBAR MENU -->
+            <aside class="layout-sidebar-left">
+                <button class="sidebar-menu-btn active" data-tab="tabSchool" id="tabSchoolBtn">🎓 Education <span>›</span></button>
+                <button class="sidebar-menu-btn" data-tab="tabJob" id="tabJobBtn">💼 Career</button>
+                <button class="sidebar-menu-btn" data-tab="tabFamily">🏠 Family</button>
+                <button class="sidebar-menu-btn" data-tab="tabLife">💖 Relationships</button>
+                <button class="sidebar-menu-btn" data-tab="tabFriends">👥 Friends</button>
+                <button class="sidebar-menu-btn" data-tab="tabHealth">🩺 Health</button>
+                <button class="sidebar-menu-btn" data-tab="tabSkills" id="tabSkillsBtn">⚽ Activities</button>
+                <button class="sidebar-menu-btn" data-tab="tabCrime">🎭 Crime</button>
+                <button class="sidebar-menu-btn" data-tab="tabFame">⭐ Fame</button>
+                <button class="sidebar-menu-btn" data-tab="tabSocial">💬 Social</button>
+                <button class="sidebar-menu-btn" data-tab="tabTravel">✈️ Travel</button>
+                <button class="sidebar-menu-btn" data-tab="tabPets">🐾 Pets</button>
 
-        <main class="sim-container">
+                <div class="sidebar-divider"></div>
 
-            <!-- Coluna 1: Retrato Modular 2D & 8 Atributos -->
-            <aside class="panel-premium">
-                <div class="panel-header">👤 Personagem</div>
-
-                <div class="portrait-card">
-                    <div class="portrait-canvas-wrapper">
-                        <canvas id="portraitCanvas"></canvas>
-                    </div>
-                    <div class="character-name-title" id="charFullName">Aruan do Vale</div>
-                    <div class="character-sub" id="charSubTitle">Caçador | Era: Idade da Pedra</div>
-                    <div class="character-sub" id="charHeritage" style="color:var(--accent-gold); font-size: 0.75rem; margin-top: 2px;">Origem: Tribo do Urso</div>
-                </div>
-
-                <div class="panel-header">📊 Atributos de Vida</div>
-
-                <div class="attributes-grid">
-                    <div class="attr-item">
-                        <div class="attr-info"><span>❤️ Saúde</span><span id="valHealth">100%</span></div>
-                        <div class="attr-bar-bg"><div class="attr-bar-fill" id="fillHealth" style="width:100%; background:#e74c3c;"></div></div>
-                    </div>
-
-                    <div class="attr-item">
-                        <div class="attr-info"><span>🧠 Inteligência</span><span id="valIntelligence">50%</span></div>
-                        <div class="attr-bar-bg"><div class="attr-bar-fill" id="fillIntelligence" style="width:50%; background:#3498db;"></div></div>
-                    </div>
-
-                    <div class="attr-item">
-                        <div class="attr-info"><span>😊 Felicidade</span><span id="valHappiness">80%</span></div>
-                        <div class="attr-bar-bg"><div class="attr-bar-fill" id="fillHappiness" style="width:80%; background:#f1c40f;"></div></div>
-                    </div>
-
-                    <div class="attr-item">
-                        <div class="attr-info"><span>✨ Aparência</span><span id="valAppearance">60%</span></div>
-                        <div class="attr-bar-bg"><div class="attr-bar-fill" id="fillAppearance" style="width:60%; background:#9b59b6;"></div></div>
-                    </div>
-
-                    <div class="attr-item">
-                        <div class="attr-info"><span>⚡ Energia</span><span id="valEnergy">100%</span></div>
-                        <div class="attr-bar-bg"><div class="attr-bar-fill" id="fillEnergy" style="width:100%; background:#2ecc71;"></div></div>
-                    </div>
-
-                    <div class="attr-item">
-                        <div class="attr-info"><span>⭐ Reputação</span><span id="valReputation">50%</span></div>
-                        <div class="attr-bar-bg"><div class="attr-bar-fill" id="fillReputation" style="width:50%; background:#e67e22;"></div></div>
-                    </div>
-
-                    <div class="attr-item">
-                        <div class="attr-info"><span>🛡️ Disciplina</span><span id="valDiscipline">50%</span></div>
-                        <div class="attr-bar-bg"><div class="attr-bar-fill" id="fillDiscipline" style="width:50%; background:#1abc9c;"></div></div>
-                    </div>
-
-                    <div class="attr-item">
-                        <div class="attr-info"><span>🍀 Sorte</span><span id="valLuck">50%</span></div>
-                        <div class="attr-bar-bg"><div class="attr-bar-fill" id="fillLuck" style="width:50%; background:#e84393;"></div></div>
-                    </div>
-                </div>
-
-                <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:10px; padding:10px; display:flex; justify-content:space-between; align-items:center;">
-                    <span style="font-size:0.85rem; color:var(--text-muted);">💰 Riqueza Acumulada:</span>
-                    <span style="font-size:1.1rem; font-weight:700; color:var(--accent-gold);" id="valMoney">$50</span>
-                </div>
+                <button class="sidebar-menu-btn" data-tab="tabAchievements">🏆 Achievements</button>
+                <button class="sidebar-menu-btn" data-tab="tabChallenges">🎯 Challenges</button>
+                <button class="sidebar-menu-btn" data-tab="tabHistory">📊 Statistics</button>
+                <button class="sidebar-menu-btn" id="btnOpenConfigSidebar">⚙️ Settings</button>
             </aside>
 
-            <!-- Coluna 2: Conteúdo da Aba Ativa -->
-            <section style="display: flex; flex-direction: column; gap: 16px;">
+            <!-- CENTER MAIN STREAM FEED -->
+            <main class="layout-center-stream" id="layoutTimelineStream">
+                <!-- Stream timeline cards rendered dynamically by MainUIController -->
+            </main>
+
+            <!-- RIGHT INFO SIDEBAR -->
+            <aside class="layout-sidebar-right">
                 
-                <!-- ABA 1: VIDA GERAL -->
-                <div class="tab-panel active" id="tabLife">
-                    <div class="timeline-bar-container">
-                        <span style="font-size: 0.8rem; font-weight: 700; color: var(--accent-gold);">TIMELINE</span>
-                        <div class="timeline-progress-track">
-                            <div class="timeline-progress-fill" id="timelineProgressFill"></div>
-                        </div>
-                        <span style="font-size: 0.75rem; color: var(--text-muted);">Ciclo Biológico</span>
+                <!-- STATUS PANEL -->
+                <div class="info-card-panel">
+                    <div class="info-card-header">👤 STATUS</div>
+                    
+                    <div class="status-bar-row">
+                        <div class="status-bar-info"><span>😁 Happiness</span><span id="statusValHappiness">92%</span></div>
+                        <div class="status-bar-track"><div class="status-bar-fill" id="statusFillHappiness" style="width:92%; background:#22c55e;"></div></div>
                     </div>
 
-                    <div id="eventCardBox"></div>
-                </div>
-
-                <!-- ABA 1.5: VIDA ESCOLAR & TREINAMENTO -->
-                <div class="tab-panel" id="tabSchool">
-                    <div class="panel-premium">
-                        <div class="panel-header" id="schoolPanelHeader">🎓 Educação, Treinamento & Aprendizado</div>
-                        <div id="schoolPanelContainer"></div>
+                    <div class="status-bar-row">
+                        <div class="status-bar-info"><span>❤️ Health</span><span id="statusValHealth">88%</span></div>
+                        <div class="status-bar-track"><div class="status-bar-fill" id="statusFillHealth" style="width:88%; background:#22c55e;"></div></div>
                     </div>
-                </div>
 
-                <!-- ABA 1.6: HABILIDADES & HÁBITOS -->
-                <div class="tab-panel" id="tabSkills">
-                    <div class="panel-premium">
-                        <div class="panel-header">⭐ Habilidades & Hábitos de Longo Prazo</div>
-                        <div id="skillsPanelContainer"></div>
+                    <div class="status-bar-row">
+                        <div class="status-bar-info"><span>🧠 Smarts</span><span id="statusValSmarts">84%</span></div>
+                        <div class="status-bar-track"><div class="status-bar-fill" id="statusFillSmarts" style="width:84%; background:#22c55e;"></div></div>
                     </div>
-                </div>
 
-                <!-- ABA 2: TRABALHO & CARREIRA (DEDICADO) -->
-                <div class="tab-panel" id="tabJob">
-                    <div class="panel-premium">
-                        <div class="panel-header">💼 Emprego Atual & Carreira</div>
+                    <div class="status-bar-row">
+                        <div class="status-bar-info"><span>✨ Looks</span><span id="statusValLooks">91%</span></div>
+                        <div class="status-bar-track"><div class="status-bar-fill" id="statusFillLooks" style="width:91%; background:#22c55e;"></div></div>
+                    </div>
 
-                        <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:14px; padding:16px;">
-                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                                <div>
-                                    <h3 style="font-family:'Cinzel', serif; font-size:1.2rem; color:#fff;" id="jobCurrentTitle">Nenhum Emprego Ativo</h3>
-                                    <div style="font-size:0.8rem; color:var(--text-muted);" id="jobCurrentSalary">Salário: $0 / turno</div>
-                                </div>
-                                <button class="btn-time" id="btnResignJob" style="background:var(--accent-red); color:#fff; display:none;">
-                                    🚪 Pedir Demissão
-                                </button>
-                            </div>
-
-                            <div style="margin-bottom:12px;">
-                                <div style="display:flex; justify-content:space-between; font-size:0.75rem; font-weight:600; margin-bottom:4px;">
-                                    <span> Desempenho Profissional</span>
-                                    <span id="jobPerfVal">0%</span>
-                                </div>
-                                <div class="attr-bar-bg">
-                                    <div class="attr-bar-fill" id="jobPerfFill" style="width:0%; background:var(--accent-gold);"></div>
-                                </div>
-                            </div>
-
-                            <button class="btn-menu-primary" id="btnWorkShiftDedicated" style="width:100%; display:none;">
-                                🔨 Cumprir Turno de Trabalho
-                            </button>
-                        </div>
-
-                        <!-- BANNER DE COOLDOWN DE EMPREGO -->
-                        <div id="jobCooldownBanner" style="display:none; background:rgba(231, 76, 60, 0.15); border:1px solid var(--accent-red); border-radius:12px; padding:12px; font-size:0.85rem; color:#ff7675; text-align:center; margin-bottom: 12px;">
-                            ⏳ <b>Intervalo Ativo:</b> Você poderá procurar outro emprego em <span id="jobCooldownDaysVal">3</span> dias.
-                        </div>
-
-                        <div class="panel-header" style="margin-top:10px;">📋 Mural de Vagas Disponíveis na Era</div>
-                        <div id="jobsListContainer"></div>
+                    <div class="status-bar-row">
+                        <div class="status-bar-info"><span>⭐ Fame</span><span id="statusValFame">48%</span></div>
+                        <div class="status-bar-track"><div class="status-bar-fill" id="statusFillFame" style="width:48%; background:#f59e0b;"></div></div>
                     </div>
                 </div>
 
-                <!-- ABA 3: FAMÍLIA & RELAÇÕES -->
-                <div class="tab-panel" id="tabFamily">
-                    <div class="panel-premium">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                            <div class="panel-header" style="margin:0;">👨‍👩‍👧 Família & Relacionamentos</div>
-                            <button class="btn-time" id="btnFamilyReunion" style="background:var(--accent-gold); color:#000; font-weight:700;">
-                                🍗 Reunião Familiar ($60)
-                            </button>
-                        </div>
-                        <div id="familyListContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+                <!-- FINANCES PANEL -->
+                <div class="info-card-panel">
+                    <div class="info-card-header">💲 FINANCES</div>
+                    <div style="font-size:0.85rem; display:flex; flex-direction:column; gap:8px;">
+                        <div style="display:flex; justify-content:space-between;"><span>Balance</span><b style="color:#22c55e;" id="finValBalance">$184,250</b></div>
+                        <div style="display:flex; justify-content:space-between;"><span>Income</span><span id="finValIncome">$96,000 / year</span></div>
+                        <div style="display:flex; justify-content:space-between;"><span>Expenses</span><span style="color:#dc2626;" id="finValExpenses">$42,500 / year</span></div>
+                        <div style="display:flex; justify-content:space-between; border-top:1px solid #e2e8f0; padding-top:6px;"><span>Net Worth</span><b id="finValNetWorth">$621,400</b></div>
                     </div>
                 </div>
 
-                <!-- ABA 4: FINANÇAS & ECONOMIA -->
-                <div class="tab-panel" id="tabFinance">
-                    <div class="panel-premium">
-                        <div id="financePanelContainer"></div>
-                        <div style="background:var(--bg-card); padding:16px; border-radius:12px; border:1px solid var(--border-color); margin-bottom:16px; margin-top:16px;">
-                            <p style="margin-bottom:8px;">• <b>Classe Social:</b> <span id="finSocialClass">Classe Média</span></p>
-                            <p style="margin-bottom:8px;">• <b>Patrimônio em Moedas:</b> <span id="finMoney">$50</span></p>
-                            <p style="margin-bottom:8px;">• <b>Moradia Atual:</b> <span id="finCurrentHousing" style="color:var(--accent-gold); font-weight:700;">Nenhuma</span></p>
-                        </div>
+                <!-- RELATIONSHIPS PANEL -->
+                <div class="info-card-panel">
+                    <div class="info-card-header">👥 RELATIONSHIPS <span style="font-size:0.75rem; color:#005bb5; cursor:pointer;">View all ›</span></div>
+                    <div id="layoutRelationshipsList"></div>
+                </div>
 
-                        <div class="panel-header">🏠 Moradias & Abrigos Disponíveis na Era</div>
-                        <div id="housingListContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+                <!-- ASSETS PANEL SUMMARY -->
+                <div class="info-card-panel">
+                    <div class="info-card-header">🏠 ASSETS <span style="font-size:0.75rem; color:#005bb5; cursor:pointer;">View all ›</span></div>
+                    <div style="font-size:0.8rem; display:grid; grid-template-columns:1fr 1fr; gap:8px; color:#475569;">
+                        <div>🏠 Real Estate: <b>2</b></div>
+                        <div>🚗 Vehicles: <b>2</b></div>
+                        <div>💍 Jewelry: <b>1</b></div>
+                        <div>✈️ Aircraft: <b>0</b></div>
+                        <div>⛵ Boats: <b>0</b></div>
+                        <div>💬 Other: <b>6</b></div>
                     </div>
                 </div>
 
-                <!-- ABA 5: HISTÓRICO COMPLETO -->
-                <div class="tab-panel" id="tabHistory">
-                    <div class="panel-premium">
-                        <div class="panel-header">📜 Histórico da Vida Íntegra</div>
-                        
-                        <!-- FILTROS NARRATIVOS DE CATEGORIA -->
-                        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;" id="historyFilterContainer">
-                            <button class="btn-time active" data-filter="all">🌐 Todos</button>
-                            <button class="btn-time" data-filter="family">👨‍👩‍👧 Família</button>
-                            <button class="btn-time" data-filter="friends">🤝 Amigos</button>
-                            <button class="btn-time" data-filter="job">💼 Trabalho</button>
-                            <button class="btn-time" data-filter="conflict">⚔️ Conflitos</button>
-                        </div>
-
-                        <div class="log-timeline-feed" id="logFeedFull" style="height:380px;"></div>
+                <!-- QUICK ACTIONS PANEL GRID -->
+                <div class="info-card-panel">
+                    <div class="info-card-header">⚡ QUICK ACTIONS</div>
+                    <div class="quick-actions-grid">
+                        <button class="btn-quick-pill" style="background:#7c3aed;">🏋️ Mind & Body</button>
+                        <button class="btn-quick-pill" style="background:#db2777;">💖 Love</button>
+                        <button class="btn-quick-pill" style="background:#ea580c;">⚽ Activities</button>
+                        <button class="btn-quick-pill" style="background:#eab308;">🛒 Shopping</button>
+                        <button class="btn-quick-pill" style="background:#2563eb;">✈️ Travel</button>
+                        <button class="btn-quick-pill" style="background:#06b6d4;">💬 Social Media</button>
+                        <button class="btn-quick-pill" style="background:#9a3412;">🐾 Pets</button>
+                        <button class="btn-quick-pill" style="background:#16a34a;">🏠 Assets</button>
                     </div>
                 </div>
 
-                <!-- ABA 6: NOTÍCIAS & JORNAL HISTÓRICO -->
-                <div class="tab-panel" id="tabNews">
-                    <div class="panel-premium">
-                        <div class="panel-header">📰 Notícias & Registros do Mundo</div>
-                        <div id="newsContainer" style="min-height:380px;"></div>
-                    </div>
-                </div>
-
-            </section>
-
-            <!-- Coluna 3: Avanço de Tempo & Resumo do Log -->
-            <aside class="panel-premium">
-                <div class="panel-header">⏳ Controle de Tempo</div>
-
-                <div class="time-controls-grid" id="timeControlsGrid">
-                    <button class="btn-time" id="btnTimeDay">+1 Dia</button>
-                    <button class="btn-time" id="btnTimeWeek">+1 Semana</button>
-                    <button class="btn-time" id="btnTimeMonth">+1 Mês</button>
-                </div>
-
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px;" id="extendedTimeGroup">
-                    <button class="btn-time" id="btnTime6Months">+6 Meses</button>
-                    <button class="btn-time" id="btnTimeYear">+1 Ano</button>
-                </div>
-
-                <div class="panel-header" style="margin-top: 10px;">📜 Últimos Acontecimentos</div>
-
-                <div class="log-timeline-feed" id="logFeed"></div>
             </aside>
+        </div>
 
-        </main>
+        <!-- FLOATING BOTTOM AGE UP BAR -->
+        <footer class="floating-ageup-bar">
+            <div class="ageup-controls-wrapper">
+                <div class="ageup-helper-box">
+                    Advance your life<br>one year at a time
+                </div>
+
+                <button class="btn-age-up-circle" id="btnMainAgeUp">
+                    <span style="font-size:1.8rem; line-height:1;">+</span>
+                    <span style="font-size:0.75rem; tracking-wider:1px;">AGE UP</span>
+                </button>
+
+                <div class="ageup-helper-box">
+                    <b>SPACE</b><br>Advance one year
+                </div>
+            </div>
+
+            <div class="shortcut-bar-footer">
+                <span><b>R</b> Relationships</span>
+                <span><b>A</b> Activities</span>
+                <span><b>C</b> Career</span>
+                <span><b>E</b> Education</span>
+                <span><b>I</b> Assets</span>
+                <span><b>M</b> Mind & Body</span>
+                <span><b>H</b> Help</span>
+                <span><b>ESC</b> Menu</span>
+            </div>
+        </footer>
     </section>
 
     <!-- MODAL DE MORTE E DOCUMENTÁRIO FINAL -->
@@ -509,6 +440,7 @@
     <script src="dialogue.js"></script>
     <script src="name_system.js"></script>
     <script src="ai_interview.js"></script>
+    <script type="module" src="src/ui/MainUIController.js"></script>
     <script src="engine.js"></script>
 </body>
 </html>

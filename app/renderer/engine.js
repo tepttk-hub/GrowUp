@@ -1283,11 +1283,36 @@ class GrowUpGameEngine {
     // 4. CONTROLE DE TEMPO
     // ==========================================================================
     setupSimulationUI() {
-        document.getElementById('btnTimeDay').addEventListener('click', () => this.advanceTime(1));
-        document.getElementById('btnTimeWeek').addEventListener('click', () => this.advanceTime(7));
-        document.getElementById('btnTimeMonth').addEventListener('click', () => this.advanceTime(30));
-        document.getElementById('btnTime6Months').addEventListener('click', () => this.advanceTime(180));
-        document.getElementById('btnTimeYear').addEventListener('click', () => this.advanceTime(365));
+        const dayBtn = document.getElementById('btnTimeDay');
+        if (dayBtn) dayBtn.addEventListener('click', () => this.advanceTime(1));
+
+        const weekBtn = document.getElementById('btnTimeWeek');
+        if (weekBtn) weekBtn.addEventListener('click', () => this.advanceTime(7));
+
+        const monthBtn = document.getElementById('btnTimeMonth');
+        if (monthBtn) monthBtn.addEventListener('click', () => this.advanceTime(30));
+
+        const m6Btn = document.getElementById('btnTime6Months');
+        if (m6Btn) m6Btn.addEventListener('click', () => this.advanceTime(180));
+
+        const yrBtn = document.getElementById('btnTimeYear');
+        if (yrBtn) yrBtn.addEventListener('click', () => this.advanceTime(365));
+
+        const mainAgeUpBtn = document.getElementById('btnMainAgeUp');
+        if (mainAgeUpBtn) {
+            mainAgeUpBtn.addEventListener('click', () => {
+                const isWW2 = (this.state.currentEra === 'WorldWar2' || this.state.modeId === 'ww2');
+                this.advanceTime(isWW2 ? 1 : 365);
+            });
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                e.preventDefault();
+                const isWW2 = (this.state.currentEra === 'WorldWar2' || this.state.modeId === 'ww2');
+                this.advanceTime(isWW2 ? 1 : 365);
+            }
+        });
 
         document.getElementById('btnWorkShiftDedicated').addEventListener('click', () => {
             if (!this.state.isAlive) return;
@@ -1968,9 +1993,22 @@ class GrowUpGameEngine {
     }
 
     updateUI() {
-        document.getElementById('charFullName').innerText = this.state.playerSurname
-            ? `${this.state.playerName} ${this.state.playerSurname}`
-            : this.state.playerName;
+        if (window.MainUIController) {
+            window.MainUIController.renderAll(this.state, (choiceId) => {
+                const evt = this.state.pendingEvent;
+                if (evt && evt.choices) {
+                    const chosenOption = evt.choices.find(c => c.id === choiceId) || evt.choices[0];
+                    if (chosenOption) this.onEventOptionChosen(chosenOption, evt);
+                }
+            });
+        }
+
+        const nameEl = document.getElementById('charFullName');
+        if (nameEl) {
+            nameEl.innerText = this.state.playerSurname
+                ? `${this.state.playerName} ${this.state.playerSurname}`
+                : this.state.playerName;
+        }
 
         let occupationStr = this.state.job;
         if (!occupationStr || occupationStr === "Nenhum") {
