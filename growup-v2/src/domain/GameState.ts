@@ -1,0 +1,154 @@
+import type { SimulationDate } from './time/SimulationDate'
+import type { ExactAge } from './time/ExactAge'
+
+export const CURRENT_SCHEMA_VERSION = 1
+
+export type GameStatus = 'active' | 'dead' | 'completed'
+
+export type Gender = 'male' | 'female'
+
+export type FamilyType = 'small' | 'large'
+
+export type SocialClass = 'poor' | 'middle' | 'wealthy' | 'nobility'
+
+export interface CharacterState {
+  readonly name: string
+  readonly surname: string
+  readonly gender: Gender
+  readonly birthDate: SimulationDate
+  readonly countryId: string
+  readonly socialClass: SocialClass
+  readonly familyType: FamilyType
+  attributes: {
+    health: number      // 0-100
+    happiness: number   // 0-100
+    intelligence: number // 0-100
+    looks: number       // 0-100
+    fame: number        // 0-100
+  }
+}
+
+export interface FamilyMember {
+  readonly id: string
+  readonly name: string
+  readonly relation: string
+  affinity: number // 0-100
+}
+
+export interface FamilyState {
+  members: FamilyMember[]
+}
+
+export interface SimulationState {
+  currentDate: SimulationDate
+  exactAge: ExactAge
+  dayOfSimulation: number
+}
+
+export interface EducationState {
+  isEnrolled: boolean
+  level: 'none' | 'primary' | 'secondary' | 'higher'
+  progress: number // 0-100
+}
+
+export interface ActivityState {
+  activeActivityIds: string[]
+}
+
+export interface HabitState {
+  habits: Record<string, { level: number; progress: number }>
+}
+
+export interface SkillState {
+  skills: Record<string, { level: number; xp: number }>
+}
+
+export interface CareerState {
+  jobId: string | null
+  jobTitle: string | null
+  salary: number
+  performance: number // 0-100
+  cooldownDays: number
+}
+
+export interface FinanceState {
+  balance: number
+  annualIncome: number
+  annualExpenses: number
+  transactions: Array<{
+    date: SimulationDate
+    description: string
+    amount: number
+    type: 'income' | 'expense'
+  }>
+}
+
+export interface RelationshipState {
+  romanticPartnerId: string | null
+  friends: string[]
+}
+
+export interface NewsState {
+  recentHeadlines: string[]
+}
+
+export interface TimelineEntry {
+  readonly id: string
+  readonly lifeId: string
+  readonly occurredAt: SimulationDate  // IMMUTABLE — never January 1 fallback
+  readonly category: string
+  readonly titleKey: string
+  readonly descriptionKey: string
+  readonly metadata?: Record<string, unknown>
+}
+
+export interface EventChoice {
+  readonly id: string
+  readonly textKey: string
+  readonly consequences: {
+    health?: number
+    happiness?: number
+    intelligence?: number
+    looks?: number
+    fame?: number
+    money?: number
+    isFatal?: boolean
+  }
+}
+
+export interface PendingEvent {
+  readonly eventId: string
+  readonly titleKey: string
+  readonly descriptionKey: string
+  readonly tone: 'serious' | 'humorous' | 'absurd' | 'historical'
+  readonly choices: EventChoice[]
+  readonly triggeredAt: SimulationDate
+}
+
+export interface LifeAchievement {
+  readonly id: string
+  readonly unlockedAt: SimulationDate
+}
+
+export interface GameState {
+  readonly schemaVersion: number
+  readonly lifeId: string
+  readonly modeId: string
+  readonly eraId?: string
+  character: CharacterState
+  family: FamilyState
+  simulation: SimulationState
+  education: EducationState
+  activities: ActivityState
+  habits: HabitState
+  skills: SkillState
+  career: CareerState
+  finances: FinanceState
+  relationships: RelationshipState
+  news: NewsState
+  timeline: TimelineEntry[]
+  seenEventIds: string[]
+  pendingEvent?: PendingEvent
+  achievements: LifeAchievement[]
+  status: GameStatus
+}
