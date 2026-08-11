@@ -1,0 +1,121 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  background: var(--color-bg-primary);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  background: var(--color-bg-sidebar);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  color: var(--color-gold-300);
+}
+
+.modeTabs {
+  margin: var(--space-4) var(--space-6) 0;
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-6);
+}
+
+.form { display: flex; flex-direction: column; gap: var(--space-5); max-width: 680px; margin: 0 auto; }
+.formRow { display: flex; gap: var(--space-4); align-items: flex-start; flex-wrap: wrap; }
+
+.genderBtns { display: flex; gap: var(--space-2); }
+
+.skinTones { display: flex; gap: var(--space-2); }
+.skinBtn {
+  font-size: var(--text-xl);
+  width: 44px; height: 44px;
+  background: var(--color-bg-glass);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.skinBtn:hover { border-color: var(--color-border-normal); }
+.skinActive { border-color: var(--color-gold-400) !important; }
+
+.countryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: var(--space-2);
+}
+
+.countryBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background: var(--color-bg-glass);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 22px;
+}
+.countryBtn span:last-child { font-size: var(--text-sm); }
+.countryBtn:hover { border-color: var(--color-border-normal); color: var(--color-text-primary); }
+.countryActive { border-color: var(--color-gold-400) !important; background: rgba(212,160,23,0.1) !important; color: var(--color-gold-300) !important; }
+
+/* Random */
+.randomCard {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--space-5); height: 300px; text-align: center;
+}
+.randomIcon { font-size: 80px; animation: float 3s ease-in-out infinite; }
+.randomCard h2 { font-family: var(--font-heading); font-size: var(--text-2xl); color: var(--color-gold-300); }
+.randomCard p { color: var(--color-text-secondary); max-width: 400px; line-height: 1.7; }
+
+/* Famous */
+.famousGrid { display: flex; flex-direction: column; gap: var(--space-3); max-width: 700px; margin: 0 auto; }
+.famousCard {
+  display: flex; align-items: flex-start; gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  cursor: pointer; text-align: left;
+  transition: all var(--transition-fast);
+  font-family: var(--font-body); color: inherit; width: 100%;
+}
+.famousCard:hover { border-color: var(--color-border-accent); }
+.famousActive { border-color: var(--color-gold-400) !important; background: rgba(212,160,23,0.08) !important; }
+.famousPortrait { font-size: 44px; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;
+  background: var(--color-bg-glass); border-radius: var(--radius-lg); flex-shrink: 0; }
+.famousInfo { display: flex; flex-direction: column; gap: var(--space-2); flex: 1; }
+.famousName { font-family: var(--font-heading); font-size: var(--text-lg); color: var(--color-text-primary); font-weight: 700; }
+.famousMeta { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.famousBio { font-size: var(--text-sm); color: var(--color-text-secondary); line-height: 1.6; }
+
+/* WW2 */
+.ww2Panel { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-6); }
+.ww2Header { text-align: center; }
+.ww2Header h2 { font-family: var(--font-heading); font-size: var(--text-3xl); color: var(--color-gold-300); }
+.ww2Header p { color: var(--color-text-secondary); margin-top: var(--space-2); }
+
+/* Footer */
+.footer {
+  padding: var(--space-5) var(--space-6);
+  border-top: 1px solid var(--color-border-subtle);
+  display: flex;
+  justify-content: flex-end;
+}

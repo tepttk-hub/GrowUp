@@ -1,0 +1,215 @@
+import type { NPC } from '../../domain/characters/NPC'
+import { CULTURE_BY_COUNTRY, NAME_POOLS, SURNAME_POOLS } from '../../domain/characters/NamePools'
+import type { CultureGroup } from '../../domain/characters/NamePools'
+
+/** Mulberry32 seeded PRNG — deterministic given the same seed */
+function createSeededRng(seed: number) {
+  let s = seed
+  return () => {
+    s = (s + 0x6d2b79f5) | 0
+    let t = Math.imul(s ^ (s >>> 15), 1 | s)
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+    return ((t ^ (t >>> 14)) >>> 0) / 0x100000000
+  }
+}
+
+function hashString(str: string): number {
+  let hash = 0x811c9dc5
+  for (let i = 0; i < str.length; i++) {
+    hash ^= str.charCodeAt(i)
+    hash = (hash * 0x01000193) >>> 0
+  }
+  return hash
+}
+
+function pickFrom<T>(arr: T[], rng: () => number): T {
+  return arr[Math.floor(rng() * arr.length)]!
+}
+
+function pickUnique<T>(arr: T[], rng: () => number, exclude: T[]): T {
+  const available = arr.filter(x => !exclude.includes(x))
+  if (available.length === 0) return pickFrom(arr, rng)
+  return pickFrom(available, rng)
+}
+
+export interface FamilyGenerationInput {
+  lifeId: string
+  characterName: string
+  characterGender: 'male' | 'female'
+  characterBirthYear: number
+  countryId: string
+}
+
+export function generateFamily(input: FamilyGenerationInput): NPC[] {
+  const seed = hashString(input.lifeId)
+  const rng = createSeededRng(seed)
+
+  const culture: CultureGroup = CULTURE_BY_COUNTRY[input.countryId] ?? 'generic'
+  const namePool = NAME_POOLS[culture]
+  const surnamePool = SURNAME_POOLS[culture]
+
+  const usedFirstNames: string[] = [input.characterName]
+  const familySurname = pickFrom(surnamePool, rng)
+
+  function makeName(gender: 'male' | 'female'): string {
+    return pickUnique(namePool[gender], rng, usedFirstNames)
+  }
+
+  function registerName(name: string) {
+    usedFirstNames.push(name)
+    return name
+  }
+
+  function makePersonality(): import('../../domain/characters/NPC').NPCPersonality {
+    return {
+      openness: Math.floor(rng() * 100),
+      conscientiousness: Math.floor(rng() * 100),
+      extraversion: Math.floor(rng() * 100),
+      agreeableness: Math.floor(rng() * 100),
+      neuroticism: Math.floor(rng() * 100),
+    }
+  }
+
+  const npcs: NPC[] = []
+
+  // Father
+  const fatherName = registerName(makeName('male'))
+  npcs.push({
+    id: `${input.lifeId}-father`,
+    name: fatherName,
+    surname: familySurname,
+    gender: 'male',
+    birthYear: input.characterBirthYear - 25 - Math.floor(rng() * 15),
+    countryId: input.countryId,
+    relation: 'parent',
+    affinity: 60 + Math.floor(rng() * 40),
+    personality: makePersonality(),
+    memories: [],
+    status: 'alive',
+    personalEvents: [],
+  })
+
+  // Mother
+  const motherName = registerName(makeName('female'))
+  npcs.push({
+    id: `${input.lifeId}-mother`,
+    name: motherName,
+    surname: familySurname,
+    gender: 'female',
+    birthYear: input.characterBirthYear - 23 - Math.floor(rng() * 15),
+    countryId: input.countryId,
+    relation: 'parent',
+    affinity: 65 + Math.floor(rng() * 35),
+    personality: makePersonality(),
+    memories: [],
+    status: 'alive',
+    personalEvents: [],
+  })
+
+  // Paternal grandparents
+  const grandfatherPaternalName = registerName(makeName('male'))
+  npcs.push({
+    id: `${input.lifeId}-gf-paternal`,
+    name: grandfatherPaternalName,
+    surname: familySurname,
+    gender: 'male',
+    birthYear: input.characterBirthYear - 55 - Math.floor(rng() * 20),
+    countryId: input.countryId,
+    relation: 'grandparent',
+    affinity: 50 + Math.floor(rng() * 50),
+    personality: makePersonality(),
+    memories: [],
+    status: rng() > 0.4 ? 'alive' : 'dead',
+    personalEvents: [],
+  })
+
+  const grandmotherPaternalName = registerName(makeName('female'))
+  npcs.push({
+    id: `${input.lifeId}-gm-paternal`,
+    name: grandmotherPaternalName,
+    surname: familySurname,
+    gender: 'female',
+    birthYear: input.characterBirthYear - 52 - Math.floor(rng() * 20),
+    countryId: input.countryId,
+    relation: 'grandparent',
+    affinity: 55 + Math.floor(rng() * 45),
+    personality: makePersonality(),
+    memories: [],
+    status: rng() > 0.35 ? 'alive' : 'dead',
+    personalEvents: [],
+  })
+
+  // Sibling (optional)
+  if (rng() > 0.3) {
+    const sibGender: 'male' | 'female' = rng() > 0.5 ? 'male' : 'female'
+    const sibName = registerName(makeName(sibGender))
+    npcs.push({
+      id: `${input.lifeId}-sibling-1`,
+      name: sibName,
+      surname: familySurname,
+      gender: sibGender,
+      birthYear: input.characterBirthYear + (rng() > 0.5 ? -3 : 3) - Math.floor(rng() * 4),
+      countryId: input.countryId,
+      relation: 'sibling',
+      affinity: 40 + Math.floor(rng() * 60),
+      personality: makePersonality(),
+      memories: [],
+      status: 'alive',
+      personalEvents: [],
+    })
+  }
+
+  // 2-3 childhood friends
+  const friendCount = 2 + Math.floor(rng() * 2)
+  for (let i = 0; i < friendCount; i++) {
+    const friendGender: 'male' | 'female' = rng() > 0.5 ? 'male' : 'female'
+    const friendName = registerName(makeName(friendGender))
+    npcs.push({
+      id: `${input.lifeId}-friend-${i}`,
+      name: friendName,
+      surname: pickFrom(surnamePool, rng),
+      gender: friendGender,
+      birthYear: input.characterBirthYear + Math.floor((rng() - 0.5) * 4),
+      countryId: input.countryId,
+      relation: 'friend',
+      affinity: 30 + Math.floor(rng() * 50),
+      personality: makePersonality(),
+      memories: [],
+      status: 'alive',
+      personalEvents: [],
+    })
+  }
+
+  return npcs
+}
+
+export function getNPCResponse(
+  npc: NPC,
+  action: string,
+): { text: string; affinityDelta: number } {
+  const isAgreeable = npc.personality.agreeableness > 60
+  const isExtraverted = npc.personality.extraversion > 60
+
+  const positiveMemories = npc.memories.filter(m => m.sentiment === 'positive').length
+  const negativeMemories = npc.memories.filter(m => m.sentiment === 'negative').length
+  const memoryBonus = (positiveMemories - negativeMemories) * 5
+
+  switch (action) {
+    case 'talk':
+      return isExtraverted
+        ? { text: 'npc.response.talk.enthusiastic', affinityDelta: 3 + memoryBonus }
+        : { text: 'npc.response.talk.reserved', affinityDelta: 1 + memoryBonus }
+    case 'help':
+      return { text: 'npc.response.help.grateful', affinityDelta: 8 + memoryBonus }
+    case 'apologize':
+      return isAgreeable
+        ? { text: 'npc.response.apologize.forgiving', affinityDelta: 5 }
+        : { text: 'npc.response.apologize.stubborn', affinityDelta: 1 }
+    case 'ignore':
+      return { text: 'npc.response.ignore.hurt', affinityDelta: -10 }
+    case 'end_friendship':
+      return { text: 'npc.response.end_friendship', affinityDelta: -30 }
+    default:
+      return { text: 'npc.response.default', affinityDelta: 0 }
+  }
+}
