@@ -1,11 +1,12 @@
 import { describe, it, expect } from 'vitest'
 import { canApplyForJob, processMonthlyIncome, hireCharacter } from '../application/services/CareerService'
-import { answerQuestion, createInterviewState, PASS_THRESHOLD, STRONG_SCORE, ACCEPTABLE_SCORE, POOR_SCORE, SAMPLE_INTERVIEW_QUESTIONS } from '../domain/careers/InterviewSystem'
+import { answerQuestion, createInterviewState, PASS_THRESHOLD, STRONG_SCORE, ACCEPTABLE_SCORE, SAMPLE_INTERVIEW_QUESTIONS } from '../domain/careers/InterviewSystem'
 import { isEmploymentUnlocked, getFinanceTier } from '../domain/finances/FinanceRules'
 import { startNewLife } from '../application/services/NewLifeService'
 import { JOBS_SEED } from '../data/careers/jobs-seed'
+import type { GameState } from '../domain/GameState'
 
-function stateWithAge(age: number, eraId = 'contemporary_age') {
+function stateWithAge(age: number, eraId = 'contemporary_age'): GameState {
   const state = startNewLife({ modeId: 'normal', eraId, birthYear: 1990 })
   return {
     ...state,
@@ -113,10 +114,6 @@ describe('InterviewSystem', () => {
   })
 
   it('edge: 89 fails', () => {
-    let state = createInterviewState('job1', SAMPLE_INTERVIEW_QUESTIONS)
-    // 40 + 40 + 9 = 89 — but scores are fixed, so: 40+25+25=90 passes, 25+25+25=75 fails
-    // Test 40+40+10=90 border:
-    // We can only test with available scores. 25+25+25=75 < 90.
     expect(PASS_THRESHOLD).toBe(90)
     expect(STRONG_SCORE + ACCEPTABLE_SCORE + ACCEPTABLE_SCORE).toBeGreaterThanOrEqual(PASS_THRESHOLD)
   })

@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { pt } from '../localization/pt'
 import { en } from '../localization/en'
 import { es } from '../localization/es'

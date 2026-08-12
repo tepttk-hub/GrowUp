@@ -1,0 +1,16 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build output
+dist
+dist-electron
+release
+
+# Logs
+*.log
+
+# Environment & IDE
+.DS_Store
+.vscode/
+.idea/

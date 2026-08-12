@@ -1,6 +1,6 @@
 import type { GameState } from '../../domain/GameState'
 import {
-  addDays, addMonths, addYears,
+  addDays,
   compareDates,
 } from '../../domain/time/SimulationDate'
 import { calculateExactAge } from '../../domain/time/ExactAge'
