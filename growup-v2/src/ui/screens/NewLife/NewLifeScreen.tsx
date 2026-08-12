@@ -4,6 +4,7 @@ import { SAMPLE_EVENTS } from '../../../data/events/sample-events'
 import { ERA_DEFINITIONS } from '../../../domain/eras/EraDefinition'
 import { useTranslation } from 'react-i18next'
 import { CountryFlag } from '../../components/Flag/CountryFlag'
+import { MODE_DEFINITIONS } from '../../../domain/modes/ModeDefinition'
 import type { NewLifeDraftState } from '../../../domain/modes/ModeDefinition'
 import styles from './NewLifeScreen.module.css'
 
@@ -17,9 +18,7 @@ const FAMOUS_CHARACTERS = [
   { id: 'zheng_he', name: 'Zheng He', country: 'china', era: 'exploration_age', year: 1371, bio: 'famous.zhenghe.bio' },
 ]
 
-const WW2_COUNTRIES = [
-  'japan', 'germany', 'italy', 'brazil', 'uk', 'usa', 'china', 'ussr', 'france'
-]
+const WW2_COUNTRIES = MODE_DEFINITIONS.ww2.availableCountryIds ?? []
 
 interface NewLifeScreenProps {
   onNavigate: (screen: string) => void
@@ -58,7 +57,14 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
       }
       setDraft(prev => ({
         ...prev,
-        custom: { ...prev.custom, eraId: newEraId, birthYear: newYear }
+        custom: {
+          ...prev.custom,
+          eraId: newEraId,
+          birthYear: newYear,
+          countryId: era.availableCountryIds.includes(prev.custom.countryId)
+            ? prev.custom.countryId
+            : era.availableCountryIds[0]!,
+        }
       }))
     }
   }
@@ -94,11 +100,13 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
       newLife({ modeId: 'random', eraId: randomEra.id })
     } else if (mode === 'famous') {
       const char = FAMOUS_CHARACTERS.find(c => c.id === draft.famous.selectedFamousId)!
+      const [firstName, ...surnameParts] = char.name.split(' ')
       newLife({ 
         modeId: 'famous', 
         eraId: char.era, 
         countryId: char.country,
-        characterName: char.name.split(' ')[0], 
+        characterName: firstName,
+        characterSurname: surnameParts.join(' '),
         birthYear: char.year 
       })
     } else if (mode === 'ww2') {
@@ -177,6 +185,8 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
               <div className="form-group">
                 <label className="form-label">{t('newlife.birth_year')}</label>
                 <input className="input" type="number" value={draft.custom.birthYear}
+                  min={ERA_DEFINITIONS.find(e => e.id === draft.custom.eraId)?.birthYearRange.minimumBirthYear}
+                  max={ERA_DEFINITIONS.find(e => e.id === draft.custom.eraId)?.birthYearRange.maximumBirthYear}
                   onChange={e => handleYearChange(e.target.value)}
                   style={{ width: 100 }} />
               </div>

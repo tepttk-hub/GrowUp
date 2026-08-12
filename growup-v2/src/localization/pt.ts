@@ -42,6 +42,8 @@ export const pt: Record<string, string> = {
   'newlife.start': 'COMEÇAR VIDA',
   'newlife.random.title': 'Vida Aleatória',
   'newlife.random.desc': 'Uma era, um país e uma família serão gerados aleatoriamente para você. Cada jogo é uma surpresa!',
+  'newlife.normal.desc': 'Crie uma pessoa fictícia e escolha sua era, país, família e identidade.',
+  'newlife.famous.desc': 'Viva uma biografia histórica usando apenas o catálogo de personalidades famosas.',
   'newlife.ww2.desc': 'Escolha seu país e viva os anos de 1939 a 1945. O destino do mundo está em suas mãos.',
   // Eras
   'era.stone_age': 'Pré-História',
@@ -97,6 +99,8 @@ export const pt: Record<string, string> = {
   'game.job': 'Emprego',
   'game.time': 'TEMPO',
   'game.day_count': 'Dia',
+  'game.year': 'Ano',
+  'game.time_summary': 'Ano atual e idade exata',
   'game.no_active_life': 'Nenhuma vida ativa.',
   'game.timeline.empty': 'Sua história começa agora...',
   // Stats
@@ -163,6 +167,8 @@ export const pt: Record<string, string> = {
   'timeline.exam.failed.desc': 'Infelizmente você não passou.',
   'timeline.income.received': 'Salário Recebido',
   'timeline.income.received.desc': 'Você recebeu seu pagamento mensal.',
+  'timeline.ww2.completed.title': 'Período da Segunda Guerra Mundial concluído',
+  'timeline.ww2.completed.description': 'Você chegou ao fim de 1945 e concluiu este modo de jogo.',
   'timeline.hired': 'Contratado!',
   'timeline.hired.desc': 'Você foi contratado para um novo emprego.',
   'timeline.new_friend': 'Novo Amigo',

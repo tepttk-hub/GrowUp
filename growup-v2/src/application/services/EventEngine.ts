@@ -11,6 +11,8 @@ export interface EventEngineResult {
     rejectedAge: number
     rejectedEra: number
     rejectedMode: number
+    rejectedCountry: number
+    rejectedRequirements: number
     rejectedSeen: number
     chosen?: string
   }
@@ -19,10 +21,12 @@ export interface EventEngineResult {
 export function getEligibleEvents(
   events: EventDefinition[],
   state: GameState,
-): { eligible: EventDefinition[]; rejections: { age: number; era: number; mode: number; seen: number } } {
+): { eligible: EventDefinition[]; rejections: { age: number; era: number; mode: number; country: number; requirements: number; seen: number } } {
   let rejectedAge = 0
   let rejectedEra = 0
   let rejectedMode = 0
+  let rejectedCountry = 0
+  let rejectedRequirements = 0
   let rejectedSeen = 0
 
   const currentAge = state.simulation.exactAge.years
@@ -48,6 +52,25 @@ export function getEligibleEvents(
       return false
     }
 
+    if (evt.countryIds.length > 0 && !evt.countryIds.includes(state.character.countryId)) {
+      rejectedCountry++
+      return false
+    }
+
+    const requirements = evt.requirements
+    const classRank = { poor: 0, middle: 1, wealthy: 2, nobility: 3 } as const
+    const failsRequirements =
+      (requirements.jobIds?.length && (!state.career.jobId || !requirements.jobIds.includes(state.career.jobId))) ||
+      (requirements.eraIds?.length && !requirements.eraIds.includes(eraId)) ||
+      (requirements.minSocialClass && classRank[state.character.socialClass] < classRank[requirements.minSocialClass]) ||
+      requirements.requiredEventIds?.some(id => !state.seenEventIds.includes(id)) ||
+      requirements.blockedEventIds?.some(id => state.seenEventIds.includes(id))
+
+    if (failsRequirements) {
+      rejectedRequirements++
+      return false
+    }
+
     // Seen filter (non-repeatable)
     if (!evt.repeatable && state.seenEventIds.includes(evt.id)) {
       rejectedSeen++
@@ -59,7 +82,14 @@ export function getEligibleEvents(
 
   return {
     eligible,
-    rejections: { age: rejectedAge, era: rejectedEra, mode: rejectedMode, seen: rejectedSeen },
+    rejections: {
+      age: rejectedAge,
+      era: rejectedEra,
+      mode: rejectedMode,
+      country: rejectedCountry,
+      requirements: rejectedRequirements,
+      seen: rejectedSeen,
+    },
   }
 }
 
@@ -77,6 +107,8 @@ export function pickAndTriggerEvent(
         rejectedAge: 0,
         rejectedEra: 0,
         rejectedMode: 0,
+        rejectedCountry: 0,
+        rejectedRequirements: 0,
         rejectedSeen: 0,
       },
     }
@@ -94,6 +126,8 @@ export function pickAndTriggerEvent(
         rejectedAge: rejections.age,
         rejectedEra: rejections.era,
         rejectedMode: rejections.mode,
+        rejectedCountry: rejections.country,
+        rejectedRequirements: rejections.requirements,
         rejectedSeen: rejections.seen,
       },
     }
@@ -133,6 +167,8 @@ export function pickAndTriggerEvent(
       rejectedAge: rejections.age,
       rejectedEra: rejections.era,
       rejectedMode: rejections.mode,
+      rejectedCountry: rejections.country,
+      rejectedRequirements: rejections.requirements,
       rejectedSeen: rejections.seen,
       chosen: chosen.id,
     },

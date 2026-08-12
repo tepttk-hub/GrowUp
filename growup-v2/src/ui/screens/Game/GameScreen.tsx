@@ -24,7 +24,7 @@ interface GameScreenProps {
 }
 
 export function GameScreen({ onNavigate }: GameScreenProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { state, advanceTimeAction, resolveChoice, lastError } = useGameStore()
   const [activeTab, setActiveTab] = useState<GameTab>('timeline')
 
@@ -53,13 +53,17 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
           <div>
             <div className={styles.hudName}>{fullName}</div>
             <div className={styles.hudMeta}>
-              {t(`country.${state.character.countryId}`)} • {formatExactAge(state.simulation.exactAge)}
+              {t(`country.${state.character.countryId}`)}
             </div>
           </div>
         </div>
         <div className={styles.hudBadges}>
           {state.eraId && <span className="badge badge-gold">{t(`era.${state.eraId}`)}</span>}
           <span className="badge badge-blue">{t(`mode.${modeId}`)}</span>
+        </div>
+        <div className={styles.hudClock} aria-label={t('game.time_summary')}>
+          <div className={styles.hudYear}>{t('game.year')}: {state.simulation.currentDate.year}</div>
+          <div className={styles.hudExactAge}>{formatExactAge(state.simulation.exactAge, i18n.language)}</div>
         </div>
       </header>
 
@@ -101,7 +105,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
       {/* HUD - Section 4: Time Control */}
       <section className={`${styles.hudTime} ${isPending ? styles.pendingHighlight : ''}`}>
         <div className={styles.timeInfo}>
-          <div className={styles.currentDate}>{formatDate(state.simulation.currentDate)}</div>
+          <div className={styles.currentDate}>{formatDate(state.simulation.currentDate, i18n.language)}</div>
           <div className={styles.dayCount}>{t('game.day_count')}: {state.simulation.dayOfSimulation}</div>
         </div>
         <div className={styles.timeButtons}>

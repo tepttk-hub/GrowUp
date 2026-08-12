@@ -1,7 +1,13 @@
 import { describe, it, expect } from 'vitest'
 import type { NewLifeDraftState } from '../domain/modes/ModeDefinition'
+import { MODE_DEFINITIONS } from '../domain/modes/ModeDefinition'
 
 describe('Mode Isolation', () => {
+  it('offers the complete WWII country list and no unrelated countries', () => {
+    expect(MODE_DEFINITIONS.ww2.availableCountryIds).toEqual([
+      'japan', 'germany', 'italy', 'brazil', 'uk', 'usa', 'china', 'ussr', 'france',
+    ])
+  })
   it('maintains independent draft states for different modes', () => {
     const draft: NewLifeDraftState = {
       selectedModeId: 'normal',

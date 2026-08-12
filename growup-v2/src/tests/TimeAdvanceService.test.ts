@@ -89,5 +89,25 @@ describe('TimeAdvanceService', () => {
         expect(result.reason).toBe('ww2_ended')
       }
     })
+
+    it('clamps the final advance to 1945 and unlocks completion only then', () => {
+      const state = startNewLife({ modeId: 'ww2', countryId: 'brazil' })
+      expect(state.achievements).not.toContainEqual(expect.objectContaining({ id: 'ww2_completed' }))
+
+      const nearEnd = {
+        ...state,
+        simulation: {
+          ...state.simulation,
+          currentDate: { year: 1945, month: 12, day: 20 },
+        },
+      }
+      const { newState, result } = advanceTime(nearEnd, 30)
+      expect(result.advanced).toBe(true)
+      if (result.advanced) expect(result.daysProcessed).toBe(11)
+      expect(newState.simulation.currentDate).toEqual({ year: 1945, month: 12, day: 31 })
+      expect(newState.status).toBe('completed')
+      expect(newState.achievements).toContainEqual(expect.objectContaining({ id: 'ww2_completed' }))
+      expect(newState.timeline.at(-1)?.titleKey).toBe('timeline.ww2.completed.title')
+    })
   })
 })

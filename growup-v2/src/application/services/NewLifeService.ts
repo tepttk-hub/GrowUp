@@ -7,6 +7,9 @@ import type { SimulationDate } from '../../domain/time/SimulationDate'
 import { calculateExactAge } from '../../domain/time/ExactAge'
 import type { GameModeId } from '../../domain/modes/ModeDefinition'
 import { MODE_DEFINITIONS } from '../../domain/modes/ModeDefinition'
+import { ERA_DEFINITIONS } from '../../domain/eras/EraDefinition'
+import { CULTURE_BY_COUNTRY, NAME_POOLS, SURNAME_POOLS } from '../../domain/characters/NamePools'
+import { rollStartingBalance } from '../../domain/finances/FinanceRules'
 
 export interface NewLifeConfig {
   modeId: GameModeId
@@ -18,31 +21,35 @@ export interface NewLifeConfig {
   socialClass?: CharacterState['socialClass']
   familyType?: CharacterState['familyType']
   birthYear?: number
+  /** Test seam for deterministic generation. Never persisted in GameState. */
+  random?: () => number
 }
 
 export function startNewLife(config: NewLifeConfig): GameState {
   const mode = MODE_DEFINITIONS[config.modeId]
   if (!mode) throw new Error(`Unknown mode: ${config.modeId}`)
 
+  const random = config.random ?? Math.random
+  const generated = config.modeId === 'random' ? generateAnonymousCharacter(random) : undefined
   const lifeId = uuidv4()
   const modeId = config.modeId
-  const eraId = mode.fixedEraId ?? config.eraId
+  const eraId = mode.fixedEraId ?? generated?.eraId ?? config.eraId
 
-  const birthYear = mode.fixedStartYear ?? config.birthYear ?? 1990
+  const birthYear = mode.fixedStartYear ?? generated?.birthYear ?? config.birthYear ?? 1990
   const birthDate: SimulationDate = { year: birthYear, month: 1, day: 1 }
   const startDate: SimulationDate = { year: birthYear, month: 1, day: 1 }
 
-  const charName = config.characterName?.trim() || 'Alex'
-  const charSurname = config.characterSurname?.trim() || ''
+  const charName = generated?.name ?? (config.characterName?.trim() || 'Alex')
+  const charSurname = generated?.surname ?? (config.characterSurname?.trim() || '')
 
   const character: CharacterState = {
     name: charName,
     surname: charSurname,
-    gender: config.gender ?? 'male',
+    gender: generated?.gender ?? config.gender ?? 'male',
     birthDate,
-    countryId: config.countryId ?? mode.availableCountryIds?.[0] ?? 'brazil',
-    socialClass: config.socialClass ?? 'middle',
-    familyType: config.familyType ?? 'small',
+    countryId: generated?.countryId ?? config.countryId ?? mode.availableCountryIds?.[0] ?? 'brazil',
+    socialClass: generated?.socialClass ?? config.socialClass ?? 'middle',
+    familyType: generated?.familyType ?? config.familyType ?? 'small',
     attributes: {
       health: 100,
       happiness: 80,
@@ -97,7 +104,7 @@ export function startNewLife(config: NewLifeConfig): GameState {
       cooldownDays: 0,
     },
     finances: {
-      balance: getSocialClassStartingBalance(character.socialClass),
+      balance: rollStartingBalance(character.socialClass, random),
       annualIncome: 0,
       annualExpenses: 0,
       transactions: [],
@@ -117,11 +124,39 @@ export function startNewLife(config: NewLifeConfig): GameState {
   return state
 }
 
-function getSocialClassStartingBalance(socialClass: CharacterState['socialClass']): number {
-  switch (socialClass) {
-    case 'poor': return 100
-    case 'middle': return 5000
-    case 'wealthy': return 50000
-    case 'nobility': return 200000
+interface AnonymousCharacterDraft {
+  eraId: string
+  countryId: string
+  birthYear: number
+  name: string
+  surname: string
+  gender: CharacterState['gender']
+  socialClass: CharacterState['socialClass']
+  familyType: CharacterState['familyType']
+}
+
+function pick<T>(values: readonly T[], random: () => number): T {
+  return values[Math.min(values.length - 1, Math.floor(random() * values.length))]!
+}
+
+/** Random Life owns its generator and never reads the famous-character bank. */
+export function generateAnonymousCharacter(random: () => number = Math.random): AnonymousCharacterDraft {
+  const era = pick(ERA_DEFINITIONS, random)
+  const countryId = pick(era.availableCountryIds, random)
+  const gender = random() < 0.5 ? 'female' : 'male'
+  const culture = CULTURE_BY_COUNTRY[countryId] ?? 'generic'
+  const birthYear = era.birthYearRange.minimumBirthYear + Math.floor(
+    random() * (era.birthYearRange.maximumBirthYear - era.birthYearRange.minimumBirthYear + 1),
+  )
+
+  return {
+    eraId: era.id,
+    countryId,
+    birthYear,
+    gender,
+    name: pick(NAME_POOLS[culture][gender], random),
+    surname: pick(SURNAME_POOLS[culture], random),
+    socialClass: pick(['poor', 'middle', 'wealthy', 'nobility'] as const, random),
+    familyType: random() < 0.5 ? 'small' : 'large',
   }
 }

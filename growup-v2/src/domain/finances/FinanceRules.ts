@@ -1,5 +1,32 @@
 export type AgeFinanceTier = 'infant' | 'child' | 'youth' | 'teen' | 'adult'
 
+export type SocialClassId = 'poor' | 'middle' | 'wealthy' | 'nobility'
+
+export interface StartingBalanceRange {
+  readonly minimum: number
+  readonly maximum: number
+}
+
+/**
+ * Single source of truth for starting resources. UI copy may describe these
+ * tiers without revealing the exact roll used for a particular life.
+ */
+export const STARTING_BALANCE_RANGES: Record<SocialClassId, StartingBalanceRange> = {
+  poor: { minimum: 0, maximum: 9_999 },
+  middle: { minimum: 12_000, maximum: 90_000 },
+  wealthy: { minimum: 100_000, maximum: 1_000_000 },
+  nobility: { minimum: 500_000, maximum: 3_000_000 },
+}
+
+export function rollStartingBalance(
+  socialClass: SocialClassId,
+  random: () => number = Math.random,
+): number {
+  const range = STARTING_BALANCE_RANGES[socialClass]
+  const normalizedRoll = Math.max(0, Math.min(0.999999999999, random()))
+  return range.minimum + Math.floor(normalizedRoll * (range.maximum - range.minimum + 1))
+}
+
 export interface FinanceTierRules {
   tier: AgeFinanceTier
   canEarnSalary: boolean
