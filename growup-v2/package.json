@@ -5,10 +5,12 @@
   "description": "GROW UP — Life Simulation Game V2",
   "main": "dist-electron/main/index.js",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build && npm run build:electron",
+    "dev": "node scripts/start-vite.mjs",
+    "build": "tsc && node scripts/build-vite.mjs && npm run build:electron",
     "build:electron": "tsc -p tsconfig.electron.json",
-    "electron:dev": "concurrently \"vite\" \"wait-on tcp:5173 && electron .\"",
+    "electron:dev": "concurrently \"npm:dev\" \"wait-on tcp:5173 && electron .\"",
+    "app": "npm run build && electron .",
+    "steam:folder": "npm run build && node scripts/build-steam-folder.mjs",
     "electron:build": "npm run build && electron-builder",
     "pack": "npm run build && electron-builder --dir",
     "dist": "npm run build && electron-builder",
@@ -58,6 +60,7 @@
       "dist-electron/**/*"
     ],
     "win": {
+      "executableName": "GROWUP",
       "target": [
         {
           "target": "nsis",
@@ -68,6 +71,7 @@
           "arch": ["x64"]
         }
       ]
-    }
+    },
+    "artifactName": "GROWUP-${version}-${arch}.${ext}"
   }
 }

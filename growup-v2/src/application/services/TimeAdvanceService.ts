@@ -59,17 +59,49 @@ export function advanceTime(
   }
 
   const newDate = addDays(state.simulation.currentDate, days)
-  const newExactAge = calculateExactAge(state.character.birthDate, newDate)
+  const endDate = mode?.fixedEndYear
+    ? { year: mode.fixedEndYear, month: 12, day: 31 }
+    : undefined
+  const reachedModeEnd = endDate !== undefined && compareDates(newDate, endDate) >= 0
+  const effectiveDate = reachedModeEnd ? endDate : newDate
+  let processedDays = days
+  if (reachedModeEnd) {
+    processedDays = 0
+    let cursor = state.simulation.currentDate
+    while (compareDates(cursor, effectiveDate) < 0) {
+      cursor = addDays(cursor, 1)
+      processedDays++
+    }
+  }
+  const newExactAge = calculateExactAge(state.character.birthDate, effectiveDate)
+
+  const achievements = reachedModeEnd && !state.achievements.some(a => a.id === 'ww2_completed')
+    ? [...state.achievements, { id: 'ww2_completed', unlockedAt: { ...effectiveDate } }]
+    : state.achievements
+
+  const timeline = reachedModeEnd && !state.achievements.some(a => a.id === 'ww2_completed')
+    ? [...state.timeline, {
+        id: `ww2-completed-${state.lifeId}`,
+        lifeId: state.lifeId,
+        occurredAt: { ...effectiveDate },
+        category: 'achievement',
+        titleKey: 'timeline.ww2.completed.title',
+        descriptionKey: 'timeline.ww2.completed.description',
+      }]
+    : state.timeline
 
   const newState: GameState = {
     ...state,
     simulation: {
       ...state.simulation,
-      currentDate: newDate,
+      currentDate: effectiveDate,
       exactAge: newExactAge,
-      dayOfSimulation: state.simulation.dayOfSimulation + days,
+      dayOfSimulation: state.simulation.dayOfSimulation + processedDays,
     },
+    achievements,
+    timeline,
+    status: reachedModeEnd ? 'completed' : state.status,
   }
 
-  return { newState, result: { advanced: true, daysProcessed: days } }
+  return { newState, result: { advanced: true, daysProcessed: processedDays } }
 }

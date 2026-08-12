@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, shell } from 'electron'
+import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron'
 import { join } from 'path'
 import { readFile, writeFile, mkdir, readdir } from 'fs/promises'
 import { existsSync } from 'fs'
@@ -33,7 +33,12 @@ function createWindow() {
     if (existsSync(indexPath)) {
       mainWindow.loadFile(indexPath)
     } else {
-      mainWindow.loadURL('http://localhost:5173')
+      dialog.showErrorBox(
+        'GROW UP - arquivos ausentes',
+        'O aplicativo não encontrou o build do jogo. Execute GROWUP.cmd novamente.',
+      )
+      app.quit()
+      return
     }
   }
 

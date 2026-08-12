@@ -13,6 +13,28 @@ export interface ModeDefinition {
   readonly availableCountryIds?: string[]
 }
 
+export interface CustomLifeDraft {
+  name: string
+  gender: 'male' | 'female'
+  skinTone: number
+  eraId: string
+  countryId: string
+  birthYear: number
+  socialClass: 'poor' | 'middle' | 'wealthy' | 'nobility'
+  familyType: 'small' | 'large'
+}
+
+export interface FamousLifeDraft { selectedFamousId: string }
+
+export interface WorldWarTwoDraft { countryId: string }
+
+export interface NewLifeDraftState {
+  selectedModeId: GameModeId
+  custom: CustomLifeDraft
+  famous: FamousLifeDraft
+  worldWarTwo: WorldWarTwoDraft
+}
+
 export const MODE_DEFINITIONS: Record<GameModeId, ModeDefinition> = {
   normal: {
     id: 'normal',

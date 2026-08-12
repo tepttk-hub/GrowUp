@@ -22,6 +22,45 @@
   color: var(--color-gold-300);
 }
 
+.modeCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(150px, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6) 0;
+  background: var(--color-bg-primary);
+}
+
+.modeCard {
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  color: var(--color-text-secondary);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+}
+.modeCard:hover { transform: translateY(-2px); border-color: var(--color-border-normal); }
+.modeCard h3 { color: var(--color-text-primary); font-family: var(--font-heading); font-size: var(--text-lg); }
+.modeCard p { color: var(--color-text-muted); font-size: var(--text-xs); line-height: 1.45; }
+.activeCard { border-color: var(--color-gold-400); background: rgba(212,160,23,.10); box-shadow: 0 0 0 1px rgba(212,160,23,.25); }
+.modeIcon { font-size: 30px; line-height: 1; }
+.flagIcon { width: 42px !important; height: 28px !important; }
+.famousContainer { display: flex; flex-direction: column; gap: var(--space-4); max-width: 760px; margin: 0 auto; }
+
+@media (max-width: 820px) {
+  .modeCards { grid-template-columns: repeat(2, minmax(150px, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .modeCards { grid-template-columns: 1fr; padding-inline: var(--space-4); }
+}
+
 .modeTabs {
   margin: var(--space-4) var(--space-6) 0;
 }

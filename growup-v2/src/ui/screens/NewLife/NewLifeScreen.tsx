@@ -1,20 +1,14 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { useGameStore } from '../../../state/gameStore'
 import { SAMPLE_EVENTS } from '../../../data/events/sample-events'
 import { ERA_DEFINITIONS } from '../../../domain/eras/EraDefinition'
 import { useTranslation } from 'react-i18next'
+import { CountryFlag } from '../../components/Flag/CountryFlag'
+import { MODE_DEFINITIONS } from '../../../domain/modes/ModeDefinition'
+import type { NewLifeDraftState } from '../../../domain/modes/ModeDefinition'
 import styles from './NewLifeScreen.module.css'
 
-const COUNTRY_FLAGS: Record<string, string> = {
-  brazil: '🇧🇷', usa: '🇺🇸', uk: '🇬🇧', france: '🇫🇷', germany: '🇩🇪',
-  japan: '🇯🇵', china: '🇨🇳', russia: '🇷🇺', spain: '🇪🇸', portugal: '🇵🇹',
-  italy: '🇮🇹', canada: '🇨🇦', australia: '🇦🇺', ussr: '☭', egypt: '🇪🇬',
-  rome: '🏛️', greece: '🇬🇷', persia: '⚔️', generic: '🌍',
-}
-
 const SKIN_TONES = ['🏻', '🏼', '🏽', '🏾', '🏿']
-
-type LifeMode = 'custom' | 'random' | 'famous' | 'ww2'
 
 const FAMOUS_CHARACTERS = [
   { id: 'napoleon', name: 'Napoleon Bonaparte', country: 'france', era: 'modern_age', year: 1769, bio: 'famous.napoleon.bio' },
@@ -24,9 +18,7 @@ const FAMOUS_CHARACTERS = [
   { id: 'zheng_he', name: 'Zheng He', country: 'china', era: 'exploration_age', year: 1371, bio: 'famous.zhenghe.bio' },
 ]
 
-const WW2_COUNTRIES = [
-  'japan', 'germany', 'italy', 'brazil', 'uk', 'usa', 'china', 'ussr', 'france'
-]
+const WW2_COUNTRIES = MODE_DEFINITIONS.ww2.availableCountryIds ?? []
 
 interface NewLifeScreenProps {
   onNavigate: (screen: string) => void
@@ -35,47 +27,99 @@ interface NewLifeScreenProps {
 export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
   const { t } = useTranslation()
   const { newLife, loadEvents } = useGameStore()
-  const [mode, setMode] = useState<LifeMode>('custom')
+  
+  const [draft, setDraft] = useState<NewLifeDraftState>({
+    selectedModeId: 'normal',
+    custom: {
+      name: '',
+      gender: 'male',
+      skinTone: 0,
+      eraId: 'contemporary_age',
+      countryId: 'brazil',
+      birthYear: 1990,
+      socialClass: 'middle',
+      familyType: 'small'
+    },
+    famous: { selectedFamousId: 'napoleon' },
+    worldWarTwo: { countryId: 'brazil' }
+  })
 
-  // Custom Life form
-  const [name, setName] = useState('')
-  const [gender, setGender] = useState<'male' | 'female'>('male')
-  const [skinTone, setSkinTone] = useState(0)
-  const [selectedEra, setSelectedEra] = useState('contemporary_age')
-  const [selectedCountry, setSelectedCountry] = useState('brazil')
-  const [birthYear, setBirthYear] = useState(1990)
-  const [socialClass, setSocialClass] = useState<'poor' | 'middle' | 'wealthy' | 'nobility'>('middle')
-  const [familyType, setFamilyType] = useState<'small' | 'large'>('small')
+  const [famousSearch, setFamousSearch] = useState('')
 
-  // WW2
-  const [ww2Country, setWw2Country] = useState('brazil')
+  const handleEraChange = (newEraId: string) => {
+    const era = ERA_DEFINITIONS.find(e => e.id === newEraId)
+    if (era) {
+      const min = era.birthYearRange.minimumBirthYear
+      const max = era.birthYearRange.maximumBirthYear
+      let newYear = draft.custom.birthYear
+      if (newYear < min || newYear > max) {
+        newYear = min + Math.floor((max - min) / 2)
+      }
+      setDraft(prev => ({
+        ...prev,
+        custom: {
+          ...prev.custom,
+          eraId: newEraId,
+          birthYear: newYear,
+          countryId: era.availableCountryIds.includes(prev.custom.countryId)
+            ? prev.custom.countryId
+            : era.availableCountryIds[0]!,
+        }
+      }))
+    }
+  }
 
-  // Famous
-  const [famousId, setFamousId] = useState('napoleon')
+  const handleYearChange = (yearStr: string) => {
+    let year = parseInt(yearStr) || 1990
+    const era = ERA_DEFINITIONS.find(e => e.id === draft.custom.eraId)
+    if (era) {
+      const min = era.birthYearRange.minimumBirthYear
+      const max = era.birthYearRange.maximumBirthYear
+      year = Math.max(min, Math.min(max, year))
+    }
+    setDraft(prev => ({ ...prev, custom: { ...prev.custom, birthYear: year } }))
+  }
 
   const startLife = () => {
     loadEvents(SAMPLE_EVENTS)
-    if (mode === 'custom') {
-      const era = ERA_DEFINITIONS.find(e => e.id === selectedEra)
-      const year = birthYear > 0
-        ? Math.max(era?.startYear ?? -100000, Math.min(era?.endYear ?? 2100, birthYear))
-        : birthYear
-      newLife({ modeId: 'normal', eraId: selectedEra, characterName: name || undefined,
-        gender, countryId: selectedCountry, socialClass, familyType, birthYear: year })
+    const mode = draft.selectedModeId
+    
+    if (mode === 'normal') {
+      newLife({ 
+        modeId: 'normal', 
+        eraId: draft.custom.eraId, 
+        characterName: draft.custom.name || undefined,
+        gender: draft.custom.gender, 
+        countryId: draft.custom.countryId, 
+        socialClass: draft.custom.socialClass, 
+        familyType: draft.custom.familyType, 
+        birthYear: draft.custom.birthYear 
+      })
     } else if (mode === 'random') {
       const randomEra = ERA_DEFINITIONS[Math.floor(Math.random() * ERA_DEFINITIONS.length)]!
       newLife({ modeId: 'random', eraId: randomEra.id })
     } else if (mode === 'famous') {
-      const char = FAMOUS_CHARACTERS.find(c => c.id === famousId)!
-      newLife({ modeId: 'famous', eraId: char.era, countryId: char.country,
-        characterName: char.name.split(' ')[0], birthYear: char.year })
+      const char = FAMOUS_CHARACTERS.find(c => c.id === draft.famous.selectedFamousId)!
+      const [firstName, ...surnameParts] = char.name.split(' ')
+      newLife({ 
+        modeId: 'famous', 
+        eraId: char.era, 
+        countryId: char.country,
+        characterName: firstName,
+        characterSurname: surnameParts.join(' '),
+        birthYear: char.year 
+      })
     } else if (mode === 'ww2') {
-      newLife({ modeId: 'ww2', countryId: ww2Country })
+      newLife({ modeId: 'ww2', countryId: draft.worldWarTwo.countryId })
     }
     onNavigate('game')
   }
 
-  const availableCountries = ERA_DEFINITIONS.find(e => e.id === selectedEra)?.availableCountryIds ?? ['brazil']
+  const availableCountries = ERA_DEFINITIONS.find(e => e.id === draft.custom.eraId)?.availableCountryIds ?? ['brazil']
+
+  const filteredFamous = useMemo(() => {
+    return FAMOUS_CHARACTERS.filter(c => c.name.toLowerCase().includes(famousSearch.toLowerCase()))
+  }, [famousSearch])
 
   return (
     <div className={styles.container}>
@@ -84,37 +128,37 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
         <h1 className={styles.title}>{t('newlife.title')}</h1>
       </div>
 
-      {/* Mode Tabs */}
-      <div className={`tabs ${styles.modeTabs}`}>
-        {(['custom','random','famous','ww2'] as LifeMode[]).map(m => (
+      <div className={styles.modeCards}>
+        {(['normal', 'random', 'famous', 'ww2'] as const).map(m => (
           <button
             key={m}
-            id={`tab-${m}`}
-            className={`tab ${mode === m ? 'active' : ''}`}
-            onClick={() => setMode(m)}
+            className={`${styles.modeCard} ${draft.selectedModeId === m ? styles.activeCard : ''}`}
+            onClick={() => setDraft(prev => ({ ...prev, selectedModeId: m }))}
           >
-            {{ custom:'⚙️ Custom', random:'🎲 Random', famous:'⭐ Famous', ww2:'💣 WW2' }[m]}
+            <div className={styles.modeIcon}>{{ normal:'⚙️', random:'🎲', famous:'⭐', ww2:'💣' }[m]}</div>
+            <h3>{t(`mode.${m}`)}</h3>
+            <p>{t(`newlife.${m}.desc`)}</p>
           </button>
         ))}
       </div>
 
       <div className={styles.content}>
-        {/* CUSTOM LIFE */}
-        {mode === 'custom' && (
+        {draft.selectedModeId === 'normal' && (
           <div className={styles.form}>
             <div className={styles.formRow}>
               <div className="form-group" style={{ flex: 1 }}>
                 <label className="form-label">{t('newlife.name')}</label>
-                <input className="input" value={name} onChange={e => setName(e.target.value)}
+                <input className="input" value={draft.custom.name} 
+                  onChange={e => setDraft(prev => ({...prev, custom: {...prev.custom, name: e.target.value}}))}
                   placeholder={t('newlife.name.placeholder')} maxLength={30} />
               </div>
               <div className="form-group">
                 <label className="form-label">{t('newlife.gender')}</label>
                 <div className={styles.genderBtns}>
-                  <button id="btn-male" className={`btn btn-sm ${gender==='male'?'btn-primary':'btn-secondary'}`}
-                    onClick={() => setGender('male')}>♂ {t('newlife.gender.male')}</button>
-                  <button id="btn-female" className={`btn btn-sm ${gender==='female'?'btn-primary':'btn-secondary'}`}
-                    onClick={() => setGender('female')}>♀ {t('newlife.gender.female')}</button>
+                  <button className={`btn btn-sm ${draft.custom.gender==='male'?'btn-primary':'btn-secondary'}`}
+                    onClick={() => setDraft(prev => ({...prev, custom: {...prev.custom, gender: 'male'}}))}>♂ {t('newlife.gender.male')}</button>
+                  <button className={`btn btn-sm ${draft.custom.gender==='female'?'btn-primary':'btn-secondary'}`}
+                    onClick={() => setDraft(prev => ({...prev, custom: {...prev.custom, gender: 'female'}}))}>♀ {t('newlife.gender.female')}</button>
                 </div>
               </div>
             </div>
@@ -123,8 +167,8 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
               <label className="form-label">{t('newlife.skin_tone')}</label>
               <div className={styles.skinTones}>
                 {SKIN_TONES.map((tone, i) => (
-                  <button key={i} className={`${styles.skinBtn} ${skinTone===i?styles.skinActive:''}`}
-                    onClick={() => setSkinTone(i)}>{`🧑${tone}`}</button>
+                  <button key={i} className={`${styles.skinBtn} ${draft.custom.skinTone===i?styles.skinActive:''}`}
+                    onClick={() => setDraft(prev => ({...prev, custom: {...prev.custom, skinTone: i}}))}>{`🧑${tone}`}</button>
                 ))}
               </div>
             </div>
@@ -132,7 +176,7 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
             <div className={styles.formRow}>
               <div className="form-group" style={{ flex: 1 }}>
                 <label className="form-label">{t('newlife.era')}</label>
-                <select className="select" value={selectedEra} onChange={e => setSelectedEra(e.target.value)}>
+                <select className="select" value={draft.custom.eraId} onChange={e => handleEraChange(e.target.value)}>
                   {ERA_DEFINITIONS.map(era => (
                     <option key={era.id} value={era.id}>{t(era.localizationKey)}</option>
                   ))}
@@ -140,8 +184,10 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
               </div>
               <div className="form-group">
                 <label className="form-label">{t('newlife.birth_year')}</label>
-                <input className="input" type="number" value={birthYear}
-                  onChange={e => setBirthYear(parseInt(e.target.value) || 1990)}
+                <input className="input" type="number" value={draft.custom.birthYear}
+                  min={ERA_DEFINITIONS.find(e => e.id === draft.custom.eraId)?.birthYearRange.minimumBirthYear}
+                  max={ERA_DEFINITIONS.find(e => e.id === draft.custom.eraId)?.birthYearRange.maximumBirthYear}
+                  onChange={e => handleYearChange(e.target.value)}
                   style={{ width: 100 }} />
               </div>
             </div>
@@ -151,9 +197,9 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
               <div className={styles.countryGrid}>
                 {availableCountries.map(cid => (
                   <button key={cid} id={`country-${cid}`}
-                    className={`${styles.countryBtn} ${selectedCountry===cid?styles.countryActive:''}`}
-                    onClick={() => setSelectedCountry(cid)}>
-                    <span>{COUNTRY_FLAGS[cid] ?? '🌍'}</span>
+                    className={`${styles.countryBtn} ${draft.custom.countryId===cid?styles.countryActive:''}`}
+                    onClick={() => setDraft(prev => ({...prev, custom: {...prev.custom, countryId: cid}}))}>
+                    <CountryFlag countryId={cid} className={styles.flagIcon} />
                     <span>{t(`country.${cid}`)}</span>
                   </button>
                 ))}
@@ -163,8 +209,8 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
             <div className={styles.formRow}>
               <div className="form-group" style={{ flex: 1 }}>
                 <label className="form-label">{t('newlife.social_class')}</label>
-                <select className="select" value={socialClass}
-                  onChange={e => setSocialClass(e.target.value as typeof socialClass)}>
+                <select className="select" value={draft.custom.socialClass}
+                  onChange={e => setDraft(prev => ({...prev, custom: {...prev.custom, socialClass: e.target.value as any}}))}>
                   <option value="poor">{t('class.poor')}</option>
                   <option value="middle">{t('class.middle')}</option>
                   <option value="wealthy">{t('class.wealthy')}</option>
@@ -174,18 +220,17 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
               <div className="form-group">
                 <label className="form-label">{t('newlife.family')}</label>
                 <div className={styles.genderBtns}>
-                  <button className={`btn btn-sm ${familyType==='small'?'btn-primary':'btn-secondary'}`}
-                    onClick={() => setFamilyType('small')}>👨👩👦 {t('family.small')}</button>
-                  <button className={`btn btn-sm ${familyType==='large'?'btn-primary':'btn-secondary'}`}
-                    onClick={() => setFamilyType('large')}>👨👩👧👦 {t('family.large')}</button>
+                  <button className={`btn btn-sm ${draft.custom.familyType==='small'?'btn-primary':'btn-secondary'}`}
+                    onClick={() => setDraft(prev => ({...prev, custom: {...prev.custom, familyType: 'small'}}))}>👨👩👦 {t('family.small')}</button>
+                  <button className={`btn btn-sm ${draft.custom.familyType==='large'?'btn-primary':'btn-secondary'}`}
+                    onClick={() => setDraft(prev => ({...prev, custom: {...prev.custom, familyType: 'large'}}))}>👨👩👧👦 {t('family.large')}</button>
                 </div>
               </div>
             </div>
           </div>
         )}
 
-        {/* RANDOM LIFE */}
-        {mode === 'random' && (
+        {draft.selectedModeId === 'random' && (
           <div className={styles.randomCard}>
             <div className={styles.randomIcon}>🎲</div>
             <h2>{t('newlife.random.title')}</h2>
@@ -193,32 +238,33 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
           </div>
         )}
 
-        {/* FAMOUS LIFE */}
-        {mode === 'famous' && (
-          <div className={styles.famousGrid}>
-            {FAMOUS_CHARACTERS.map(char => (
-              <button key={char.id}
-                id={`famous-${char.id}`}
-                className={`${styles.famousCard} ${famousId===char.id?styles.famousActive:''}`}
-                onClick={() => setFamousId(char.id)}>
-                <div className={styles.famousPortrait}>
-                  {COUNTRY_FLAGS[char.country] ?? '🌍'}
-                </div>
-                <div className={styles.famousInfo}>
-                  <div className={styles.famousName}>{char.name}</div>
-                  <div className={styles.famousMeta}>
-                    <span className="badge badge-gold">{t(`era.${char.era.replace('_age','')}_age`)}</span>
-                    <span className="badge badge-blue">{char.year > 0 ? char.year : `${Math.abs(char.year)} BCE`}</span>
+        {draft.selectedModeId === 'famous' && (
+          <div className={styles.famousContainer}>
+            <input className="input" placeholder={t('famous.search')} value={famousSearch} onChange={e => setFamousSearch(e.target.value)} />
+            <div className={styles.famousGrid}>
+              {filteredFamous.map(char => (
+                <button key={char.id}
+                  id={`famous-${char.id}`}
+                  className={`${styles.famousCard} ${draft.famous.selectedFamousId===char.id?styles.famousActive:''}`}
+                  onClick={() => setDraft(prev => ({...prev, famous: { selectedFamousId: char.id }}))}>
+                  <div className={styles.famousPortrait}>
+                    <CountryFlag countryId={char.country} />
                   </div>
-                  <p className={styles.famousBio}>{t(char.bio)}</p>
-                </div>
-              </button>
-            ))}
+                  <div className={styles.famousInfo}>
+                    <div className={styles.famousName}>{char.name}</div>
+                    <div className={styles.famousMeta}>
+                      <span className="badge badge-gold">{t(`era.${char.era.replace('_age','')}_age`)}</span>
+                      <span className="badge badge-blue">{char.year > 0 ? char.year : `${Math.abs(char.year)} BCE`}</span>
+                    </div>
+                    <p className={styles.famousBio}>{t(char.bio)}</p>
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
         )}
 
-        {/* WW2 */}
-        {mode === 'ww2' && (
+        {draft.selectedModeId === 'ww2' && (
           <div className={styles.ww2Panel}>
             <div className={styles.ww2Header}>
               <h2>1939 — 1945</h2>
@@ -227,9 +273,9 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
             <div className={styles.countryGrid}>
               {WW2_COUNTRIES.map(cid => (
                 <button key={cid} id={`ww2-country-${cid}`}
-                  className={`${styles.countryBtn} ${ww2Country===cid?styles.countryActive:''}`}
-                  onClick={() => setWw2Country(cid)}>
-                  <span style={{ fontSize: 28 }}>{COUNTRY_FLAGS[cid] ?? '🌍'}</span>
+                  className={`${styles.countryBtn} ${draft.worldWarTwo.countryId===cid?styles.countryActive:''}`}
+                  onClick={() => setDraft(prev => ({...prev, worldWarTwo: { countryId: cid }}))}>
+                  <CountryFlag countryId={cid} className={styles.flagIcon} />
                   <span>{t(`country.${cid}`)}</span>
                 </button>
               ))}

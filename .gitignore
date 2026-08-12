@@ -4,6 +4,8 @@ app/node_modules/
 app/dist/
 .DS_Store
 *.log
+.npm-cache/
+steam-build/
 Unity/Library/
 Unity/Temp/
 Unity/Obj/
