@@ -1,0 +1,196 @@
+import type { GameState, PendingEvent, EventChoice } from '../../domain/GameState'
+import type { EventDefinition } from '../../domain/events/EventDefinition'
+import { v4 as uuidv4 } from 'uuid'
+
+export interface EventEngineResult {
+  triggered: boolean
+  newState: GameState
+  diagnostics: {
+    totalLoaded: number
+    eligible: number
+    rejectedAge: number
+    rejectedEra: number
+    rejectedMode: number
+    rejectedSeen: number
+    chosen?: string
+  }
+}
+
+export function getEligibleEvents(
+  events: EventDefinition[],
+  state: GameState,
+): { eligible: EventDefinition[]; rejections: { age: number; era: number; mode: number; seen: number } } {
+  let rejectedAge = 0
+  let rejectedEra = 0
+  let rejectedMode = 0
+  let rejectedSeen = 0
+
+  const currentAge = state.simulation.exactAge.years
+  const eraId = state.eraId ?? ''
+  const modeId = state.modeId
+
+  const eligible = events.filter(evt => {
+    // Age filter
+    if (currentAge < evt.minimumAge || currentAge > evt.maximumAge) {
+      rejectedAge++
+      return false
+    }
+
+    // Era filter (empty array = all eras)
+    if (evt.eraIds.length > 0 && !evt.eraIds.includes(eraId)) {
+      rejectedEra++
+      return false
+    }
+
+    // Mode filter (empty array = all modes)
+    if (evt.modeIds.length > 0 && !evt.modeIds.includes(modeId)) {
+      rejectedMode++
+      return false
+    }
+
+    // Seen filter (non-repeatable)
+    if (!evt.repeatable && state.seenEventIds.includes(evt.id)) {
+      rejectedSeen++
+      return false
+    }
+
+    return true
+  })
+
+  return {
+    eligible,
+    rejections: { age: rejectedAge, era: rejectedEra, mode: rejectedMode, seen: rejectedSeen },
+  }
+}
+
+export function pickAndTriggerEvent(
+  events: EventDefinition[],
+  state: GameState,
+): EventEngineResult {
+  if (state.pendingEvent) {
+    return {
+      triggered: false,
+      newState: state,
+      diagnostics: {
+        totalLoaded: events.length,
+        eligible: 0,
+        rejectedAge: 0,
+        rejectedEra: 0,
+        rejectedMode: 0,
+        rejectedSeen: 0,
+      },
+    }
+  }
+
+  const { eligible, rejections } = getEligibleEvents(events, state)
+
+  if (eligible.length === 0) {
+    return {
+      triggered: false,
+      newState: state,
+      diagnostics: {
+        totalLoaded: events.length,
+        eligible: 0,
+        rejectedAge: rejections.age,
+        rejectedEra: rejections.era,
+        rejectedMode: rejections.mode,
+        rejectedSeen: rejections.seen,
+      },
+    }
+  }
+
+  // Weighted random selection
+  const totalWeight = eligible.reduce((sum, e) => sum + e.weight, 0)
+  let random = Math.random() * totalWeight
+  let chosen = eligible[0]!
+  for (const evt of eligible) {
+    random -= evt.weight
+    if (random <= 0) {
+      chosen = evt
+      break
+    }
+  }
+
+  const pendingEvent: PendingEvent = {
+    eventId: chosen.id,
+    titleKey: chosen.titleKey,
+    descriptionKey: chosen.descriptionKey,
+    tone: chosen.tone,
+    choices: chosen.choices.map(c => ({
+      id: c.id,
+      textKey: c.textKey,
+      consequences: c.consequences,
+    })),
+    triggeredAt: { ...state.simulation.currentDate },
+  }
+
+  return {
+    triggered: true,
+    newState: { ...state, pendingEvent },
+    diagnostics: {
+      totalLoaded: events.length,
+      eligible: eligible.length,
+      rejectedAge: rejections.age,
+      rejectedEra: rejections.era,
+      rejectedMode: rejections.mode,
+      rejectedSeen: rejections.seen,
+      chosen: chosen.id,
+    },
+  }
+}
+
+export function resolveEventChoice(
+  state: GameState,
+  choiceId: string,
+): GameState {
+  const evt = state.pendingEvent
+  if (!evt) return state
+
+  const choice: EventChoice | undefined = evt.choices.find(c => c.id === choiceId)
+  if (!choice) return state
+
+  // Apply consequences exactly once
+  const attrs = { ...state.character.attributes }
+  const { consequences } = choice
+
+  if (consequences.health !== undefined)
+    attrs.health = Math.max(0, Math.min(100, attrs.health + consequences.health))
+  if (consequences.happiness !== undefined)
+    attrs.happiness = Math.max(0, Math.min(100, attrs.happiness + consequences.happiness))
+  if (consequences.intelligence !== undefined)
+    attrs.intelligence = Math.max(0, Math.min(100, attrs.intelligence + consequences.intelligence))
+  if (consequences.looks !== undefined)
+    attrs.looks = Math.max(0, Math.min(100, attrs.looks + consequences.looks))
+  if (consequences.fame !== undefined)
+    attrs.fame = Math.max(0, Math.min(100, attrs.fame + consequences.fame))
+
+  let balance = state.finances.balance
+  if (consequences.money !== undefined) balance += consequences.money
+
+  const status = consequences.isFatal || attrs.health <= 0 ? 'dead' : state.status
+
+  // Record in timeline
+  const timelineEntry = {
+    id: uuidv4(),
+    lifeId: state.lifeId,
+    occurredAt: { ...evt.triggeredAt },
+    category: 'event',
+    titleKey: evt.titleKey,
+    descriptionKey: `${choice.textKey}`,
+    metadata: { eventId: evt.eventId, choiceId },
+  }
+
+  const newSeenEventIds = state.seenEventIds.includes(evt.eventId)
+    ? state.seenEventIds
+    : [...state.seenEventIds, evt.eventId]
+
+  return {
+    ...state,
+    character: { ...state.character, attributes: attrs },
+    finances: { ...state.finances, balance },
+    timeline: [...state.timeline, timelineEntry],
+    seenEventIds: newSeenEventIds,
+    pendingEvent: undefined,
+    status,
+  }
+}

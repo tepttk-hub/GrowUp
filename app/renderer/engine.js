@@ -310,7 +310,6 @@ class GrowUpGameEngine {
             const item = document.createElement('div');
             item.className = 'era-card-item available';
             item.innerHTML = `
-                <div class="era-card-tag">Jogável 100%</div>
                 <h3 class="era-card-name">${era.name}</h3>
                 <div class="era-card-period">${era.period}</div>
                 <p style="font-size:0.75rem; color:var(--text-muted); line-height:1.4;">${era.description}</p>
@@ -336,7 +335,7 @@ class GrowUpGameEngine {
             item.innerHTML = `
                 <div style="font-size:1.8rem; margin-bottom:4px;">👑</div>
                 <h3 class="figure-name">${fig.name}</h3>
-                <div style="font-size:0.75rem; color:var(--accent-gold);">${fig.unique_trait}</div>
+                <div style="font-size:0.75rem; color:var(--accent-gold);">${fig.period || ''}</div>
                 <p style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">${fig.bio}</p>
             `;
 
@@ -361,7 +360,7 @@ class GrowUpGameEngine {
         // Opção padrão: aleatório
         const randomOption = document.createElement('option');
         randomOption.value = 'random';
-        randomOption.textContent = '🎲 Sorteado Aleatoriamente (Recomendado)';
+        randomOption.textContent = '🎲 Sorteado Aleatoriamente';
         select.appendChild(randomOption);
 
         if (eraId === 'WorldWar2') {
@@ -738,30 +737,173 @@ class GrowUpGameEngine {
         if (!container) return;
         container.innerHTML = '';
 
-        const skills = this.state.skills || {};
-        const skillXp = this.state.skillXp || {};
+        // Sub-navigation bar
+        const subNav = document.createElement('div');
+        subNav.style.display = 'flex';
+        subNav.style.gap = '8px';
+        subNav.style.marginBottom = '16px';
+        subNav.style.flexWrap = 'wrap';
 
-        Object.keys(skills).forEach(key => {
-            const level = skills[key] || 0;
-            const xp = skillXp[key] || 0;
-            const nextReq = (level + 1) * 50;
-            const pct = Math.min(100, Math.round((xp / nextReq) * 100));
+        const subTabs = [
+            { id: 'activities', label: '🎯 Atividades Disponíveis' },
+            { id: 'habits', label: '🔄 Hábitos Ativos' },
+            { id: 'skills', label: '⭐ Habilidades' },
+            { id: 'schedule', label: '📅 Agenda' }
+        ];
 
-            const card = document.createElement('div');
-            card.className = 'card-option-btn';
-            card.style.marginBottom = '8px';
-            card.innerHTML = `
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                    <b>${this.getSkillName(key)}</b>
-                    <span style="color:var(--accent-gold); font-weight:bold;">Nível ${level}/10</span>
-                </div>
-                <div style="background:rgba(255,255,255,0.1); height:8px; border-radius:4px; overflow:hidden;">
-                    <div style="background:var(--accent-gold); width:${pct}%; height:100%;"></div>
-                </div>
-                <div style="font-size:0.7rem; color:var(--text-muted); text-align:right; margin-top:2px;">XP: ${xp}/${nextReq} (${pct}%)</div>
-            `;
-            container.appendChild(card);
+        let activeSubTab = 'activities';
+
+        subTabs.forEach(st => {
+            const btn = document.createElement('button');
+            btn.className = `btn-time ${st.id === activeSubTab ? 'active' : ''}`;
+            btn.innerText = st.label;
+            btn.style.fontSize = '0.85rem';
+            btn.style.padding = '6px 12px';
+            btn.onclick = () => {
+                activeSubTab = st.id;
+                subNav.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderContent();
+            };
+            subNav.appendChild(btn);
         });
+
+        container.appendChild(subNav);
+
+        const contentArea = document.createElement('div');
+        container.appendChild(contentArea);
+
+        const renderContent = () => {
+            contentArea.innerHTML = '';
+
+            if (activeSubTab === 'activities') {
+                const activities = [
+                    {
+                        name: "Estudar Navegação",
+                        desc: "Praticar leitura de mapas e observação de estrelas.",
+                        time: "3 horas",
+                        energy: "Média (20)",
+                        money: "$10",
+                        benefit: "Pode melhorar Navegação e Cartografia",
+                        useful: "Marinheiro, Navegador, Cartógrafo Naval"
+                    },
+                    {
+                        name: "Ler Livros Clássicos",
+                        desc: "Leitura focada para expansão de vocabulário e intelecto.",
+                        time: "2 horas",
+                        energy: "Baixa (15)",
+                        money: "$0",
+                        benefit: "Pode aumentar Inteligência",
+                        useful: "Professor, Escritor, Desenvolvedor"
+                    },
+                    {
+                        name: "Treino Físico Intenso",
+                        desc: "Fortalecimento muscular e condicionamento cardiovascular.",
+                        time: "2 horas",
+                        energy: "Alta (30)",
+                        money: "$5",
+                        benefit: "Pode melhorar Saúde e Resistência",
+                        useful: "Atleta, Militar, Gladiador"
+                    }
+                ];
+
+                activities.forEach(act => {
+                    const card = document.createElement('div');
+                    card.className = 'panel-premium';
+                    card.style.marginBottom = '12px';
+                    card.style.padding = '14px';
+                    card.style.background = 'var(--bg-surface)';
+                    card.style.border = '1px solid var(--border-color)';
+                    card.style.borderRadius = '10px';
+                    card.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <h4 style="margin:0; color:var(--accent-gold); font-size:1.05rem;">${act.name}</h4>
+                            <span style="font-size:0.75rem; color:var(--text-muted);">Tempo: ${act.time}</span>
+                        </div>
+                        <p style="font-size:0.85rem; color:var(--text-main); margin:8px 0;">${act.desc}</p>
+                        <div style="font-size:0.78rem; color:var(--text-muted); display:flex; flex-direction:column; gap:4px; margin-bottom:10px;">
+                            <div>⚡ <b>Energia:</b> ${act.energy} | 💰 <b>Custo:</b> ${act.money}</div>
+                            <div>✨ <b>Benefício Geral:</b> ${act.benefit}</div>
+                            <div>💼 <b>Útil para:</b> ${act.useful}</div>
+                        </div>
+                        <button class="btn-menu-primary" style="width:100%; padding:8px; font-size:0.85rem;">
+                            ▶️ Realizar Atividade
+                        </button>
+                    `;
+                    contentArea.appendChild(card);
+                });
+            } else if (activeSubTab === 'habits') {
+                const habits = [
+                    { name: "Leitura Diária", progress: 45, level: 2, status: "Positivo (+Inteligência)" },
+                    { name: "Exercício Físico", progress: 60, level: 3, status: "Positivo (+Saúde)" },
+                    { name: "Poupar Dinheiro", progress: 20, level: 1, status: "Positivo (+Economia)" }
+                ];
+
+                habits.forEach(hb => {
+                    const card = document.createElement('div');
+                    card.style.background = 'var(--bg-surface)';
+                    card.style.border = '1px solid var(--border-color)';
+                    card.style.borderRadius = '8px';
+                    card.style.padding = '12px';
+                    card.style.marginBottom = '8px';
+                    card.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; font-size:0.9rem; margin-bottom:4px;">
+                            <b>${hb.name}</b>
+                            <span style="color:var(--accent-gold);">Nível ${hb.level}</span>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.1); height:8px; border-radius:4px; overflow:hidden; margin-bottom:4px;">
+                            <div style="background:var(--accent-teal, #38b2ac); width:${hb.progress}%; height:100%;"></div>
+                        </div>
+                        <div style="font-size:0.75rem; color:var(--text-muted); display:flex; justify-content:space-between;">
+                            <span>Progresso: ${hb.progress}%</span>
+                            <span>Efeito: ${hb.status}</span>
+                        </div>
+                    `;
+                    contentArea.appendChild(card);
+                });
+            } else if (activeSubTab === 'skills') {
+                const skills = this.state.skills || { study: 2, fitness: 3, social: 1 };
+                const skillXp = this.state.skillXp || { study: 40, fitness: 80, social: 20 };
+
+                Object.keys(skills).forEach(key => {
+                    const level = skills[key] || 0;
+                    const xp = skillXp[key] || 0;
+                    const nextReq = (level + 1) * 50;
+                    const pct = Math.min(100, Math.round((xp / nextReq) * 100));
+
+                    const card = document.createElement('div');
+                    card.className = 'card-option-btn';
+                    card.style.marginBottom = '8px';
+                    card.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                            <b>${this.getSkillName(key)}</b>
+                            <span style="color:var(--accent-gold); font-weight:bold;">Nível ${level}/10</span>
+                        </div>
+                        <div style="background:rgba(255,255,255,0.1); height:8px; border-radius:4px; overflow:hidden;">
+                            <div style="background:var(--accent-gold); width:${pct}%; height:100%;"></div>
+                        </div>
+                        <div style="font-size:0.7rem; color:var(--text-muted); text-align:right; margin-top:2px;">XP: ${xp}/${nextReq} (${pct}%)</div>
+                    `;
+                    contentArea.appendChild(card);
+                });
+            } else if (activeSubTab === 'schedule') {
+                contentArea.innerHTML = `
+                    <div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:10px; padding:16px;">
+                        <h4 style="margin-top:0; color:var(--accent-gold);">📅 Agenda Diária & Rotina</h4>
+                        <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.5;">
+                            Sua agenda equilibra turnos de trabalho, estudos e descanso. Avançar o dia executa automaticamente sua rotina diária configurada.
+                        </p>
+                        <div style="font-size:0.85rem; display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+                            <div>⏰ <b>08:00 - 12:00:</b> Turno de Trabalho / Estudo Primário</div>
+                            <div>🍱 <b>12:00 - 14:00:</b> Almoço e Descanso</div>
+                            <div>📘 <b>14:00 - 18:00:</b> Atividades Práticas & Hábitos</div>
+                        </div>
+                    </div>
+                `;
+            }
+        };
+
+        renderContent();
     }
 
     startDefaultLife() {
@@ -1095,6 +1237,19 @@ class GrowUpGameEngine {
         }
     }
 
+    updateTimeControlVisibility() {
+        const isWW2 = (this.state.currentEra === 'WorldWar2' || this.state.modeId === 'ww2');
+        const dayWeekMonthGrid = document.getElementById('timeControlsGrid');
+        const extendedGroup = document.getElementById('extendedTimeGroup');
+
+        if (dayWeekMonthGrid) {
+            dayWeekMonthGrid.style.display = isWW2 ? 'grid' : 'none';
+        }
+        if (extendedGroup) {
+            extendedGroup.style.display = isWW2 ? 'none' : 'grid';
+        }
+    }
+
     launchSimulation(welcomeLog) {
         const eraThemeMap = {
             'StoneAge': 'stone_age',
@@ -1111,6 +1266,7 @@ class GrowUpGameEngine {
         this.switchTab('tabLife');
         this.updatePortrait();
         this.renderJobsList();
+        this.updateTimeControlVisibility();
         this.updateUI();
         if (welcomeLog) this.addTimelineLog(welcomeLog);
 
@@ -1127,11 +1283,36 @@ class GrowUpGameEngine {
     // 4. CONTROLE DE TEMPO
     // ==========================================================================
     setupSimulationUI() {
-        document.getElementById('btnTimeDay').addEventListener('click', () => this.advanceTime(1));
-        document.getElementById('btnTimeWeek').addEventListener('click', () => this.advanceTime(7));
-        document.getElementById('btnTimeMonth').addEventListener('click', () => this.advanceTime(30));
-        document.getElementById('btnTime6Months').addEventListener('click', () => this.advanceTime(180));
-        document.getElementById('btnTimeYear').addEventListener('click', () => this.advanceTime(365));
+        const dayBtn = document.getElementById('btnTimeDay');
+        if (dayBtn) dayBtn.addEventListener('click', () => this.advanceTime(1));
+
+        const weekBtn = document.getElementById('btnTimeWeek');
+        if (weekBtn) weekBtn.addEventListener('click', () => this.advanceTime(7));
+
+        const monthBtn = document.getElementById('btnTimeMonth');
+        if (monthBtn) monthBtn.addEventListener('click', () => this.advanceTime(30));
+
+        const m6Btn = document.getElementById('btnTime6Months');
+        if (m6Btn) m6Btn.addEventListener('click', () => this.advanceTime(180));
+
+        const yrBtn = document.getElementById('btnTimeYear');
+        if (yrBtn) yrBtn.addEventListener('click', () => this.advanceTime(365));
+
+        const mainAgeUpBtn = document.getElementById('btnMainAgeUp');
+        if (mainAgeUpBtn) {
+            mainAgeUpBtn.addEventListener('click', () => {
+                const isWW2 = (this.state.currentEra === 'WorldWar2' || this.state.modeId === 'ww2');
+                this.advanceTime(isWW2 ? 1 : 365);
+            });
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                e.preventDefault();
+                const isWW2 = (this.state.currentEra === 'WorldWar2' || this.state.modeId === 'ww2');
+                this.advanceTime(isWW2 ? 1 : 365);
+            }
+        });
 
         document.getElementById('btnWorkShiftDedicated').addEventListener('click', () => {
             if (!this.state.isAlive) return;
@@ -1174,8 +1355,55 @@ class GrowUpGameEngine {
         return { valid: true };
     }
 
+    checkMortality() {
+        if (!this.state.isAlive) return true;
+
+        const age = this.state.ageYears || 0;
+        const attrs = this.state.attributes || {};
+
+        // 1. Morte por falência de saúde
+        if (attrs.health <= 0) {
+            this.addTimelineLog("💔 Falecimento: Sua saúde esgotou-se completamente.");
+            this.triggerDeath();
+            return true;
+        }
+
+        // 2. Desgaste biológico natural com a idade
+        if (age > 60) {
+            const decay = age >= 80 ? 4 : (age >= 70 ? 2 : 1);
+            attrs.health = Math.max(0, attrs.health - decay);
+            if (attrs.health <= 0) {
+                this.addTimelineLog("🪦 Falecimento: Seu corpo sucumbiu ao desgaste do tempo.");
+                this.triggerDeath();
+                return true;
+            }
+        }
+
+        // 3. Checagem de mortalidade por velhice (65 a 95 anos)
+        if (age >= 65) {
+            const baseDeathProb = (age - 65) * 0.035 + (100 - attrs.health) * 0.005;
+            if (Math.random() < baseDeathProb || age >= 95) {
+                this.addTimelineLog(`🪦 Falecimento Natural por velhice aos ${age} Anos de idade.`);
+                this.triggerDeath();
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     advanceTime(days) {
         if (!this.state.isAlive) return;
+
+        const isWW2 = (this.state.currentEra === 'WorldWar2' || this.state.modeId === 'ww2');
+        if (!isWW2 && days < 180) {
+            console.warn("Avanços de tempo inferiores a 6 meses são bloqueados fora do modo Segunda Guerra Mundial.");
+            return;
+        }
+        if (isWW2 && days >= 180) {
+            console.warn("Atalhos de 6 meses / 1 ano são bloqueados no modo Segunda Guerra Mundial.");
+            return;
+        }
 
         if (this.state.pendingEvent) {
             if (window.gameModal) {
@@ -1252,13 +1480,23 @@ class GrowUpGameEngine {
                 this.state.year += 1;
                 this.state.ageYears = (this.state.ageYears || 0) + 1;
 
-                this.addTimelineLog(`🎂 Virada de Ano: ${this.state.year}!`);
+                this.addTimelineLog(`🎂 Virada de Ano: ${this.state.year} (Idade: ${this.state.ageYears} Anos)!`);
+
+                if (this.checkMortality()) {
+                    break;
+                }
 
                 if (this.state.currentEra === 'WorldWar2' && this.state.year >= 1945) {
                     this.state.year = 1945;
                     if (!this.state.achievements) this.state.achievements = {};
                     this.state.achievements.achiev_ww2_complete = true;
                     this.triggerWW2EndVictory();
+                    break;
+                }
+
+                // Trigar evento garantido na virada de ano e pausar o avanço se houver decisão pendente
+                this.triggerEventForAge();
+                if (this.state.pendingEvent) {
                     break;
                 }
             }
@@ -1281,25 +1519,41 @@ class GrowUpGameEngine {
             this.renderNewsUI();
         }
 
-        // 3. Densidade Probabilística Temporal
-        let eventChance = 0.25;
-        if (days >= 365) eventChance = 1.0;
-        else if (days >= 180) eventChance = 0.85;
-        else if (days >= 30) eventChance = 0.70;
-        else if (days >= 7) eventChance = 0.40;
+        if (!this.state.pendingEvent && this.state.isAlive) {
+            let eventChance = 0.25;
+            if (days >= 365) eventChance = 1.0;
+            else if (days >= 180) eventChance = 0.85;
+            else if (days >= 30) eventChance = 0.70;
+            else if (days >= 7) eventChance = 0.40;
 
-        if (Math.random() <= eventChance) {
-            this.triggerEventForAge();
-        } else {
-            if (this.narrativeEngine) {
-                const ambientEvt = this.narrativeEngine.generateAmbientMicroEvent(this.state);
-                this.state.pendingEvent = ambientEvt;
-                this.setAdvanceButtonsEnabled(false);
-                this.cardSys.renderCard(ambientEvt);
+            if (Math.random() <= eventChance) {
+                this.triggerEventForAge();
             } else {
-                this.cardSys.renderBlankCard();
+                if (this.narrativeEngine) {
+                    const ambientEvt = this.narrativeEngine.generateAmbientMicroEvent(this.state);
+                    this.state.pendingEvent = ambientEvt;
+                    this.setAdvanceButtonsEnabled(false);
+                    this.cardSys.renderCard(ambientEvt);
+                } else {
+                    this.cardSys.renderBlankCard();
+                }
             }
         }
+    }
+
+    normalizeEraId(era) {
+        if (!era) return 'contemporary_age';
+        const map = {
+            'StoneAge': 'stone_age',
+            'AncientAge': 'ancient_age',
+            'MiddleAges': 'middle_ages',
+            'AgeOfExploration': 'exploration_age',
+            'IndustrialAge': 'modern_age',
+            'ModernAge': 'contemporary_age',
+            'WorldWar1': 'modern_age',
+            'WorldWar2': 'ww2'
+        };
+        return map[era] || era.toLowerCase();
     }
 
     triggerEventForAge(specificJobReq = null) {
@@ -1309,6 +1563,8 @@ class GrowUpGameEngine {
             const eth = this.state.heritage[Math.floor(Math.random() * this.state.heritage.length)];
             const culturalEvent = this.generateCulturalEvent(eth);
             if (culturalEvent) {
+                this.state.pendingEvent = culturalEvent;
+                this.setAdvanceButtonsEnabled(false);
                 this.cardSys.renderCard(culturalEvent);
                 return;
             }
@@ -1324,9 +1580,17 @@ class GrowUpGameEngine {
             }
         }
 
-        const eligible = this.eventsData.filter(evt => {
-            const ageValid = this.state.ageYears >= (evt.min_age || 0) && this.state.ageYears <= (evt.max_age || 100);
-            const eraValid = evt.era === this.state.currentEra || !evt.era || evt.era === 'ANY';
+        const currentNormEra = this.normalizeEraId(this.state.currentEra || this.state.eraId);
+        const age = this.state.ageYears ?? 0;
+
+        const eligible = (this.eventsData || []).filter(evt => {
+            const minAge = evt.min_age ?? evt.minimumAge ?? 0;
+            const maxAge = evt.max_age ?? evt.maximumAge ?? 100;
+            const ageValid = age >= minAge && age <= maxAge;
+            
+            const evtNormEra = this.normalizeEraId(evt.era || (evt.eraIds && evt.eraIds[0]));
+            const eraValid = !evt.era || evt.era === 'ANY' || evtNormEra === currentNormEra;
+            
             return ageValid && eraValid;
         });
 
@@ -1729,9 +1993,22 @@ class GrowUpGameEngine {
     }
 
     updateUI() {
-        document.getElementById('charFullName').innerText = this.state.playerSurname
-            ? `${this.state.playerName} ${this.state.playerSurname}`
-            : this.state.playerName;
+        if (window.MainUIController) {
+            window.MainUIController.renderAll(this.state, (choiceId) => {
+                const evt = this.state.pendingEvent;
+                if (evt && evt.choices) {
+                    const chosenOption = evt.choices.find(c => c.id === choiceId) || evt.choices[0];
+                    if (chosenOption) this.onEventOptionChosen(chosenOption, evt);
+                }
+            });
+        }
+
+        const nameEl = document.getElementById('charFullName');
+        if (nameEl) {
+            nameEl.innerText = this.state.playerSurname
+                ? `${this.state.playerName} ${this.state.playerSurname}`
+                : this.state.playerName;
+        }
 
         let occupationStr = this.state.job;
         if (!occupationStr || occupationStr === "Nenhum") {
