@@ -5,6 +5,7 @@ import { formatExactAge } from '../../../domain/time/ExactAge'
 import type { GameModeId } from '../../../domain/modes/ModeDefinition'
 import { EventModal } from '../../components/Modal/EventModal'
 import { StatBar } from '../../components/HUD/StatBar'
+import { CountryFlag } from '../../components/Flag/CountryFlag'
 import { useTranslation } from 'react-i18next'
 import styles from './GameScreen.module.css'
 
@@ -38,57 +39,89 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
 
   const modeId = state.modeId as GameModeId
   const isWW2 = modeId === 'ww2'
+  const isPending = !!state.pendingEvent
+  
+  const fullName = state.character.surname ? `${state.character.name} ${state.character.surname}` : state.character.name
 
   return (
     <div className={styles.container}>
-      {/* Header HUD */}
-      <header className={styles.hud}>
+      {/* HUD - Section 1: Character */}
+      <header className={styles.hudCharacter}>
         <button className="btn btn-ghost btn-sm" onClick={() => onNavigate('menu')}>← GROW UP</button>
-        <div className={styles.hudCenter}>
-          <div className={styles.hudName}>{state.character.name} {state.character.surname}</div>
-          <div className={styles.hudDate}>{formatDate(state.simulation.currentDate)}</div>
-          <div className={styles.hudAge}>{formatExactAge(state.simulation.exactAge)}</div>
+        <div className={styles.characterInfo}>
+          <CountryFlag countryId={state.character.countryId} className={styles.hudFlag} />
+          <div>
+            <div className={styles.hudName}>{fullName}</div>
+            <div className={styles.hudMeta}>
+              {t(`country.${state.character.countryId}`)} • {formatExactAge(state.simulation.exactAge)}
+            </div>
+          </div>
         </div>
-        <div className={styles.hudRight}>
-          {state.eraId && <span className="badge badge-gold">{t(state.eraId)}</span>}
+        <div className={styles.hudBadges}>
+          {state.eraId && <span className="badge badge-gold">{t(`era.${state.eraId}`)}</span>}
           <span className="badge badge-blue">{t(`mode.${modeId}`)}</span>
-          <span className={styles.balance}>💰 {state.finances.balance.toLocaleString()}</span>
         </div>
       </header>
 
-      <div className={styles.main}>
-        {/* Left: Stats */}
-        <aside className={styles.statsPanel}>
-          <h3 className={styles.panelTitle}>{t('game.stats')}</h3>
-          <div className={styles.statsGrid}>
-            {STAT_CONFIG.map(stat => (
+      {/* HUD - Section 2: Status */}
+      <section className={styles.hudStatus}>
+        <div className={styles.statsGrid}>
+          {STAT_CONFIG.map(stat => (
+            <div key={stat.key} title={t(`stat.${stat.key}`)}>
               <StatBar
-                key={stat.key}
                 label={t(`stat.${stat.key}`)}
                 value={state.character.attributes[stat.key as keyof typeof state.character.attributes]}
                 color={stat.color}
                 icon={stat.icon}
               />
-            ))}
-          </div>
+            </div>
+          ))}
+        </div>
+        <div className={styles.balance} title={t('stat.money')}>💰 ${state.finances.balance.toLocaleString()}</div>
+      </section>
 
-          <div className={styles.statusBadge}>
-            <span className={`badge ${state.status==='active'?'badge-green':'badge-red'}`}>
-              {t(`status.${state.status}`)}
-            </span>
+      {/* HUD - Section 3: Current Life */}
+      <section className={styles.hudLife}>
+        <div className={styles.lifeItem}>
+          <span className={styles.lifeIcon}>📚</span>
+          <div>
+            <div className={styles.lifeLabel}>{t('game.education')}</div>
+            <div className={styles.lifeValue}>{t(`edu.level.${state.education.level}`)}</div>
           </div>
-
-          <div className={styles.modeBlock}>
-            <div className={styles.modeLabel}>{t('game.mode')}</div>
-            <div>{t(`mode.${modeId}`)}</div>
-            {state.career.jobTitle && (
-              <><div className={styles.modeLabel} style={{marginTop:8}}>{t('game.job')}</div>
-              <div>{t(state.career.jobTitle)}</div></>
-            )}
+        </div>
+        <div className={styles.lifeItem}>
+          <span className={styles.lifeIcon}>💼</span>
+          <div>
+            <div className={styles.lifeLabel}>{t('game.job')}</div>
+            <div className={styles.lifeValue}>{state.career.jobId ? t(state.career.jobTitle ?? '') : t('career.no_job')}</div>
           </div>
-        </aside>
+        </div>
+      </section>
 
-        {/* Center: Main feed */}
+      {/* HUD - Section 4: Time Control */}
+      <section className={`${styles.hudTime} ${isPending ? styles.pendingHighlight : ''}`}>
+        <div className={styles.timeInfo}>
+          <div className={styles.currentDate}>{formatDate(state.simulation.currentDate)}</div>
+          <div className={styles.dayCount}>{t('game.day_count')}: {state.simulation.dayOfSimulation}</div>
+        </div>
+        <div className={styles.timeButtons}>
+          {isWW2 ? (
+            <>
+              <button disabled={isPending} id="btn-advance-day" className="btn btn-secondary" onClick={() => advanceTimeAction(1)}>+1 {t('time.day')}</button>
+              <button disabled={isPending} id="btn-advance-week" className="btn btn-secondary" onClick={() => advanceTimeAction(7)}>+1 {t('time.week')}</button>
+              <button disabled={isPending} id="btn-advance-month" className="btn btn-primary" onClick={() => advanceTimeAction(30)}>+1 {t('time.month')}</button>
+            </>
+          ) : (
+            <>
+              <button disabled={isPending} id="btn-advance-6months" className="btn btn-secondary" onClick={() => advanceTimeAction(180)}>+6 {t('time.months')}</button>
+              <button disabled={isPending} id="btn-advance-year" className="btn btn-primary" onClick={() => advanceTimeAction(365)}>+1 {t('time.year')}</button>
+            </>
+          )}
+        </div>
+      </section>
+
+      <div className={styles.main}>
+        {/* Main feed */}
         <main className={styles.feed}>
           {/* Pending event - shown as overlay */}
           {state.pendingEvent && (
@@ -173,29 +206,6 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
             <div className={styles.error}>{lastError}</div>
           )}
         </main>
-
-        {/* Right: Time controls */}
-        <aside className={styles.controls}>
-          <h3 className={styles.panelTitle}>⏳ {t('game.time')}</h3>
-          <div data-focus-group className={styles.timeButtons}>
-            {isWW2 ? (
-              <>
-                <button id="btn-advance-day" className="btn btn-secondary" onClick={() => advanceTimeAction(1)} style={{width:'100%'}}>+1 {t('time.day')}</button>
-                <button id="btn-advance-week" className="btn btn-secondary" onClick={() => advanceTimeAction(7)} style={{width:'100%'}}>+1 {t('time.week')}</button>
-                <button id="btn-advance-month" className="btn btn-secondary" onClick={() => advanceTimeAction(30)} style={{width:'100%'}}>+1 {t('time.month')}</button>
-              </>
-            ) : (
-              <>
-                <button id="btn-advance-6months" className="btn btn-secondary" onClick={() => advanceTimeAction(180)} style={{width:'100%'}}>+6 {t('time.months')}</button>
-                <button id="btn-advance-year" className="btn btn-primary" onClick={() => advanceTimeAction(365)} style={{width:'100%'}}>+1 {t('time.year')}</button>
-              </>
-            )}
-          </div>
-
-          <div className={styles.simInfo}>
-            <div>{t('game.day_count')}: {state.simulation.dayOfSimulation}</div>
-          </div>
-        </aside>
       </div>
     </div>
   )

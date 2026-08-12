@@ -32,9 +32,12 @@ export function startNewLife(config: NewLifeConfig): GameState {
   const birthDate: SimulationDate = { year: birthYear, month: 1, day: 1 }
   const startDate: SimulationDate = { year: birthYear, month: 1, day: 1 }
 
+  const charName = config.characterName?.trim() || 'Alex'
+  const charSurname = config.characterSurname?.trim() || ''
+
   const character: CharacterState = {
-    name: config.characterName ?? 'Alex',
-    surname: config.characterSurname ?? 'Morgan',
+    name: charName,
+    surname: charSurname,
     gender: config.gender ?? 'male',
     birthDate,
     countryId: config.countryId ?? mode.availableCountryIds?.[0] ?? 'brazil',
@@ -51,6 +54,8 @@ export function startNewLife(config: NewLifeConfig): GameState {
 
   const exactAge = calculateExactAge(birthDate, startDate)
 
+  const fullName = charSurname ? `${charName} ${charSurname}` : charName
+
   const birthEntry = {
     id: uuidv4(),
     lifeId,
@@ -59,7 +64,7 @@ export function startNewLife(config: NewLifeConfig): GameState {
     titleKey: 'timeline.birth.title',
     descriptionKey: 'timeline.birth.description',
     metadata: {
-      name: character.name,
+      name: fullName,
       country: character.countryId,
     },
   }

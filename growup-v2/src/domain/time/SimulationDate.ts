@@ -29,6 +29,7 @@ export function addDays(date: SimulationDate, days: number): SimulationDate {
     if (month > 12) {
       month = 1
       year++
+      if (year === 0) year = 1
     }
   }
 
@@ -37,6 +38,7 @@ export function addDays(date: SimulationDate, days: number): SimulationDate {
     if (month < 1) {
       month = 12
       year--
+      if (year === 0) year = -1
     }
     day += getDaysInMonth(year, month)
   }
@@ -48,8 +50,16 @@ export function addMonths(date: SimulationDate, months: number): SimulationDate 
   let { year, month, day } = date
   month += months
 
-  while (month > 12) { month -= 12; year++ }
-  while (month < 1) { month += 12; year-- }
+  while (month > 12) { 
+    month -= 12; 
+    year++; 
+    if (year === 0) year = 1; 
+  }
+  while (month < 1) { 
+    month += 12; 
+    year--; 
+    if (year === 0) year = -1; 
+  }
 
   const maxDay = getDaysInMonth(year, month)
   if (day > maxDay) day = maxDay
@@ -58,7 +68,12 @@ export function addMonths(date: SimulationDate, months: number): SimulationDate 
 }
 
 export function addYears(date: SimulationDate, years: number): SimulationDate {
-  const newYear = date.year + years
+  let newYear = date.year + years
+  if (date.year < 0 && newYear >= 0) {
+    newYear++
+  } else if (date.year > 0 && newYear <= 0) {
+    newYear--
+  }
   const maxDay = getDaysInMonth(newYear, date.month)
   return {
     year: newYear,
@@ -77,12 +92,23 @@ export function isSameDate(a: SimulationDate, b: SimulationDate): boolean {
   return a.year === b.year && a.month === b.month && a.day === b.day
 }
 
-export function formatDate(date: SimulationDate): string {
-  const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun',
-                  'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
-  const monthName = months[date.month - 1] ?? 'Jan'
+export function formatDate(date: SimulationDate, lang: string = 'pt'): string {
+  const isEn = lang.startsWith('en')
+  const monthsPt = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
+  const monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+  
+  const monthName = isEn ? (monthsEn[date.month - 1] ?? 'Jan') : (monthsPt[date.month - 1] ?? 'Jan')
+  const absYear = Math.abs(date.year)
+  const formattedYear = absYear.toLocaleString(isEn ? 'en-US' : 'pt-BR')
+
   if (date.year < 0) {
-    return `${date.day} de ${monthName} de ${Math.abs(date.year)} a.C.`
+    const suffix = isEn ? 'BCE' : 'a.C.'
+    return isEn 
+      ? `${monthName} ${date.day}, ${formattedYear} ${suffix}`
+      : `${date.day} de ${monthName} de ${formattedYear} ${suffix}`
   }
-  return `${date.day} de ${monthName} de ${date.year}`
+  
+  return isEn
+    ? `${monthName} ${date.day}, ${formattedYear}`
+    : `${date.day} de ${monthName} de ${formattedYear}`
 }
