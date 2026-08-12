@@ -13,23 +13,28 @@ function createWindow() {
     height: 800,
     minWidth: 1024,
     minHeight: 768,
+    autoHideMenuBar: true,
+    frame: true,
+    show: false,
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: true,
+      sandbox: false,
       webSecurity: true,
     },
-    titleBarStyle: 'hidden',
-    frame: false,
-    show: false,
   })
 
-  if (isDev) {
-    mainWindow.loadURL('http://localhost:5173')
+  if (isDev && process.env['VITE_DEV_SERVER_URL']) {
+    mainWindow.loadURL(process.env['VITE_DEV_SERVER_URL'])
     mainWindow.webContents.openDevTools()
   } else {
-    mainWindow.loadFile(join(__dirname, '../../dist/index.html'))
+    const indexPath = join(__dirname, '../../dist/index.html')
+    if (existsSync(indexPath)) {
+      mainWindow.loadFile(indexPath)
+    } else {
+      mainWindow.loadURL('http://localhost:5173')
+    }
   }
 
   mainWindow.once('ready-to-show', () => {
