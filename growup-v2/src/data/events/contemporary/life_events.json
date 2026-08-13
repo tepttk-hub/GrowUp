@@ -1,0 +1,2399 @@
+[
+  {
+    "id": "contemporary_931",
+    "titleKey": "Novo começo ao sair da casa dos pais",
+    "descriptionKey": "Novo começo surge ao sair da casa dos pais. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_932",
+    "titleKey": "Novo começo no nascimento de um filho",
+    "descriptionKey": "Novo começo surge no nascimento de um filho. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_933",
+    "titleKey": "Novo começo durante uma separação",
+    "descriptionKey": "Novo começo surge durante uma separação. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_934",
+    "titleKey": "Novo começo após uma perda familiar",
+    "descriptionKey": "Novo começo surge após uma perda familiar. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_935",
+    "titleKey": "Novo começo numa mudança de cidade",
+    "descriptionKey": "Novo começo surge numa mudança de cidade. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "alta",
+    "frequency": "raro",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 7,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        },
+        "flagsAdd": [
+          "decision_935"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_936",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_936",
+    "titleKey": "Novo começo ao receber um diagnóstico",
+    "descriptionKey": "Novo começo surge ao receber um diagnóstico. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "media",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": true,
+    "requirements": {
+      "requiredFlags": [
+        "decision_935"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        },
+        "flagsAdd": [
+          "avoided_936"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_937",
+    "titleKey": "Novo começo no auge da carreira",
+    "descriptionKey": "Novo começo surge no auge da carreira. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_938",
+    "titleKey": "Novo começo ao se aposentar",
+    "descriptionKey": "Novo começo surge ao se aposentar. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_939",
+    "titleKey": "Novo começo ao reencontrar um parente",
+    "descriptionKey": "Novo começo surge ao reencontrar um parente. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_940",
+    "titleKey": "Novo começo numa decisão de legado",
+    "descriptionKey": "Novo começo surge numa decisão de legado. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        },
+        "flagsAdd": [
+          "decision_940"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_941",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_941",
+    "titleKey": "Responsabilidade definitiva ao sair da casa dos pais",
+    "descriptionKey": "Responsabilidade definitiva surge ao sair da casa dos pais. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_940"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_942",
+    "titleKey": "Responsabilidade definitiva no nascimento de um filho",
+    "descriptionKey": "Responsabilidade definitiva surge no nascimento de um filho. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_943",
+    "titleKey": "Responsabilidade definitiva durante uma separação",
+    "descriptionKey": "Responsabilidade definitiva surge durante uma separação. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_944",
+    "titleKey": "Responsabilidade definitiva após uma perda familiar",
+    "descriptionKey": "Responsabilidade definitiva surge após uma perda familiar. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_945",
+    "titleKey": "Responsabilidade definitiva numa mudança de cidade",
+    "descriptionKey": "Responsabilidade definitiva surge numa mudança de cidade. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        },
+        "flagsAdd": [
+          "decision_945"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_946",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        },
+        "flagsAdd": [
+          "avoided_945"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_946",
+    "titleKey": "Responsabilidade definitiva ao receber um diagnóstico",
+    "descriptionKey": "Responsabilidade definitiva surge ao receber um diagnóstico. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "alta",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_945"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_947",
+    "titleKey": "Responsabilidade definitiva no auge da carreira",
+    "descriptionKey": "Responsabilidade definitiva surge no auge da carreira. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_948",
+    "titleKey": "Responsabilidade definitiva ao se aposentar",
+    "descriptionKey": "Responsabilidade definitiva surge ao se aposentar. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "media",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_949",
+    "titleKey": "Responsabilidade definitiva ao reencontrar um parente",
+    "descriptionKey": "Responsabilidade definitiva surge ao reencontrar um parente. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": true,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_950",
+    "titleKey": "Responsabilidade definitiva numa decisão de legado",
+    "descriptionKey": "Responsabilidade definitiva surge numa decisão de legado. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        },
+        "flagsAdd": [
+          "decision_950"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_951",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_951",
+    "titleKey": "Despedida necessária ao sair da casa dos pais",
+    "descriptionKey": "Despedida necessária surge ao sair da casa dos pais. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_950"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_952",
+    "titleKey": "Despedida necessária no nascimento de um filho",
+    "descriptionKey": "Despedida necessária surge no nascimento de um filho. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "media",
+    "frequency": "raro",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 7,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_953",
+    "titleKey": "Despedida necessária durante uma separação",
+    "descriptionKey": "Despedida necessária surge durante uma separação. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_954",
+    "titleKey": "Despedida necessária após uma perda familiar",
+    "descriptionKey": "Despedida necessária surge após uma perda familiar. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        },
+        "flagsAdd": [
+          "avoided_954"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_955",
+    "titleKey": "Despedida necessária numa mudança de cidade",
+    "descriptionKey": "Despedida necessária surge numa mudança de cidade. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        },
+        "flagsAdd": [
+          "decision_955"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_956",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_956",
+    "titleKey": "Despedida necessária ao receber um diagnóstico",
+    "descriptionKey": "Despedida necessária surge ao receber um diagnóstico. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_955"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_957",
+    "titleKey": "Despedida necessária no auge da carreira",
+    "descriptionKey": "Despedida necessária surge no auge da carreira. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "critica",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_958",
+    "titleKey": "Despedida necessária ao se aposentar",
+    "descriptionKey": "Despedida necessária surge ao se aposentar. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_959",
+    "titleKey": "Despedida necessária ao reencontrar um parente",
+    "descriptionKey": "Despedida necessária surge ao reencontrar um parente. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_960",
+    "titleKey": "Despedida necessária numa decisão de legado",
+    "descriptionKey": "Despedida necessária surge numa decisão de legado. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "media",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        },
+        "flagsAdd": [
+          "decision_960"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_961",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_961",
+    "titleKey": "Escolha de cuidador ao sair da casa dos pais",
+    "descriptionKey": "Escolha de cuidador surge ao sair da casa dos pais. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_960"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_962",
+    "titleKey": "Escolha de cuidador no nascimento de um filho",
+    "descriptionKey": "Escolha de cuidador surge no nascimento de um filho. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": true,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_963",
+    "titleKey": "Escolha de cuidador durante uma separação",
+    "descriptionKey": "Escolha de cuidador surge durante uma separação. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        },
+        "flagsAdd": [
+          "avoided_963"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_964",
+    "titleKey": "Escolha de cuidador após uma perda familiar",
+    "descriptionKey": "Escolha de cuidador surge após uma perda familiar. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_965",
+    "titleKey": "Escolha de cuidador numa mudança de cidade",
+    "descriptionKey": "Escolha de cuidador surge numa mudança de cidade. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        },
+        "flagsAdd": [
+          "decision_965"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_966",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_966",
+    "titleKey": "Escolha de cuidador ao receber um diagnóstico",
+    "descriptionKey": "Escolha de cuidador surge ao receber um diagnóstico. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_965"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_967",
+    "titleKey": "Escolha de cuidador no auge da carreira",
+    "descriptionKey": "Escolha de cuidador surge no auge da carreira. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_968",
+    "titleKey": "Escolha de cuidador ao se aposentar",
+    "descriptionKey": "Escolha de cuidador surge ao se aposentar. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "alta",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_969",
+    "titleKey": "Escolha de cuidador ao reencontrar um parente",
+    "descriptionKey": "Escolha de cuidador surge ao reencontrar um parente. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "raro",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 7,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_970",
+    "titleKey": "Escolha de cuidador numa decisão de legado",
+    "descriptionKey": "Escolha de cuidador surge numa decisão de legado. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "life_events",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 110,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        },
+        "flagsAdd": [
+          "decision_970"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_971",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  }
+]

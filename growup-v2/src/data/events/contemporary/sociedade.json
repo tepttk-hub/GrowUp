@@ -1,0 +1,3002 @@
+[
+  {
+    "id": "contemporary_801",
+    "titleKey": "Serviço interrompido durante uma eleição",
+    "descriptionKey": "Serviço interrompido surge durante uma eleição. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        },
+        "flagsAdd": [
+          "avoided_801"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_802",
+    "titleKey": "Serviço interrompido numa crise sanitária",
+    "descriptionKey": "Serviço interrompido surge numa crise sanitária. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_803",
+    "titleKey": "Serviço interrompido após um desastre climático",
+    "descriptionKey": "Serviço interrompido surge após um desastre climático. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "alta",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_804",
+    "titleKey": "Serviço interrompido em uma manifestação",
+    "descriptionKey": "Serviço interrompido surge em uma manifestação. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "media",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_805",
+    "titleKey": "Serviço interrompido durante uma greve",
+    "descriptionKey": "Serviço interrompido surge durante uma greve. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        },
+        "flagsAdd": [
+          "decision_805"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_806",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_806",
+    "titleKey": "Serviço interrompido num período de inflação",
+    "descriptionKey": "Serviço interrompido surge num período de inflação. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": true,
+    "requirements": {
+      "requiredFlags": [
+        "decision_805"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_807",
+    "titleKey": "Serviço interrompido diante de uma nova lei",
+    "descriptionKey": "Serviço interrompido surge diante de uma nova lei. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_808",
+    "titleKey": "Serviço interrompido num apagão regional",
+    "descriptionKey": "Serviço interrompido surge num apagão regional. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_809",
+    "titleKey": "Serviço interrompido com a chegada de refugiados",
+    "descriptionKey": "Serviço interrompido surge com a chegada de refugiados. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_810",
+    "titleKey": "Serviço interrompido durante uma crise institucional",
+    "descriptionKey": "Serviço interrompido surge durante uma crise institucional. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        },
+        "flagsAdd": [
+          "decision_810"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_811",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        },
+        "flagsAdd": [
+          "avoided_810"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_811",
+    "titleKey": "Mobilização comunitária durante uma eleição",
+    "descriptionKey": "Mobilização comunitária surge durante uma eleição. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_810"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_812",
+    "titleKey": "Mobilização comunitária numa crise sanitária",
+    "descriptionKey": "Mobilização comunitária surge numa crise sanitária. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "critica",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_813",
+    "titleKey": "Mobilização comunitária após um desastre climático",
+    "descriptionKey": "Mobilização comunitária surge após um desastre climático. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_814",
+    "titleKey": "Mobilização comunitária em uma manifestação",
+    "descriptionKey": "Mobilização comunitária surge em uma manifestação. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "alta",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_815",
+    "titleKey": "Mobilização comunitária durante uma greve",
+    "descriptionKey": "Mobilização comunitária surge durante uma greve. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        },
+        "flagsAdd": [
+          "decision_815"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_816",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_816",
+    "titleKey": "Mobilização comunitária num período de inflação",
+    "descriptionKey": "Mobilização comunitária surge num período de inflação. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "media",
+    "frequency": "raro",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 7,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_815"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_817",
+    "titleKey": "Mobilização comunitária diante de uma nova lei",
+    "descriptionKey": "Mobilização comunitária surge diante de uma nova lei. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_818",
+    "titleKey": "Mobilização comunitária num apagão regional",
+    "descriptionKey": "Mobilização comunitária surge num apagão regional. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_819",
+    "titleKey": "Mobilização comunitária com a chegada de refugiados",
+    "descriptionKey": "Mobilização comunitária surge com a chegada de refugiados. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 18,
+    "repeatable": true,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        },
+        "flagsAdd": [
+          "avoided_819"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_820",
+    "titleKey": "Mobilização comunitária durante uma crise institucional",
+    "descriptionKey": "Mobilização comunitária surge durante uma crise institucional. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        },
+        "flagsAdd": [
+          "decision_820"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_821",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_821",
+    "titleKey": "Notícia contraditória durante uma eleição",
+    "descriptionKey": "Notícia contraditória surge durante uma eleição. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_820"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_822",
+    "titleKey": "Notícia contraditória numa crise sanitária",
+    "descriptionKey": "Notícia contraditória surge numa crise sanitária. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_823",
+    "titleKey": "Notícia contraditória após um desastre climático",
+    "descriptionKey": "Notícia contraditória surge após um desastre climático. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_824",
+    "titleKey": "Notícia contraditória em uma manifestação",
+    "descriptionKey": "Notícia contraditória surge em uma manifestação. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_825",
+    "titleKey": "Notícia contraditória durante uma greve",
+    "descriptionKey": "Notícia contraditória surge durante uma greve. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "alta",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        },
+        "flagsAdd": [
+          "decision_825"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_826",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_826",
+    "titleKey": "Notícia contraditória num período de inflação",
+    "descriptionKey": "Notícia contraditória surge num período de inflação. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_825"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_827",
+    "titleKey": "Notícia contraditória diante de uma nova lei",
+    "descriptionKey": "Notícia contraditória surge diante de uma nova lei. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_828",
+    "titleKey": "Notícia contraditória num apagão regional",
+    "descriptionKey": "Notícia contraditória surge num apagão regional. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "media",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        },
+        "flagsAdd": [
+          "avoided_828"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_829",
+    "titleKey": "Notícia contraditória com a chegada de refugiados",
+    "descriptionKey": "Notícia contraditória surge com a chegada de refugiados. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_830",
+    "titleKey": "Notícia contraditória durante uma crise institucional",
+    "descriptionKey": "Notícia contraditória surge durante uma crise institucional. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        },
+        "flagsAdd": [
+          "decision_830"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_831",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_831",
+    "titleKey": "Convocação cívica durante uma eleição",
+    "descriptionKey": "Convocação cívica surge durante uma eleição. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_830"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_832",
+    "titleKey": "Convocação cívica numa crise sanitária",
+    "descriptionKey": "Convocação cívica surge numa crise sanitária. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": true,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_833",
+    "titleKey": "Convocação cívica após um desastre climático",
+    "descriptionKey": "Convocação cívica surge após um desastre climático. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "raro",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 7,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_834",
+    "titleKey": "Convocação cívica em uma manifestação",
+    "descriptionKey": "Convocação cívica surge em uma manifestação. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_835",
+    "titleKey": "Convocação cívica durante uma greve",
+    "descriptionKey": "Convocação cívica surge durante uma greve. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        },
+        "flagsAdd": [
+          "decision_835"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_836",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_836",
+    "titleKey": "Convocação cívica num período de inflação",
+    "descriptionKey": "Convocação cívica surge num período de inflação. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "alta",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_835"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_837",
+    "titleKey": "Convocação cívica diante de uma nova lei",
+    "descriptionKey": "Convocação cívica surge diante de uma nova lei. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        },
+        "flagsAdd": [
+          "avoided_837"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_838",
+    "titleKey": "Convocação cívica num apagão regional",
+    "descriptionKey": "Convocação cívica surge num apagão regional. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_839",
+    "titleKey": "Convocação cívica com a chegada de refugiados",
+    "descriptionKey": "Convocação cívica surge com a chegada de refugiados. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_840",
+    "titleKey": "Convocação cívica durante uma crise institucional",
+    "descriptionKey": "Convocação cívica surge durante uma crise institucional. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "media",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        },
+        "flagsAdd": [
+          "decision_840"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_841",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_841",
+    "titleKey": "Escassez temporária durante uma eleição",
+    "descriptionKey": "Escassez temporária surge durante uma eleição. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "critica",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_840"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_842",
+    "titleKey": "Escassez temporária numa crise sanitária",
+    "descriptionKey": "Escassez temporária surge numa crise sanitária. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_843",
+    "titleKey": "Escassez temporária após um desastre climático",
+    "descriptionKey": "Escassez temporária surge após um desastre climático. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_844",
+    "titleKey": "Escassez temporária em uma manifestação",
+    "descriptionKey": "Escassez temporária surge em uma manifestação. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_845",
+    "titleKey": "Escassez temporária durante uma greve",
+    "descriptionKey": "Escassez temporária surge durante uma greve. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": true,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        },
+        "flagsAdd": [
+          "decision_845"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_846",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_846",
+    "titleKey": "Escassez temporária num período de inflação",
+    "descriptionKey": "Escassez temporária surge num período de inflação. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_845"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        },
+        "flagsAdd": [
+          "avoided_846"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_847",
+    "titleKey": "Escassez temporária diante de uma nova lei",
+    "descriptionKey": "Escassez temporária surge diante de uma nova lei. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "alta",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_848",
+    "titleKey": "Escassez temporária num apagão regional",
+    "descriptionKey": "Escassez temporária surge num apagão regional. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_849",
+    "titleKey": "Escassez temporária com a chegada de refugiados",
+    "descriptionKey": "Escassez temporária surge com a chegada de refugiados. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_850",
+    "titleKey": "Escassez temporária durante uma crise institucional",
+    "descriptionKey": "Escassez temporária surge durante uma crise institucional. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "sociedade",
+    "importance": "baixa",
+    "frequency": "raro",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "historical",
+    "weight": 7,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        },
+        "flagsAdd": [
+          "decision_850"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_851",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  }
+]

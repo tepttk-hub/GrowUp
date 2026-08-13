@@ -1,7 +1,7 @@
 import type { SimulationDate } from './time/SimulationDate'
 import type { ExactAge } from './time/ExactAge'
 
-export const CURRENT_SCHEMA_VERSION = 1
+export const CURRENT_SCHEMA_VERSION = 2
 
 export type GameStatus = 'active' | 'dead' | 'completed'
 
@@ -25,6 +25,12 @@ export interface CharacterState {
     intelligence: number // 0-100
     looks: number       // 0-100
     fame: number        // 0-100
+    energy: number
+    stress: number
+    discipline: number
+    reputation: number
+    morality: number
+    confidence: number
   }
 }
 
@@ -47,8 +53,9 @@ export interface SimulationState {
 
 export interface EducationState {
   isEnrolled: boolean
-  level: 'none' | 'primary' | 'secondary' | 'higher'
+  level: 'none' | 'early_childhood' | 'primary' | 'secondary' | 'higher'
   progress: number // 0-100
+  performance: number // 0-100
 }
 
 export interface ActivityState {
@@ -69,6 +76,7 @@ export interface CareerState {
   salary: number
   performance: number // 0-100
   cooldownDays: number
+  experience: number
 }
 
 export interface FinanceState {
@@ -86,6 +94,9 @@ export interface FinanceState {
 export interface RelationshipState {
   romanticPartnerId: string | null
   friends: string[]
+  romanticAffinity: number
+  friendshipAffinity: number
+  familyAffinity: number
 }
 
 export interface NewsState {
@@ -113,7 +124,22 @@ export interface EventChoice {
     fame?: number
     money?: number
     isFatal?: boolean
+    energy?: number
+    stress?: number
+    discipline?: number
+    reputation?: number
+    morality?: number
+    confidence?: number
+    career?: number
+    schoolPerformance?: number
+    relationship?: number
+    friendship?: number
+    familyRelationship?: number
+    professionalExperience?: number
   }
+  readonly flagsAdd?: string[]
+  readonly flagsRemove?: string[]
+  readonly futureEvent?: { eventId: string; chance: number; delayMonthsMin: number; delayMonthsMax: number }
 }
 
 export interface PendingEvent {
@@ -121,8 +147,16 @@ export interface PendingEvent {
   readonly titleKey: string
   readonly descriptionKey: string
   readonly tone: 'serious' | 'humorous' | 'absurd' | 'historical'
+  readonly category?: string
+  readonly importance?: 'baixa' | 'media' | 'alta' | 'critica'
+  readonly frequency?: 'muito_comum' | 'comum' | 'incomum' | 'raro' | 'muito_raro'
   readonly choices: EventChoice[]
   readonly triggeredAt: SimulationDate
+}
+
+export interface ScheduledEvent {
+  eventId: string
+  dueAt: SimulationDate
 }
 
 export interface LifeAchievement {
@@ -148,6 +182,9 @@ export interface GameState {
   news: NewsState
   timeline: TimelineEntry[]
   seenEventIds: string[]
+  eventFlags: string[]
+  scheduledEvents: ScheduledEvent[]
+  remainingAdvanceDays: number
   pendingEvent?: PendingEvent
   achievements: LifeAchievement[]
   status: GameStatus

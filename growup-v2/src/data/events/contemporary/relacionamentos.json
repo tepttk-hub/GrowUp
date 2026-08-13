@@ -1,0 +1,4286 @@
+[
+  {
+    "id": "contemporary_571",
+    "titleKey": "Expectativas diferentes no início do namoro",
+    "descriptionKey": "Expectativas diferentes surge no início do namoro. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_572",
+    "titleKey": "Expectativas diferentes durante a convivência",
+    "descriptionKey": "Expectativas diferentes surge durante a convivência. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "alta",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": true,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_573",
+    "titleKey": "Expectativas diferentes ao falar de casamento",
+    "descriptionKey": "Expectativas diferentes surge ao falar de casamento. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_574",
+    "titleKey": "Expectativas diferentes diante de uma mudança",
+    "descriptionKey": "Expectativas diferentes surge diante de uma mudança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_575",
+    "titleKey": "Expectativas diferentes ao planejar filhos",
+    "descriptionKey": "Expectativas diferentes surge ao planejar filhos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        },
+        "flagsAdd": [
+          "decision_575"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_576",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_576",
+    "titleKey": "Expectativas diferentes na criação dos filhos",
+    "descriptionKey": "Expectativas diferentes surge na criação dos filhos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "media",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true,
+      "requiredFlags": [
+        "decision_575"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        },
+        "flagsAdd": [
+          "avoided_576"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_577",
+    "titleKey": "Expectativas diferentes numa crise do casal",
+    "descriptionKey": "Expectativas diferentes surge numa crise do casal. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_578",
+    "titleKey": "Expectativas diferentes com a família do parceiro",
+    "descriptionKey": "Expectativas diferentes surge com a família do parceiro. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "raro",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 7,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_579",
+    "titleKey": "Expectativas diferentes ao dividir as finanças",
+    "descriptionKey": "Expectativas diferentes surge ao dividir as finanças. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_580",
+    "titleKey": "Expectativas diferentes depois de muitos anos",
+    "descriptionKey": "Expectativas diferentes surge depois de muitos anos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "critica",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        },
+        "flagsAdd": [
+          "decision_580"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_581",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_581",
+    "titleKey": "Ciúme inesperado no início do namoro",
+    "descriptionKey": "Ciúme inesperado surge no início do namoro. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true,
+      "requiredFlags": [
+        "decision_580"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_582",
+    "titleKey": "Ciúme inesperado durante a convivência",
+    "descriptionKey": "Ciúme inesperado surge durante a convivência. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_583",
+    "titleKey": "Ciúme inesperado ao falar de casamento",
+    "descriptionKey": "Ciúme inesperado surge ao falar de casamento. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "alta",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_584",
+    "titleKey": "Ciúme inesperado diante de uma mudança",
+    "descriptionKey": "Ciúme inesperado surge diante de uma mudança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_585",
+    "titleKey": "Ciúme inesperado ao planejar filhos",
+    "descriptionKey": "Ciúme inesperado surge ao planejar filhos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": true,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        },
+        "flagsAdd": [
+          "decision_585"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_586",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        },
+        "flagsAdd": [
+          "avoided_585"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_586",
+    "titleKey": "Ciúme inesperado na criação dos filhos",
+    "descriptionKey": "Ciúme inesperado surge na criação dos filhos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_585"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_587",
+    "titleKey": "Ciúme inesperado numa crise do casal",
+    "descriptionKey": "Ciúme inesperado surge numa crise do casal. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_588",
+    "titleKey": "Ciúme inesperado com a família do parceiro",
+    "descriptionKey": "Ciúme inesperado surge com a família do parceiro. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "media",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_589",
+    "titleKey": "Ciúme inesperado ao dividir as finanças",
+    "descriptionKey": "Ciúme inesperado surge ao dividir as finanças. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_590",
+    "titleKey": "Ciúme inesperado depois de muitos anos",
+    "descriptionKey": "Ciúme inesperado surge depois de muitos anos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        },
+        "flagsAdd": [
+          "decision_590"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_591",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_591",
+    "titleKey": "Proposta de compromisso no início do namoro",
+    "descriptionKey": "Proposta de compromisso surge no início do namoro. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true,
+      "requiredFlags": [
+        "decision_590"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_592",
+    "titleKey": "Proposta de compromisso durante a convivência",
+    "descriptionKey": "Proposta de compromisso surge durante a convivência. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_593",
+    "titleKey": "Proposta de compromisso ao falar de casamento",
+    "descriptionKey": "Proposta de compromisso surge ao falar de casamento. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_594",
+    "titleKey": "Proposta de compromisso diante de uma mudança",
+    "descriptionKey": "Proposta de compromisso surge diante de uma mudança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "alta",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        },
+        "flagsAdd": [
+          "avoided_594"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_595",
+    "titleKey": "Proposta de compromisso ao planejar filhos",
+    "descriptionKey": "Proposta de compromisso surge ao planejar filhos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "raro",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 7,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        },
+        "flagsAdd": [
+          "decision_595"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_596",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_596",
+    "titleKey": "Proposta de compromisso na criação dos filhos",
+    "descriptionKey": "Proposta de compromisso surge na criação dos filhos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true,
+      "requiredFlags": [
+        "decision_595"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_597",
+    "titleKey": "Proposta de compromisso numa crise do casal",
+    "descriptionKey": "Proposta de compromisso surge numa crise do casal. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_598",
+    "titleKey": "Proposta de compromisso com a família do parceiro",
+    "descriptionKey": "Proposta de compromisso surge com a família do parceiro. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": true,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_599",
+    "titleKey": "Proposta de compromisso ao dividir as finanças",
+    "descriptionKey": "Proposta de compromisso surge ao dividir as finanças. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_600",
+    "titleKey": "Proposta de compromisso depois de muitos anos",
+    "descriptionKey": "Proposta de compromisso surge depois de muitos anos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "media",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        },
+        "flagsAdd": [
+          "decision_600"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_601",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_601",
+    "titleKey": "Rotina desgastante no início do namoro",
+    "descriptionKey": "Rotina desgastante surge no início do namoro. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_600"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_602",
+    "titleKey": "Rotina desgastante durante a convivência",
+    "descriptionKey": "Rotina desgastante surge durante a convivência. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_603",
+    "titleKey": "Rotina desgastante ao falar de casamento",
+    "descriptionKey": "Rotina desgastante surge ao falar de casamento. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        },
+        "flagsAdd": [
+          "avoided_603"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_604",
+    "titleKey": "Rotina desgastante diante de uma mudança",
+    "descriptionKey": "Rotina desgastante surge diante de uma mudança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_605",
+    "titleKey": "Rotina desgastante ao planejar filhos",
+    "descriptionKey": "Rotina desgastante surge ao planejar filhos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "alta",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        },
+        "flagsAdd": [
+          "decision_605"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_606",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_606",
+    "titleKey": "Rotina desgastante na criação dos filhos",
+    "descriptionKey": "Rotina desgastante surge na criação dos filhos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true,
+      "requiredFlags": [
+        "decision_605"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_607",
+    "titleKey": "Rotina desgastante numa crise do casal",
+    "descriptionKey": "Rotina desgastante surge numa crise do casal. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_608",
+    "titleKey": "Rotina desgastante com a família do parceiro",
+    "descriptionKey": "Rotina desgastante surge com a família do parceiro. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_609",
+    "titleKey": "Rotina desgastante ao dividir as finanças",
+    "descriptionKey": "Rotina desgastante surge ao dividir as finanças. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "critica",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_610",
+    "titleKey": "Rotina desgastante depois de muitos anos",
+    "descriptionKey": "Rotina desgastante surge depois de muitos anos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        },
+        "flagsAdd": [
+          "decision_610"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_611",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_611",
+    "titleKey": "Decisão sobre moradia no início do namoro",
+    "descriptionKey": "Decisão sobre moradia surge no início do namoro. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": true,
+    "requirements": {
+      "relationshipRequired": true,
+      "requiredFlags": [
+        "decision_610"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_612",
+    "titleKey": "Decisão sobre moradia durante a convivência",
+    "descriptionKey": "Decisão sobre moradia surge durante a convivência. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "media",
+    "frequency": "raro",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 7,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        },
+        "flagsAdd": [
+          "avoided_612"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_613",
+    "titleKey": "Decisão sobre moradia ao falar de casamento",
+    "descriptionKey": "Decisão sobre moradia surge ao falar de casamento. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_614",
+    "titleKey": "Decisão sobre moradia diante de uma mudança",
+    "descriptionKey": "Decisão sobre moradia surge diante de uma mudança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_615",
+    "titleKey": "Decisão sobre moradia ao planejar filhos",
+    "descriptionKey": "Decisão sobre moradia surge ao planejar filhos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        },
+        "flagsAdd": [
+          "decision_615"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_616",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_616",
+    "titleKey": "Decisão sobre moradia na criação dos filhos",
+    "descriptionKey": "Decisão sobre moradia surge na criação dos filhos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "alta",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_615"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_617",
+    "titleKey": "Decisão sobre moradia numa crise do casal",
+    "descriptionKey": "Decisão sobre moradia surge numa crise do casal. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_618",
+    "titleKey": "Decisão sobre moradia com a família do parceiro",
+    "descriptionKey": "Decisão sobre moradia surge com a família do parceiro. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_619",
+    "titleKey": "Decisão sobre moradia ao dividir as finanças",
+    "descriptionKey": "Decisão sobre moradia surge ao dividir as finanças. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_620",
+    "titleKey": "Decisão sobre moradia depois de muitos anos",
+    "descriptionKey": "Decisão sobre moradia surge depois de muitos anos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        },
+        "flagsAdd": [
+          "decision_620"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_621",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_621",
+    "titleKey": "Conflito parental no início do namoro",
+    "descriptionKey": "Conflito parental surge no início do namoro. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true,
+      "requiredFlags": [
+        "decision_620"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        },
+        "flagsAdd": [
+          "avoided_621"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_622",
+    "titleKey": "Conflito parental durante a convivência",
+    "descriptionKey": "Conflito parental surge durante a convivência. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_623",
+    "titleKey": "Conflito parental ao falar de casamento",
+    "descriptionKey": "Conflito parental surge ao falar de casamento. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_624",
+    "titleKey": "Conflito parental diante de uma mudança",
+    "descriptionKey": "Conflito parental surge diante de uma mudança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "media",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": true,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_625",
+    "titleKey": "Conflito parental ao planejar filhos",
+    "descriptionKey": "Conflito parental surge ao planejar filhos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        },
+        "flagsAdd": [
+          "decision_625"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_626",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_626",
+    "titleKey": "Conflito parental na criação dos filhos",
+    "descriptionKey": "Conflito parental surge na criação dos filhos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true,
+      "requiredFlags": [
+        "decision_625"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_627",
+    "titleKey": "Conflito parental numa crise do casal",
+    "descriptionKey": "Conflito parental surge numa crise do casal. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "alta",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_628",
+    "titleKey": "Conflito parental com a família do parceiro",
+    "descriptionKey": "Conflito parental surge com a família do parceiro. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_629",
+    "titleKey": "Conflito parental ao dividir as finanças",
+    "descriptionKey": "Conflito parental surge ao dividir as finanças. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "raro",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 7,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_630",
+    "titleKey": "Conflito parental depois de muitos anos",
+    "descriptionKey": "Conflito parental surge depois de muitos anos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        },
+        "flagsAdd": [
+          "decision_630"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_631",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        },
+        "flagsAdd": [
+          "avoided_630"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_631",
+    "titleKey": "Oportunidade distante no início do namoro",
+    "descriptionKey": "Oportunidade distante surge no início do namoro. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_630"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_632",
+    "titleKey": "Oportunidade distante durante a convivência",
+    "descriptionKey": "Oportunidade distante surge durante a convivência. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_633",
+    "titleKey": "Oportunidade distante ao falar de casamento",
+    "descriptionKey": "Oportunidade distante surge ao falar de casamento. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_634",
+    "titleKey": "Oportunidade distante diante de uma mudança",
+    "descriptionKey": "Oportunidade distante surge diante de uma mudança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_635",
+    "titleKey": "Oportunidade distante ao planejar filhos",
+    "descriptionKey": "Oportunidade distante surge ao planejar filhos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        },
+        "flagsAdd": [
+          "decision_635"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_636",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_636",
+    "titleKey": "Oportunidade distante na criação dos filhos",
+    "descriptionKey": "Oportunidade distante surge na criação dos filhos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "media",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true,
+      "requiredFlags": [
+        "decision_635"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_637",
+    "titleKey": "Oportunidade distante numa crise do casal",
+    "descriptionKey": "Oportunidade distante surge numa crise do casal. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": true,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_638",
+    "titleKey": "Oportunidade distante com a família do parceiro",
+    "descriptionKey": "Oportunidade distante surge com a família do parceiro. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "critica",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_639",
+    "titleKey": "Oportunidade distante ao dividir as finanças",
+    "descriptionKey": "Oportunidade distante surge ao dividir as finanças. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "relationshipRequired": true
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        },
+        "flagsAdd": [
+          "avoided_639"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_640",
+    "titleKey": "Oportunidade distante depois de muitos anos",
+    "descriptionKey": "Oportunidade distante surge depois de muitos anos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "relacionamentos",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        },
+        "flagsAdd": [
+          "decision_640"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_641",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  }
+]

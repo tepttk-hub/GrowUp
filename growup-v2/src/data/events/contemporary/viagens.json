@@ -1,0 +1,2399 @@
+[
+  {
+    "id": "contemporary_851",
+    "titleKey": "Voo cancelado no aeroporto",
+    "descriptionKey": "Voo cancelado surge no aeroporto. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_852",
+    "titleKey": "Voo cancelado numa viagem de estrada",
+    "descriptionKey": "Voo cancelado surge numa viagem de estrada. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "media",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_853",
+    "titleKey": "Voo cancelado em outro país",
+    "descriptionKey": "Voo cancelado surge em outro país. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_854",
+    "titleKey": "Voo cancelado num hotel isolado",
+    "descriptionKey": "Voo cancelado surge num hotel isolado. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_855",
+    "titleKey": "Voo cancelado durante uma conexão",
+    "descriptionKey": "Voo cancelado surge durante uma conexão. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        },
+        "flagsAdd": [
+          "decision_855"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_856",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        },
+        "flagsAdd": [
+          "avoided_855"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_856",
+    "titleKey": "Voo cancelado numa trilha",
+    "descriptionKey": "Voo cancelado surge numa trilha. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_855"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_857",
+    "titleKey": "Voo cancelado em uma viagem de trabalho",
+    "descriptionKey": "Voo cancelado surge em uma viagem de trabalho. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_858",
+    "titleKey": "Voo cancelado num cruzeiro",
+    "descriptionKey": "Voo cancelado surge num cruzeiro. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "alta",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": true,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_859",
+    "titleKey": "Voo cancelado ao cruzar uma fronteira",
+    "descriptionKey": "Voo cancelado surge ao cruzar uma fronteira. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_860",
+    "titleKey": "Voo cancelado numa cidade desconhecida",
+    "descriptionKey": "Voo cancelado surge numa cidade desconhecida. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        },
+        "flagsAdd": [
+          "decision_860"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_861",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_861",
+    "titleKey": "Documento questionado no aeroporto",
+    "descriptionKey": "Documento questionado surge no aeroporto. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_860"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_862",
+    "titleKey": "Documento questionado numa viagem de estrada",
+    "descriptionKey": "Documento questionado surge numa viagem de estrada. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_863",
+    "titleKey": "Documento questionado em outro país",
+    "descriptionKey": "Documento questionado surge em outro país. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_864",
+    "titleKey": "Documento questionado num hotel isolado",
+    "descriptionKey": "Documento questionado surge num hotel isolado. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "media",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        },
+        "flagsAdd": [
+          "avoided_864"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_865",
+    "titleKey": "Documento questionado durante uma conexão",
+    "descriptionKey": "Documento questionado surge durante uma conexão. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        },
+        "flagsAdd": [
+          "decision_865"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_866",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_866",
+    "titleKey": "Documento questionado numa trilha",
+    "descriptionKey": "Documento questionado surge numa trilha. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_865"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_867",
+    "titleKey": "Documento questionado em uma viagem de trabalho",
+    "descriptionKey": "Documento questionado surge em uma viagem de trabalho. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "raro",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 7,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_868",
+    "titleKey": "Documento questionado num cruzeiro",
+    "descriptionKey": "Documento questionado surge num cruzeiro. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "media",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_869",
+    "titleKey": "Documento questionado ao cruzar uma fronteira",
+    "descriptionKey": "Documento questionado surge ao cruzar uma fronteira. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "alta",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_870",
+    "titleKey": "Documento questionado numa cidade desconhecida",
+    "descriptionKey": "Documento questionado surge numa cidade desconhecida. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "critica",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        },
+        "flagsAdd": [
+          "decision_870"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_871",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_871",
+    "titleKey": "Bagagem extraviada no aeroporto",
+    "descriptionKey": "Bagagem extraviada surge no aeroporto. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": true,
+    "requirements": {
+      "requiredFlags": [
+        "decision_870"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_872",
+    "titleKey": "Bagagem extraviada numa viagem de estrada",
+    "descriptionKey": "Bagagem extraviada surge numa viagem de estrada. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_873",
+    "titleKey": "Bagagem extraviada em outro país",
+    "descriptionKey": "Bagagem extraviada surge em outro país. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        },
+        "flagsAdd": [
+          "avoided_873"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_874",
+    "titleKey": "Bagagem extraviada num hotel isolado",
+    "descriptionKey": "Bagagem extraviada surge num hotel isolado. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_875",
+    "titleKey": "Bagagem extraviada durante uma conexão",
+    "descriptionKey": "Bagagem extraviada surge durante uma conexão. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        },
+        "flagsAdd": [
+          "decision_875"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_876",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_876",
+    "titleKey": "Bagagem extraviada numa trilha",
+    "descriptionKey": "Bagagem extraviada surge numa trilha. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "media",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_875"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_877",
+    "titleKey": "Bagagem extraviada em uma viagem de trabalho",
+    "descriptionKey": "Bagagem extraviada surge em uma viagem de trabalho. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_878",
+    "titleKey": "Bagagem extraviada num cruzeiro",
+    "descriptionKey": "Bagagem extraviada surge num cruzeiro. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_879",
+    "titleKey": "Bagagem extraviada ao cruzar uma fronteira",
+    "descriptionKey": "Bagagem extraviada surge ao cruzar uma fronteira. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_880",
+    "titleKey": "Bagagem extraviada numa cidade desconhecida",
+    "descriptionKey": "Bagagem extraviada surge numa cidade desconhecida. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "alta",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        },
+        "flagsAdd": [
+          "decision_880"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_881",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_881",
+    "titleKey": "Golpe turístico no aeroporto",
+    "descriptionKey": "Golpe turístico surge no aeroporto. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_880"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_882",
+    "titleKey": "Golpe turístico numa viagem de estrada",
+    "descriptionKey": "Golpe turístico surge numa viagem de estrada. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        },
+        "flagsAdd": [
+          "avoided_882"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_883",
+    "titleKey": "Golpe turístico em outro país",
+    "descriptionKey": "Golpe turístico surge em outro país. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_884",
+    "titleKey": "Golpe turístico num hotel isolado",
+    "descriptionKey": "Golpe turístico surge num hotel isolado. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "media",
+    "frequency": "raro",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 7,
+    "repeatable": true,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_885",
+    "titleKey": "Golpe turístico durante uma conexão",
+    "descriptionKey": "Golpe turístico surge durante uma conexão. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        },
+        "flagsAdd": [
+          "decision_885"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_886",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_886",
+    "titleKey": "Golpe turístico numa trilha",
+    "descriptionKey": "Golpe turístico surge numa trilha. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_885"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_887",
+    "titleKey": "Golpe turístico em uma viagem de trabalho",
+    "descriptionKey": "Golpe turístico surge em uma viagem de trabalho. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_888",
+    "titleKey": "Golpe turístico num cruzeiro",
+    "descriptionKey": "Golpe turístico surge num cruzeiro. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "media",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_889",
+    "titleKey": "Golpe turístico ao cruzar uma fronteira",
+    "descriptionKey": "Golpe turístico surge ao cruzar uma fronteira. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_890",
+    "titleKey": "Golpe turístico numa cidade desconhecida",
+    "descriptionKey": "Golpe turístico surge numa cidade desconhecida. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "viagens",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 12,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        },
+        "flagsAdd": [
+          "decision_890"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_891",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  }
+]

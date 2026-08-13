@@ -5,6 +5,7 @@ export const SAMPLE_EVENTS: EventDefinition[] = [
     id: 'evt_childhood_friend',
     titleKey: 'event.childhood_friend.title',
     descriptionKey: 'event.childhood_friend.description',
+    category: 'familia', importance: 'media', frequency: 'comum',
     modeIds: [], // all modes
     eraIds: [],  // all eras
     countryIds: [], // all countries
@@ -31,6 +32,7 @@ export const SAMPLE_EVENTS: EventDefinition[] = [
     id: 'evt_school_challenge',
     titleKey: 'event.school_challenge.title',
     descriptionKey: 'event.school_challenge.description',
+    category: 'escola', importance: 'media', frequency: 'comum',
     modeIds: [],
     eraIds: [],
     countryIds: [],
@@ -57,6 +59,7 @@ export const SAMPLE_EVENTS: EventDefinition[] = [
     id: 'evt_career_opportunity',
     titleKey: 'event.career_opportunity.title',
     descriptionKey: 'event.career_opportunity.description',
+    category: 'carreira', importance: 'alta', frequency: 'incomum',
     modeIds: [],
     eraIds: ['contemporary_age', 'modern_age'],
     countryIds: [],
@@ -83,6 +86,7 @@ export const SAMPLE_EVENTS: EventDefinition[] = [
     id: 'evt_ww2_battle',
     titleKey: 'event.ww2_battle.title',
     descriptionKey: 'event.ww2_battle.description',
+    category: 'sociedade', importance: 'critica', frequency: 'incomum',
     modeIds: ['ww2'],
     eraIds: [],
     countryIds: [],

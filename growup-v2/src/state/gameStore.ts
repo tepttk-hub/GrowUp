@@ -3,9 +3,10 @@ import type { GameState } from '../domain/GameState'
 import type { NewLifeConfig } from '../application/services/NewLifeService'
 import { startNewLife } from '../application/services/NewLifeService'
 import { advanceTime, isTimeControlAllowed } from '../application/services/TimeAdvanceService'
-import { resolveEventChoice, pickAndTriggerEvent } from '../application/services/EventEngine'
+import { resolveEventChoice, pickAndTriggerEvent, triggerScheduledEvent } from '../application/services/EventEngine'
 import type { EventDefinition } from '../domain/events/EventDefinition'
 import { SaveManager } from '../infrastructure/persistence/SaveManager'
+import { enrollInEducation, leaveEducation, studyAtSchool } from '../application/services/EducationService'
 
 interface GameStore {
   state: GameState | null
@@ -22,6 +23,9 @@ interface GameStore {
   saveToSlot: (slot: number) => Promise<void>
   loadFromSlot: (slot: number) => Promise<void>
   triggerEventRoll: () => void
+  enrollEducation: () => void
+  leaveEducation: () => void
+  studyEducation: () => void
 }
 
 export const useGameStore = create<GameStore>((set, get) => ({
@@ -43,22 +47,40 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!state) return
 
     const modeId = state.modeId as import('../domain/modes/ModeDefinition').GameModeId
-    if (!isTimeControlAllowed(modeId, days)) {
+    const isResume = state.remainingAdvanceDays > 0
+    if (!isResume && !isTimeControlAllowed(modeId, days)) {
       set({ lastError: 'Time control not allowed in this mode' })
       return
     }
 
-    const { newState, result } = advanceTime(state, days)
+    let current = { ...state, remainingAdvanceDays: 0 }
+    let remaining = days
+    while (remaining > 0) {
+      const slice = Math.min(30, remaining)
+      const advanced = advanceTime(current, slice, true)
+      if (!advanced.result.advanced) {
+        set({ state: current, lastError: `Cannot advance time: ${advanced.result.reason}` })
+        return
+      }
+      current = advanced.newState
+      remaining -= advanced.result.daysProcessed
 
-    if (!result.advanced) {
-      set({ lastError: `Cannot advance time: ${result.reason}` })
-      return
+      const scheduled = triggerScheduledEvent(get().events, current)
+      const rolled = scheduled ?? (Math.random() < 0.22 ? pickAndTriggerEvent(get().events, current) : undefined)
+      if (rolled?.triggered) {
+        const importance = rolled.newState.pendingEvent?.importance ?? 'media'
+        if (importance === 'alta' || importance === 'critica') {
+          current = { ...rolled.newState, remainingAdvanceDays: remaining }
+          set({ state: current, diagnostics: rolled.diagnostics, lastError: null })
+          return
+        }
+        const summaryChoice = rolled.newState.pendingEvent?.choices[0]
+        current = summaryChoice ? resolveEventChoice(rolled.newState, summaryChoice.id) : rolled.newState
+      }
+      if (advanced.newState.status !== 'active') break
     }
-
-    set({ state: newState, lastError: null })
-
-    // After advancing, roll for event
-    get().triggerEventRoll()
+    set({ state: { ...current, remainingAdvanceDays: 0 }, lastError: null })
+    SaveManager.saveGame(0, current).catch(console.error)
   },
 
   resolveChoice: (choiceId) => {
@@ -68,6 +90,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
     set({ state: newState })
     // Autosave after resolution
     SaveManager.saveGame(0, newState).catch(console.error)
+    if (newState.remainingAdvanceDays > 0 && newState.status === 'active') {
+      const remaining = newState.remainingAdvanceDays
+      get().advanceTimeAction(remaining)
+    }
   },
 
   loadEvents: (events) => set({ events }),
@@ -84,6 +110,33 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (result.triggered) {
       set({ state: result.newState, diagnostics: result.diagnostics })
     }
+  },
+
+  enrollEducation: () => {
+    const { state } = get()
+    if (!state) return
+    const result = enrollInEducation(state)
+    if (!result.success || !result.newState) return set({ lastError: result.reason ?? 'Enrollment failed' })
+    set({ state: result.newState, lastError: null })
+    SaveManager.saveGame(0, result.newState).catch(console.error)
+  },
+
+  leaveEducation: () => {
+    const { state } = get()
+    if (!state) return
+    const result = leaveEducation(state)
+    if (!result.success || !result.newState) return set({ lastError: result.reason ?? 'Could not leave education' })
+    set({ state: result.newState, lastError: null })
+    SaveManager.saveGame(0, result.newState).catch(console.error)
+  },
+
+  studyEducation: () => {
+    const { state } = get()
+    if (!state) return
+    const result = studyAtSchool(state)
+    if (!result.success || !result.newState) return set({ lastError: result.reason ?? 'Could not study' })
+    set({ state: result.newState, lastError: null })
+    SaveManager.saveGame(0, result.newState).catch(console.error)
   },
 
   saveToSlot: async (slot) => {

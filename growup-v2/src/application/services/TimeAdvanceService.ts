@@ -32,6 +32,7 @@ export function isTimeControlAllowed(modeId: GameModeId, days: number): boolean 
 export function advanceTime(
   state: GameState,
   days: number,
+  internalSlice = false,
 ): { newState: GameState; result: TimeAdvanceResult } {
   if (state.status !== 'active') {
     return { newState: state, result: { advanced: false, reason: 'character_dead' } }
@@ -41,7 +42,7 @@ export function advanceTime(
     return { newState: state, result: { advanced: false, reason: 'pending_event' } }
   }
 
-  if (!isTimeControlAllowed(state.modeId as GameModeId, days)) {
+  if (!internalSlice && !isTimeControlAllowed(state.modeId as GameModeId, days)) {
     const mode = MODE_DEFINITIONS[state.modeId as GameModeId]
     if (mode?.timeControlGranularity === 'fine') {
       return { newState: state, result: { advanced: false, reason: 'ww2_control_blocked' } }

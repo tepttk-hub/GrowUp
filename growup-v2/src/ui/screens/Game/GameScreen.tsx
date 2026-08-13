@@ -8,6 +8,8 @@ import { StatBar } from '../../components/HUD/StatBar'
 import { CountryFlag } from '../../components/Flag/CountryFlag'
 import { useTranslation } from 'react-i18next'
 import styles from './GameScreen.module.css'
+import { getEducationModel, getAgeStage } from '../../../domain/education/EducationDefinition'
+import { educationActivityLabel } from '../../../domain/education/EducationActivityLabels'
 
 const STAT_CONFIG = [
   { key: 'health', icon: '❤️', color: 'health' as const },
@@ -25,7 +27,7 @@ interface GameScreenProps {
 
 export function GameScreen({ onNavigate }: GameScreenProps) {
   const { t, i18n } = useTranslation()
-  const { state, advanceTimeAction, resolveChoice, lastError } = useGameStore()
+  const { state, advanceTimeAction, resolveChoice, enrollEducation, leaveEducation, studyEducation, lastError } = useGameStore()
   const [activeTab, setActiveTab] = useState<GameTab>('timeline')
 
   if (!state) {
@@ -42,6 +44,14 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
   const isPending = !!state.pendingEvent
   
   const fullName = state.character.surname ? `${state.character.name} ${state.character.surname}` : state.character.name
+  const educationModel = getEducationModel(state.eraId ?? 'contemporary_age')
+  const educationStage = getAgeStage(educationModel, state.simulation.exactAge.years)
+  const activityLabel = (activity: string) => {
+    const translated = t(`activity.${activity}.title`)
+    return translated === `activity.${activity}.title`
+      ? educationActivityLabel(activity, i18n.language)
+      : translated
+  }
 
   return (
     <div className={styles.container}>
@@ -170,10 +180,37 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
             )}
 
             {activeTab === 'education' && (
-              <div className={styles.placeholderPanel}>
-                <div style={{fontSize:48}}>📚</div>
-                <h3>{t('edu.panel.title')}</h3>
-                <p>{t(`edu.level.${state.education.level}`)}</p>
+              <div className={styles.schoolPanel}>
+                <div className={styles.schoolHeader}>
+                  <div className={styles.schoolIcon}>🎓</div>
+                  <div>
+                    <span className={styles.schoolEyebrow}>{t('edu.panel.title')}</span>
+                    <h3>{t(educationStage.label)}</h3>
+                    <p>{state.education.isEnrolled ? t('edu.status.enrolled') : t('edu.status.not_enrolled')}</p>
+                  </div>
+                  <span className={`badge ${state.education.isEnrolled ? 'badge-blue' : 'badge-gold'}`}>{t(`edu.level.${state.education.level}`)}</span>
+                </div>
+
+                {state.simulation.exactAge.years >= 4 ? <div className={styles.schoolMetrics}>
+                  <div className={styles.schoolMetric}><span>{t('edu.progress')}</span><strong>{state.education.progress}%</strong><div className={styles.schoolProgress}><i style={{ width: `${state.education.progress}%` }} /></div></div>
+                  <div className={styles.schoolMetric}><span>{t('edu.performance')}</span><strong>{state.education.performance}%</strong><div className={styles.schoolProgress}><i style={{ width: `${state.education.performance}%` }} /></div></div>
+                  <div className={styles.schoolStat}><span>⚡ {t('stat.energy')}</span><strong>{state.character.attributes.energy}</strong></div>
+                  <div className={styles.schoolStat}><span>🧠 {t('stat.intelligence')}</span><strong>{state.character.attributes.intelligence}</strong></div>
+                </div> : <div className={styles.schoolLocked}><span>🧸</span><div><strong>{t('edu.early_years.title')}</strong><p>{t('edu.early_years.description')}</p></div></div>}
+
+                <div className={styles.schoolBody}>
+                  <section className={styles.schoolCard}>
+                    <h4>{t('edu.available_activities')}</h4>
+                    {educationStage.activities.length > 0 ? <div className={styles.activityGrid}>{educationStage.activities.map(activity => <span key={activity}>{activityLabel(activity)}</span>)}</div> : <p className={styles.empty}>{t('edu.no_activities')}</p>}
+                  </section>
+                  <section className={styles.schoolCard}>
+                    <h4>{t('edu.actions')}</h4>
+                    <p>{state.simulation.exactAge.years < 4 ? t('edu.too_young_hint') : state.education.isEnrolled ? t('edu.study_hint') : t('edu.enroll_hint')}</p>
+                    <div className={styles.schoolActions}>
+                      {state.education.isEnrolled ? <><button className="btn btn-primary" onClick={studyEducation} disabled={isPending || state.character.attributes.energy < 10}>{t('edu.study')}</button><button className="btn btn-secondary" onClick={leaveEducation} disabled={isPending}>{t('edu.leave')}</button></> : state.simulation.exactAge.years >= 4 ? <button className="btn btn-primary" onClick={enrollEducation} disabled={isPending}>{t('edu.enroll')}</button> : null}
+                    </div>
+                  </section>
+                </div>
               </div>
             )}
 

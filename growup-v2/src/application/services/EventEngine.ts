@@ -1,6 +1,7 @@
 import type { GameState, PendingEvent, EventChoice } from '../../domain/GameState'
 import type { EventDefinition } from '../../domain/events/EventDefinition'
 import { v4 as uuidv4 } from 'uuid'
+import { addMonths, compareDates } from '../../domain/time/SimulationDate'
 
 export interface EventEngineResult {
   triggered: boolean
@@ -65,6 +66,17 @@ export function getEligibleEvents(
       (requirements.minSocialClass && classRank[state.character.socialClass] < classRank[requirements.minSocialClass]) ||
       requirements.requiredEventIds?.some(id => !state.seenEventIds.includes(id)) ||
       requirements.blockedEventIds?.some(id => state.seenEventIds.includes(id))
+      || (requirements.employed != null && requirements.employed !== Boolean(state.career.jobId))
+      || (requirements.studying != null && requirements.studying !== state.education.isEnrolled)
+      || (requirements.educationLevels?.length && !requirements.educationLevels.includes(state.education.level))
+      || (requirements.blockedJobIds?.includes(state.career.jobId ?? ''))
+      || (requirements.relationshipRequired != null && requirements.relationshipRequired !== Boolean(state.relationships.romanticPartnerId))
+      || (requirements.childrenRequired === true && !state.family.members.some(member => member.relation === 'child'))
+      || (requirements.childrenRequired === false && state.family.members.some(member => member.relation === 'child'))
+      || (requirements.minMoney != null && state.finances.balance < requirements.minMoney)
+      || (requirements.minCareerPerformance != null && state.career.performance < requirements.minCareerPerformance)
+      || requirements.requiredFlags?.some(flag => !state.eventFlags.includes(flag))
+      || requirements.blockedFlags?.some(flag => state.eventFlags.includes(flag))
 
     if (failsRequirements) {
       rejectedRequirements++
@@ -150,10 +162,16 @@ export function pickAndTriggerEvent(
     titleKey: chosen.titleKey,
     descriptionKey: chosen.descriptionKey,
     tone: chosen.tone,
+    category: chosen.category,
+    importance: chosen.importance,
+    frequency: chosen.frequency,
     choices: chosen.choices.map(c => ({
       id: c.id,
       textKey: c.textKey,
       consequences: c.consequences,
+      flagsAdd: c.flagsAdd,
+      flagsRemove: c.flagsRemove,
+      futureEvent: c.futureEvent,
     })),
     triggeredAt: { ...state.simulation.currentDate },
   }
@@ -199,9 +217,24 @@ export function resolveEventChoice(
     attrs.looks = Math.max(0, Math.min(100, attrs.looks + consequences.looks))
   if (consequences.fame !== undefined)
     attrs.fame = Math.max(0, Math.min(100, attrs.fame + consequences.fame))
+  const boundedAttributes = ['energy', 'stress', 'discipline', 'reputation', 'morality', 'confidence'] as const
+  for (const key of boundedAttributes) {
+    const delta = consequences[key]
+    if (delta !== undefined) attrs[key] = Math.max(0, Math.min(100, attrs[key] + delta))
+  }
 
   let balance = state.finances.balance
   if (consequences.money !== undefined) balance += consequences.money
+
+  const career = { ...state.career }
+  if (consequences.career !== undefined) career.performance = Math.max(0, Math.min(100, career.performance + consequences.career))
+  if (consequences.professionalExperience !== undefined) career.experience = Math.max(0, career.experience + consequences.professionalExperience)
+  const education = { ...state.education }
+  if (consequences.schoolPerformance !== undefined) education.performance = Math.max(0, Math.min(100, education.performance + consequences.schoolPerformance))
+  const relationships = { ...state.relationships }
+  if (consequences.relationship !== undefined) relationships.romanticAffinity = Math.max(0, Math.min(100, relationships.romanticAffinity + consequences.relationship))
+  if (consequences.friendship !== undefined) relationships.friendshipAffinity = Math.max(0, Math.min(100, relationships.friendshipAffinity + consequences.friendship))
+  if (consequences.familyRelationship !== undefined) relationships.familyAffinity = Math.max(0, Math.min(100, relationships.familyAffinity + consequences.familyRelationship))
 
   const status = consequences.isFatal || attrs.health <= 0 ? 'dead' : state.status
 
@@ -220,13 +253,37 @@ export function resolveEventChoice(
     ? state.seenEventIds
     : [...state.seenEventIds, evt.eventId]
 
+  const flags = new Set(state.eventFlags)
+  choice.flagsAdd?.forEach(flag => flags.add(flag))
+  choice.flagsRemove?.forEach(flag => flags.delete(flag))
+  const scheduledEvents = [...state.scheduledEvents]
+  if (choice.futureEvent && Math.random() * 100 < choice.futureEvent.chance) {
+    const delayRange = choice.futureEvent.delayMonthsMax - choice.futureEvent.delayMonthsMin
+    const delay = choice.futureEvent.delayMonthsMin + Math.floor(Math.random() * (delayRange + 1))
+    scheduledEvents.push({ eventId: choice.futureEvent.eventId, dueAt: addMonths(evt.triggeredAt, delay) })
+  }
+
   return {
     ...state,
     character: { ...state.character, attributes: attrs },
     finances: { ...state.finances, balance },
+    career,
+    education,
+    relationships,
     timeline: [...state.timeline, timelineEntry],
     seenEventIds: newSeenEventIds,
+    eventFlags: [...flags],
+    scheduledEvents,
     pendingEvent: undefined,
     status,
   }
+}
+
+export function triggerScheduledEvent(events: EventDefinition[], state: GameState): EventEngineResult | undefined {
+  const due = state.scheduledEvents.find(item => compareDates(item.dueAt, state.simulation.currentDate) <= 0)
+  if (!due || state.pendingEvent) return undefined
+  const event = events.find(item => item.id === due.eventId)
+  if (!event) return undefined
+  const cleanState = { ...state, scheduledEvents: state.scheduledEvents.filter(item => item !== due) }
+  return pickAndTriggerEvent([event], cleanState)
 }

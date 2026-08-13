@@ -63,7 +63,29 @@ export class SaveManager {
   }
 
   static migrate(state: GameState): GameState {
-    // Future: add migration logic per schemaVersion
-    return { ...state, schemaVersion: CURRENT_SCHEMA_VERSION }
+    return {
+      ...state,
+      schemaVersion: CURRENT_SCHEMA_VERSION,
+      character: { ...state.character, attributes: {
+        ...state.character.attributes,
+        energy: state.character.attributes.energy ?? 100,
+        stress: state.character.attributes.stress ?? 0,
+        discipline: state.character.attributes.discipline ?? 50,
+        reputation: state.character.attributes.reputation ?? 50,
+        morality: state.character.attributes.morality ?? 50,
+        confidence: state.character.attributes.confidence ?? 50,
+      } },
+      education: { ...state.education, performance: state.education.performance ?? 50 },
+      career: { ...state.career, experience: state.career.experience ?? 0 },
+      relationships: {
+        ...state.relationships,
+        romanticAffinity: state.relationships.romanticAffinity ?? 50,
+        friendshipAffinity: state.relationships.friendshipAffinity ?? 50,
+        familyAffinity: state.relationships.familyAffinity ?? 50,
+      },
+      eventFlags: state.eventFlags ?? [],
+      scheduledEvents: state.scheduledEvents ?? [],
+      remainingAdvanceDays: state.remainingAdvanceDays ?? 0,
+    }
   }
 }
