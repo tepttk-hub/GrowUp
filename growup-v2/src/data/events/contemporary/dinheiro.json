@@ -1,0 +1,4235 @@
+[
+  {
+    "id": "contemporary_431",
+    "titleKey": "Despesa imprevista no orçamento mensal",
+    "descriptionKey": "Despesa imprevista surge no orçamento mensal. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "minMoney": 500
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_432",
+    "titleKey": "Despesa imprevista na conta bancária",
+    "descriptionKey": "Despesa imprevista surge na conta bancária. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "media",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        },
+        "flagsAdd": [
+          "avoided_432"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_433",
+    "titleKey": "Despesa imprevista num contrato de aluguel",
+    "descriptionKey": "Despesa imprevista surge num contrato de aluguel. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_434",
+    "titleKey": "Despesa imprevista ao comprar um veículo",
+    "descriptionKey": "Despesa imprevista surge ao comprar um veículo. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_435",
+    "titleKey": "Despesa imprevista ao buscar uma casa",
+    "descriptionKey": "Despesa imprevista surge ao buscar uma casa. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "critica",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "minMoney": 500
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        },
+        "flagsAdd": [
+          "decision_435"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_436",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_436",
+    "titleKey": "Despesa imprevista durante uma cobrança",
+    "descriptionKey": "Despesa imprevista surge durante uma cobrança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_435"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_437",
+    "titleKey": "Despesa imprevista num investimento",
+    "descriptionKey": "Despesa imprevista surge num investimento. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_438",
+    "titleKey": "Despesa imprevista na declaração de impostos",
+    "descriptionKey": "Despesa imprevista surge na declaração de impostos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_439",
+    "titleKey": "Despesa imprevista após receber uma herança",
+    "descriptionKey": "Despesa imprevista surge após receber uma herança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "minMoney": 500
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_440",
+    "titleKey": "Despesa imprevista ao planejar a aposentadoria",
+    "descriptionKey": "Despesa imprevista surge ao planejar a aposentadoria. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "alta",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        },
+        "flagsAdd": [
+          "decision_440"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_441",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_441",
+    "titleKey": "Taxa contestável no orçamento mensal",
+    "descriptionKey": "Taxa contestável surge no orçamento mensal. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_440"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        },
+        "flagsAdd": [
+          "avoided_441"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_442",
+    "titleKey": "Taxa contestável na conta bancária",
+    "descriptionKey": "Taxa contestável surge na conta bancária. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "raro",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 7,
+    "repeatable": true,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_443",
+    "titleKey": "Taxa contestável num contrato de aluguel",
+    "descriptionKey": "Taxa contestável surge num contrato de aluguel. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "minMoney": 500
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_444",
+    "titleKey": "Taxa contestável ao comprar um veículo",
+    "descriptionKey": "Taxa contestável surge ao comprar um veículo. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "media",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_445",
+    "titleKey": "Taxa contestável ao buscar uma casa",
+    "descriptionKey": "Taxa contestável surge ao buscar uma casa. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        },
+        "flagsAdd": [
+          "decision_445"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_446",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_446",
+    "titleKey": "Taxa contestável durante uma cobrança",
+    "descriptionKey": "Taxa contestável surge durante uma cobrança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_445"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_447",
+    "titleKey": "Taxa contestável num investimento",
+    "descriptionKey": "Taxa contestável surge num investimento. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "minMoney": 500
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_448",
+    "titleKey": "Taxa contestável na declaração de impostos",
+    "descriptionKey": "Taxa contestável surge na declaração de impostos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "media",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_449",
+    "titleKey": "Taxa contestável após receber uma herança",
+    "descriptionKey": "Taxa contestável surge após receber uma herança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_450",
+    "titleKey": "Taxa contestável ao planejar a aposentadoria",
+    "descriptionKey": "Taxa contestável surge ao planejar a aposentadoria. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        },
+        "flagsAdd": [
+          "decision_450"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_451",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        },
+        "flagsAdd": [
+          "avoided_450"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_451",
+    "titleKey": "Oferta de crédito no orçamento mensal",
+    "descriptionKey": "Oferta de crédito surge no orçamento mensal. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "alta",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "minMoney": 500,
+      "requiredFlags": [
+        "decision_450"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_452",
+    "titleKey": "Oferta de crédito na conta bancária",
+    "descriptionKey": "Oferta de crédito surge na conta bancária. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_453",
+    "titleKey": "Oferta de crédito num contrato de aluguel",
+    "descriptionKey": "Oferta de crédito surge num contrato de aluguel. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_454",
+    "titleKey": "Oferta de crédito ao comprar um veículo",
+    "descriptionKey": "Oferta de crédito surge ao comprar um veículo. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_455",
+    "titleKey": "Oferta de crédito ao buscar uma casa",
+    "descriptionKey": "Oferta de crédito surge ao buscar uma casa. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": true,
+    "requirements": {
+      "minMoney": 500
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        },
+        "flagsAdd": [
+          "decision_455"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_456",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_456",
+    "titleKey": "Oferta de crédito durante uma cobrança",
+    "descriptionKey": "Oferta de crédito surge durante uma cobrança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "media",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_455"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_457",
+    "titleKey": "Oferta de crédito num investimento",
+    "descriptionKey": "Oferta de crédito surge num investimento. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_458",
+    "titleKey": "Oferta de crédito na declaração de impostos",
+    "descriptionKey": "Oferta de crédito surge na declaração de impostos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_459",
+    "titleKey": "Oferta de crédito após receber uma herança",
+    "descriptionKey": "Oferta de crédito surge após receber uma herança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "raro",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 7,
+    "repeatable": false,
+    "requirements": {
+      "minMoney": 500
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        },
+        "flagsAdd": [
+          "avoided_459"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_460",
+    "titleKey": "Oferta de crédito ao planejar a aposentadoria",
+    "descriptionKey": "Oferta de crédito surge ao planejar a aposentadoria. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        },
+        "flagsAdd": [
+          "decision_460"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_461",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_461",
+    "titleKey": "Bem desvalorizado no orçamento mensal",
+    "descriptionKey": "Bem desvalorizado surge no orçamento mensal. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_460"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_462",
+    "titleKey": "Bem desvalorizado na conta bancária",
+    "descriptionKey": "Bem desvalorizado surge na conta bancária. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "alta",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_463",
+    "titleKey": "Bem desvalorizado num contrato de aluguel",
+    "descriptionKey": "Bem desvalorizado surge num contrato de aluguel. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "minMoney": 500
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_464",
+    "titleKey": "Bem desvalorizado ao comprar um veículo",
+    "descriptionKey": "Bem desvalorizado surge ao comprar um veículo. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "critica",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_465",
+    "titleKey": "Bem desvalorizado ao buscar uma casa",
+    "descriptionKey": "Bem desvalorizado surge ao buscar uma casa. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        },
+        "flagsAdd": [
+          "decision_465"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_466",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_466",
+    "titleKey": "Bem desvalorizado durante uma cobrança",
+    "descriptionKey": "Bem desvalorizado surge durante uma cobrança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_465"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_467",
+    "titleKey": "Bem desvalorizado num investimento",
+    "descriptionKey": "Bem desvalorizado surge num investimento. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "minMoney": 500
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_468",
+    "titleKey": "Bem desvalorizado na declaração de impostos",
+    "descriptionKey": "Bem desvalorizado surge na declaração de impostos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "media",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": true,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        },
+        "flagsAdd": [
+          "avoided_468"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_469",
+    "titleKey": "Bem desvalorizado após receber uma herança",
+    "descriptionKey": "Bem desvalorizado surge após receber uma herança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_470",
+    "titleKey": "Bem desvalorizado ao planejar a aposentadoria",
+    "descriptionKey": "Bem desvalorizado surge ao planejar a aposentadoria. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        },
+        "flagsAdd": [
+          "decision_470"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_471",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_471",
+    "titleKey": "Pagamento duplicado no orçamento mensal",
+    "descriptionKey": "Pagamento duplicado surge no orçamento mensal. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "minMoney": 500,
+      "requiredFlags": [
+        "decision_470"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_472",
+    "titleKey": "Pagamento duplicado na conta bancária",
+    "descriptionKey": "Pagamento duplicado surge na conta bancária. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_473",
+    "titleKey": "Pagamento duplicado num contrato de aluguel",
+    "descriptionKey": "Pagamento duplicado surge num contrato de aluguel. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "alta",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_474",
+    "titleKey": "Pagamento duplicado ao comprar um veículo",
+    "descriptionKey": "Pagamento duplicado surge ao comprar um veículo. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_475",
+    "titleKey": "Pagamento duplicado ao buscar uma casa",
+    "descriptionKey": "Pagamento duplicado surge ao buscar uma casa. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "minMoney": 500
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        },
+        "flagsAdd": [
+          "decision_475"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_476",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_476",
+    "titleKey": "Pagamento duplicado durante uma cobrança",
+    "descriptionKey": "Pagamento duplicado surge durante uma cobrança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "media",
+    "frequency": "raro",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 7,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_475"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_477",
+    "titleKey": "Pagamento duplicado num investimento",
+    "descriptionKey": "Pagamento duplicado surge num investimento. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        },
+        "flagsAdd": [
+          "avoided_477"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_478",
+    "titleKey": "Pagamento duplicado na declaração de impostos",
+    "descriptionKey": "Pagamento duplicado surge na declaração de impostos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_479",
+    "titleKey": "Pagamento duplicado após receber uma herança",
+    "descriptionKey": "Pagamento duplicado surge após receber uma herança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "minMoney": 500
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_480",
+    "titleKey": "Pagamento duplicado ao planejar a aposentadoria",
+    "descriptionKey": "Pagamento duplicado surge ao planejar a aposentadoria. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "media",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        },
+        "flagsAdd": [
+          "decision_480"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_481",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_481",
+    "titleKey": "Dívida antiga no orçamento mensal",
+    "descriptionKey": "Dívida antiga surge no orçamento mensal. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": true,
+    "requirements": {
+      "requiredFlags": [
+        "decision_480"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_482",
+    "titleKey": "Dívida antiga na conta bancária",
+    "descriptionKey": "Dívida antiga surge na conta bancária. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_483",
+    "titleKey": "Dívida antiga num contrato de aluguel",
+    "descriptionKey": "Dívida antiga surge num contrato de aluguel. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {
+      "minMoney": 500
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_484",
+    "titleKey": "Dívida antiga ao comprar um veículo",
+    "descriptionKey": "Dívida antiga surge ao comprar um veículo. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "alta",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_485",
+    "titleKey": "Dívida antiga ao buscar uma casa",
+    "descriptionKey": "Dívida antiga surge ao buscar uma casa. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        },
+        "flagsAdd": [
+          "decision_485"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_486",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_486",
+    "titleKey": "Dívida antiga durante uma cobrança",
+    "descriptionKey": "Dívida antiga surge durante uma cobrança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_485"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        },
+        "flagsAdd": [
+          "avoided_486"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_487",
+    "titleKey": "Dívida antiga num investimento",
+    "descriptionKey": "Dívida antiga surge num investimento. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "minMoney": 500
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_488",
+    "titleKey": "Dívida antiga na declaração de impostos",
+    "descriptionKey": "Dívida antiga surge na declaração de impostos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_489",
+    "titleKey": "Dívida antiga após receber uma herança",
+    "descriptionKey": "Dívida antiga surge após receber uma herança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_490",
+    "titleKey": "Dívida antiga ao planejar a aposentadoria",
+    "descriptionKey": "Dívida antiga surge ao planejar a aposentadoria. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        },
+        "flagsAdd": [
+          "decision_490"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_491",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_491",
+    "titleKey": "Oportunidade de compra no orçamento mensal",
+    "descriptionKey": "Oportunidade de compra surge no orçamento mensal. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "minMoney": 500,
+      "requiredFlags": [
+        "decision_490"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_492",
+    "titleKey": "Oportunidade de compra na conta bancária",
+    "descriptionKey": "Oportunidade de compra surge na conta bancária. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "media",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_493",
+    "titleKey": "Oportunidade de compra num contrato de aluguel",
+    "descriptionKey": "Oportunidade de compra surge num contrato de aluguel. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "critica",
+    "frequency": "raro",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 7,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Transformar o problema em uma experiência de aprendizado",
+        "consequences": {
+          "intelligence": 3,
+          "discipline": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Priorizar o bem-estar e reduzir suas ambições",
+        "consequences": {
+          "health": 2,
+          "happiness": 2,
+          "career": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Assumir uma aposta calculada para ganhar vantagem",
+        "consequences": {
+          "money": 250,
+          "stress": 4,
+          "confidence": 2
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Seguir a opção mais segura, mesmo sem entusiasmo",
+        "consequences": {
+          "stress": -2,
+          "reputation": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_494",
+    "titleKey": "Oportunidade de compra ao comprar um veículo",
+    "descriptionKey": "Oportunidade de compra surge ao comprar um veículo. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": true,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Tornar a situação pública para conseguir apoio",
+        "consequences": {
+          "fame": 3,
+          "reputation": 2,
+          "stress": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Manter tudo privado e resolver pessoalmente",
+        "consequences": {
+          "relationship": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Consultar quem já passou por algo semelhante",
+        "consequences": {
+          "intelligence": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Não interferir e deixar que os responsáveis decidam",
+        "consequences": {
+          "morality": -1,
+          "energy": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_495",
+    "titleKey": "Oportunidade de compra ao buscar uma casa",
+    "descriptionKey": "Oportunidade de compra surge ao buscar uma casa. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "alta",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {
+      "minMoney": 500
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Agir imediatamente e assumir os riscos",
+        "consequences": {
+          "confidence": 3,
+          "stress": 3,
+          "reputation": 1
+        },
+        "flagsAdd": [
+          "decision_495"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_496",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 6
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Buscar ajuda especializada antes de decidir",
+        "consequences": {
+          "intelligence": 2,
+          "money": -40,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Negociar uma solução que preserve seus limites",
+        "consequences": {
+          "discipline": 2,
+          "happiness": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recuar agora e observar como a situação evolui",
+        "consequences": {
+          "stress": -2,
+          "reputation": -1
+        },
+        "flagsAdd": [
+          "avoided_495"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contemporary_496",
+    "titleKey": "Oportunidade de compra durante uma cobrança",
+    "descriptionKey": "Oportunidade de compra surge durante uma cobrança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "requiredFlags": [
+        "decision_495"
+      ]
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Contar toda a verdade, mesmo com consequências",
+        "consequences": {
+          "morality": 4,
+          "reputation": 2,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Resolver discretamente com as pessoas envolvidas",
+        "consequences": {
+          "confidence": 2,
+          "stress": 1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Registrar o ocorrido e seguir o procedimento formal",
+        "consequences": {
+          "reputation": 3,
+          "money": -20
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Proteger alguém próximo e aceitar o custo pessoal",
+        "consequences": {
+          "familyRelationship": 2,
+          "morality": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_497",
+    "titleKey": "Oportunidade de compra num investimento",
+    "descriptionKey": "Oportunidade de compra surge num investimento. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "incomum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 18,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Aceitar a oportunidade nas condições oferecidas",
+        "consequences": {
+          "career": 4,
+          "stress": 4,
+          "money": 180
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Propor condições diferentes e dividir os riscos",
+        "consequences": {
+          "confidence": 3,
+          "career": 2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Usar a situação para abrir outra possibilidade",
+        "consequences": {
+          "intelligence": 2,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Recusar para preservar seus planos atuais",
+        "consequences": {
+          "happiness": 3,
+          "career": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_498",
+    "titleKey": "Oportunidade de compra na declaração de impostos",
+    "descriptionKey": "Oportunidade de compra surge na declaração de impostos. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "muito_comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 55,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Liderar a resposta e mobilizar outras pessoas",
+        "consequences": {
+          "reputation": 4,
+          "energy": -4,
+          "confidence": 3
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Contribuir nos bastidores sem assumir o comando",
+        "consequences": {
+          "friendship": 2,
+          "energy": -2
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Questionar o plano e apresentar uma alternativa",
+        "consequences": {
+          "intelligence": 3,
+          "reputation": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Manter distância para proteger sua rotina",
+        "consequences": {
+          "energy": 2,
+          "reputation": -2
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_499",
+    "titleKey": "Oportunidade de compra após receber uma herança",
+    "descriptionKey": "Oportunidade de compra surge após receber uma herança. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "baixa",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {
+      "minMoney": 500
+    },
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Investir tempo e recursos para obter um resultado melhor",
+        "consequences": {
+          "professionalExperience": 3,
+          "money": -120,
+          "stress": 2
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Escolher uma solução rápida, ainda que imperfeita",
+        "consequences": {
+          "energy": 1,
+          "reputation": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Dividir a decisão com alguém de confiança",
+        "consequences": {
+          "relationship": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Adiar e aceitar que a oportunidade pode desaparecer",
+        "consequences": {
+          "stress": -2,
+          "happiness": -1
+        }
+      }
+    ]
+  },
+  {
+    "id": "contemporary_500",
+    "titleKey": "Oportunidade de compra ao planejar a aposentadoria",
+    "descriptionKey": "Oportunidade de compra surge ao planejar a aposentadoria. A situação exige uma decisão antes que as circunstâncias mudem.",
+    "category": "dinheiro",
+    "importance": "media",
+    "frequency": "comum",
+    "modeIds": [
+      "normal",
+      "random"
+    ],
+    "eraIds": [
+      "contemporary_age"
+    ],
+    "countryIds": [],
+    "minimumAge": 16,
+    "maximumAge": 100,
+    "tone": "serious",
+    "weight": 35,
+    "repeatable": false,
+    "requirements": {},
+    "choices": [
+      {
+        "id": "choice_1",
+        "textKey": "Defender sua posição de maneira direta",
+        "consequences": {
+          "confidence": 4,
+          "relationship": -2
+        },
+        "flagsAdd": [
+          "decision_500"
+        ],
+        "futureEvent": {
+          "eventId": "contemporary_501",
+          "chance": 35,
+          "delayMonthsMin": 1,
+          "delayMonthsMax": 24
+        }
+      },
+      {
+        "id": "choice_2",
+        "textKey": "Ouvir primeiro e construir um acordo gradual",
+        "consequences": {
+          "relationship": 3,
+          "stress": -1
+        }
+      },
+      {
+        "id": "choice_3",
+        "textKey": "Ceder neste ponto em troca de uma garantia futura",
+        "consequences": {
+          "discipline": 2,
+          "confidence": 1
+        }
+      },
+      {
+        "id": "choice_4",
+        "textKey": "Encerrar a conversa e buscar outro caminho",
+        "consequences": {
+          "happiness": -2,
+          "energy": 1
+        }
+      }
+    ]
+  }
+]

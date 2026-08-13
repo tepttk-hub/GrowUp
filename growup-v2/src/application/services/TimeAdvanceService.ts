@@ -6,6 +6,11 @@ import {
 import { calculateExactAge } from '../../domain/time/ExactAge'
 import type { GameModeId } from '../../domain/modes/ModeDefinition'
 import { MODE_DEFINITIONS } from '../../domain/modes/ModeDefinition'
+import { simulatePersistentWorld } from './WorldSimulationService'
+import { simulateLifeDevelopment } from './LifeDevelopmentService'
+import { processEconomicCycle, simulateCompanies } from './CompanySimulationService'
+import { refreshJobMarket } from './LaborMarketService'
+import { simulateFamilyLife } from './FamilyLifeService'
 
 export type TimeAdvanceResult =
   | { advanced: true; daysProcessed: number }
@@ -32,6 +37,7 @@ export function isTimeControlAllowed(modeId: GameModeId, days: number): boolean 
 export function advanceTime(
   state: GameState,
   days: number,
+  internalSlice = false,
 ): { newState: GameState; result: TimeAdvanceResult } {
   if (state.status !== 'active') {
     return { newState: state, result: { advanced: false, reason: 'character_dead' } }
@@ -41,7 +47,7 @@ export function advanceTime(
     return { newState: state, result: { advanced: false, reason: 'pending_event' } }
   }
 
-  if (!isTimeControlAllowed(state.modeId as GameModeId, days)) {
+  if (!internalSlice && !isTimeControlAllowed(state.modeId as GameModeId, days)) {
     const mode = MODE_DEFINITIONS[state.modeId as GameModeId]
     if (mode?.timeControlGranularity === 'fine') {
       return { newState: state, result: { advanced: false, reason: 'ww2_control_blocked' } }
@@ -90,7 +96,7 @@ export function advanceTime(
       }]
     : state.timeline
 
-  const newState: GameState = {
+  const newState: GameState = simulateFamilyLife(refreshJobMarket(processEconomicCycle(simulateCompanies(simulateLifeDevelopment(simulatePersistentWorld({
     ...state,
     simulation: {
       ...state.simulation,
@@ -101,7 +107,7 @@ export function advanceTime(
     achievements,
     timeline,
     status: reachedModeEnd ? 'completed' : state.status,
-  }
+  }, processedDays), processedDays), processedDays), processedDays)), processedDays)
 
   return { newState, result: { advanced: true, daysProcessed: processedDays } }
 }

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { getEducationModel, getAgeStage, EDUCATION_MODELS } from '../domain/education/EducationDefinition'
-import { getAvailableActivitiesForAge, isActivityAllowedByAge } from '../application/services/EducationService'
+import { enrollInEducation, getAvailableActivitiesForAge, isActivityAllowedByAge, leaveEducation, studyAtSchool } from '../application/services/EducationService'
 import { startNewLife } from '../application/services/NewLifeService'
 
 function stateWithAge(age: number, eraId = 'contemporary_age') {
@@ -69,5 +69,35 @@ describe('Education System', () => {
     const result = isActivityAllowedByAge('team_sports', state)
     expect(result.allowed).toBe(false)
     expect(result.reason).toBeTruthy()
+  })
+
+  it('enrolls a school-age character in the matching level', () => {
+    const result = enrollInEducation(stateWithAge(14))
+    expect(result.success).toBe(true)
+    expect(result.newState?.education).toMatchObject({ isEnrolled: true, level: 'secondary', progress: 0 })
+  })
+
+  it('blocks formal enrollment before age 4', () => {
+    const result = enrollInEducation(stateWithAge(3))
+    expect(result.success).toBe(false)
+    expect(result.reason).toBe('edu.too_young')
+  })
+
+  it('supports early-childhood enrollment at ages 4 and 5', () => {
+    expect(enrollInEducation(stateWithAge(5)).newState?.education.level).toBe('early_childhood')
+  })
+
+  it('studying consumes energy and raises educational progress', () => {
+    const enrolled = enrollInEducation(stateWithAge(16)).newState!
+    const result = studyAtSchool(enrolled)
+    expect(result.success).toBe(true)
+    expect(result.newState?.education.progress).toBeGreaterThan(0)
+    expect(result.newState?.character.attributes.energy).toBeLessThan(enrolled.character.attributes.energy)
+    expect(result.newState?.timeline.at(-1)?.category).toBe('education')
+  })
+
+  it('allows a student to leave education', () => {
+    const enrolled = enrollInEducation(stateWithAge(18)).newState!
+    expect(leaveEducation(enrolled).newState?.education.isEnrolled).toBe(false)
   })
 })

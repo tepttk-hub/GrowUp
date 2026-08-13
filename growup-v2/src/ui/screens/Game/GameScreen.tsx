@@ -8,6 +8,12 @@ import { StatBar } from '../../components/HUD/StatBar'
 import { CountryFlag } from '../../components/Flag/CountryFlag'
 import { useTranslation } from 'react-i18next'
 import styles from './GameScreen.module.css'
+import { getEducationModel, getAgeStage } from '../../../domain/education/EducationDefinition'
+import { educationActivityLabel } from '../../../domain/education/EducationActivityLabels'
+import { BusinessPanel } from './BusinessPanel'
+import { CareerPanel } from './CareerPanel'
+import { RelationshipsPanel } from './RelationshipsPanel'
+import { FamilyPanel } from './FamilyPanel'
 
 const STAT_CONFIG = [
   { key: 'health', icon: '❤️', color: 'health' as const },
@@ -17,7 +23,10 @@ const STAT_CONFIG = [
   { key: 'fame', icon: '⭐', color: 'fame' as const },
 ]
 
-type GameTab = 'timeline' | 'education' | 'career' | 'relationships' | 'news'
+type GameTab = 'timeline' | 'education' | 'career' | 'business' | 'relationships' | 'family' | 'news'
+
+const GAME_TABS: GameTab[] = ['timeline', 'education', 'career', 'business', 'relationships', 'family', 'news']
+const TAB_ICONS: Record<GameTab, string> = { timeline:'📜', education:'📚', career:'💼', business:'🏢', relationships:'👥', family:'🌳', news:'📰' }
 
 interface GameScreenProps {
   onNavigate: (screen: string) => void
@@ -25,7 +34,7 @@ interface GameScreenProps {
 
 export function GameScreen({ onNavigate }: GameScreenProps) {
   const { t, i18n } = useTranslation()
-  const { state, advanceTimeAction, resolveChoice, lastError } = useGameStore()
+  const { state, advanceTimeAction, resolveChoice, enrollEducation, leaveEducation, studyEducation, applyForVacancy, quitJob, refreshVacancies, interactWithNpc, marryCharacter, haveChildAction, lastError } = useGameStore()
   const [activeTab, setActiveTab] = useState<GameTab>('timeline')
 
   if (!state) {
@@ -42,12 +51,31 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
   const isPending = !!state.pendingEvent
   
   const fullName = state.character.surname ? `${state.character.name} ${state.character.surname}` : state.character.name
+  const educationModel = getEducationModel(state.eraId ?? 'contemporary_age')
+  const educationStage = getAgeStage(educationModel, state.simulation.exactAge.years)
+  const activityLabel = (activity: string) => {
+    const translated = t(`activity.${activity}.title`)
+    return translated === `activity.${activity}.title`
+      ? educationActivityLabel(activity, i18n.language)
+      : translated
+  }
 
   return (
     <div className={styles.container}>
+      <header className={styles.dashboardTopbar}>
+        <div className={styles.brand}>G<span>U</span></div><strong>GROW UP</strong>
+        <div className={styles.eraJourney}>{['🦴','🏛','🏰','⛵','⚙','🌐'].map((icon, index) => <i key={icon} className={index === 5 ? styles.currentEra : ''}>{icon}</i>)}</div>
+        <span className={styles.online}>● ONLINE</span>
+      </header>
+      <aside className={styles.dashboardSidebar}>
+        <div className={styles.sideIdentity}><CountryFlag countryId={state.character.countryId} className={styles.sideFlag} /><div><strong>{fullName}</strong><span>{t(`country.${state.character.countryId}`)}</span></div></div>
+        <nav>{GAME_TABS.map(tab => <button key={tab} className={activeTab === tab ? styles.sideActive : ''} onClick={() => setActiveTab(tab)}><span>{TAB_ICONS[tab]}</span>{t(`tab.${tab}`)}</button>)}</nav>
+        <div className={styles.sideSummary}><span>PROGRESSO DA VIDA</span><div><i style={{width:`${Math.min(100,state.simulation.exactAge.years)}%`}} /></div><strong>{state.simulation.exactAge.years}%</strong></div>
+        <button className={styles.backMenu} onClick={() => onNavigate('menu')}>← Menu inicial</button>
+      </aside>
+      <section className={styles.workspace}>
       {/* HUD - Section 1: Character */}
       <header className={styles.hudCharacter}>
-        <button className="btn btn-ghost btn-sm" onClick={() => onNavigate('menu')}>← GROW UP</button>
         <div className={styles.characterInfo}>
           <CountryFlag countryId={state.character.countryId} className={styles.hudFlag} />
           <div>
@@ -138,11 +166,11 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
 
           {/* Tabs */}
           <div className={`tabs ${styles.tabs}`}>
-            {(['timeline','education','career','relationships','news'] as GameTab[]).map(tab => (
+            {GAME_TABS.map(tab => (
               <button key={tab} id={`tab-${tab}`}
                 className={`tab ${activeTab===tab?'active':''}`}
                 onClick={() => setActiveTab(tab)}>
-                {{ timeline:'📜', education:'📚', career:'💼', relationships:'👥', news:'📰' }[tab]}
+                {TAB_ICONS[tab]}
                 {' '}{t(`tab.${tab}`)}
               </button>
             ))}
@@ -170,30 +198,51 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
             )}
 
             {activeTab === 'education' && (
-              <div className={styles.placeholderPanel}>
-                <div style={{fontSize:48}}>📚</div>
-                <h3>{t('edu.panel.title')}</h3>
-                <p>{t(`edu.level.${state.education.level}`)}</p>
+              <div className={styles.schoolPanel}>
+                <div className={styles.schoolHeader}>
+                  <div className={styles.schoolIcon}>🎓</div>
+                  <div>
+                    <span className={styles.schoolEyebrow}>{t('edu.panel.title')}</span>
+                    <h3>{t(educationStage.label)}</h3>
+                    <p>{state.education.isEnrolled ? t('edu.status.enrolled') : t('edu.status.not_enrolled')}</p>
+                  </div>
+                  <span className={`badge ${state.education.isEnrolled ? 'badge-blue' : 'badge-gold'}`}>{t(`edu.level.${state.education.level}`)}</span>
+                </div>
+
+                {state.simulation.exactAge.years >= 4 ? <div className={styles.schoolMetrics}>
+                  <div className={styles.schoolMetric}><span>{t('edu.progress')}</span><strong>{state.education.progress}%</strong><div className={styles.schoolProgress}><i style={{ width: `${state.education.progress}%` }} /></div></div>
+                  <div className={styles.schoolMetric}><span>{t('edu.performance')}</span><strong>{state.education.performance}%</strong><div className={styles.schoolProgress}><i style={{ width: `${state.education.performance}%` }} /></div></div>
+                  <div className={styles.schoolStat}><span>⚡ {t('stat.energy')}</span><strong>{state.character.attributes.energy}</strong></div>
+                  <div className={styles.schoolStat}><span>🧠 {t('stat.intelligence')}</span><strong>{state.character.attributes.intelligence}</strong></div>
+                </div> : <div className={styles.schoolLocked}><span>🧸</span><div><strong>{t('edu.early_years.title')}</strong><p>{t('edu.early_years.description')}</p></div></div>}
+
+                <div className={styles.schoolBody}>
+                  <section className={styles.schoolCard}>
+                    <h4>{t('edu.available_activities')}</h4>
+                    {educationStage.activities.length > 0 ? <div className={styles.activityGrid}>{educationStage.activities.map(activity => <span key={activity}>{activityLabel(activity)}</span>)}</div> : <p className={styles.empty}>{t('edu.no_activities')}</p>}
+                  </section>
+                  <section className={styles.schoolCard}>
+                    <h4>{t('edu.actions')}</h4>
+                    <p>{state.simulation.exactAge.years < 4 ? t('edu.too_young_hint') : state.education.isEnrolled ? t('edu.study_hint') : t('edu.enroll_hint')}</p>
+                    <div className={styles.schoolActions}>
+                      {state.education.isEnrolled ? <><button className="btn btn-primary" onClick={studyEducation} disabled={isPending || state.character.attributes.energy < 10}>{t('edu.study')}</button><button className="btn btn-secondary" onClick={leaveEducation} disabled={isPending}>{t('edu.leave')}</button></> : state.simulation.exactAge.years >= 4 ? <button className="btn btn-primary" onClick={enrollEducation} disabled={isPending}>{t('edu.enroll')}</button> : null}
+                    </div>
+                  </section>
+                </div>
               </div>
             )}
 
             {activeTab === 'career' && (
-              <div className={styles.placeholderPanel}>
-                <div style={{fontSize:48}}>💼</div>
-                <h3>{t('career.panel.title')}</h3>
-                {state.career.jobId
-                  ? <p>{t(state.career.jobTitle ?? '')} — ${state.career.salary}/mo</p>
-                  : <p>{t('career.no_job')}</p>}
-              </div>
+              <CareerPanel state={state} translate={t} onApply={applyForVacancy} onQuit={quitJob} onRefresh={refreshVacancies} disabled={isPending} />
             )}
 
+            {activeTab === 'business' && <BusinessPanel state={state} locale={i18n.language} />}
+
             {activeTab === 'relationships' && (
-              <div className={styles.placeholderPanel}>
-                <div style={{fontSize:48}}>👥</div>
-                <h3>{t('rel.panel.title')}</h3>
-                <p>{state.relationships.friends.length} {t('rel.friends')}</p>
-              </div>
+              <RelationshipsPanel state={state} onAction={interactWithNpc} disabled={isPending} />
             )}
+
+            {activeTab === 'family' && <FamilyPanel state={state} onMarry={marryCharacter} onHaveChild={haveChildAction} disabled={isPending} />}
 
             {activeTab === 'news' && (
               <div className={styles.placeholderPanel}>
@@ -211,6 +260,8 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
           )}
         </main>
       </div>
+      </section>
+      <footer className={styles.dashboardFooter}><span>© Grow Up — toda vida deixa uma história.</span><strong>● SISTEMA ONLINE</strong></footer>
     </div>
   )
 }

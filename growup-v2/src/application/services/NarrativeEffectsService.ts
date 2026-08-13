@@ -1,0 +1,40 @@
+import { v4 as uuidv4 } from 'uuid'
+import type { GameState, EventChoice } from '../../domain/GameState'
+import { NPCSchema } from '../../domain/characters/NPC'
+import { createPlayerVenture } from './CompanySimulationService'
+
+const clamp = (value: number) => Math.max(-100, Math.min(100, value))
+
+export function applyNarrativeWorldEffects(state: GameState, choice: EventChoice, eventId: string, category: string, importance: 'baixa' | 'media' | 'alta' | 'critica'): GameState {
+  const effects = choice.worldEffects
+  if (!effects) return state
+  let npcs = [...state.npcs]
+  let contacts = [...state.contacts]
+  let narrative = { ...state.narrative, memories: [...state.narrative.memories], dreams: [...state.narrative.dreams], regrets: [...state.narrative.regrets] }
+  const reputations = { ...state.reputations }
+
+  if (effects.createNpc && !npcs.some(npc => npc.id === effects.createNpc!.id)) {
+    const traitBoost = (trait: string) => effects.createNpc!.traits.includes(trait) ? 75 : 50
+    npcs.push(NPCSchema.parse({
+      ...effects.createNpc, birthYear: state.simulation.currentDate.year - state.simulation.exactAge.years,
+      countryId: state.character.countryId,
+      personality: { openness: traitBoost('aventureiro'), conscientiousness: traitBoost('responsavel'), extraversion: traitBoost('sociavel'), agreeableness: traitBoost('leal'), neuroticism: effects.createNpc.traits.includes('impulsivo') ? 70 : 40 },
+      memories: [{ eventId, sentiment: 'positive', occurredAt: state.simulation.currentDate }], status: 'alive', personalEvents: [], simulationTier: 'close',
+    }))
+  }
+  if (effects.npcAffinity) npcs = npcs.map(npc => npc.id === effects.npcAffinity!.npcId ? { ...npc, affinity: clamp(npc.affinity + effects.npcAffinity!.delta) } : npc)
+  if (effects.contact) {
+    const existing = contacts.find(contact => contact.npcId === effects.contact!.npcId)
+    contacts = existing ? contacts.map(contact => contact.npcId === existing.npcId ? { ...contact, areas: [...new Set([...contact.areas, ...effects.contact!.areas])], strength: Math.max(0, Math.min(100, contact.strength + effects.contact!.strengthDelta)) } : contact) : [...contacts, { npcId: effects.contact.npcId, areas: effects.contact.areas, strength: Math.max(0, Math.min(100, effects.contact.strengthDelta)) }]
+  }
+  if (effects.dream) {
+    const existing = narrative.dreams.find(dream => dream.id === effects.dream!.id)
+    narrative.dreams = existing ? narrative.dreams.map(dream => dream.id === existing.id ? { ...dream, status: effects.dream!.status } : dream) : [...narrative.dreams, { ...effects.dream, createdAt: { ...state.simulation.currentDate } }]
+  }
+  if (effects.memory) narrative.memories.push({ id: uuidv4(), occurredAt: { ...state.simulation.currentDate }, ageYears: state.simulation.exactAge.years, peopleIds: [effects.createNpc?.id, effects.npcAffinity?.npcId].filter((id): id is string => Boolean(id)), category, importance, description: effects.memory.description, consequence: choice.textKey, emotion: effects.memory.emotion, permanent: effects.memory.permanent, sourceEventId: eventId })
+  for (const [context, delta] of Object.entries(effects.reputations ?? {})) reputations[context as keyof typeof reputations] = clamp(reputations[context as keyof typeof reputations] + delta)
+  let nextState: GameState = { ...state, npcs, contacts, narrative, reputations }
+  if (effects.createVenture) nextState = createPlayerVenture(nextState, effects.createVenture.name, effects.createVenture.industry, effects.createVenture.capital)
+  if (effects.companyChange) nextState = { ...nextState, world: { ...nextState.world, companies: nextState.world.companies.map(company => company.id === effects.companyChange!.companyId ? { ...company, cash: company.cash + (effects.companyChange!.cash ?? 0), reputation: clamp(company.reputation + (effects.companyChange!.reputation ?? 0)), health: Math.max(0, Math.min(100, company.health + (effects.companyChange!.health ?? 0))) } : company) } }
+  return nextState
+}

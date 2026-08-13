@@ -1,5 +1,6 @@
 import type { GameState } from '../../domain/GameState'
 import { CURRENT_SCHEMA_VERSION } from '../../domain/GameState'
+import { createWorldState } from '../../domain/world/WorldState'
 
 export interface SaveResult {
   success: boolean
@@ -63,7 +64,49 @@ export class SaveManager {
   }
 
   static migrate(state: GameState): GameState {
-    // Future: add migration logic per schemaVersion
-    return { ...state, schemaVersion: CURRENT_SCHEMA_VERSION }
+    return {
+      ...state,
+      schemaVersion: CURRENT_SCHEMA_VERSION,
+      character: { ...state.character, attributes: {
+        ...state.character.attributes,
+        energy: state.character.attributes.energy ?? 100,
+        stress: state.character.attributes.stress ?? 0,
+        discipline: state.character.attributes.discipline ?? 50,
+        reputation: state.character.attributes.reputation ?? 50,
+        morality: state.character.attributes.morality ?? 50,
+        confidence: state.character.attributes.confidence ?? 50,
+      } },
+      education: { ...state.education, performance: state.education.performance ?? 50 },
+      family: { members: state.family?.members ?? [], generation: state.family?.generation ?? 1, heirId: state.family?.heirId ?? null, inheritanceReceived: state.family?.inheritanceReceived ?? 0, marriedAt: state.family?.marriedAt },
+      career: { ...state.career, experience: state.career.experience ?? 0 },
+      relationships: {
+        ...state.relationships,
+        romanticAffinity: state.relationships.romanticAffinity ?? 50,
+        friendshipAffinity: state.relationships.friendshipAffinity ?? 50,
+        familyAffinity: state.relationships.familyAffinity ?? 50,
+        records: state.relationships.records ?? [],
+      },
+      npcs: state.npcs ?? [],
+      contacts: state.contacts ?? [],
+      reputations: state.reputations ?? { professional: 0, academic: 0, family: 0, social: 0, public: 0, online: 0, sports: 0 },
+      narrative: state.narrative ?? { memories: [], dreams: [], regrets: [] },
+      routine: state.routine ?? { work: 0, study: 0, family: 20, relationship: 0, friends: 10, sports: 10, hobbies: 20, rest: 40, personalProjects: 0 },
+      talents: state.talents ?? {},
+      world: state.world ? { ...state.world, jobMarket: state.world.jobMarket ?? { vacancies: [], lastRefreshYear: state.simulation.currentDate.year - 1 }, companies: (state.world.companies ?? []).map(company => ({
+        ...company,
+        cash: company.cash ?? 1000,
+        monthlyRevenue: company.monthlyRevenue ?? 100,
+        monthlyExpenses: company.monthlyExpenses ?? 80,
+        valuation: company.valuation ?? 1500,
+        growth: company.growth ?? 0,
+        reputation: company.reputation ?? 0,
+        products: company.products ?? [],
+        history: company.history ?? [],
+      })) } : createWorldState(state.simulation.currentDate.year),
+      business: state.business ?? { ownedCompanyIds: [], equityByCompanyId: {}, activeVentureId: null },
+      eventFlags: state.eventFlags ?? [],
+      scheduledEvents: state.scheduledEvents ?? [],
+      remainingAdvanceDays: state.remainingAdvanceDays ?? 0,
+    }
   }
 }
