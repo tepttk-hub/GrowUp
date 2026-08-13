@@ -158,6 +158,7 @@ export interface EventChoice {
   readonly flagsAdd?: string[]
   readonly flagsRemove?: string[]
   readonly futureEvent?: { eventId: string; chance: number; delayMonthsMin: number; delayMonthsMax: number }
+  readonly worldEffects?: import('./events/EventDefinition').EventChoice['worldEffects']
 }
 
 export interface PendingEvent {

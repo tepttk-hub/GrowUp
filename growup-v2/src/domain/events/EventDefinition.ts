@@ -37,6 +37,18 @@ export const EventChoiceSchema = z.object({
     delayMonthsMin: z.number().int().min(0),
     delayMonthsMax: z.number().int().min(0),
   }).refine(v => v.delayMonthsMax >= v.delayMonthsMin, 'invalid future-event delay').optional(),
+  worldEffects: z.object({
+    createNpc: z.object({
+      id: z.string(), name: z.string(), surname: z.string(), gender: z.enum(['male', 'female']),
+      relation: z.enum(['parent', 'grandparent', 'sibling', 'partner', 'child', 'friend', 'classmate', 'coworker', 'rival']),
+      affinity: z.number().min(-100).max(100), traits: z.array(z.string()).default([]),
+    }).optional(),
+    npcAffinity: z.object({ npcId: z.string(), delta: z.number().min(-100).max(100) }).optional(),
+    contact: z.object({ npcId: z.string(), areas: z.array(z.string()), strengthDelta: z.number() }).optional(),
+    dream: z.object({ id: z.string(), title: z.string(), status: z.enum(['active', 'achieved', 'abandoned']) }).optional(),
+    memory: z.object({ description: z.string(), emotion: z.enum(['alegria','orgulho','tristeza','medo','raiva','saudade','arrependimento','neutra']), permanent: z.boolean().default(false) }).optional(),
+    reputations: z.record(z.enum(['professional','academic','family','social','public','online','sports']), z.number()).optional(),
+  }).optional(),
 })
 
 export const EventRequirementsSchema = z.object({
@@ -55,6 +67,12 @@ export const EventRequirementsSchema = z.object({
   minCareerPerformance: z.number().min(0).max(100).optional(),
   requiredFlags: z.array(z.string()).optional(),
   blockedFlags: z.array(z.string()).optional(),
+  npcIds: z.array(z.string()).optional(),
+  minContactStrength: z.object({ area: z.string(), value: z.number().min(0).max(100) }).optional(),
+  minReputations: z.record(z.enum(['professional','academic','family','social','public','online','sports']), z.number()).optional(),
+  minTalents: z.record(z.string(), z.number()).optional(),
+  availableTechnologies: z.array(z.string()).optional(),
+  dreamIds: z.array(z.string()).optional(),
 })
 
 export const EventDefinitionSchema = z.object({

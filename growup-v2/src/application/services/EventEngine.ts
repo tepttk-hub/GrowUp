@@ -3,6 +3,7 @@ import type { EventDefinition } from '../../domain/events/EventDefinition'
 import { v4 as uuidv4 } from 'uuid'
 import { addMonths, compareDates } from '../../domain/time/SimulationDate'
 import type { ReputationContext } from '../../domain/GameState'
+import { applyNarrativeWorldEffects } from './NarrativeEffectsService'
 
 export interface EventEngineResult {
   triggered: boolean
@@ -78,6 +79,12 @@ export function getEligibleEvents(
       || (requirements.minCareerPerformance != null && state.career.performance < requirements.minCareerPerformance)
       || requirements.requiredFlags?.some(flag => !state.eventFlags.includes(flag))
       || requirements.blockedFlags?.some(flag => state.eventFlags.includes(flag))
+      || requirements.npcIds?.some(id => !state.npcs.some(npc => npc.id === id && npc.status === 'alive'))
+      || (requirements.minContactStrength && !state.contacts.some(contact => contact.areas.includes(requirements.minContactStrength!.area) && contact.strength >= requirements.minContactStrength!.value))
+      || (requirements.minReputations && Object.entries(requirements.minReputations).some(([context, value]) => state.reputations[context as ReputationContext] < value))
+      || (requirements.minTalents && Object.entries(requirements.minTalents).some(([talent, value]) => (state.talents[talent] ?? 0) < value))
+      || requirements.availableTechnologies?.some(technology => !state.world.availableTechnologies.includes(technology))
+      || requirements.dreamIds?.some(id => !state.narrative.dreams.some(dream => dream.id === id && dream.status === 'active'))
 
     if (failsRequirements) {
       rejectedRequirements++
@@ -173,6 +180,7 @@ export function pickAndTriggerEvent(
       flagsAdd: c.flagsAdd,
       flagsRemove: c.flagsRemove,
       futureEvent: c.futureEvent,
+      worldEffects: c.worldEffects,
     })),
     triggeredAt: { ...state.simulation.currentDate },
   }
@@ -280,7 +288,7 @@ export function resolveEventChoice(
     permanent: evt.importance === 'critica', sourceEventId: evt.eventId,
   }] : state.narrative.memories
 
-  return {
+  const resolvedState: GameState = {
     ...state,
     character: { ...state.character, attributes: attrs },
     finances: { ...state.finances, balance },
@@ -296,6 +304,7 @@ export function resolveEventChoice(
     pendingEvent: undefined,
     status,
   }
+  return applyNarrativeWorldEffects(resolvedState, choice, evt.eventId, evt.category ?? 'event', evt.importance ?? 'media')
 }
 
 export function triggerScheduledEvent(events: EventDefinition[], state: GameState): EventEngineResult | undefined {

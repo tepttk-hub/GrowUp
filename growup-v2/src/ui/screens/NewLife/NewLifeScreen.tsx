@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react'
 import { useGameStore } from '../../../state/gameStore'
 import { SAMPLE_EVENTS } from '../../../data/events/sample-events'
 import { CONTEMPORARY_EVENTS } from '../../../data/events/EventDatabase'
+import { EMERGENT_LIFE_EVENTS } from '../../../data/events/emergent-life-events'
 import { ERA_DEFINITIONS } from '../../../domain/eras/EraDefinition'
 import { useTranslation } from 'react-i18next'
 import { CountryFlag } from '../../components/Flag/CountryFlag'
@@ -82,7 +83,7 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
   }
 
   const startLife = () => {
-    loadEvents([...SAMPLE_EVENTS, ...CONTEMPORARY_EVENTS])
+    loadEvents([...SAMPLE_EVENTS, ...CONTEMPORARY_EVENTS, ...EMERGENT_LIFE_EVENTS])
     const mode = draft.selectedModeId
     
     if (mode === 'normal') {
