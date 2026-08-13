@@ -105,6 +105,7 @@ export const es: Record<string, string> = {
   'tab.education': 'Escuela',
   'tab.career': 'Carrera',
   'tab.business': 'Empresas',
+  'tab.family': 'Familia',
   'tab.relationships': 'Relaciones',
   'tab.news': 'Noticias',
   'edu.panel.title': 'Educación',

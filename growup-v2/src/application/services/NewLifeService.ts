@@ -12,6 +12,8 @@ import { CULTURE_BY_COUNTRY, NAME_POOLS, SURNAME_POOLS } from '../../domain/char
 import { rollStartingBalance } from '../../domain/finances/FinanceRules'
 import { createWorldState } from '../../domain/world/WorldState'
 import { refreshJobMarket } from './LaborMarketService'
+import { generateFamily } from './FamilyGeneratorService'
+import { NPCSchema } from '../../domain/characters/NPC'
 
 export interface NewLifeConfig {
   modeId: GameModeId
@@ -84,13 +86,16 @@ export function startNewLife(config: NewLifeConfig): GameState {
     },
   }
 
+  const generatedNpcs = generateFamily({ lifeId, characterName: charName, characterGender: character.gender, characterBirthYear: birthYear, countryId: character.countryId }).map(npc => NPCSchema.parse(npc))
+  const familyNpcs = generatedNpcs.filter(npc => ['parent', 'grandparent', 'sibling'].includes(npc.relation))
+
   const state: GameState = {
     schemaVersion: CURRENT_SCHEMA_VERSION,
     lifeId,
     modeId,
     eraId,
     character,
-    family: { members: [] },
+    family: { members: familyNpcs.map(npc => ({ id: npc.id, name: `${npc.name} ${npc.surname}`, relation: npc.relation, affinity: Math.max(0, npc.affinity) })), generation: 1, heirId: null, inheritanceReceived: 0 },
     simulation: {
       currentDate: { ...startDate },
       exactAge,
@@ -121,14 +126,14 @@ export function startNewLife(config: NewLifeConfig): GameState {
     },
     relationships: {
       romanticPartnerId: null,
-      friends: [],
+      friends: generatedNpcs.filter(npc => npc.relation === 'friend').map(npc => npc.id),
       romanticAffinity: 50,
       friendshipAffinity: 50,
       familyAffinity: 50,
-      records: [],
+      records: generatedNpcs.map(npc => ({ npcId: npc.id, type: npc.relation, affinity: npc.affinity, metAt: { ...startDate }, isActive: npc.status === 'alive', origin: npc.relation === 'friend' ? 'social' : 'family' })),
     },
     business: { ownedCompanyIds: [], equityByCompanyId: {}, activeVentureId: null },
-    npcs: [],
+    npcs: generatedNpcs,
     contacts: [],
     reputations: { professional: 0, academic: 0, family: 0, social: 0, public: 0, online: 0, sports: 0 },
     narrative: { memories: [], dreams: [], regrets: [] },

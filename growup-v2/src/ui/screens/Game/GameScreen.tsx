@@ -13,6 +13,7 @@ import { educationActivityLabel } from '../../../domain/education/EducationActiv
 import { BusinessPanel } from './BusinessPanel'
 import { CareerPanel } from './CareerPanel'
 import { RelationshipsPanel } from './RelationshipsPanel'
+import { FamilyPanel } from './FamilyPanel'
 
 const STAT_CONFIG = [
   { key: 'health', icon: '❤️', color: 'health' as const },
@@ -22,10 +23,10 @@ const STAT_CONFIG = [
   { key: 'fame', icon: '⭐', color: 'fame' as const },
 ]
 
-type GameTab = 'timeline' | 'education' | 'career' | 'business' | 'relationships' | 'news'
+type GameTab = 'timeline' | 'education' | 'career' | 'business' | 'relationships' | 'family' | 'news'
 
-const GAME_TABS: GameTab[] = ['timeline', 'education', 'career', 'business', 'relationships', 'news']
-const TAB_ICONS: Record<GameTab, string> = { timeline:'📜', education:'📚', career:'💼', business:'🏢', relationships:'👥', news:'📰' }
+const GAME_TABS: GameTab[] = ['timeline', 'education', 'career', 'business', 'relationships', 'family', 'news']
+const TAB_ICONS: Record<GameTab, string> = { timeline:'📜', education:'📚', career:'💼', business:'🏢', relationships:'👥', family:'🌳', news:'📰' }
 
 interface GameScreenProps {
   onNavigate: (screen: string) => void
@@ -33,7 +34,7 @@ interface GameScreenProps {
 
 export function GameScreen({ onNavigate }: GameScreenProps) {
   const { t, i18n } = useTranslation()
-  const { state, advanceTimeAction, resolveChoice, enrollEducation, leaveEducation, studyEducation, applyForVacancy, quitJob, refreshVacancies, interactWithNpc, lastError } = useGameStore()
+  const { state, advanceTimeAction, resolveChoice, enrollEducation, leaveEducation, studyEducation, applyForVacancy, quitJob, refreshVacancies, interactWithNpc, marryCharacter, haveChildAction, lastError } = useGameStore()
   const [activeTab, setActiveTab] = useState<GameTab>('timeline')
 
   if (!state) {
@@ -240,6 +241,8 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
             {activeTab === 'relationships' && (
               <RelationshipsPanel state={state} onAction={interactWithNpc} disabled={isPending} />
             )}
+
+            {activeTab === 'family' && <FamilyPanel state={state} onMarry={marryCharacter} onHaveChild={haveChildAction} disabled={isPending} />}
 
             {activeTab === 'news' && (
               <div className={styles.placeholderPanel}>

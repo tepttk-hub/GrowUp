@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest'
+import { startNewLife } from '../application/services/NewLifeService'
+import { haveChild, marryNpc, simulateFamilyLife } from '../application/services/FamilyLifeService'
+
+const adult = () => {
+  const state = startNewLife({ modeId: 'normal', random: () => .5 })
+  return { ...state, simulation: { ...state.simulation, exactAge: { years: 25, months: 0, days: 0 } } }
+}
+
+describe('Family life', () => {
+  it('starts a life with persistent relatives', () => {
+    const state = startNewLife({ modeId: 'normal', random: () => .5 })
+    expect(state.npcs.filter(npc => npc.relation === 'parent')).toHaveLength(2)
+    expect(state.family.members.length).toBeGreaterThanOrEqual(4)
+  })
+
+  it('marries an adult to a high-affinity friend', () => {
+    const state = adult()
+    const candidate = state.npcs.find(npc => npc.relation === 'friend')!
+    const prepared = { ...state, npcs: state.npcs.map(npc => npc.id === candidate.id ? { ...npc, affinity: 80 } : npc) }
+    const result = marryNpc(prepared, candidate.id)
+    expect(result.success).toBe(true)
+    expect(result.state.relationships.romanticPartnerId).toBe(candidate.id)
+  })
+
+  it('creates a persistent child and chooses the first heir', () => {
+    const state = adult()
+    const candidate = state.npcs.find(npc => npc.relation === 'friend')!
+    const married = marryNpc({ ...state, npcs: state.npcs.map(npc => npc.id === candidate.id ? { ...npc, affinity: 80 } : npc) }, candidate.id).state
+    const result = haveChild(married, () => .25)
+    const child = result.state.npcs.find(npc => npc.relation === 'child')
+    expect(result.success).toBe(true)
+    expect(child).toBeDefined()
+    expect(result.state.family.heirId).toBe(child?.id)
+  })
+
+  it('prevents children without a partner', () => {
+    expect(haveChild(adult()).success).toBe(false)
+  })
+
+  it('transfers inheritance when an elderly relative dies', () => {
+    const state = adult()
+    const oldFamily = { ...state, npcs: state.npcs.map(npc => npc.relation === 'grandparent' ? { ...npc, birthYear: 1800, status: 'alive' as const } : npc) }
+    const result = simulateFamilyLife(oldFamily, 365, () => 0)
+    expect(result.family.inheritanceReceived).toBeGreaterThan(0)
+    expect(result.finances.balance).toBeGreaterThan(state.finances.balance)
+  })
+})

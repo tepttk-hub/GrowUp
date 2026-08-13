@@ -16,8 +16,8 @@ const npc = NPCSchema.parse({
 describe('Living world foundations', () => {
   it('persists a school friend, relationship record and contact', () => {
     const state = addFriendFromSchool(startNewLife({ modeId: 'normal', birthYear: 1990 }), npc)
-    expect(state.npcs[0]?.id).toBe('lucas')
-    expect(state.relationships.records[0]?.npcId).toBe('lucas')
+    expect(state.npcs.some(npc => npc.id === 'lucas')).toBe(true)
+    expect(state.relationships.records.some(record => record.npcId === 'lucas')).toBe(true)
     expect(state.contacts[0]?.areas).toContain('school')
   })
 

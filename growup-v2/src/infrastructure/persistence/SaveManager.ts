@@ -77,6 +77,7 @@ export class SaveManager {
         confidence: state.character.attributes.confidence ?? 50,
       } },
       education: { ...state.education, performance: state.education.performance ?? 50 },
+      family: { members: state.family?.members ?? [], generation: state.family?.generation ?? 1, heirId: state.family?.heirId ?? null, inheritanceReceived: state.family?.inheritanceReceived ?? 0, marriedAt: state.family?.marriedAt },
       career: { ...state.career, experience: state.career.experience ?? 0 },
       relationships: {
         ...state.relationships,

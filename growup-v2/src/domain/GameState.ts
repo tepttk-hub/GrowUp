@@ -47,6 +47,10 @@ export interface FamilyMember {
 
 export interface FamilyState {
   members: FamilyMember[]
+  generation: number
+  heirId: string | null
+  inheritanceReceived: number
+  marriedAt?: SimulationDate
 }
 
 export interface SimulationState {

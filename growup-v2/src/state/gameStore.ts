@@ -10,6 +10,7 @@ import { enrollInEducation, leaveEducation, studyAtSchool } from '../application
 import { applyToVacancy, quitCurrentJob, refreshJobMarket } from '../application/services/LaborMarketService'
 import { performFriendAction } from '../application/services/RelationshipService'
 import type { FriendAction } from '../domain/relationships/RelationshipDefinition'
+import { haveChild, marryNpc } from '../application/services/FamilyLifeService'
 
 interface GameStore {
   state: GameState | null
@@ -33,6 +34,8 @@ interface GameStore {
   quitJob: () => void
   refreshVacancies: () => void
   interactWithNpc: (npcId: string, action: FriendAction) => void
+  marryCharacter: (npcId: string) => void
+  haveChildAction: () => void
 }
 
 export const useGameStore = create<GameStore>((set, get) => ({
@@ -175,6 +178,22 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const result = performFriendAction(state, npc, action)
     set({ state: result.newState, lastError: result.success ? null : result.responseKey })
     if (result.success) SaveManager.saveGame(0, result.newState).catch(console.error)
+  },
+
+  marryCharacter: (npcId) => {
+    const { state } = get()
+    if (!state) return
+    const result = marryNpc(state, npcId)
+    set({ state: result.state, lastError: result.success ? null : (result.reason ?? 'Casamento indisponível.') })
+    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error)
+  },
+
+  haveChildAction: () => {
+    const { state } = get()
+    if (!state) return
+    const result = haveChild(state)
+    set({ state: result.state, lastError: result.success ? null : (result.reason ?? 'Não foi possível ter um filho.') })
+    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error)
   },
 
   saveToSlot: async (slot) => {
