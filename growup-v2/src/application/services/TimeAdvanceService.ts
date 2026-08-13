@@ -6,6 +6,7 @@ import {
 import { calculateExactAge } from '../../domain/time/ExactAge'
 import type { GameModeId } from '../../domain/modes/ModeDefinition'
 import { MODE_DEFINITIONS } from '../../domain/modes/ModeDefinition'
+import { simulatePersistentWorld } from './WorldSimulationService'
 
 export type TimeAdvanceResult =
   | { advanced: true; daysProcessed: number }
@@ -91,7 +92,7 @@ export function advanceTime(
       }]
     : state.timeline
 
-  const newState: GameState = {
+  const newState: GameState = simulatePersistentWorld({
     ...state,
     simulation: {
       ...state.simulation,
@@ -102,7 +103,7 @@ export function advanceTime(
     achievements,
     timeline,
     status: reachedModeEnd ? 'completed' : state.status,
-  }
+  }, processedDays)
 
   return { newState, result: { advanced: true, daysProcessed: processedDays } }
 }

@@ -1,7 +1,11 @@
 import type { SimulationDate } from './time/SimulationDate'
 import type { ExactAge } from './time/ExactAge'
+import type { NPC } from './characters/NPC'
+import type { RelationshipRecord } from './relationships/RelationshipDefinition'
+import type { LifeMemory } from './memories/LifeMemory'
+import type { WorldState } from './world/WorldState'
 
-export const CURRENT_SCHEMA_VERSION = 2
+export const CURRENT_SCHEMA_VERSION = 3
 
 export type GameStatus = 'active' | 'dead' | 'completed'
 
@@ -97,6 +101,20 @@ export interface RelationshipState {
   romanticAffinity: number
   friendshipAffinity: number
   familyAffinity: number
+  records: RelationshipRecord[]
+}
+
+export type ReputationContext = 'professional' | 'academic' | 'family' | 'social' | 'public' | 'online' | 'sports'
+
+export interface NarrativeState {
+  memories: LifeMemory[]
+  dreams: Array<{ id: string; title: string; status: 'active' | 'achieved' | 'abandoned'; createdAt: SimulationDate }>
+  regrets: Array<{ id: string; description: string; createdAt: SimulationDate; sourceEventId?: string }>
+}
+
+export interface RoutineState {
+  work: number; study: number; family: number; relationship: number; friends: number
+  sports: number; hobbies: number; rest: number; personalProjects: number
 }
 
 export interface NewsState {
@@ -179,6 +197,13 @@ export interface GameState {
   career: CareerState
   finances: FinanceState
   relationships: RelationshipState
+  npcs: NPC[]
+  contacts: Array<{ npcId: string; areas: string[]; strength: number }>
+  reputations: Record<ReputationContext, number>
+  narrative: NarrativeState
+  routine: RoutineState
+  talents: Record<string, number>
+  world: WorldState
   news: NewsState
   timeline: TimelineEntry[]
   seenEventIds: string[]

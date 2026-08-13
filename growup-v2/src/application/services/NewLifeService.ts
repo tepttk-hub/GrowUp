@@ -10,6 +10,7 @@ import { MODE_DEFINITIONS } from '../../domain/modes/ModeDefinition'
 import { ERA_DEFINITIONS } from '../../domain/eras/EraDefinition'
 import { CULTURE_BY_COUNTRY, NAME_POOLS, SURNAME_POOLS } from '../../domain/characters/NamePools'
 import { rollStartingBalance } from '../../domain/finances/FinanceRules'
+import { createWorldState } from '../../domain/world/WorldState'
 
 export interface NewLifeConfig {
   modeId: GameModeId
@@ -123,7 +124,15 @@ export function startNewLife(config: NewLifeConfig): GameState {
       romanticAffinity: 50,
       friendshipAffinity: 50,
       familyAffinity: 50,
+      records: [],
     },
+    npcs: [],
+    contacts: [],
+    reputations: { professional: 0, academic: 0, family: 0, social: 0, public: 0, online: 0, sports: 0 },
+    narrative: { memories: [], dreams: [], regrets: [] },
+    routine: { work: 0, study: 0, family: 20, relationship: 0, friends: 10, sports: 10, hobbies: 20, rest: 40, personalProjects: 0 },
+    talents: {},
+    world: createWorldState(startDate.year),
     news: { recentHeadlines: [] },
     timeline: [birthEntry],
     seenEventIds: [],

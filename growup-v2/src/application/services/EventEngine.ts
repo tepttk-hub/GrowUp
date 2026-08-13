@@ -2,6 +2,7 @@ import type { GameState, PendingEvent, EventChoice } from '../../domain/GameStat
 import type { EventDefinition } from '../../domain/events/EventDefinition'
 import { v4 as uuidv4 } from 'uuid'
 import { addMonths, compareDates } from '../../domain/time/SimulationDate'
+import type { ReputationContext } from '../../domain/GameState'
 
 export interface EventEngineResult {
   triggered: boolean
@@ -235,6 +236,14 @@ export function resolveEventChoice(
   if (consequences.relationship !== undefined) relationships.romanticAffinity = Math.max(0, Math.min(100, relationships.romanticAffinity + consequences.relationship))
   if (consequences.friendship !== undefined) relationships.friendshipAffinity = Math.max(0, Math.min(100, relationships.friendshipAffinity + consequences.friendship))
   if (consequences.familyRelationship !== undefined) relationships.familyAffinity = Math.max(0, Math.min(100, relationships.familyAffinity + consequences.familyRelationship))
+  const reputationContext: ReputationContext = evt.category === 'carreira' ? 'professional'
+    : evt.category === 'escola' || evt.category === 'universidade' ? 'academic'
+    : evt.category === 'familia' || evt.category === 'relacionamentos' ? 'family'
+    : evt.category === 'tecnologia' ? 'online'
+    : evt.category === 'esportes' ? 'sports'
+    : evt.category === 'fama' || evt.category === 'sociedade' ? 'public' : 'social'
+  const reputations = { ...state.reputations }
+  if (consequences.reputation !== undefined) reputations[reputationContext] = Math.max(-100, Math.min(100, reputations[reputationContext] + consequences.reputation))
 
   const status = consequences.isFatal || attrs.health <= 0 ? 'dead' : state.status
 
@@ -262,6 +271,14 @@ export function resolveEventChoice(
     const delay = choice.futureEvent.delayMonthsMin + Math.floor(Math.random() * (delayRange + 1))
     scheduledEvents.push({ eventId: choice.futureEvent.eventId, dueAt: addMonths(evt.triggeredAt, delay) })
   }
+  const shouldRemember = evt.importance === 'alta' || evt.importance === 'critica' || Boolean(choice.futureEvent)
+  const memories = shouldRemember ? [...state.narrative.memories, {
+    id: uuidv4(), occurredAt: { ...evt.triggeredAt }, ageYears: state.simulation.exactAge.years,
+    peopleIds: [], category: evt.category ?? 'event', importance: evt.importance ?? 'media',
+    description: evt.titleKey, consequence: choice.textKey,
+    emotion: consequences.happiness && consequences.happiness > 0 ? 'alegria' as const : consequences.happiness && consequences.happiness < 0 ? 'tristeza' as const : 'neutra' as const,
+    permanent: evt.importance === 'critica', sourceEventId: evt.eventId,
+  }] : state.narrative.memories
 
   return {
     ...state,
@@ -270,6 +287,8 @@ export function resolveEventChoice(
     career,
     education,
     relationships,
+    reputations,
+    narrative: { ...state.narrative, memories },
     timeline: [...state.timeline, timelineEntry],
     seenEventIds: newSeenEventIds,
     eventFlags: [...flags],

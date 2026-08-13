@@ -20,6 +20,7 @@ export const NPCSchema = z.object({
   surname: z.string(),
   gender: z.enum(['male', 'female']),
   birthYear: z.number(),
+  birthDate: z.object({ year: z.number(), month: z.number(), day: z.number() }).optional(),
   countryId: z.string(),
   relation: z.enum(['parent', 'grandparent', 'sibling', 'partner', 'child', 'friend', 'classmate', 'coworker', 'rival']),
   affinity: z.number().min(-100).max(100),
@@ -27,8 +28,23 @@ export const NPCSchema = z.object({
   memories: z.array(NPCMemorySchema),
   status: z.enum(['alive', 'dead', 'unknown']),
   personalEvents: z.array(z.string()),
+  education: z.string().default('none'),
+  jobId: z.string().nullable().default(null),
+  companyId: z.string().nullable().default(null),
+  financialSituation: z.number().min(0).max(100).default(50),
+  locationId: z.string().default('unknown'),
+  partnerId: z.string().nullable().default(null),
+  childrenIds: z.array(z.string()).default([]),
+  friendIds: z.array(z.string()).default([]),
+  enemyIds: z.array(z.string()).default([]),
+  reputation: z.number().min(-100).max(100).default(0),
+  goals: z.array(z.string()).default([]),
+  simulationTier: z.enum(['close', 'known', 'background']).default('known'),
+  lastSimulatedYear: z.number().optional(),
 })
 
-export type NPC = z.infer<typeof NPCSchema>
+/** Input-compatible NPC keeps older generators valid; normalize with NPCSchema.parse before persistence. */
+export type NPC = z.input<typeof NPCSchema>
+export type PersistedNPC = z.output<typeof NPCSchema>
 export type NPCPersonality = z.infer<typeof PersonalitySchema>
 export type NPCMemory = z.infer<typeof NPCMemorySchema>

@@ -1,5 +1,6 @@
 import type { GameState } from '../../domain/GameState'
 import { CURRENT_SCHEMA_VERSION } from '../../domain/GameState'
+import { createWorldState } from '../../domain/world/WorldState'
 
 export interface SaveResult {
   success: boolean
@@ -82,7 +83,15 @@ export class SaveManager {
         romanticAffinity: state.relationships.romanticAffinity ?? 50,
         friendshipAffinity: state.relationships.friendshipAffinity ?? 50,
         familyAffinity: state.relationships.familyAffinity ?? 50,
+        records: state.relationships.records ?? [],
       },
+      npcs: state.npcs ?? [],
+      contacts: state.contacts ?? [],
+      reputations: state.reputations ?? { professional: 0, academic: 0, family: 0, social: 0, public: 0, online: 0, sports: 0 },
+      narrative: state.narrative ?? { memories: [], dreams: [], regrets: [] },
+      routine: state.routine ?? { work: 0, study: 0, family: 20, relationship: 0, friends: 10, sports: 10, hobbies: 20, rest: 40, personalProjects: 0 },
+      talents: state.talents ?? {},
+      world: state.world ?? createWorldState(state.simulation.currentDate.year),
       eventFlags: state.eventFlags ?? [],
       scheduledEvents: state.scheduledEvents ?? [],
       remainingAdvanceDays: state.remainingAdvanceDays ?? 0,
