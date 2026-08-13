@@ -164,18 +164,6 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
             />
           )}
 
-          {/* Tabs */}
-          <div className={`tabs ${styles.tabs}`}>
-            {GAME_TABS.map(tab => (
-              <button key={tab} id={`tab-${tab}`}
-                className={`tab ${activeTab===tab?'active':''}`}
-                onClick={() => setActiveTab(tab)}>
-                {TAB_ICONS[tab]}
-                {' '}{t(`tab.${tab}`)}
-              </button>
-            ))}
-          </div>
-
           <div className={styles.tabContent}>
             {activeTab === 'timeline' && (
               <div className={styles.timeline}>

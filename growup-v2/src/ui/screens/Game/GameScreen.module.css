@@ -163,8 +163,6 @@
   position: relative;
 }
 
-.tabs { padding: var(--space-3) var(--space-4); flex-shrink: 0; margin: 0; }
-
 .tabContent { flex: 1; overflow-y: auto; padding: var(--space-4); }
 
 /* Timeline */
