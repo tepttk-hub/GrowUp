@@ -48,6 +48,8 @@ export const EventChoiceSchema = z.object({
     dream: z.object({ id: z.string(), title: z.string(), status: z.enum(['active', 'achieved', 'abandoned']) }).optional(),
     memory: z.object({ description: z.string(), emotion: z.enum(['alegria','orgulho','tristeza','medo','raiva','saudade','arrependimento','neutra']), permanent: z.boolean().default(false) }).optional(),
     reputations: z.record(z.enum(['professional','academic','family','social','public','online','sports']), z.number()).optional(),
+    createVenture: z.object({ name: z.string(), industry: z.string(), capital: z.number().positive() }).optional(),
+    companyChange: z.object({ companyId: z.string(), cash: z.number().optional(), reputation: z.number().optional(), health: z.number().optional() }).optional(),
   }).optional(),
 })
 

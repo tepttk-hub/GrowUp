@@ -15,6 +15,16 @@ export interface WorldCompany {
   employeeCount: number
   active: boolean
   foundedYear: number
+  cash: number
+  monthlyRevenue: number
+  monthlyExpenses: number
+  valuation: number
+  growth: number
+  reputation: number
+  leaderNpcId?: string
+  ownerLifeId?: string
+  products: Array<{ id: string; name: string; quality: number; demand: number }>
+  history: Array<{ year: number; type: string; description: string }>
 }
 
 export interface WorldState {

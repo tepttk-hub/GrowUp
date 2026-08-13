@@ -126,6 +126,7 @@ export function startNewLife(config: NewLifeConfig): GameState {
       familyAffinity: 50,
       records: [],
     },
+    business: { ownedCompanyIds: [], equityByCompanyId: {}, activeVentureId: null },
     npcs: [],
     contacts: [],
     reputations: { professional: 0, academic: 0, family: 0, social: 0, public: 0, online: 0, sports: 0 },

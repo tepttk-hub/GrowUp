@@ -104,6 +104,12 @@ export interface RelationshipState {
   records: RelationshipRecord[]
 }
 
+export interface BusinessState {
+  ownedCompanyIds: string[]
+  equityByCompanyId: Record<string, number>
+  activeVentureId: string | null
+}
+
 export type ReputationContext = 'professional' | 'academic' | 'family' | 'social' | 'public' | 'online' | 'sports'
 
 export interface NarrativeState {
@@ -197,6 +203,7 @@ export interface GameState {
   skills: SkillState
   career: CareerState
   finances: FinanceState
+  business: BusinessState
   relationships: RelationshipState
   npcs: NPC[]
   contacts: Array<{ npcId: string; areas: string[]; strength: number }>

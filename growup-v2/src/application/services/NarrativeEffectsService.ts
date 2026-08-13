@@ -1,6 +1,7 @@
 import { v4 as uuidv4 } from 'uuid'
 import type { GameState, EventChoice } from '../../domain/GameState'
 import { NPCSchema } from '../../domain/characters/NPC'
+import { createPlayerVenture } from './CompanySimulationService'
 
 const clamp = (value: number) => Math.max(-100, Math.min(100, value))
 
@@ -32,5 +33,8 @@ export function applyNarrativeWorldEffects(state: GameState, choice: EventChoice
   }
   if (effects.memory) narrative.memories.push({ id: uuidv4(), occurredAt: { ...state.simulation.currentDate }, ageYears: state.simulation.exactAge.years, peopleIds: [effects.createNpc?.id, effects.npcAffinity?.npcId].filter((id): id is string => Boolean(id)), category, importance, description: effects.memory.description, consequence: choice.textKey, emotion: effects.memory.emotion, permanent: effects.memory.permanent, sourceEventId: eventId })
   for (const [context, delta] of Object.entries(effects.reputations ?? {})) reputations[context as keyof typeof reputations] = clamp(reputations[context as keyof typeof reputations] + delta)
-  return { ...state, npcs, contacts, narrative, reputations }
+  let nextState: GameState = { ...state, npcs, contacts, narrative, reputations }
+  if (effects.createVenture) nextState = createPlayerVenture(nextState, effects.createVenture.name, effects.createVenture.industry, effects.createVenture.capital)
+  if (effects.companyChange) nextState = { ...nextState, world: { ...nextState.world, companies: nextState.world.companies.map(company => company.id === effects.companyChange!.companyId ? { ...company, cash: company.cash + (effects.companyChange!.cash ?? 0), reputation: clamp(company.reputation + (effects.companyChange!.reputation ?? 0)), health: Math.max(0, Math.min(100, company.health + (effects.companyChange!.health ?? 0))) } : company) } }
+  return nextState
 }
