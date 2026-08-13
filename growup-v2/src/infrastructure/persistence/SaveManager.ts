@@ -91,7 +91,7 @@ export class SaveManager {
       narrative: state.narrative ?? { memories: [], dreams: [], regrets: [] },
       routine: state.routine ?? { work: 0, study: 0, family: 20, relationship: 0, friends: 10, sports: 10, hobbies: 20, rest: 40, personalProjects: 0 },
       talents: state.talents ?? {},
-      world: state.world ? { ...state.world, companies: (state.world.companies ?? []).map(company => ({
+      world: state.world ? { ...state.world, jobMarket: state.world.jobMarket ?? { vacancies: [], lastRefreshYear: state.simulation.currentDate.year - 1 }, companies: (state.world.companies ?? []).map(company => ({
         ...company,
         cash: company.cash ?? 1000,
         monthlyRevenue: company.monthlyRevenue ?? 100,

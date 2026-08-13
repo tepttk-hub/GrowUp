@@ -7,6 +7,7 @@ import { resolveEventChoice, pickAndTriggerEvent, triggerScheduledEvent } from '
 import type { EventDefinition } from '../domain/events/EventDefinition'
 import { SaveManager } from '../infrastructure/persistence/SaveManager'
 import { enrollInEducation, leaveEducation, studyAtSchool } from '../application/services/EducationService'
+import { applyToVacancy, quitCurrentJob, refreshJobMarket } from '../application/services/LaborMarketService'
 
 interface GameStore {
   state: GameState | null
@@ -26,6 +27,9 @@ interface GameStore {
   enrollEducation: () => void
   leaveEducation: () => void
   studyEducation: () => void
+  applyForVacancy: (vacancyId: string) => void
+  quitJob: () => void
+  refreshVacancies: () => void
 }
 
 export const useGameStore = create<GameStore>((set, get) => ({
@@ -137,6 +141,28 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!result.success || !result.newState) return set({ lastError: result.reason ?? 'Could not study' })
     set({ state: result.newState, lastError: null })
     SaveManager.saveGame(0, result.newState).catch(console.error)
+  },
+
+  applyForVacancy: (vacancyId) => {
+    const { state } = get()
+    if (!state) return
+    const result = applyToVacancy(state, vacancyId)
+    set({ state: result.state, lastError: result.success ? null : (result.reason ?? 'Não foi possível aceitar a vaga.') })
+    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error)
+  },
+
+  quitJob: () => {
+    const { state } = get()
+    if (!state) return
+    const newState = quitCurrentJob(state)
+    set({ state: newState, lastError: null })
+    SaveManager.saveGame(0, newState).catch(console.error)
+  },
+
+  refreshVacancies: () => {
+    const { state } = get()
+    if (!state) return
+    set({ state: refreshJobMarket({ ...state, world: { ...state.world, jobMarket: { ...state.world.jobMarket, lastRefreshYear: -1 } } }), lastError: null })
   },
 
   saveToSlot: async (slot) => {

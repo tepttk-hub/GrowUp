@@ -11,6 +11,7 @@ import styles from './GameScreen.module.css'
 import { getEducationModel, getAgeStage } from '../../../domain/education/EducationDefinition'
 import { educationActivityLabel } from '../../../domain/education/EducationActivityLabels'
 import { BusinessPanel } from './BusinessPanel'
+import { CareerPanel } from './CareerPanel'
 
 const STAT_CONFIG = [
   { key: 'health', icon: '❤️', color: 'health' as const },
@@ -31,7 +32,7 @@ interface GameScreenProps {
 
 export function GameScreen({ onNavigate }: GameScreenProps) {
   const { t, i18n } = useTranslation()
-  const { state, advanceTimeAction, resolveChoice, enrollEducation, leaveEducation, studyEducation, lastError } = useGameStore()
+  const { state, advanceTimeAction, resolveChoice, enrollEducation, leaveEducation, studyEducation, applyForVacancy, quitJob, refreshVacancies, lastError } = useGameStore()
   const [activeTab, setActiveTab] = useState<GameTab>('timeline')
 
   if (!state) {
@@ -230,13 +231,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
             )}
 
             {activeTab === 'career' && (
-              <div className={styles.placeholderPanel}>
-                <div style={{fontSize:48}}>💼</div>
-                <h3>{t('career.panel.title')}</h3>
-                {state.career.jobId
-                  ? <p>{t(state.career.jobTitle ?? '')} — ${state.career.salary}/mo</p>
-                  : <p>{t('career.no_job')}</p>}
-              </div>
+              <CareerPanel state={state} translate={t} onApply={applyForVacancy} onQuit={quitJob} onRefresh={refreshVacancies} disabled={isPending} />
             )}
 
             {activeTab === 'business' && <BusinessPanel state={state} locale={i18n.language} />}

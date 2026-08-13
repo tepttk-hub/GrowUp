@@ -11,6 +11,7 @@ import { ERA_DEFINITIONS } from '../../domain/eras/EraDefinition'
 import { CULTURE_BY_COUNTRY, NAME_POOLS, SURNAME_POOLS } from '../../domain/characters/NamePools'
 import { rollStartingBalance } from '../../domain/finances/FinanceRules'
 import { createWorldState } from '../../domain/world/WorldState'
+import { refreshJobMarket } from './LaborMarketService'
 
 export interface NewLifeConfig {
   modeId: GameModeId
@@ -145,7 +146,7 @@ export function startNewLife(config: NewLifeConfig): GameState {
     status: 'active',
   }
 
-  return state
+  return refreshJobMarket(state, random)
 }
 
 interface AnonymousCharacterDraft {

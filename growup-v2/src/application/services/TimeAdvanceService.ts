@@ -9,6 +9,7 @@ import { MODE_DEFINITIONS } from '../../domain/modes/ModeDefinition'
 import { simulatePersistentWorld } from './WorldSimulationService'
 import { simulateLifeDevelopment } from './LifeDevelopmentService'
 import { processEconomicCycle, simulateCompanies } from './CompanySimulationService'
+import { refreshJobMarket } from './LaborMarketService'
 
 export type TimeAdvanceResult =
   | { advanced: true; daysProcessed: number }
@@ -94,7 +95,7 @@ export function advanceTime(
       }]
     : state.timeline
 
-  const newState: GameState = processEconomicCycle(simulateCompanies(simulateLifeDevelopment(simulatePersistentWorld({
+  const newState: GameState = refreshJobMarket(processEconomicCycle(simulateCompanies(simulateLifeDevelopment(simulatePersistentWorld({
     ...state,
     simulation: {
       ...state.simulation,
@@ -105,7 +106,7 @@ export function advanceTime(
     achievements,
     timeline,
     status: reachedModeEnd ? 'completed' : state.status,
-  }, processedDays), processedDays), processedDays), processedDays)
+  }, processedDays), processedDays), processedDays), processedDays))
 
   return { newState, result: { advanced: true, daysProcessed: processedDays } }
 }
