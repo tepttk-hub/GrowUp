@@ -107,6 +107,7 @@ export class SaveManager {
       eventFlags: state.eventFlags ?? [],
       scheduledEvents: state.scheduledEvents ?? [],
       remainingAdvanceDays: state.remainingAdvanceDays ?? 0,
+      lifeEnd: state.lifeEnd,
     }
   }
 }

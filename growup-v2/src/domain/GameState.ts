@@ -225,4 +225,5 @@ export interface GameState {
   pendingEvent?: PendingEvent
   achievements: LifeAchievement[]
   status: GameStatus
+  lifeEnd?: { date: SimulationDate; age: number; cause: 'health_failure' | 'natural_causes' | 'event'; description: string }
 }

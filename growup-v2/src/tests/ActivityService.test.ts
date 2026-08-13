@@ -76,7 +76,8 @@ describe('ActivityService', () => {
   })
 
   it('deducts money cost', () => {
-    const state = stateWithAge(10)
+    const base = stateWithAge(10)
+    const state = { ...base, finances: { ...base.finances, balance: 100 } }
     const music = ACTIVITIES_SEED.find(a => a.id === 'music')!
     const before = state.finances.balance
     const result = performActivity(music, state)

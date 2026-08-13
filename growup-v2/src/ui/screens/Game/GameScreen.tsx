@@ -49,6 +49,8 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
   const modeId = state.modeId as GameModeId
   const isWW2 = modeId === 'ww2'
   const isPending = !!state.pendingEvent
+  const isLifeOver = state.status === 'dead'
+  const controlsDisabled = isPending || isLifeOver
   
   const fullName = state.character.surname ? `${state.character.name} ${state.character.surname}` : state.character.name
   const educationModel = getEducationModel(state.eraId ?? 'contemporary_age')
@@ -139,14 +141,14 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
         <div className={styles.timeButtons}>
           {isWW2 ? (
             <>
-              <button disabled={isPending} id="btn-advance-day" className="btn btn-secondary" onClick={() => advanceTimeAction(1)}>+1 {t('time.day')}</button>
-              <button disabled={isPending} id="btn-advance-week" className="btn btn-secondary" onClick={() => advanceTimeAction(7)}>+1 {t('time.week')}</button>
-              <button disabled={isPending} id="btn-advance-month" className="btn btn-primary" onClick={() => advanceTimeAction(30)}>+1 {t('time.month')}</button>
+              <button disabled={controlsDisabled} id="btn-advance-day" className="btn btn-secondary" onClick={() => advanceTimeAction(1)}>+1 {t('time.day')}</button>
+              <button disabled={controlsDisabled} id="btn-advance-week" className="btn btn-secondary" onClick={() => advanceTimeAction(7)}>+1 {t('time.week')}</button>
+              <button disabled={controlsDisabled} id="btn-advance-month" className="btn btn-primary" onClick={() => advanceTimeAction(30)}>+1 {t('time.month')}</button>
             </>
           ) : (
             <>
-              <button disabled={isPending} id="btn-advance-6months" className="btn btn-secondary" onClick={() => advanceTimeAction(180)}>+6 {t('time.months')}</button>
-              <button disabled={isPending} id="btn-advance-year" className="btn btn-primary" onClick={() => advanceTimeAction(365)}>+1 {t('time.year')}</button>
+              <button disabled={controlsDisabled} id="btn-advance-6months" className="btn btn-secondary" onClick={() => advanceTimeAction(180)}>+6 {t('time.months')}</button>
+              <button disabled={controlsDisabled} id="btn-advance-year" className="btn btn-primary" onClick={() => advanceTimeAction(365)}>+1 {t('time.year')}</button>
             </>
           )}
         </div>
@@ -155,6 +157,11 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
       <div className={styles.main}>
         {/* Main feed */}
         <main className={styles.feed}>
+          {isLifeOver && <section className={styles.lifeEnded}>
+            <span>🕯️</span>
+            <div><small>FIM DA VIDA</small><h2>{fullName} faleceu aos {state.lifeEnd?.age ?? state.simulation.exactAge.years} anos</h2><p>{state.lifeEnd?.description ?? 'Esta vida chegou ao fim.'}</p></div>
+            <button className="btn btn-primary" onClick={() => onNavigate('menu')}>Voltar ao menu</button>
+          </section>}
           {/* Pending event - shown as overlay */}
           {state.pendingEvent && (
             <EventModal
@@ -221,16 +228,16 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
             )}
 
             {activeTab === 'career' && (
-              <CareerPanel state={state} translate={t} onApply={applyForVacancy} onQuit={quitJob} onRefresh={refreshVacancies} disabled={isPending} />
+              <CareerPanel state={state} translate={t} onApply={applyForVacancy} onQuit={quitJob} onRefresh={refreshVacancies} disabled={controlsDisabled} />
             )}
 
             {activeTab === 'business' && <BusinessPanel state={state} locale={i18n.language} />}
 
             {activeTab === 'relationships' && (
-              <RelationshipsPanel state={state} onAction={interactWithNpc} disabled={isPending} />
+              <RelationshipsPanel state={state} onAction={interactWithNpc} disabled={controlsDisabled} />
             )}
 
-            {activeTab === 'family' && <FamilyPanel state={state} onMarry={marryCharacter} onHaveChild={haveChildAction} disabled={isPending} />}
+            {activeTab === 'family' && <FamilyPanel state={state} onMarry={marryCharacter} onHaveChild={haveChildAction} disabled={controlsDisabled} />}
 
             {activeTab === 'news' && (
               <div className={styles.placeholderPanel}>

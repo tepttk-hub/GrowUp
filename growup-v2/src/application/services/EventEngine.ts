@@ -288,6 +288,8 @@ export function resolveEventChoice(
     permanent: evt.importance === 'critica', sourceEventId: evt.eventId,
   }] : state.narrative.memories
 
+  const died = status === 'dead'
+  const deathDescription = consequences.isFatal ? 'Uma decisão fatal encerrou sua vida.' : 'Sua saúde chegou a zero e sua vida chegou ao fim.'
   const resolvedState: GameState = {
     ...state,
     character: { ...state.character, attributes: attrs },
@@ -303,6 +305,7 @@ export function resolveEventChoice(
     scheduledEvents,
     pendingEvent: undefined,
     status,
+    lifeEnd: died ? { date: { ...evt.triggeredAt }, age: state.simulation.exactAge.years, cause: 'event', description: deathDescription } : state.lifeEnd,
   }
   return applyNarrativeWorldEffects(resolvedState, choice, evt.eventId, evt.category ?? 'event', evt.importance ?? 'media')
 }

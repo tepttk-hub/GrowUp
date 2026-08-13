@@ -9,7 +9,6 @@ import type { GameModeId } from '../../domain/modes/ModeDefinition'
 import { MODE_DEFINITIONS } from '../../domain/modes/ModeDefinition'
 import { ERA_DEFINITIONS } from '../../domain/eras/EraDefinition'
 import { CULTURE_BY_COUNTRY, NAME_POOLS, SURNAME_POOLS } from '../../domain/characters/NamePools'
-import { rollStartingBalance } from '../../domain/finances/FinanceRules'
 import { createWorldState } from '../../domain/world/WorldState'
 import { refreshJobMarket } from './LaborMarketService'
 import { generateFamily } from './FamilyGeneratorService'
@@ -119,7 +118,7 @@ export function startNewLife(config: NewLifeConfig): GameState {
       experience: 0,
     },
     finances: {
-      balance: rollStartingBalance(character.socialClass, random),
+      balance: 0,
       annualIncome: 0,
       annualExpenses: 0,
       transactions: [],

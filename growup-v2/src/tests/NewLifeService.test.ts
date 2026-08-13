@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest'
 import { startNewLife } from '../application/services/NewLifeService'
-import { STARTING_BALANCE_RANGES } from '../domain/finances/FinanceRules'
 
 describe('NewLifeService', () => {
   it('creates a new life with unique ID', () => {
@@ -40,19 +39,18 @@ describe('NewLifeService', () => {
     expect(life.modeId).toBe('ww2')
   })
 
-  it('sets correct starting balance per social class', () => {
+  it('starts every social class with zero money', () => {
     for (const socialClass of ['poor', 'middle', 'wealthy', 'nobility'] as const) {
       const life = startNewLife({ modeId: 'normal', socialClass, random: () => 0.5 })
-      const range = STARTING_BALANCE_RANGES[socialClass]
-      expect(life.finances.balance).toBeGreaterThanOrEqual(range.minimum)
-      expect(life.finances.balance).toBeLessThanOrEqual(range.maximum)
+      expect(life.finances.balance).toBe(0)
     }
   })
 
-  it('rolls the starting balance instead of awarding a fixed amount', () => {
+  it('does not change starting money with the random roll', () => {
     const lowRoll = startNewLife({ modeId: 'normal', socialClass: 'middle', random: () => 0 })
     const highRoll = startNewLife({ modeId: 'normal', socialClass: 'middle', random: () => 0.999 })
-    expect(lowRoll.finances.balance).not.toBe(highRoll.finances.balance)
+    expect(lowRoll.finances.balance).toBe(0)
+    expect(highRoll.finances.balance).toBe(0)
   })
 
   it('Random Life creates an anonymous fictional identity', () => {
