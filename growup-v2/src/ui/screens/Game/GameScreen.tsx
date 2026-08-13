@@ -55,9 +55,20 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
 
   return (
     <div className={styles.container}>
+      <header className={styles.dashboardTopbar}>
+        <div className={styles.brand}>G<span>U</span></div><strong>GROW UP</strong>
+        <div className={styles.eraJourney}>{['🦴','🏛','🏰','⛵','⚙','🌐'].map((icon, index) => <i key={icon} className={index === 5 ? styles.currentEra : ''}>{icon}</i>)}</div>
+        <span className={styles.online}>● ONLINE</span>
+      </header>
+      <aside className={styles.dashboardSidebar}>
+        <div className={styles.sideIdentity}><CountryFlag countryId={state.character.countryId} className={styles.sideFlag} /><div><strong>{fullName}</strong><span>{t(`country.${state.character.countryId}`)}</span></div></div>
+        <nav>{(['timeline','education','career','relationships','news'] as GameTab[]).map(tab => <button key={tab} className={activeTab === tab ? styles.sideActive : ''} onClick={() => setActiveTab(tab)}><span>{{ timeline:'📜', education:'📚', career:'💼', relationships:'👥', news:'📰' }[tab]}</span>{t(`tab.${tab}`)}</button>)}</nav>
+        <div className={styles.sideSummary}><span>PROGRESSO DA VIDA</span><div><i style={{width:`${Math.min(100,state.simulation.exactAge.years)}%`}} /></div><strong>{state.simulation.exactAge.years}%</strong></div>
+        <button className={styles.backMenu} onClick={() => onNavigate('menu')}>← Menu inicial</button>
+      </aside>
+      <section className={styles.workspace}>
       {/* HUD - Section 1: Character */}
       <header className={styles.hudCharacter}>
-        <button className="btn btn-ghost btn-sm" onClick={() => onNavigate('menu')}>← GROW UP</button>
         <div className={styles.characterInfo}>
           <CountryFlag countryId={state.character.countryId} className={styles.hudFlag} />
           <div>
@@ -248,6 +259,8 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
           )}
         </main>
       </div>
+      </section>
+      <footer className={styles.dashboardFooter}><span>© Grow Up — toda vida deixa uma história.</span><strong>● SISTEMA ONLINE</strong></footer>
     </div>
   )
 }
