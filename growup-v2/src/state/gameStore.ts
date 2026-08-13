@@ -8,6 +8,8 @@ import type { EventDefinition } from '../domain/events/EventDefinition'
 import { SaveManager } from '../infrastructure/persistence/SaveManager'
 import { enrollInEducation, leaveEducation, studyAtSchool } from '../application/services/EducationService'
 import { applyToVacancy, quitCurrentJob, refreshJobMarket } from '../application/services/LaborMarketService'
+import { performFriendAction } from '../application/services/RelationshipService'
+import type { FriendAction } from '../domain/relationships/RelationshipDefinition'
 
 interface GameStore {
   state: GameState | null
@@ -30,6 +32,7 @@ interface GameStore {
   applyForVacancy: (vacancyId: string) => void
   quitJob: () => void
   refreshVacancies: () => void
+  interactWithNpc: (npcId: string, action: FriendAction) => void
 }
 
 export const useGameStore = create<GameStore>((set, get) => ({
@@ -163,6 +166,15 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const { state } = get()
     if (!state) return
     set({ state: refreshJobMarket({ ...state, world: { ...state.world, jobMarket: { ...state.world.jobMarket, lastRefreshYear: -1 } } }), lastError: null })
+  },
+
+  interactWithNpc: (npcId, action) => {
+    const { state } = get()
+    const npc = state?.npcs.find(item => item.id === npcId)
+    if (!state || !npc) return
+    const result = performFriendAction(state, npc, action)
+    set({ state: result.newState, lastError: result.success ? null : result.responseKey })
+    if (result.success) SaveManager.saveGame(0, result.newState).catch(console.error)
   },
 
   saveToSlot: async (slot) => {

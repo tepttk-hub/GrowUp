@@ -1,0 +1,25 @@
+import { useState } from 'react'
+import type { GameState } from '../../../domain/GameState'
+import { FRIEND_ACTIONS, type FriendAction } from '../../../domain/relationships/RelationshipDefinition'
+import styles from './RelationshipsPanel.module.css'
+
+interface Props { state: GameState; onAction: (npcId: string, action: FriendAction) => void; disabled: boolean }
+const relationName: Record<string, string> = { parent:'Pai/Mãe', grandparent:'Avô/Avó', sibling:'Irmão/Irmã', partner:'Parceiro', child:'Filho/Filha', friend:'Amigo', classmate:'Colega de escola', coworker:'Colega de trabalho', rival:'Rival' }
+const actionName: Record<FriendAction, string> = { talk:'Conversar', play:'Sair juntos', study_together:'Estudar juntos', invite_club:'Convidar para um grupo', help:'Ajudar', apologize:'Pedir desculpas', defend:'Defender', ignore:'Ignorar', end_friendship:'Encerrar vínculo' }
+
+export function RelationshipsPanel({ state, onAction, disabled }: Props) {
+  const [selectedId, setSelectedId] = useState<string | null>(state.npcs[0]?.id ?? null)
+  const selected = state.npcs.find(npc => npc.id === selectedId) ?? state.npcs[0]
+  const activeRecords = state.relationships.records.filter(record => record.isActive)
+  return <div className={styles.panel}>
+    <header className={styles.header}><div><span>REDE SOCIAL</span><h3>Pessoas da sua vida</h3><p>Relações guardam lembranças e continuam evoluindo com o tempo.</p></div><div className={styles.summary}><span><strong>{activeRecords.length}</strong> vínculos</span><span><strong>{state.contacts.length}</strong> contatos</span><span><strong>{state.relationships.friends.length}</strong> amigos</span></div></header>
+    {!selected ? <div className={styles.empty}><span>👥</span><h4>Sua história com outras pessoas ainda vai começar</h4><p>Família, escola, trabalho e eventos apresentarão personagens persistentes.</p></div> : <div className={styles.layout}>
+      <aside className={styles.people}>{state.npcs.map(npc => <button key={npc.id} className={npc.id === selected.id ? styles.selected : ''} onClick={() => setSelectedId(npc.id)}><span>{npc.name[0]}{npc.surname[0]}</span><div><strong>{npc.name} {npc.surname}</strong><small>{relationName[npc.relation] ?? npc.relation}</small></div><b>{Math.round(npc.affinity)}</b></button>)}</aside>
+      <section className={styles.profile}><div className={styles.identity}><div>{selected.name[0]}{selected.surname[0]}</div><span><small>{relationName[selected.relation] ?? selected.relation}</small><h4>{selected.name} {selected.surname}</h4><p>{selected.status === 'alive' ? 'Ativo na sua vida' : selected.status === 'dead' ? 'Falecido' : 'Sem notícias recentes'}</p></span></div><div className={styles.affinity}><span>Afinidade</span><strong>{Math.round(selected.affinity)}</strong><div><i style={{ width: `${Math.max(0, (selected.affinity + 100) / 2)}%` }} /></div></div>
+        <div className={styles.details}><span><small>Trabalho</small><strong>{selected.jobId?.replaceAll('_', ' ') ?? 'Sem emprego'}</strong></span><span><small>Situação financeira</small><strong>{Math.round(selected.financialSituation ?? 50)}/100</strong></span><span><small>Reputação</small><strong>{selected.reputation ?? 0}</strong></span><span><small>Objetivos</small><strong>{selected.goals?.length ?? 0}</strong></span></div>
+        <h5>Interagir</h5><div className={styles.actions}>{FRIEND_ACTIONS.slice(0, 8).map(action => <button key={action.id} disabled={disabled || selected.status !== 'alive' || state.character.attributes.energy < action.energyCost || selected.affinity < action.minAffinity} onClick={() => onAction(selected.id, action.id)}><strong>{actionName[action.id]}</strong><small>⚡ {action.energyCost}</small></button>)}</div>
+        <h5>Lembranças recentes</h5>{selected.memories.length ? <div className={styles.memories}>{[...selected.memories].reverse().slice(0, 5).map((memory, index) => <div key={`${memory.eventId}-${index}`}><i className={styles[memory.sentiment]} /><span>{memory.eventId.replaceAll('.', ' ').replaceAll('_', ' ')}</span><small>{memory.occurredAt.year}</small></div>)}</div> : <p className={styles.muted}>Ainda não existem lembranças compartilhadas.</p>}
+      </section>
+    </div>}
+  </div>
+}
