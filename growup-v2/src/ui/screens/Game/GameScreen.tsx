@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next'
 import styles from './GameScreen.module.css'
 import { getEducationModel, getAgeStage } from '../../../domain/education/EducationDefinition'
 import { educationActivityLabel } from '../../../domain/education/EducationActivityLabels'
+import { BusinessPanel } from './BusinessPanel'
 
 const STAT_CONFIG = [
   { key: 'health', icon: '❤️', color: 'health' as const },
@@ -19,7 +20,10 @@ const STAT_CONFIG = [
   { key: 'fame', icon: '⭐', color: 'fame' as const },
 ]
 
-type GameTab = 'timeline' | 'education' | 'career' | 'relationships' | 'news'
+type GameTab = 'timeline' | 'education' | 'career' | 'business' | 'relationships' | 'news'
+
+const GAME_TABS: GameTab[] = ['timeline', 'education', 'career', 'business', 'relationships', 'news']
+const TAB_ICONS: Record<GameTab, string> = { timeline:'📜', education:'📚', career:'💼', business:'🏢', relationships:'👥', news:'📰' }
 
 interface GameScreenProps {
   onNavigate: (screen: string) => void
@@ -62,7 +66,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
       </header>
       <aside className={styles.dashboardSidebar}>
         <div className={styles.sideIdentity}><CountryFlag countryId={state.character.countryId} className={styles.sideFlag} /><div><strong>{fullName}</strong><span>{t(`country.${state.character.countryId}`)}</span></div></div>
-        <nav>{(['timeline','education','career','relationships','news'] as GameTab[]).map(tab => <button key={tab} className={activeTab === tab ? styles.sideActive : ''} onClick={() => setActiveTab(tab)}><span>{{ timeline:'📜', education:'📚', career:'💼', relationships:'👥', news:'📰' }[tab]}</span>{t(`tab.${tab}`)}</button>)}</nav>
+        <nav>{GAME_TABS.map(tab => <button key={tab} className={activeTab === tab ? styles.sideActive : ''} onClick={() => setActiveTab(tab)}><span>{TAB_ICONS[tab]}</span>{t(`tab.${tab}`)}</button>)}</nav>
         <div className={styles.sideSummary}><span>PROGRESSO DA VIDA</span><div><i style={{width:`${Math.min(100,state.simulation.exactAge.years)}%`}} /></div><strong>{state.simulation.exactAge.years}%</strong></div>
         <button className={styles.backMenu} onClick={() => onNavigate('menu')}>← Menu inicial</button>
       </aside>
@@ -159,11 +163,11 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
 
           {/* Tabs */}
           <div className={`tabs ${styles.tabs}`}>
-            {(['timeline','education','career','relationships','news'] as GameTab[]).map(tab => (
+            {GAME_TABS.map(tab => (
               <button key={tab} id={`tab-${tab}`}
                 className={`tab ${activeTab===tab?'active':''}`}
                 onClick={() => setActiveTab(tab)}>
-                {{ timeline:'📜', education:'📚', career:'💼', relationships:'👥', news:'📰' }[tab]}
+                {TAB_ICONS[tab]}
                 {' '}{t(`tab.${tab}`)}
               </button>
             ))}
@@ -234,6 +238,8 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                   : <p>{t('career.no_job')}</p>}
               </div>
             )}
+
+            {activeTab === 'business' && <BusinessPanel state={state} locale={i18n.language} />}
 
             {activeTab === 'relationships' && (
               <div className={styles.placeholderPanel}>

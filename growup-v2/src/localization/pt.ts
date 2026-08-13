@@ -124,6 +124,7 @@ export const pt: Record<string, string> = {
   'tab.timeline': 'Linha do Tempo',
   'tab.education': 'Escola',
   'tab.career': 'Carreira',
+  'tab.business': 'Empresas',
   'tab.relationships': 'Relacionamentos',
   'tab.news': 'Notícias',
   // Education
