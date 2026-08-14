@@ -16,6 +16,7 @@ import { CareerPanel } from './CareerPanel'
 import { RelationshipsPanel } from './RelationshipsPanel'
 import { FamilyPanel } from './FamilyPanel'
 import { MigrationPanel } from './MigrationPanel'
+import { TravelPanel } from './TravelPanel'
 
 const STAT_CONFIG = [
   { key: 'health', icon: '❤️', color: 'health' as const },
@@ -25,7 +26,7 @@ const STAT_CONFIG = [
   { key: 'fame', icon: '⭐', color: 'fame' as const },
 ]
 
-type GameTab = 'timeline' | 'education' | 'career' | 'business' | 'relationships' | 'family' | 'migration' | 'crime' | 'social' | 'activities' | 'news'
+type GameTab = 'timeline' | 'education' | 'career' | 'business' | 'relationships' | 'family' | 'travel' | 'migration' | 'crime' | 'social' | 'activities' | 'news'
 
 interface TabGroup {
   title: string
@@ -47,6 +48,7 @@ const TAB_GROUPS: TabGroup[] = [
   {
     title: 'MUNDO',
     tabs: [
+      { id: 'travel', icon: '🧳', label: 'Viajar' },
       { id: 'migration', icon: '✈️', label: 'Imigração & Cidadania' },
       { id: 'activities', icon: '⚡', label: 'Atividades' },
       { id: 'news', icon: '📰', label: 'Notícias' },
@@ -67,7 +69,7 @@ interface GameScreenProps {
 
 export function GameScreen({ onNavigate }: GameScreenProps) {
   const { t, i18n } = useTranslation()
-  const { state, advanceTimeAction, resolveChoice, enrollEducation, leaveEducation, studyEducation, applyForVacancy, quitJob, refreshVacancies, interactWithNpc, marryCharacter, haveChildAction, lastError } = useGameStore()
+  const { state, advanceTimeAction, resolveChoice, enrollEducation, leaveEducation, studyEducation, applyForVacancy, answerInterview, quitJob, refreshVacancies, workHarderAction, requestPromotionAction, requestRaiseAction, setWorkHoursAction, retireAction, takeTripAction, interactWithNpc, marryCharacter, haveChildAction, lastError } = useGameStore()
   const [activeTab, setActiveTab] = useState<GameTab>('timeline')
   const [isFullscreen, setIsFullscreen] = useState(FullscreenService.isFullscreen())
 
@@ -304,7 +306,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
               )}
 
               {activeTab === 'career' && (
-                <CareerPanel state={state} translate={t} onApply={applyForVacancy} onQuit={quitJob} onRefresh={refreshVacancies} disabled={controlsDisabled} />
+                <CareerPanel state={state} translate={t} onApply={applyForVacancy} onAnswerInterview={answerInterview} onQuit={quitJob} onRefresh={refreshVacancies} onWorkHarder={workHarderAction} onRequestRaise={requestRaiseAction} onRequestPromotion={requestPromotionAction} onSetHours={setWorkHoursAction} onRetire={retireAction} disabled={controlsDisabled} />
               )}
 
               {activeTab === 'business' && <BusinessPanel state={state} locale={i18n.language} />}
@@ -314,6 +316,8 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
               )}
 
               {activeTab === 'family' && <FamilyPanel state={state} onMarry={marryCharacter} onHaveChild={haveChildAction} disabled={controlsDisabled} />}
+
+              {activeTab === 'travel' && <TravelPanel state={state} onTakeTrip={takeTripAction} disabled={controlsDisabled} />}
 
               {activeTab === 'migration' && (
                 <MigrationPanel

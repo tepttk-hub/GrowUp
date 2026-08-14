@@ -11,6 +11,7 @@ import type { NewLifeDraftState } from '../../../domain/modes/ModeDefinition'
 import styles from './NewLifeScreen.module.css'
 
 const SKIN_TONES = ['🏻', '🏼', '🏽', '🏾', '🏿']
+const WW2_COUNTRIES = MODE_DEFINITIONS.ww2.availableCountryIds ?? []
 
 const FAMOUS_CHARACTERS = [
   { id: 'napoleon', name: 'Napoleon Bonaparte', country: 'france', era: 'modern_age', year: 1769, bio: 'famous.napoleon.bio' },
@@ -407,7 +408,7 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
 
       <div className={styles.footer}>
         <button id="btn-start-life" className="btn btn-primary btn-lg" onClick={startLife}>
-          {t('newlife.start_btn')} →
+          {t('newlife.start')} →
         </button>
       </div>
     </div>

@@ -2,6 +2,9 @@ import type { GameState } from '../../domain/GameState'
 import type { JobDefinition } from '../../domain/careers/JobDefinition'
 import { isEmploymentUnlocked, calculateMonthlyTax } from '../../domain/finances/FinanceRules'
 import { v4 as uuidv4 } from 'uuid'
+import { JOBS_SEED } from '../../data/careers/jobs-seed'
+
+const clamp = (value: number) => Math.max(0, Math.min(100, value))
 
 export interface JobApplicationResult {
   canApply: boolean
@@ -112,7 +115,87 @@ export function hireCharacter(
       salary: job.monthlySalary,
       performance: 50,
       cooldownDays: 30,
+      rankIndex: 0,
+      monthsInRole: 0,
+      weeklyHours: 40,
+      employerId: undefined,
+      pendingVacancyId: undefined,
+      pendingInterview: undefined,
+      retired: false,
     },
     timeline: [...state.timeline, entry],
   }
+}
+
+export function simulateCareer(state: GameState, days: number): GameState {
+  if (!state.career.jobId) {
+    const pensionIncome = (state.career.pension ?? 0) * (days / 30)
+    if (pensionIncome <= 0) return state
+    return { ...state, finances: { ...state.finances, balance: state.finances.balance + pensionIncome, annualIncome: state.finances.annualIncome + pensionIncome } }
+  }
+  const months = days / 30
+  const hours = state.career.weeklyHours ?? 40
+  const performanceDelta = (hours - 40) / 16 * months - state.character.attributes.stress / 500 * months
+  const earned = state.career.salary * months
+  return {
+    ...state,
+    career: {
+      ...state.career,
+      experience: state.career.experience + months,
+      monthsInRole: (state.career.monthsInRole ?? 0) + months,
+      lifetimeEarnings: (state.career.lifetimeEarnings ?? 0) + earned,
+      performance: clamp(state.career.performance + performanceDelta),
+      cooldownDays: Math.max(0, state.career.cooldownDays - days),
+    },
+  }
+}
+
+function careerActionAllowed(state: GameState): boolean {
+  return !!state.career.jobId && state.career.lastActionAtDay !== state.simulation.dayOfSimulation
+}
+
+export function workHarder(state: GameState): GameState {
+  if (!careerActionAllowed(state) || state.character.attributes.energy < 8) return state
+  return {
+    ...state,
+    character: { ...state.character, attributes: { ...state.character.attributes, energy: clamp(state.character.attributes.energy - 8), stress: clamp(state.character.attributes.stress + 5), discipline: clamp(state.character.attributes.discipline + 2) } },
+    career: { ...state.career, performance: clamp(state.career.performance + 7), experience: state.career.experience + 1, lastActionAtDay: state.simulation.dayOfSimulation },
+  }
+}
+
+export function setWorkHours(state: GameState, weeklyHours: number): GameState {
+  if (!state.career.jobId) return state
+  const hours = Math.max(24, Math.min(70, Math.round(weeklyHours)))
+  return { ...state, career: { ...state.career, weeklyHours: hours }, routine: { ...state.routine, work: Math.max(10, Math.round(hours / 2)) } }
+}
+
+export function requestRaise(state: GameState, random: () => number = Math.random): { state: GameState; success: boolean; reason: string } {
+  if (!state.career.jobId) return { state, success: false, reason: 'Você não está empregado.' }
+  const chance = state.career.performance * .65 + Math.min(20, state.career.experience / 3) + state.reputations.professional * .15
+  if (random() * 100 > chance) return { state: { ...state, career: { ...state.career, performance: clamp(state.career.performance - 4) } }, success: false, reason: 'O pedido foi recusado. Melhore seu desempenho e tente mais tarde.' }
+  const increase = Math.max(1, Math.round(state.career.salary * (.06 + random() * .09)))
+  return { state: { ...state, career: { ...state.career, salary: state.career.salary + increase }, reputations: { ...state.reputations, professional: clamp(state.reputations.professional + 2) } }, success: true, reason: `Aumento aprovado: +$${increase}/mês.` }
+}
+
+export function requestPromotion(state: GameState, random: () => number = Math.random): { state: GameState; success: boolean; reason: string } {
+  const job = JOBS_SEED.find(item => item.id === state.career.jobId)
+  if (!job) return { state, success: false, reason: 'Carreira indisponível.' }
+  const currentRank = state.career.rankIndex ?? 0
+  const nextTitle = job.careerProgression[currentRank]
+  if (!nextTitle) return { state, success: false, reason: 'Você já chegou ao topo desta carreira.' }
+  if ((state.career.monthsInRole ?? 0) < 12) return { state, success: false, reason: 'Complete pelo menos 12 meses neste cargo.' }
+  if (state.career.performance < 72) return { state, success: false, reason: 'Desempenho mínimo de 72% necessário.' }
+  const chance = 45 + (state.career.performance - 72) * 1.6 + state.reputations.professional * .2
+  if (random() * 100 > chance) return { state: { ...state, career: { ...state.career, performance: clamp(state.career.performance - 3) } }, success: false, reason: 'A promoção foi adiada pela liderança.' }
+  const salary = Math.round(state.career.salary * 1.22)
+  return { state: { ...state, career: { ...state.career, jobTitle: nextTitle, rankIndex: currentRank + 1, monthsInRole: 0, salary, performance: 58 }, reputations: { ...state.reputations, professional: clamp(state.reputations.professional + 6) }, timeline: [...state.timeline, { id: uuidv4(), lifeId: state.lifeId, occurredAt: { ...state.simulation.currentDate }, category: 'career', titleKey: `Promoção: ${nextTitle.replaceAll('_', ' ')}`, descriptionKey: 'Seu esforço foi reconhecido com um novo cargo e salário.', metadata: { jobId: job.id, rank: currentRank + 1, salary } }] }, success: true, reason: `Promoção conquistada: ${nextTitle.replaceAll('_', ' ')}.` }
+}
+
+export function retireFromCareer(state: GameState): { state: GameState; success: boolean; reason: string } {
+  if (!state.career.jobId) return { state, success: false, reason: 'Você não está empregado.' }
+  const age = state.simulation.exactAge.years
+  const years = (state.career.experience ?? 0) / 12
+  if (age < 60 && years < 20) return { state, success: false, reason: 'Aposentadoria exige 60 anos de idade ou 20 anos de carreira.' }
+  const pension = Math.round(state.career.salary * Math.min(.8, .35 + years / 100))
+  return { state: { ...state, career: { ...state.career, jobId: null, jobTitle: null, salary: 0, performance: 0, pension, retired: true, pendingInterview: undefined, pendingVacancyId: undefined }, routine: { ...state.routine, work: 0 }, timeline: [...state.timeline, { id: uuidv4(), lifeId: state.lifeId, occurredAt: { ...state.simulation.currentDate }, category: 'career', titleKey: 'Aposentadoria', descriptionKey: `Você encerrou sua carreira com uma pensão mensal de $${pension}.` }] }, success: true, reason: `Aposentadoria aprovada. Pensão mensal: $${pension}.` }
 }

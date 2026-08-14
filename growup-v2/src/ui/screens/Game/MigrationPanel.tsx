@@ -24,10 +24,10 @@ const AVAILABLE_DESTINATIONS = [
   { id: 'uk', label: 'Reino Unido 🇬🇧' },
 ]
 
-export function MigrationPanel({ state, translate, onUpdateState, disabled }: Props) {
+export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
   const [selectedTarget, setSelectedTarget] = useState<string>('')
   const [selectedMotive, setSelectedMotive] = useState<MigrationMotive>('job')
-  const [selectedType, setSelectedType] = useState<MigrationType>('permanent')
+  const [selectedType] = useState<MigrationType>('permanent')
   const [selectedStatus, setSelectedStatus] = useState<ResidenceStatus>('work_visa')
 
   const migrationState = state.migration || MigrationService.createInitialState(state.character.countryId, state.simulation.currentDate)

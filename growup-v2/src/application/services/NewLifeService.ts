@@ -8,7 +8,6 @@ import { calculateExactAge } from '../../domain/time/ExactAge'
 import type { GameModeId } from '../../domain/modes/ModeDefinition'
 import { MODE_DEFINITIONS } from '../../domain/modes/ModeDefinition'
 import { ERA_DEFINITIONS } from '../../domain/eras/EraDefinition'
-import { CULTURE_BY_COUNTRY, NAME_POOLS, SURNAME_POOLS } from '../../domain/characters/NamePools'
 import { createWorldState } from '../../domain/world/WorldState'
 import { refreshJobMarket } from './LaborMarketService'
 import { generateFamily } from './FamilyGeneratorService'
@@ -133,6 +132,12 @@ export function startNewLife(config: NewLifeConfig): GameState {
       performance: 0,
       cooldownDays: 0,
       experience: 0,
+      rankIndex: 0,
+      monthsInRole: 0,
+      weeklyHours: 40,
+      lifetimeEarnings: 0,
+      pension: 0,
+      retired: false,
     },
     finances: {
       balance: 0,
@@ -149,6 +154,7 @@ export function startNewLife(config: NewLifeConfig): GameState {
       records: generatedNpcs.map(npc => ({ npcId: npc.id, type: npc.relation, affinity: npc.affinity, metAt: { ...startDate }, isActive: npc.status === 'alive', origin: npc.relation === 'friend' ? 'social' : 'family' })),
     },
     migration: MigrationService.createInitialState(character.countryId, startDate),
+    travel: { history: [], countriesVisited: [character.countryId], totalDistance: 0, cooldownUntilDay: 0 },
     business: { ownedCompanyIds: [], equityByCompanyId: {}, activeVentureId: null },
     npcs: generatedNpcs,
     contacts: [],
@@ -191,7 +197,6 @@ export function generateAnonymousCharacter(random: () => number = Math.random): 
   const era = pick(ERA_DEFINITIONS, random)
   const countryId = pick(era.availableCountryIds, random)
   const gender = random() < 0.5 ? 'female' : 'male'
-  const culture = CULTURE_BY_COUNTRY[countryId] ?? 'generic'
   const birthYear = era.birthYearRange.minimumBirthYear + Math.floor(
     random() * (era.birthYearRange.maximumBirthYear - era.birthYearRange.minimumBirthYear + 1),
   )

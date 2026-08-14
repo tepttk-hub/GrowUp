@@ -17,7 +17,7 @@ describe('NewLifeService', () => {
 
   it('initializes with correct schema version', () => {
     const life = startNewLife({ modeId: 'normal' })
-    expect(life.schemaVersion).toBe(3)
+    expect(life.schemaVersion).toBe(4)
   })
 
   it('clears pending events on new life', () => {

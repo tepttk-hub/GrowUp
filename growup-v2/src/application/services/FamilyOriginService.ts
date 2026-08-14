@@ -17,12 +17,10 @@ export class FamilyOriginService {
    * Computes multi-generational lineage summary without duplicating static fields.
    */
   static calculateLineageOrigin(
-    characterCountryId: string,
+    _characterCountryId: string,
     migrationState: MigrationState,
     npcs: NPC[]
   ): LineageOriginSummary {
-    const npcMap = new Map(npcs.map(npc => [npc.id, npc]))
-
     const birthCountry = migrationState.birthCountryId
     const currentCountry = migrationState.currentCountryId
 

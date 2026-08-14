@@ -14,7 +14,7 @@ export class ProceduralNameGenerator {
    * Patterns: CV, CVC, CVCV, CV-CV, CVCVC
    */
   static generateStoneAgeName(
-    gender: 'male' | 'female',
+    _gender: 'male' | 'female',
     rng: () => number,
     familySurname?: string
   ): GeneratedNameResult {

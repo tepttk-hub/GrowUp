@@ -28,7 +28,6 @@ function createWindow() {
 
   if (isDev && process.env['VITE_DEV_SERVER_URL']) {
     mainWindow.loadURL(process.env['VITE_DEV_SERVER_URL'])
-    mainWindow.webContents.openDevTools()
   } else {
     const indexPath = join(__dirname, '../../dist/index.html')
     if (existsSync(indexPath)) {

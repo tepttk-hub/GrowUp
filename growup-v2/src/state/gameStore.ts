@@ -7,7 +7,9 @@ import { resolveEventChoice, pickAndTriggerEvent, triggerScheduledEvent } from '
 import type { EventDefinition } from '../domain/events/EventDefinition'
 import { SaveManager } from '../infrastructure/persistence/SaveManager'
 import { enrollInEducation, leaveEducation, studyAtSchool } from '../application/services/EducationService'
-import { applyToVacancy, quitCurrentJob, refreshJobMarket } from '../application/services/LaborMarketService'
+import { answerJobInterview, beginJobApplication, quitCurrentJob, refreshJobMarket } from '../application/services/LaborMarketService'
+import { requestPromotion, requestRaise, retireFromCareer, setWorkHours, workHarder } from '../application/services/CareerService'
+import { takeTrip, type PlanTripInput } from '../application/services/TravelService'
 import { performFriendAction } from '../application/services/RelationshipService'
 import type { FriendAction } from '../domain/relationships/RelationshipDefinition'
 import { haveChild, marryNpc } from '../application/services/FamilyLifeService'
@@ -33,6 +35,13 @@ interface GameStore {
   applyForVacancy: (vacancyId: string) => void
   quitJob: () => void
   refreshVacancies: () => void
+  answerInterview: (optionId: string) => void
+  workHarderAction: () => void
+  requestPromotionAction: () => void
+  requestRaiseAction: () => void
+  setWorkHoursAction: (hours: number) => void
+  retireAction: () => void
+  takeTripAction: (input: PlanTripInput) => void
   interactWithNpc: (npcId: string, action: FriendAction) => void
   marryCharacter: (npcId: string) => void
   haveChildAction: () => void
@@ -152,8 +161,58 @@ export const useGameStore = create<GameStore>((set, get) => ({
   applyForVacancy: (vacancyId) => {
     const { state } = get()
     if (!state) return
-    const result = applyToVacancy(state, vacancyId)
-    set({ state: result.state, lastError: result.success ? null : (result.reason ?? 'Não foi possível aceitar a vaga.') })
+    const result = beginJobApplication(state, vacancyId)
+    set({ state: result.state, lastError: result.success ? null : (result.reason ?? 'Não foi possível iniciar a candidatura.') })
+    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error)
+  },
+
+  answerInterview: (optionId) => {
+    const { state } = get()
+    if (!state) return
+    const result = answerJobInterview(state, optionId)
+    set({ state: result.state, lastError: result.completed ? (result.reason ?? null) : null })
+    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error)
+  },
+
+  workHarderAction: () => {
+    const { state } = get(); if (!state) return
+    const next = workHarder(state)
+    set({ state: next, lastError: next === state ? 'Descanse ou avance o tempo antes de trabalhar mais.' : 'Você dedicou esforço extra ao trabalho.' })
+    if (next !== state) SaveManager.saveGame(0, next).catch(console.error)
+  },
+
+  requestPromotionAction: () => {
+    const { state } = get(); if (!state) return
+    const result = requestPromotion(state)
+    set({ state: result.state, lastError: result.reason })
+    SaveManager.saveGame(0, result.state).catch(console.error)
+  },
+
+  requestRaiseAction: () => {
+    const { state } = get(); if (!state) return
+    const result = requestRaise(state)
+    set({ state: result.state, lastError: result.reason })
+    SaveManager.saveGame(0, result.state).catch(console.error)
+  },
+
+  setWorkHoursAction: (hours) => {
+    const { state } = get(); if (!state) return
+    const next = setWorkHours(state, hours)
+    set({ state: next, lastError: `Jornada ajustada para ${next.career.weeklyHours} horas semanais.` })
+    SaveManager.saveGame(0, next).catch(console.error)
+  },
+
+  retireAction: () => {
+    const { state } = get(); if (!state) return
+    const result = retireFromCareer(state)
+    set({ state: result.state, lastError: result.reason })
+    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error)
+  },
+
+  takeTripAction: (input) => {
+    const { state } = get(); if (!state) return
+    const result = takeTrip(state, input)
+    set({ state: result.state, lastError: result.success ? 'Viagem concluída e registrada na história da vida.' : (result.reason ?? 'Não foi possível viajar.') })
     if (result.success) SaveManager.saveGame(0, result.state).catch(console.error)
   },
 

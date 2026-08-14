@@ -6,7 +6,7 @@ import type { LifeMemory } from './memories/LifeMemory'
 import type { WorldState } from './world/WorldState'
 import type { MigrationState } from './migration/MigrationDefinition'
 
-export const CURRENT_SCHEMA_VERSION = 3
+export const CURRENT_SCHEMA_VERSION = 4
 
 export type GameStatus = 'active' | 'dead' | 'completed'
 
@@ -86,6 +86,40 @@ export interface CareerState {
   performance: number // 0-100
   cooldownDays: number
   experience: number
+  rankIndex?: number
+  monthsInRole?: number
+  weeklyHours?: number
+  lifetimeEarnings?: number
+  pension?: number
+  retired?: boolean
+  employerId?: string
+  pendingVacancyId?: string
+  pendingInterview?: import('./careers/InterviewSystem').InterviewState
+  lastActionAtDay?: number
+}
+
+export type TravelPurpose = 'vacation' | 'family' | 'business' | 'pilgrimage' | 'exploration'
+export type TravelComfort = 'budget' | 'standard' | 'premium' | 'luxury'
+
+export interface TravelRecord {
+  id: string
+  destinationId: string
+  destinationName: string
+  countryId: string
+  departedAt: SimulationDate
+  durationDays: number
+  purpose: TravelPurpose
+  comfort: TravelComfort
+  cost: number
+  companionNpcId?: string
+  outcome: 'great' | 'good' | 'difficult'
+}
+
+export interface TravelState {
+  history: TravelRecord[]
+  countriesVisited: string[]
+  totalDistance: number
+  cooldownUntilDay: number
 }
 
 export interface FinanceState {
@@ -211,6 +245,7 @@ export interface GameState {
   business: BusinessState
   relationships: RelationshipState
   migration: MigrationState
+  travel?: TravelState
   npcs: NPC[]
   contacts: Array<{ npcId: string; areas: string[]; strength: number }>
   reputations: Record<ReputationContext, number>

@@ -1,6 +1,4 @@
 import type { NPC } from '../../domain/characters/NPC'
-import { CULTURE_BY_COUNTRY } from '../../domain/characters/NamePools'
-import type { CultureGroup } from '../../domain/characters/NamePools'
 import { FamilyOriginService } from './FamilyOriginService'
 import { HistoricalNameEngine } from './HistoricalNameEngine'
 
@@ -24,16 +22,6 @@ function hashString(str: string): number {
   return hash
 }
 
-function pickFrom<T>(arr: T[], rng: () => number): T {
-  return arr[Math.floor(rng() * arr.length)]!
-}
-
-function pickUnique<T>(arr: T[], rng: () => number, exclude: T[]): T {
-  const available = arr.filter(x => !exclude.includes(x))
-  if (available.length === 0) return pickFrom(arr, rng)
-  return pickFrom(available, rng)
-}
-
 export interface FamilyGenerationInput {
   lifeId: string
   characterName: string
@@ -46,7 +34,6 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
   const seed = hashString(input.lifeId)
   const rng = createSeededRng(seed)
 
-  const culture: CultureGroup = CULTURE_BY_COUNTRY[input.countryId] ?? 'generic'
   const usedFirstNames: string[] = [input.characterName]
 
   // Gera o sobrenome da família via HistoricalNameEngine
@@ -68,11 +55,6 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
     })
     usedFirstNames.push(historicalRes.name)
     return historicalRes.name
-  }
-
-  function registerName(name: string) {
-    usedFirstNames.push(name)
-    return name
   }
 
   function makePersonality(): import('../../domain/characters/NPC').NPCPersonality {

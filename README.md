@@ -1,10 +1,33 @@
-# GROWLIFE — Simulador de Vida Através da História (v4.2.0)
+# GROWLIFE — Simulador de Vida Através da História (v5.0.0)
 
 **GROWLIFE** (GrowUp v2) é um simulador de vida imersivo e procedural através das grandes eras da humanidade, empacotado como um **aplicativo Desktop nativo em Electron** com suporte completo a **Tela Cheia (Fullscreen API)** e arquitetura TypeScript / React moderna.
 
 ---
 
-## 🌟 Principais Novidades & Arquitetura (v4.2.0)
+## 🚀 Grande Atualização v5.0 — Carreiras & Viagens
+
+### 💼 Carreiras 2.0
+- **Entrevistas interativas** antes da contratação, com perguntas, respostas e avaliação do candidato.
+- **Progressão profissional real** por níveis, experiência, tempo no cargo, desempenho e reputação.
+- **Decisões no trabalho**: trabalhar mais, ajustar a jornada semanal, pedir aumento ou promoção e pedir demissão.
+- **Aposentadoria e pensão**, com histórico de rendimentos acumulados ao longo da vida.
+- **Mercado de trabalho integrado** às vagas, requisitos, salário e trajetória do personagem.
+
+### ✈️ Viagens 1.0
+- Nova aba **Viajar**, separada de imigração e integrada ao menu Mundo.
+- **14 destinos históricos** liberados conforme a era, da Antiguidade ao mundo contemporâneo.
+- Planejamento por **motivo, duração, conforto e acompanhante**, com preço e risco calculados em tempo real.
+- Resultados de viagem que afetam **felicidade, saúde, estresse, finanças e relacionamentos**.
+- **Passaporte e diário de viagens** com países visitados, distância total e histórico persistente.
+
+### 🧱 Fundação técnica
+- Saves migrados automaticamente para o **schema 4**, preservando partidas antigas.
+- Novos motores de domínio para carreira e viagem, integrados à passagem de tempo e à biografia.
+- Correção da tela branca de inicialização e do texto do botão **Começar Vida**.
+
+---
+
+## 🌟 Atualização anterior & Arquitetura (v4.2.0)
 
 ### 🎨 1. Reconstrução Completa da Interface e Experiência Desktop (PC / Tela Cheia)
 - **Suporte Nativo a Tela Cheia (Fullscreen API)**: Abertura nativa em tela cheia via Electron, com atalho de teclado `F11` e botão utilitário no Header superior.
@@ -54,10 +77,10 @@
 
 ## 🧪 Suíte de Testes Automatizados (Vitest)
 
-O projeto possui **174 testes unitários automatizados** cobrindo 27 suítes de integridade:
+O projeto possui **184 testes unitários automatizados** cobrindo 29 suítes de integridade:
 ```bash
- Test Files  27 passed (27)
-      Tests  174 passed (174)
+ Test Files  29 passed (29)
+      Tests  184 passed (184)
 ```
 
 ---

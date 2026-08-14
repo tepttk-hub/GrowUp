@@ -204,6 +204,7 @@ export const es: Record<string, string> = {
   'famous.vinci.bio': 'Genio del Renacimiento: pintor, escultor, arquitecto, músico, matemático e inventor.',
   'famous.einstein.bio': 'Físico teórico que desarrolló la teoría de la relatividad y ganó el Nobel de Física.',
   'famous.zhenghe.bio': 'Almirante chino que lideró expediciones marítimas por todo el Océano Índico.',
+  'famous.search': 'Buscar personaje histórico...',
   'interview.q1.motivation': '¿Por qué quieres este trabajo?',
   'interview.q1.a.strong': 'Soy apasionado del área y quiero contribuir con mi experiencia.',
   'interview.q1.b.acceptable': 'Es una buena oportunidad de crecimiento.',

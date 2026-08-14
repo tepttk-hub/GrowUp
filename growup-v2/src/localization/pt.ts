@@ -254,6 +254,7 @@ export const pt: Record<string, string> = {
   'famous.vinci.bio': 'Gênio do Renascimento: pintor, escultor, arquiteto, músico, matemático e inventor.',
   'famous.einstein.bio': 'Físico teórico que desenvolveu a teoria da relatividade e ganhou o Nobel de Física.',
   'famous.zhenghe.bio': 'Almirante chinês que liderou expedições marítimas por todo o Oceano Índico.',
+  'famous.search': 'Buscar personalidade histórica...',
   // NPC responses
   'npc.response.talk.enthusiastic': 'Ótima conversa! Você falou com entusiasmo.',
   'npc.response.talk.reserved': 'Uma conversa tranquila.',
