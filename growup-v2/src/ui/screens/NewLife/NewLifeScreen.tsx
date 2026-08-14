@@ -36,47 +36,48 @@ function getEraQuickChips(eraId: string): QuickYearChip[] {
   switch (eraId) {
     case 'stone_age':
       return [
-        { label: 'Era das Cavernas', year: -10000 },
-        { label: 'Paleolítico Superior', year: -7000 },
-        { label: 'Mesolítico / Tribos', year: -5000 },
+        { label: 'Cavernas', year: -10000 },
+        { label: 'Paleolítico', year: -7000 },
+        { label: 'Mesolítico', year: -5000 },
         { label: 'Neolítico', year: -3500 },
       ]
     case 'ancient_age':
       return [
-        { label: 'Antigo Egito & Mesopotâmia', year: -3000 },
+        { label: 'Egito / Mesopotâmia', year: -3000 },
         { label: 'Grécia Clássica', year: -500 },
         { label: 'Roma Antiga', year: -100 },
-        { label: 'Antiguidade Tardia', year: 300 },
+        { label: 'Império Romano', year: 300 },
       ]
     case 'middle_ages':
       return [
         { label: 'Alta Idade Média', year: 600 },
-        { label: 'Idade Média Feudal', year: 1000 },
+        { label: 'Feudalismo', year: 1000 },
         { label: 'Era dos Cavaleiros', year: 1200 },
         { label: 'Baixa Idade Média', year: 1350 },
       ]
     case 'exploration_age':
       return [
-        { label: 'Descobrimento do Brasil', year: 1500 },
-        { label: 'Expansão Marítima', year: 1550 },
-        { label: 'Século XVII Colonial', year: 1650 },
-        { label: 'Século XVIII Inicial', year: 1720 },
+        { label: 'Descobrimento', year: 1500 },
+        { label: 'Navegações', year: 1550 },
+        { label: 'Século XVII', year: 1650 },
+        { label: 'Século XVIII', year: 1720 },
       ]
     case 'modern_age':
       return [
         { label: 'Revolução Industrial', year: 1750 },
-        { label: 'Independência do Brasil', year: 1822 },
-        { label: 'Abolição da Escravatura', year: 1888 },
+        { label: 'Independência', year: 1822 },
+        { label: 'Abolição', year: 1888 },
         { label: 'Fim da Era Moderna', year: 1899 },
       ]
     case 'contemporary_age':
     default:
       return [
-        { label: 'Pós-Guerra (Anos 50)', year: 1950 },
+        { label: 'Anos 50', year: 1950 },
         { label: 'Anos 80', year: 1980 },
         { label: 'Anos 90', year: 1990 },
-        { label: 'Virada do Milênio', year: 2000 },
-        { label: 'Dias Atuais', year: 2024 },
+        { label: 'Ano 2000', year: 2000 },
+        { label: '2020', year: 2020 },
+        { label: '2026 (Ano Atual)', year: 2026 },
       ]
   }
 }
@@ -97,7 +98,7 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
       skinTone: 0,
       eraId: 'contemporary_age',
       countryId: 'brazil',
-      birthYear: 1990,
+      birthYear: 2026,
       socialClass: 'middle',
       familyType: 'small'
     },
@@ -121,7 +122,7 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
       const max = era.birthYearRange.maximumBirthYear
       let newYear = draft.custom.birthYear
       if (newYear < min || newYear > max) {
-        newYear = min + Math.floor((max - min) / 2)
+        newYear = max
       }
       setDraft(prev => ({
         ...prev,
@@ -251,20 +252,20 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
               </select>
             </div>
 
-            {/* CARD INTERATIVO E FÁCIL DE SELEÇÃO DE ANO HISTÓRICO */}
+            {/* SELETOR INTERATIVO E MODERNO DE ANO HISTÓRICO (ATÉ 2026) */}
             <div className={styles.interactiveYearCard}>
               <div className={styles.yearCardHeader}>
-                <div>
-                  <span className={styles.yearEyebrow}>🗓️ ANO DE NASCIMENTO E ÉPOCA</span>
-                  <h2 className={styles.yearDisplay}>
-                    {formatHistoricalYear(draft.custom.birthYear)}
-                  </h2>
-                  <span className={styles.eraSubtitle}>
-                    {t(currentEraObj.localizationKey)} ({formatHistoricalYear(currentEraMin)} a {formatHistoricalYear(currentEraMax)})
-                  </span>
+                <div className={styles.yearHeroBox}>
+                  <span className={styles.yearEyebrow}>🗓️ ESCOLHA O ANO DE NASCIMENTO ({formatHistoricalYear(currentEraMin)} A {formatHistoricalYear(currentEraMax)})</span>
+                  <div className={styles.yearControlsRow}>
+                    <button className={styles.yearDialBtn} onClick={() => stepYear(-1)} title="Voltar 1 ano">-</button>
+                    <h2 className={styles.yearDisplay}>{formatHistoricalYear(draft.custom.birthYear)}</h2>
+                    <button className={styles.yearDialBtn} onClick={() => stepYear(1)} title="Avançar 1 ano">+</button>
+                  </div>
                 </div>
+
                 <div className={styles.yearInputGroup}>
-                  <label>Digitar Ano:</label>
+                  <label>Digitar Ano Exato:</label>
                   <input
                     type="number"
                     className={styles.yearDirectInput}
@@ -276,17 +277,17 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
                 </div>
               </div>
 
-              {/* BOTÕES RÁPIDOS (+/- ANOS) */}
+              {/* BOTÕES DE SALTO DE DÉCADAS E SÉCULOS */}
               <div className={styles.yearSteppersGroup}>
-                <button className={styles.stepperBtn} onClick={() => stepYear(-100)}>-100 Anos</button>
+                <button className={styles.stepperBtn} onClick={() => stepYear(-50)}>-50 Anos</button>
                 <button className={styles.stepperBtn} onClick={() => stepYear(-10)}>-10 Anos</button>
-                <button className={styles.stepperBtn} onClick={() => stepYear(-1)}>-1 Ano</button>
-                <button className={styles.stepperBtn} onClick={() => stepYear(1)}>+1 Ano</button>
+                <button className={styles.stepperBtn} onClick={() => stepYear(-5)}>-5 Anos</button>
+                <button className={styles.stepperBtn} onClick={() => stepYear(5)}>+5 Anos</button>
                 <button className={styles.stepperBtn} onClick={() => stepYear(10)}>+10 Anos</button>
-                <button className={styles.stepperBtn} onClick={() => stepYear(100)}>+100 Anos</button>
+                <button className={styles.stepperBtn} onClick={() => stepYear(50)}>+50 Anos</button>
               </div>
 
-              {/* SLIDER DE ANO DA ERA */}
+              {/* SLIDER DE ANO FLUIDO */}
               <div className={styles.sliderContainer}>
                 <input
                   type="range"
@@ -303,7 +304,7 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
                 </div>
               </div>
 
-              {/* CHIPS RÁPIDOS DE MOMENTOS DESTACADOS DA ERA */}
+              {/* CHIPS DE ATALHO PARA ÉPOCAS MARCANTES */}
               <div className={styles.quickYearChips}>
                 {getEraQuickChips(draft.custom.eraId).map(chip => (
                   <button

@@ -84,7 +84,7 @@ export const ERA_DEFINITIONS: EraDefinition[] = [
     localizationKey: 'era.contemporary_age',
     startYear: 1900,
     endYear: 2100,
-    birthYearRange: { minimumBirthYear: 1900, maximumBirthYear: 2010 },
+    birthYearRange: { minimumBirthYear: 1900, maximumBirthYear: 2026 },
     availableCountryIds: ['brazil', 'usa', 'uk', 'france', 'germany', 'italy', 'japan', 'china', 'russia', 'spain', 'portugal', 'canada', 'australia'],
     educationModelId: 'modern',
     financeModelId: 'modern',
