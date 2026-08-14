@@ -20,7 +20,66 @@ const FAMOUS_CHARACTERS = [
   { id: 'zheng_he', name: 'Zheng He', country: 'china', era: 'exploration_age', year: 1371, bio: 'famous.zhenghe.bio' },
 ]
 
-const WW2_COUNTRIES = MODE_DEFINITIONS.ww2.availableCountryIds ?? []
+function formatHistoricalYear(year: number): string {
+  if (year < 0) {
+    return `${Math.abs(year).toLocaleString()} a.C.`
+  }
+  return `${year} d.C.`
+}
+
+interface QuickYearChip {
+  label: string
+  year: number
+}
+
+function getEraQuickChips(eraId: string): QuickYearChip[] {
+  switch (eraId) {
+    case 'stone_age':
+      return [
+        { label: 'Era das Cavernas', year: -10000 },
+        { label: 'Paleolítico Superior', year: -7000 },
+        { label: 'Mesolítico / Tribos', year: -5000 },
+        { label: 'Neolítico', year: -3500 },
+      ]
+    case 'ancient_age':
+      return [
+        { label: 'Antigo Egito & Mesopotâmia', year: -3000 },
+        { label: 'Grécia Clássica', year: -500 },
+        { label: 'Roma Antiga', year: -100 },
+        { label: 'Antiguidade Tardia', year: 300 },
+      ]
+    case 'middle_ages':
+      return [
+        { label: 'Alta Idade Média', year: 600 },
+        { label: 'Idade Média Feudal', year: 1000 },
+        { label: 'Era dos Cavaleiros', year: 1200 },
+        { label: 'Baixa Idade Média', year: 1350 },
+      ]
+    case 'exploration_age':
+      return [
+        { label: 'Descobrimento do Brasil', year: 1500 },
+        { label: 'Expansão Marítima', year: 1550 },
+        { label: 'Século XVII Colonial', year: 1650 },
+        { label: 'Século XVIII Inicial', year: 1720 },
+      ]
+    case 'modern_age':
+      return [
+        { label: 'Revolução Industrial', year: 1750 },
+        { label: 'Independência do Brasil', year: 1822 },
+        { label: 'Abolição da Escravatura', year: 1888 },
+        { label: 'Fim da Era Moderna', year: 1899 },
+      ]
+    case 'contemporary_age':
+    default:
+      return [
+        { label: 'Pós-Guerra (Anos 50)', year: 1950 },
+        { label: 'Anos 80', year: 1980 },
+        { label: 'Anos 90', year: 1990 },
+        { label: 'Virada do Milênio', year: 2000 },
+        { label: 'Dias Atuais', year: 2024 },
+      ]
+  }
+}
 
 interface NewLifeScreenProps {
   onNavigate: (screen: string) => void
@@ -48,6 +107,13 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
 
   const [famousSearch, setFamousSearch] = useState('')
 
+  const currentEraObj = useMemo(() => {
+    return ERA_DEFINITIONS.find(e => e.id === draft.custom.eraId) ?? ERA_DEFINITIONS[0]!
+  }, [draft.custom.eraId])
+
+  const currentEraMin = currentEraObj.birthYearRange.minimumBirthYear
+  const currentEraMax = currentEraObj.birthYearRange.maximumBirthYear
+
   const handleEraChange = (newEraId: string) => {
     const era = ERA_DEFINITIONS.find(e => e.id === newEraId)
     if (era) {
@@ -72,14 +138,15 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
   }
 
   const handleYearChange = (yearStr: string) => {
-    let year = parseInt(yearStr) || 1990
-    const era = ERA_DEFINITIONS.find(e => e.id === draft.custom.eraId)
-    if (era) {
-      const min = era.birthYearRange.minimumBirthYear
-      const max = era.birthYearRange.maximumBirthYear
-      year = Math.max(min, Math.min(max, year))
-    }
+    let year = parseInt(yearStr)
+    if (isNaN(year)) return
+    year = Math.max(currentEraMin, Math.min(currentEraMax, year))
     setDraft(prev => ({ ...prev, custom: { ...prev.custom, birthYear: year } }))
+  }
+
+  const stepYear = (delta: number) => {
+    const nextYear = Math.max(currentEraMin, Math.min(currentEraMax, draft.custom.birthYear + delta))
+    setDraft(prev => ({ ...prev, custom: { ...prev.custom, birthYear: nextYear } }))
   }
 
   const startLife = () => {
@@ -117,7 +184,7 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
     onNavigate('game')
   }
 
-  const availableCountries = ERA_DEFINITIONS.find(e => e.id === draft.custom.eraId)?.availableCountryIds ?? ['brazil']
+  const availableCountries = currentEraObj.availableCountryIds ?? ['brazil']
 
   const filteredFamous = useMemo(() => {
     return FAMOUS_CHARACTERS.filter(c => c.name.toLowerCase().includes(famousSearch.toLowerCase()))
@@ -175,22 +242,80 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
               </div>
             </div>
 
-            <div className={styles.formRow}>
-              <div className="form-group" style={{ flex: 1 }}>
-                <label className="form-label">{t('newlife.era')}</label>
-                <select className="select" value={draft.custom.eraId} onChange={e => handleEraChange(e.target.value)}>
-                  {ERA_DEFINITIONS.map(era => (
-                    <option key={era.id} value={era.id}>{t(era.localizationKey)}</option>
-                  ))}
-                </select>
+            <div className="form-group">
+              <label className="form-label">{t('newlife.era')}</label>
+              <select className="select" value={draft.custom.eraId} onChange={e => handleEraChange(e.target.value)}>
+                {ERA_DEFINITIONS.map(era => (
+                  <option key={era.id} value={era.id}>{t(era.localizationKey)}</option>
+                ))}
+              </select>
+            </div>
+
+            {/* CARD INTERATIVO E FÁCIL DE SELEÇÃO DE ANO HISTÓRICO */}
+            <div className={styles.interactiveYearCard}>
+              <div className={styles.yearCardHeader}>
+                <div>
+                  <span className={styles.yearEyebrow}>🗓️ ANO DE NASCIMENTO E ÉPOCA</span>
+                  <h2 className={styles.yearDisplay}>
+                    {formatHistoricalYear(draft.custom.birthYear)}
+                  </h2>
+                  <span className={styles.eraSubtitle}>
+                    {t(currentEraObj.localizationKey)} ({formatHistoricalYear(currentEraMin)} a {formatHistoricalYear(currentEraMax)})
+                  </span>
+                </div>
+                <div className={styles.yearInputGroup}>
+                  <label>Digitar Ano:</label>
+                  <input
+                    type="number"
+                    className={styles.yearDirectInput}
+                    value={draft.custom.birthYear}
+                    min={currentEraMin}
+                    max={currentEraMax}
+                    onChange={e => handleYearChange(e.target.value)}
+                  />
+                </div>
               </div>
-              <div className="form-group">
-                <label className="form-label">{t('newlife.birth_year')}</label>
-                <input className="input" type="number" value={draft.custom.birthYear}
-                  min={ERA_DEFINITIONS.find(e => e.id === draft.custom.eraId)?.birthYearRange.minimumBirthYear}
-                  max={ERA_DEFINITIONS.find(e => e.id === draft.custom.eraId)?.birthYearRange.maximumBirthYear}
+
+              {/* BOTÕES RÁPIDOS (+/- ANOS) */}
+              <div className={styles.yearSteppersGroup}>
+                <button className={styles.stepperBtn} onClick={() => stepYear(-100)}>-100 Anos</button>
+                <button className={styles.stepperBtn} onClick={() => stepYear(-10)}>-10 Anos</button>
+                <button className={styles.stepperBtn} onClick={() => stepYear(-1)}>-1 Ano</button>
+                <button className={styles.stepperBtn} onClick={() => stepYear(1)}>+1 Ano</button>
+                <button className={styles.stepperBtn} onClick={() => stepYear(10)}>+10 Anos</button>
+                <button className={styles.stepperBtn} onClick={() => stepYear(100)}>+100 Anos</button>
+              </div>
+
+              {/* SLIDER DE ANO DA ERA */}
+              <div className={styles.sliderContainer}>
+                <input
+                  type="range"
+                  className={styles.yearSlider}
+                  min={currentEraMin}
+                  max={currentEraMax}
+                  value={draft.custom.birthYear}
                   onChange={e => handleYearChange(e.target.value)}
-                  style={{ width: 100 }} />
+                />
+                <div className={styles.sliderLabels}>
+                  <span>{formatHistoricalYear(currentEraMin)}</span>
+                  <span>{formatHistoricalYear(Math.round((currentEraMin + currentEraMax) / 2))}</span>
+                  <span>{formatHistoricalYear(currentEraMax)}</span>
+                </div>
+              </div>
+
+              {/* CHIPS RÁPIDOS DE MOMENTOS DESTACADOS DA ERA */}
+              <div className={styles.quickYearChips}>
+                {getEraQuickChips(draft.custom.eraId).map(chip => (
+                  <button
+                    key={chip.label}
+                    type="button"
+                    className={`${styles.chipBtn} ${draft.custom.birthYear === chip.year ? styles.chipActive : ''}`}
+                    onClick={() => handleYearChange(chip.year.toString())}
+                  >
+                    <span className={styles.chipLabel}>{chip.label}</span>
+                    <small className={styles.chipYear}>{formatHistoricalYear(chip.year)}</small>
+                  </button>
+                ))}
               </div>
             </div>
 
@@ -248,17 +373,11 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
                 <button key={char.id}
                   id={`famous-${char.id}`}
                   className={`${styles.famousCard} ${draft.famous.selectedFamousId===char.id?styles.famousActive:''}`}
-                  onClick={() => setDraft(prev => ({...prev, famous: { selectedFamousId: char.id }}))}>
-                  <div className={styles.famousPortrait}>
-                    <CountryFlag countryId={char.country} />
-                  </div>
-                  <div className={styles.famousInfo}>
-                    <div className={styles.famousName}>{char.name}</div>
-                    <div className={styles.famousMeta}>
-                      <span className="badge badge-gold">{t(`era.${char.era.replace('_age','')}_age`)}</span>
-                      <span className="badge badge-blue">{char.year > 0 ? char.year : `${Math.abs(char.year)} BCE`}</span>
-                    </div>
-                    <p className={styles.famousBio}>{t(char.bio)}</p>
+                  onClick={() => setDraft(prev => ({...prev, famous: {selectedFamousId: char.id}}))}>
+                  <div className={styles.famousName}>{char.name}</div>
+                  <div className={styles.famousMeta}>
+                    <CountryFlag countryId={char.country} className={styles.flagIcon} />
+                    <span>{formatHistoricalYear(char.year)}</span>
                   </div>
                 </button>
               ))}
@@ -267,16 +386,15 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
         )}
 
         {draft.selectedModeId === 'ww2' && (
-          <div className={styles.ww2Panel}>
-            <div className={styles.ww2Header}>
-              <h2>1939 — 1945</h2>
-              <p>{t('newlife.ww2.desc')}</p>
-            </div>
+          <div className={styles.ww2Container}>
+            <h2>{t('ww2.mode.title')}</h2>
+            <p>{t('ww2.mode.description')}</p>
+            <label className="form-label">{t('newlife.country')}</label>
             <div className={styles.countryGrid}>
               {WW2_COUNTRIES.map(cid => (
-                <button key={cid} id={`ww2-country-${cid}`}
+                <button key={cid}
                   className={`${styles.countryBtn} ${draft.worldWarTwo.countryId===cid?styles.countryActive:''}`}
-                  onClick={() => setDraft(prev => ({...prev, worldWarTwo: { countryId: cid }}))}>
+                  onClick={() => setDraft(prev => ({...prev, worldWarTwo: {countryId: cid}}))}>
                   <CountryFlag countryId={cid} className={styles.flagIcon} />
                   <span>{t(`country.${cid}`)}</span>
                 </button>
@@ -288,7 +406,7 @@ export function NewLifeScreen({ onNavigate }: NewLifeScreenProps) {
 
       <div className={styles.footer}>
         <button id="btn-start-life" className="btn btn-primary btn-lg" onClick={startLife}>
-          🌱 {t('newlife.start')}
+          {t('newlife.start_btn')} →
         </button>
       </div>
     </div>
