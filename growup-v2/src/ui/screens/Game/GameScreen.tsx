@@ -23,10 +23,21 @@ const STAT_CONFIG = [
   { key: 'fame', icon: '⭐', color: 'fame' as const },
 ]
 
-type GameTab = 'timeline' | 'education' | 'career' | 'business' | 'relationships' | 'family' | 'news'
+type GameTab = 'timeline' | 'education' | 'career' | 'business' | 'relationships' | 'family' | 'crime' | 'social' | 'activities' | 'news'
 
-const GAME_TABS: GameTab[] = ['timeline', 'education', 'career', 'business', 'relationships', 'family', 'news']
-const TAB_ICONS: Record<GameTab, string> = { timeline:'📜', education:'📚', career:'💼', business:'🏢', relationships:'👥', family:'🌳', news:'📰' }
+const GAME_TABS: GameTab[] = ['timeline', 'education', 'career', 'business', 'relationships', 'family', 'crime', 'social', 'activities', 'news']
+const TAB_META: Record<GameTab, { icon: string; label: string }> = {
+  timeline: { icon: '♥', label: 'Vida' },
+  education: { icon: '📚', label: 'Estudos' },
+  career: { icon: '💼', label: 'Carreira' },
+  business: { icon: '🏢', label: 'Negócios' },
+  relationships: { icon: '👥', label: 'Relações' },
+  family: { icon: '🌳', label: 'Família' },
+  crime: { icon: '⚖', label: 'Crime' },
+  social: { icon: '💬', label: 'Social' },
+  activities: { icon: '⚡', label: 'Atividades' },
+  news: { icon: '📰', label: 'Notícias' },
+}
 
 interface GameScreenProps {
   onNavigate: (screen: string) => void
@@ -66,20 +77,25 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
     <div className={styles.container}>
       <header className={styles.dashboardTopbar}>
         <div className={styles.brand}>G<span>U</span></div><strong>GROW UP</strong>
-        <div className={styles.eraJourney}>{['🦴','🏛','🏰','⛵','⚙','🌐'].map((icon, index) => <i key={icon} className={index === 5 ? styles.currentEra : ''}>{icon}</i>)}</div>
+        <div className={styles.topbarLife}>UMA VIDA. MUITAS HISTÓRIAS.</div>
         <span className={styles.online}>● ONLINE</span>
       </header>
       <aside className={styles.dashboardSidebar}>
-        <div className={styles.sideIdentity}><CountryFlag countryId={state.character.countryId} className={styles.sideFlag} /><div><strong>{fullName}</strong><span>{t(`country.${state.character.countryId}`)}</span></div></div>
-        <nav>{GAME_TABS.map(tab => <button key={tab} className={activeTab === tab ? styles.sideActive : ''} onClick={() => setActiveTab(tab)}><span>{TAB_ICONS[tab]}</span>{t(`tab.${tab}`)}</button>)}</nav>
+        <div className={styles.sideIdentity}><div><strong>MENU DA VIDA</strong><span>Escolha uma área</span></div></div>
+        <nav>{GAME_TABS.map(tab => <button key={tab} className={activeTab === tab ? styles.sideActive : ''} onClick={() => setActiveTab(tab)}><span>{TAB_META[tab].icon}</span>{TAB_META[tab].label}</button>)}</nav>
         <div className={styles.sideSummary}><span>PROGRESSO DA VIDA</span><div><i style={{width:`${Math.min(100,state.simulation.exactAge.years)}%`}} /></div><strong>{state.simulation.exactAge.years}%</strong></div>
+        <button className={styles.sideUtility}>🏆 Conquistas</button>
+        <button className={styles.sideUtility} onClick={() => onNavigate('settings')}>⚙ Configurações</button>
         <button className={styles.backMenu} onClick={() => onNavigate('menu')}>← Menu inicial</button>
       </aside>
       <section className={styles.workspace}>
       {/* HUD - Section 1: Character */}
       <header className={styles.hudCharacter}>
         <div className={styles.characterInfo}>
-          <CountryFlag countryId={state.character.countryId} className={styles.hudFlag} />
+          <div className={styles.portrait} aria-label={`Retrato de ${fullName}`}>
+            <span>{state.character.name.slice(0, 1)}{state.character.surname?.slice(0, 1)}</span>
+            <CountryFlag countryId={state.character.countryId} className={styles.portraitFlag} />
+          </div>
           <div>
             <div className={styles.hudName}>{fullName}</div>
             <div className={styles.hudMeta}>
@@ -97,8 +113,10 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
         </div>
       </header>
 
+      <aside className={styles.rightRail}>
       {/* HUD - Section 2: Status */}
       <section className={styles.hudStatus}>
+        <h3>STATUS</h3>
         <div className={styles.statsGrid}>
           {STAT_CONFIG.map(stat => (
             <div key={stat.key} title={t(`stat.${stat.key}`)}>
@@ -111,7 +129,17 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
             </div>
           ))}
         </div>
-        <div className={styles.balance} title={t('stat.money')}>💰 ${state.finances.balance.toLocaleString()}</div>
+      </section>
+
+      <section className={styles.financeCard}>
+        <h3>FINANÇAS</h3>
+        <div className={styles.balance} title={t('stat.money')}>Saldo: ${state.finances.balance.toLocaleString()}</div>
+        <dl><div><dt>Renda anual</dt><dd>${state.finances.annualIncome.toLocaleString()}</dd></div><div><dt>Despesas</dt><dd>${state.finances.annualExpenses.toLocaleString()}</dd></div></dl>
+      </section>
+
+      <section className={styles.relationshipCard}>
+        <h3>RELACIONAMENTOS</h3>
+        <dl><div><dt>Família</dt><dd>{state.family.members.length}</dd></div><div><dt>Amigos</dt><dd>{state.relationships.friends.length}</dd></div></dl>
       </section>
 
       {/* HUD - Section 3: Current Life */}
@@ -131,6 +159,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
           </div>
         </div>
       </section>
+      </aside>
 
       {/* HUD - Section 4: Time Control */}
       <section className={`${styles.hudTime} ${isPending ? styles.pendingHighlight : ''}`}>
@@ -238,6 +267,14 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
             )}
 
             {activeTab === 'family' && <FamilyPanel state={state} onMarry={marryCharacter} onHaveChild={haveChildAction} disabled={controlsDisabled} />}
+
+            {(activeTab === 'crime' || activeTab === 'social' || activeTab === 'activities') && (
+              <div className={styles.placeholderPanel}>
+                <div style={{fontSize:48}}>{TAB_META[activeTab].icon}</div>
+                <h3>{TAB_META[activeTab].label}</h3>
+                <p>Esta área fará parte das próximas atividades da vida.</p>
+              </div>
+            )}
 
             {activeTab === 'news' && (
               <div className={styles.placeholderPanel}>
