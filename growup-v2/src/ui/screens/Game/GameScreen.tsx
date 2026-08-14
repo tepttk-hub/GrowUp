@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useGameStore } from '../../../state/gameStore'
 import { formatDate } from '../../../domain/time/SimulationDate'
 import { formatExactAge } from '../../../domain/time/ExactAge'
@@ -7,6 +7,7 @@ import { EventModal } from '../../components/Modal/EventModal'
 import { StatBar } from '../../components/HUD/StatBar'
 import { CountryFlag } from '../../components/Flag/CountryFlag'
 import { useTranslation } from 'react-i18next'
+import { FullscreenService } from '../../../application/services/FullscreenService'
 import styles from './GameScreen.module.css'
 import { getEducationModel, getAgeStage } from '../../../domain/education/EducationDefinition'
 import { educationActivityLabel } from '../../../domain/education/EducationActivityLabels'
@@ -26,20 +27,39 @@ const STAT_CONFIG = [
 
 type GameTab = 'timeline' | 'education' | 'career' | 'business' | 'relationships' | 'family' | 'migration' | 'crime' | 'social' | 'activities' | 'news'
 
-const GAME_TABS: GameTab[] = ['timeline', 'education', 'career', 'business', 'relationships', 'family', 'migration', 'crime', 'social', 'activities', 'news']
-const TAB_META: Record<GameTab, { icon: string; label: string }> = {
-  timeline: { icon: '♥', label: 'Vida' },
-  education: { icon: '📚', label: 'Estudos' },
-  career: { icon: '💼', label: 'Carreira' },
-  business: { icon: '🏢', label: 'Negócios' },
-  relationships: { icon: '👥', label: 'Relações' },
-  family: { icon: '🌳', label: 'Família' },
-  migration: { icon: '✈️', label: 'Imigração' },
-  crime: { icon: '⚖', label: 'Crime' },
-  social: { icon: '💬', label: 'Social' },
-  activities: { icon: '⚡', label: 'Atividades' },
-  news: { icon: '📰', label: 'Notícias' },
+interface TabGroup {
+  title: string
+  tabs: { id: GameTab; icon: string; label: string }[]
 }
+
+const TAB_GROUPS: TabGroup[] = [
+  {
+    title: 'VIDA',
+    tabs: [
+      { id: 'timeline', icon: '📜', label: 'História da Vida' },
+      { id: 'family', icon: '🌳', label: 'Família' },
+      { id: 'relationships', icon: '👥', label: 'Relações' },
+      { id: 'education', icon: '🎓', label: 'Estudos' },
+      { id: 'career', icon: '💼', label: 'Carreira' },
+      { id: 'business', icon: '🏢', label: 'Negócios' },
+    ],
+  },
+  {
+    title: 'MUNDO',
+    tabs: [
+      { id: 'migration', icon: '✈️', label: 'Imigração & Cidadania' },
+      { id: 'activities', icon: '⚡', label: 'Atividades' },
+      { id: 'news', icon: '📰', label: 'Notícias' },
+    ],
+  },
+  {
+    title: 'GESTÃO',
+    tabs: [
+      { id: 'crime', icon: '⚖', label: 'Submundo & Leis' },
+      { id: 'social', icon: '💬', label: 'Redes & Status' },
+    ],
+  },
+]
 
 interface GameScreenProps {
   onNavigate: (screen: string) => void
@@ -49,6 +69,26 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
   const { t, i18n } = useTranslation()
   const { state, advanceTimeAction, resolveChoice, enrollEducation, leaveEducation, studyEducation, applyForVacancy, quitJob, refreshVacancies, interactWithNpc, marryCharacter, haveChildAction, lastError } = useGameStore()
   const [activeTab, setActiveTab] = useState<GameTab>('timeline')
+  const [isFullscreen, setIsFullscreen] = useState(FullscreenService.isFullscreen())
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(FullscreenService.isFullscreen())
+    }
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'F11') {
+        e.preventDefault()
+        FullscreenService.toggleFullscreen().then(setIsFullscreen)
+      }
+    }
+
+    document.addEventListener('fullscreenchange', handleFullscreenChange)
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange)
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [])
 
   if (!state) {
     return (
@@ -77,234 +117,261 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
 
   return (
     <div className={styles.container}>
+      {/* HEADER PRINCIPAL REORGANIZADO */}
       <header className={styles.dashboardTopbar}>
-        <div className={styles.brand}>G<span>U</span></div><strong>GROW UP</strong>
-        <div className={styles.topbarLife}>UMA VIDA. MUITAS HISTÓRIAS.</div>
-        <span className={styles.online}>● ONLINE</span>
-      </header>
-      <aside className={styles.dashboardSidebar}>
-        <div className={styles.sideIdentity}><div><strong>MENU DA VIDA</strong><span>Escolha uma área</span></div></div>
-        <nav>{GAME_TABS.map(tab => <button key={tab} className={activeTab === tab ? styles.sideActive : ''} onClick={() => setActiveTab(tab)}><span>{TAB_META[tab].icon}</span>{TAB_META[tab].label}</button>)}</nav>
-        <div className={styles.sideSummary}><span>PROGRESSO DA VIDA</span><div><i style={{width:`${Math.min(100,state.simulation.exactAge.years)}%`}} /></div><strong>{state.simulation.exactAge.years}%</strong></div>
-        <button className={styles.sideUtility}>🏆 Conquistas</button>
-        <button className={styles.sideUtility} onClick={() => onNavigate('settings')}>⚙ Configurações</button>
-        <button className={styles.backMenu} onClick={() => onNavigate('menu')}>← Menu inicial</button>
-      </aside>
-      <section className={styles.workspace}>
-      {/* HUD - Section 1: Character */}
-      <header className={styles.hudCharacter}>
-        <div className={styles.characterInfo}>
-          <div className={styles.portrait} aria-label={`Retrato de ${fullName}`}>
-            <span>{state.character.name.slice(0, 1)}{state.character.surname?.slice(0, 1)}</span>
-            <CountryFlag countryId={state.character.countryId} className={styles.portraitFlag} />
+        <div className={styles.brandGroup} onClick={() => onNavigate('menu')} title="Voltar ao Menu Principal">
+          <div className={styles.brandBadge}>G<span>U</span></div>
+          <span className={styles.brandTitle}>GROW LIFE</span>
+        </div>
+
+        <div className={styles.topbarIdentity}>
+          <div className={styles.topbarAvatar}>
+            <CountryFlag countryId={state.character.countryId} className={styles.avatarFlag} />
           </div>
-          <div>
-            <div className={styles.hudName}>{fullName}</div>
-            <div className={styles.hudMeta}>
-              {t(`country.${state.character.countryId}`)}
+          <div className={styles.topbarInfo}>
+            <div className={styles.topbarNameGroup}>
+              <span className={styles.topbarName}>{fullName}</span>
+              <span className={styles.topbarAgeBadge}>{state.simulation.exactAge.years} anos</span>
+            </div>
+            <div className={styles.topbarMeta}>
+              <span>📅 Ano {state.simulation.currentDate.year}</span>
+              <span>📍 {t(`country.${state.character.countryId}`)}</span>
             </div>
           </div>
         </div>
-        <div className={styles.hudBadges}>
+
+        <div className={styles.topbarBadges}>
           {state.eraId && <span className="badge badge-gold">{t(`era.${state.eraId}`)}</span>}
           <span className="badge badge-blue">{t(`mode.${modeId}`)}</span>
         </div>
-        <div className={styles.hudClock} aria-label={t('game.time_summary')}>
-          <div className={styles.hudYear}>{t('game.year')}: {state.simulation.currentDate.year}</div>
-          <div className={styles.hudExactAge}>{formatExactAge(state.simulation.exactAge, i18n.language)}</div>
+
+        <div className={styles.topbarUtilities}>
+          <button
+            className={styles.topbarBtn}
+            onClick={() => FullscreenService.toggleFullscreen().then(setIsFullscreen)}
+            title={isFullscreen ? 'Sair de Tela Cheia (F11)' : 'Tela Cheia (F11)'}
+          >
+            {isFullscreen ? '🗗' : '⛶'}
+          </button>
+          <button className={styles.topbarBtn} onClick={() => onNavigate('settings')} title="Configurações (⚙)">
+            ⚙️
+          </button>
+          <button className={styles.topbarBtn} onClick={() => onNavigate('menu')} title="Menu Inicial">
+            🏠
+          </button>
         </div>
       </header>
 
-      <aside className={styles.rightRail}>
-      {/* HUD - Section 2: Status */}
-      <section className={styles.hudStatus}>
-        <h3>STATUS</h3>
-        <div className={styles.statsGrid}>
-          {STAT_CONFIG.map(stat => (
-            <div key={stat.key} title={t(`stat.${stat.key}`)}>
-              <StatBar
-                label={t(`stat.${stat.key}`)}
-                value={state.character.attributes[stat.key as keyof typeof state.character.attributes]}
-                color={stat.color}
-                icon={stat.icon}
-              />
+      <div className={styles.mainLayout}>
+        {/* NAVEGAÇÃO LATERAL CATEGORIZADA */}
+        <aside className={styles.sidebar}>
+          <nav className={styles.sidebarNav}>
+            {TAB_GROUPS.map((group) => (
+              <div key={group.title} className={styles.navGroup}>
+                <div className={styles.navGroupTitle}>{group.title}</div>
+                {group.tabs.map((tab) => (
+                  <button
+                    key={tab.id}
+                    className={`${styles.navBtn} ${activeTab === tab.id ? styles.navBtnActive : ''}`}
+                    onClick={() => setActiveTab(tab.id)}
+                  >
+                    <span className={styles.navIcon}>{tab.icon}</span>
+                    <span className={styles.navLabel}>{tab.label}</span>
+                  </button>
+                ))}
+              </div>
+            ))}
+          </nav>
+
+          <div className={styles.sidebarProgress}>
+            <div className={styles.progressHeader}>
+              <span>ENVELHECIMENTO</span>
+              <strong>{state.simulation.exactAge.years} / 100 ANOS</strong>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.financeCard}>
-        <h3>FINANÇAS</h3>
-        <div className={styles.balance} title={t('stat.money')}>Saldo: ${state.finances.balance.toLocaleString()}</div>
-        <dl><div><dt>Renda anual</dt><dd>${state.finances.annualIncome.toLocaleString()}</dd></div><div><dt>Despesas</dt><dd>${state.finances.annualExpenses.toLocaleString()}</dd></div></dl>
-      </section>
-
-      <section className={styles.relationshipCard}>
-        <h3>RELACIONAMENTOS</h3>
-        <dl><div><dt>Família</dt><dd>{state.family.members.length}</dd></div><div><dt>Amigos</dt><dd>{state.relationships.friends.length}</dd></div></dl>
-      </section>
-
-      {/* HUD - Section 3: Current Life */}
-      <section className={styles.hudLife}>
-        <div className={styles.lifeItem}>
-          <span className={styles.lifeIcon}>📚</span>
-          <div>
-            <div className={styles.lifeLabel}>{t('game.education')}</div>
-            <div className={styles.lifeValue}>{t(`edu.level.${state.education.level}`)}</div>
+            <div className={styles.progressBar}>
+              <div className={styles.progressFill} style={{ width: `${Math.min(100, state.simulation.exactAge.years)}%` }} />
+            </div>
           </div>
-        </div>
-        <div className={styles.lifeItem}>
-          <span className={styles.lifeIcon}>💼</span>
-          <div>
-            <div className={styles.lifeLabel}>{t('game.job')}</div>
-            <div className={styles.lifeValue}>{state.career.jobId ? t(state.career.jobTitle ?? '') : t('career.no_job')}</div>
+        </aside>
+
+        {/* ÁREA CENTRAL E CONTEÚDO */}
+        <section className={styles.workspace}>
+          {/* BARRA DE ATRIBUTOS E FINANÇAS COMPACTA */}
+          <div className={styles.statsSummaryBar}>
+            <div className={styles.statsGrid}>
+              {STAT_CONFIG.map(stat => (
+                <div key={stat.key} className={styles.statCell} title={t(`stat.${stat.key}`)}>
+                  <StatBar
+                    label={t(`stat.${stat.key}`)}
+                    value={state.character.attributes[stat.key as keyof typeof state.character.attributes]}
+                    color={stat.color}
+                    icon={stat.icon}
+                  />
+                </div>
+              ))}
+            </div>
+            <div className={styles.financePill}>
+              <span>💵 Saldo:</span>
+              <strong>${state.finances.balance.toLocaleString()}</strong>
+            </div>
           </div>
-        </div>
-      </section>
-      </aside>
 
-      {/* HUD - Section 4: Time Control */}
-      <section className={`${styles.hudTime} ${isPending ? styles.pendingHighlight : ''}`}>
-        <div className={styles.timeInfo}>
-          <div className={styles.currentDate}>{formatDate(state.simulation.currentDate, i18n.language)}</div>
-          <div className={styles.dayCount}>{t('game.day_count')}: {state.simulation.dayOfSimulation}</div>
-        </div>
-        <div className={styles.timeButtons}>
-          {isWW2 ? (
-            <>
-              <button disabled={controlsDisabled} id="btn-advance-day" className="btn btn-secondary" onClick={() => advanceTimeAction(1)}>+1 {t('time.day')}</button>
-              <button disabled={controlsDisabled} id="btn-advance-week" className="btn btn-secondary" onClick={() => advanceTimeAction(7)}>+1 {t('time.week')}</button>
-              <button disabled={controlsDisabled} id="btn-advance-month" className="btn btn-primary" onClick={() => advanceTimeAction(30)}>+1 {t('time.month')}</button>
-            </>
-          ) : (
-            <>
-              <button disabled={controlsDisabled} id="btn-advance-6months" className="btn btn-secondary" onClick={() => advanceTimeAction(180)}>+6 {t('time.months')}</button>
-              <button disabled={controlsDisabled} id="btn-advance-year" className="btn btn-primary" onClick={() => advanceTimeAction(365)}>+1 {t('time.year')}</button>
-            </>
-          )}
-        </div>
-      </section>
-
-      <div className={styles.main}>
-        {/* Main feed */}
-        <main className={styles.feed}>
-          {isLifeOver && <section className={styles.lifeEnded}>
-            <span>🕯️</span>
-            <div><small>FIM DA VIDA</small><h2>{fullName} faleceu aos {state.lifeEnd?.age ?? state.simulation.exactAge.years} anos</h2><p>{state.lifeEnd?.description ?? 'Esta vida chegou ao fim.'}</p></div>
-            <button className="btn btn-primary" onClick={() => onNavigate('menu')}>Voltar ao menu</button>
-          </section>}
-          {/* Pending event - shown as overlay */}
-          {state.pendingEvent && (
-            <EventModal
-              event={state.pendingEvent}
-              onChoice={resolveChoice}
-              translations={t}
-            />
-          )}
-
-          <div className={styles.tabContent}>
-            {activeTab === 'timeline' && (
-              <div className={styles.timeline}>
-                {state.timeline.length === 0 ? (
-                  <p className={styles.empty}>{t('game.timeline.empty')}</p>
-                ) : (
-                  [...state.timeline].reverse().map(entry => (
-                    <div key={entry.id} className={styles.entry}>
-                      <div className={styles.entryDate}>
-                        {entry.occurredAt.day}/{entry.occurredAt.month}/{entry.occurredAt.year}
-                      </div>
-                      <div className={styles.entryText}>
-                        <span className={styles.entryTitle}>{t(entry.titleKey)}</span>
-                        <span className={styles.entryDesc}>{t(entry.descriptionKey)}</span>
-                      </div>
-                    </div>
-                  ))
-                )}
-              </div>
-            )}
-
-            {activeTab === 'education' && (
-              <div className={styles.schoolPanel}>
-                <div className={styles.schoolHeader}>
-                  <div className={styles.schoolIcon}>🎓</div>
-                  <div>
-                    <span className={styles.schoolEyebrow}>{t('edu.panel.title')}</span>
-                    <h3>{t(educationStage.label)}</h3>
-                    <p>{state.education.isEnrolled ? t('edu.status.enrolled') : t('edu.status.not_enrolled')}</p>
-                  </div>
-                  <span className={`badge ${state.education.isEnrolled ? 'badge-blue' : 'badge-gold'}`}>{t(`edu.level.${state.education.level}`)}</span>
+          {/* FOCAL CORE FEED */}
+          <main className={styles.feed}>
+            {isLifeOver && (
+              <section className={styles.lifeEnded}>
+                <span>🕯️</span>
+                <div>
+                  <small>FIM DA VIDA</small>
+                  <h2>{fullName} faleceu aos {state.lifeEnd?.age ?? state.simulation.exactAge.years} anos</h2>
+                  <p>{state.lifeEnd?.description ?? 'Esta vida chegou ao fim.'}</p>
                 </div>
-
-                {state.simulation.exactAge.years >= 4 ? <div className={styles.schoolMetrics}>
-                  <div className={styles.schoolMetric}><span>{t('edu.progress')}</span><strong>{state.education.progress}%</strong><div className={styles.schoolProgress}><i style={{ width: `${state.education.progress}%` }} /></div></div>
-                  <div className={styles.schoolMetric}><span>{t('edu.performance')}</span><strong>{state.education.performance}%</strong><div className={styles.schoolProgress}><i style={{ width: `${state.education.performance}%` }} /></div></div>
-                  <div className={styles.schoolStat}><span>⚡ {t('stat.energy')}</span><strong>{state.character.attributes.energy}</strong></div>
-                  <div className={styles.schoolStat}><span>🧠 {t('stat.intelligence')}</span><strong>{state.character.attributes.intelligence}</strong></div>
-                </div> : <div className={styles.schoolLocked}><span>🧸</span><div><strong>{t('edu.early_years.title')}</strong><p>{t('edu.early_years.description')}</p></div></div>}
-
-                <div className={styles.schoolBody}>
-                  <section className={styles.schoolCard}>
-                    <h4>{t('edu.available_activities')}</h4>
-                    {educationStage.activities.length > 0 ? <div className={styles.activityGrid}>{educationStage.activities.map(activity => <span key={activity}>{activityLabel(activity)}</span>)}</div> : <p className={styles.empty}>{t('edu.no_activities')}</p>}
-                  </section>
-                  <section className={styles.schoolCard}>
-                    <h4>{t('edu.actions')}</h4>
-                    <p>{state.simulation.exactAge.years < 4 ? t('edu.too_young_hint') : state.education.isEnrolled ? t('edu.study_hint') : t('edu.enroll_hint')}</p>
-                    <div className={styles.schoolActions}>
-                      {state.education.isEnrolled ? <><button className="btn btn-primary" onClick={studyEducation} disabled={isPending || state.character.attributes.energy < 10}>{t('edu.study')}</button><button className="btn btn-secondary" onClick={leaveEducation} disabled={isPending}>{t('edu.leave')}</button></> : state.simulation.exactAge.years >= 4 ? <button className="btn btn-primary" onClick={enrollEducation} disabled={isPending}>{t('edu.enroll')}</button> : null}
-                    </div>
-                  </section>
-                </div>
-              </div>
+                <button className="btn btn-primary" onClick={() => onNavigate('menu')}>Voltar ao menu</button>
+              </section>
             )}
 
-            {activeTab === 'career' && (
-              <CareerPanel state={state} translate={t} onApply={applyForVacancy} onQuit={quitJob} onRefresh={refreshVacancies} disabled={controlsDisabled} />
-            )}
-
-            {activeTab === 'business' && <BusinessPanel state={state} locale={i18n.language} />}
-
-            {activeTab === 'relationships' && (
-              <RelationshipsPanel state={state} onAction={interactWithNpc} disabled={controlsDisabled} />
-            )}
-
-            {activeTab === 'family' && <FamilyPanel state={state} onMarry={marryCharacter} onHaveChild={haveChildAction} disabled={controlsDisabled} />}
-
-            {activeTab === 'migration' && (
-              <MigrationPanel
-                state={state}
-                translate={t}
-                onUpdateState={(newState) => useGameStore.setState({ state: newState })}
-                disabled={controlsDisabled}
+            {/* Evento Pendente como Modal */}
+            {state.pendingEvent && (
+              <EventModal
+                event={state.pendingEvent}
+                onChoice={resolveChoice}
+                translations={t}
               />
             )}
 
-            {(activeTab === 'crime' || activeTab === 'social' || activeTab === 'activities') && (
-              <div className={styles.placeholderPanel}>
-                <div style={{fontSize:48}}>{TAB_META[activeTab].icon}</div>
-                <h3>{TAB_META[activeTab].label}</h3>
-                <p>Esta área fará parte das próximas atividades da vida.</p>
-              </div>
-            )}
+            <div className={styles.tabContent}>
+              {activeTab === 'timeline' && (
+                <div className={styles.timeline}>
+                  <div className={styles.timelineHeader}>
+                    <h3>📜 Histórico & Linha do Tempo</h3>
+                    <span className={styles.timelineCount}>{state.timeline.length} eventos registrados</span>
+                  </div>
+                  {state.timeline.length === 0 ? (
+                    <p className={styles.empty}>{t('game.timeline.empty')}</p>
+                  ) : (
+                    [...state.timeline].reverse().map(entry => (
+                      <div key={entry.id} className={styles.entry}>
+                        <div className={styles.entryDate}>
+                          {entry.occurredAt.day}/{entry.occurredAt.month}/{entry.occurredAt.year}
+                        </div>
+                        <div className={styles.entryText}>
+                          <span className={styles.entryTitle}>{t(entry.titleKey)}</span>
+                          <span className={styles.entryDesc}>{t(entry.descriptionKey)}</span>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+              )}
 
-            {activeTab === 'news' && (
-              <div className={styles.placeholderPanel}>
-                <div style={{fontSize:48}}>📰</div>
-                <h3>{t('news.panel.title')}</h3>
-                {state.simulation.exactAge.years < 6
-                  ? <p>{t('news.locked')}</p>
-                  : <p>{t('news.no_headlines')}</p>}
-              </div>
-            )}
-          </div>
+              {activeTab === 'education' && (
+                <div className={styles.schoolPanel}>
+                  <div className={styles.schoolHeader}>
+                    <div className={styles.schoolIcon}>🎓</div>
+                    <div>
+                      <span className={styles.schoolEyebrow}>{t('edu.panel.title')}</span>
+                      <h3>{t(educationStage.label)}</h3>
+                      <p>{state.education.isEnrolled ? t('edu.status.enrolled') : t('edu.status.not_enrolled')}</p>
+                    </div>
+                    <span className={`badge ${state.education.isEnrolled ? 'badge-blue' : 'badge-gold'}`}>{t(`edu.level.${state.education.level}`)}</span>
+                  </div>
 
-          {lastError && (
-            <div className={styles.error}>{lastError}</div>
-          )}
-        </main>
+                  {state.simulation.exactAge.years >= 4 ? (
+                    <div className={styles.schoolMetrics}>
+                      <div className={styles.schoolMetric}><span>{t('edu.progress')}</span><strong>{state.education.progress}%</strong><div className={styles.schoolProgress}><i style={{ width: `${state.education.progress}%` }} /></div></div>
+                      <div className={styles.schoolMetric}><span>{t('edu.performance')}</span><strong>{state.education.performance}%</strong><div className={styles.schoolProgress}><i style={{ width: `${state.education.performance}%` }} /></div></div>
+                      <div className={styles.schoolStat}><span>⚡ {t('stat.energy')}</span><strong>{state.character.attributes.energy}</strong></div>
+                      <div className={styles.schoolStat}><span>🧠 {t('stat.intelligence')}</span><strong>{state.character.attributes.intelligence}</strong></div>
+                    </div>
+                  ) : (
+                    <div className={styles.schoolLocked}><span>🧸</span><div><strong>{t('edu.early_years.title')}</strong><p>{t('edu.early_years.description')}</p></div></div>
+                  )}
+
+                  <div className={styles.schoolBody}>
+                    <section className={styles.schoolCard}>
+                      <h4>{t('edu.available_activities')}</h4>
+                      {educationStage.activities.length > 0 ? <div className={styles.activityGrid}>{educationStage.activities.map(activity => <span key={activity}>{activityLabel(activity)}</span>)}</div> : <p className={styles.empty}>{t('edu.no_activities')}</p>}
+                    </section>
+                    <section className={styles.schoolCard}>
+                      <h4>{t('edu.actions')}</h4>
+                      <p>{state.simulation.exactAge.years < 4 ? t('edu.too_young_hint') : state.education.isEnrolled ? t('edu.study_hint') : t('edu.enroll_hint')}</p>
+                      <div className={styles.schoolActions}>
+                        {state.education.isEnrolled ? <><button className="btn btn-primary" onClick={studyEducation} disabled={isPending || state.character.attributes.energy < 10}>{t('edu.study')}</button><button className="btn btn-secondary" onClick={leaveEducation} disabled={isPending}>{t('edu.leave')}</button></> : state.simulation.exactAge.years >= 4 ? <button className="btn btn-primary" onClick={enrollEducation} disabled={isPending}>{t('edu.enroll')}</button> : null}
+                      </div>
+                    </section>
+                  </div>
+                </div>
+              )}
+
+              {activeTab === 'career' && (
+                <CareerPanel state={state} translate={t} onApply={applyForVacancy} onQuit={quitJob} onRefresh={refreshVacancies} disabled={controlsDisabled} />
+              )}
+
+              {activeTab === 'business' && <BusinessPanel state={state} locale={i18n.language} />}
+
+              {activeTab === 'relationships' && (
+                <RelationshipsPanel state={state} onAction={interactWithNpc} disabled={controlsDisabled} />
+              )}
+
+              {activeTab === 'family' && <FamilyPanel state={state} onMarry={marryCharacter} onHaveChild={haveChildAction} disabled={controlsDisabled} />}
+
+              {activeTab === 'migration' && (
+                <MigrationPanel
+                  state={state}
+                  translate={t}
+                  onUpdateState={(newState) => useGameStore.setState({ state: newState })}
+                  disabled={controlsDisabled}
+                />
+              )}
+
+              {(activeTab === 'crime' || activeTab === 'social' || activeTab === 'activities') && (
+                <div className={styles.placeholderPanel}>
+                  <div style={{ fontSize: 48 }}>⚡</div>
+                  <h3>Atividades & Ações</h3>
+                  <p>Esta área fará parte das próximas atividades interativas do personagem.</p>
+                </div>
+              )}
+
+              {activeTab === 'news' && (
+                <div className={styles.placeholderPanel}>
+                  <div style={{ fontSize: 48 }}>📰</div>
+                  <h3>{t('news.panel.title')}</h3>
+                  {state.simulation.exactAge.years < 6
+                    ? <p>{t('news.locked')}</p>
+                    : <p>{t('news.no_headlines')}</p>}
+                </div>
+              )}
+            </div>
+
+            {lastError && (
+              <div className={styles.error}>{lastError}</div>
+            )}
+          </main>
+
+          {/* CONTROLE DE TEMPO NO RODAPÉ */}
+          <footer className={styles.timeControlBar}>
+            <div className={styles.timeMeta}>
+              <span className={styles.timeDateText}>{formatDate(state.simulation.currentDate, i18n.language)}</span>
+              <span className={styles.timeExactAgeText}>{formatExactAge(state.simulation.exactAge, i18n.language)}</span>
+            </div>
+
+            <div className={styles.timeButtonsGroup}>
+              {isWW2 ? (
+                <>
+                  <button disabled={controlsDisabled} id="btn-advance-day" className="btn btn-secondary" onClick={() => advanceTimeAction(1)}>+1 {t('time.day')}</button>
+                  <button disabled={controlsDisabled} id="btn-advance-week" className="btn btn-secondary" onClick={() => advanceTimeAction(7)}>+1 {t('time.week')}</button>
+                  <button disabled={controlsDisabled} id="btn-advance-month" className="btn btn-primary" onClick={() => advanceTimeAction(30)}>+1 {t('time.month')}</button>
+                </>
+              ) : (
+                <>
+                  <button disabled={controlsDisabled} id="btn-advance-6months" className="btn btn-secondary" onClick={() => advanceTimeAction(180)}>+6 {t('time.months')}</button>
+                  <button disabled={controlsDisabled} id="btn-advance-year" className="btn btn-primary" onClick={() => advanceTimeAction(365)}>+1 {t('time.year')}</button>
+                </>
+              )}
+            </div>
+          </footer>
+        </section>
       </div>
-      </section>
-      <footer className={styles.dashboardFooter}><span>© Grow Up — toda vida deixa uma história.</span><strong>● SISTEMA ONLINE</strong></footer>
     </div>
   )
 }

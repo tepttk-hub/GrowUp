@@ -13,6 +13,7 @@ function createWindow() {
     height: 800,
     minWidth: 1024,
     minHeight: 768,
+    fullscreen: true,
     autoHideMenuBar: true,
     frame: true,
     show: false,
@@ -42,7 +43,10 @@ function createWindow() {
     }
   }
 
+  mainWindow.maximize()
+
   mainWindow.once('ready-to-show', () => {
+    mainWindow?.setFullScreen(true)
     mainWindow?.show()
   })
 

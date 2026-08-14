@@ -1,66 +1,62 @@
 :root {
   /* ===================== COLORS ===================== */
   /* Backgrounds */
-  --color-bg-primary: #0d1117;
-  --color-bg-secondary: #161b22;
-  --color-bg-card: #1c2333;
-  --color-bg-sidebar: #0a0f1a;
-  --color-bg-overlay: rgba(0, 0, 0, 0.7);
-  --color-bg-glass: rgba(255, 255, 255, 0.04);
-  --color-bg-parchment: #f5ead8;
-  --color-bg-parchment-dark: #e8d5b4;
+  --color-bg-primary: #0b0f19;
+  --color-bg-secondary: #111827;
+  --color-bg-card: #1f2937;
+  --color-bg-sidebar: #070b14;
+  --color-bg-overlay: rgba(0, 0, 0, 0.75);
+  --color-bg-glass: rgba(255, 255, 255, 0.05);
+  --color-bg-glass-hover: rgba(255, 255, 255, 0.08);
   --color-bg-input: rgba(255, 255, 255, 0.06);
 
   /* Text */
-  --color-text-primary: #e6edf3;
-  --color-text-secondary: #8b949e;
-  --color-text-muted: #484f58;
-  --color-text-accent: #d4a017;
-  --color-text-success: #3fb950;
-  --color-text-danger: #f85149;
-  --color-text-info: #58a6ff;
-  --color-text-parchment: #3d2b1a;
+  --color-text-primary: #f3f4f6;
+  --color-text-secondary: #9ca3af;
+  --color-text-muted: #6b7280;
+  --color-text-accent: #fbbf24;
+  --color-text-success: #34d399;
+  --color-text-danger: #f87171;
+  --color-text-info: #60a5fa;
 
-  /* Brand / Gold */
-  --color-gold-300: #f0c04f;
-  --color-gold-400: #d4a017;
-  --color-gold-500: #a87a0b;
-  --color-gold-glow: rgba(212, 160, 23, 0.35);
+  /* Brand & Accents */
+  --color-brand-500: #6366f1;
+  --color-brand-600: #4f46e5;
+  --color-gold-300: #fde047;
+  --color-gold-400: #facc15;
+  --color-gold-500: #eab308;
+  --color-gold-glow: rgba(250, 204, 21, 0.25);
 
   /* Green */
-  --color-green-400: #7dd956;
-  --color-green-500: #5bb838;
-  --color-green-glow: rgba(125, 217, 86, 0.3);
+  --color-green-400: #34d399;
+  --color-green-500: #10b981;
+  --color-green-glow: rgba(52, 211, 153, 0.25);
 
   /* Borders */
-  --color-border-subtle: rgba(255, 255, 255, 0.07);
-  --color-border-normal: rgba(255, 255, 255, 0.12);
-  --color-border-accent: rgba(212, 160, 23, 0.4);
-  --color-border-focus: #58a6ff;
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-normal: rgba(255, 255, 255, 0.15);
+  --color-border-accent: rgba(250, 204, 21, 0.4);
+  --color-border-focus: #6366f1;
 
   /* ===================== TYPOGRAPHY ===================== */
-  --font-heading: 'Playfair Display', 'Georgia', serif;
+  --font-heading: 'Outfit', 'Playfair Display', 'Georgia', serif;
   --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'Courier New', monospace;
-  --font-decorative: 'Cinzel Decorative', 'Playfair Display', serif;
 
-  --text-xs: 0.65rem;
-  --text-sm: 0.75rem;
-  --text-base: 0.875rem;
+  --text-xs: 0.7rem;
+  --text-sm: 0.8rem;
+  --text-base: 0.9rem;
   --text-md: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: 1.875rem;
-  --text-4xl: 2.5rem;
-  --text-5xl: 3.5rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.3rem;
+  --text-2xl: 1.6rem;
+  --text-3xl: 2rem;
 
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
   --font-weight-extrabold: 800;
-  --font-weight-black: 900;
 
   /* ===================== SPACING ===================== */
   --space-1: 4px;
@@ -71,30 +67,23 @@
   --space-6: 24px;
   --space-8: 32px;
   --space-10: 40px;
-  --space-12: 48px;
-  --space-16: 64px;
 
   /* ===================== BORDERS ===================== */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-2xl: 24px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
   --radius-full: 9999px;
 
   /* ===================== SHADOWS ===================== */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.5);
   --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.7);
-  --shadow-gold: 0 0 24px rgba(212, 160, 23, 0.4);
-  --shadow-green: 0 0 20px rgba(125, 217, 86, 0.3);
-  --shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.4);
 
   /* ===================== TRANSITIONS ===================== */
-  --transition-fast: 0.15s ease;
-  --transition-normal: 0.25s ease;
-  --transition-slow: 0.4s ease;
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 
   /* ===================== Z-INDEX ===================== */
   --z-base: 0;

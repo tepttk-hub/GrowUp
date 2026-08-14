@@ -42,9 +42,49 @@ export function createPlayerVenture(state: GameState, name: string, industry: st
 
 export function processEconomicCycle(state: GameState, days: number): GameState {
   const months = days / 30
-  const employedIncome = state.career.jobId ? state.career.salary * months * state.world.economy.wageIndex / 100 : 0
-  const baseLivingCost = (40 + state.simulation.exactAge.years * .8) * months * state.world.economy.costOfLivingIndex / 100
-  const businessIncome = state.world.companies.filter(company => company.active && state.business.ownedCompanyIds.includes(company.id)).reduce((sum, company) => sum + Math.max(0, company.monthlyRevenue - company.monthlyExpenses) * months * ((state.business.equityByCompanyId[company.id] ?? 0) / 100), 0)
+  const ageYears = state.simulation.exactAge.years
+  const eraId = state.eraId ?? 'contemporary_age'
+  const isMinor = ageYears < 18
+
+  const employedIncome = state.career.jobId ? state.career.salary * months * (state.world.economy.wageIndex / 100) : 0
+
+  // 1. Isenção total para Pré-História e Antiguidade (Economia de subsistência natural)
+  // 2. Isenção total para menores de 18 anos (Sustentados pela família)
+  let monthlyLivingRate = 0
+  if (!isMinor && eraId !== 'stone_age' && eraId !== 'ancient_age') {
+    if (eraId === 'middle_ages' || eraId === 'exploration_age') {
+      monthlyLivingRate = 2 // Custo simbólico em eras antigas
+    } else {
+      // Era Moderna e Contemporânea: Custo realista modesto ($10 a $20/mês)
+      monthlyLivingRate = state.career.jobId ? 18 : 8
+    }
+  }
+
+  const baseLivingCost = monthlyLivingRate * months * (state.world.economy.costOfLivingIndex / 100)
+
+  const businessIncome = state.world.companies
+    .filter(company => company.active && state.business.ownedCompanyIds.includes(company.id))
+    .reduce((sum, company) => sum + Math.max(0, company.monthlyRevenue - company.monthlyExpenses) * months * ((state.business.equityByCompanyId[company.id] ?? 0) / 100), 0)
+
   const net = employedIncome + businessIncome - baseLivingCost
-  return { ...state, finances: { ...state.finances, balance: state.finances.balance + net, annualIncome: state.finances.annualIncome + employedIncome + businessIncome, annualExpenses: state.finances.annualExpenses + baseLivingCost, transactions: [...state.finances.transactions, { date: { ...state.simulation.currentDate }, description: 'economy.periodic_cycle', amount: net, type: net >= 0 ? 'income' : 'expense' }] } }
+
+  // Proteção contra Armadilha de Dívida: Custo de subsistência não empurra o saldo abaixo de -$500
+  let newBalance = state.finances.balance + net
+  if (state.finances.balance <= -500 && net < 0) {
+    newBalance = state.finances.balance // Trava a dívida de subsistência básica em -$500
+  }
+
+  return {
+    ...state,
+    finances: {
+      ...state.finances,
+      balance: newBalance,
+      annualIncome: state.finances.annualIncome + employedIncome + businessIncome,
+      annualExpenses: state.finances.annualExpenses + baseLivingCost,
+      transactions: [
+        ...state.finances.transactions,
+        { date: { ...state.simulation.currentDate }, description: 'economy.periodic_cycle', amount: net, type: net >= 0 ? 'income' : 'expense' },
+      ],
+    },
+  }
 }
