@@ -14,6 +14,7 @@ import { BusinessPanel } from './BusinessPanel'
 import { CareerPanel } from './CareerPanel'
 import { RelationshipsPanel } from './RelationshipsPanel'
 import { FamilyPanel } from './FamilyPanel'
+import { MigrationPanel } from './MigrationPanel'
 
 const STAT_CONFIG = [
   { key: 'health', icon: '❤️', color: 'health' as const },
@@ -23,9 +24,9 @@ const STAT_CONFIG = [
   { key: 'fame', icon: '⭐', color: 'fame' as const },
 ]
 
-type GameTab = 'timeline' | 'education' | 'career' | 'business' | 'relationships' | 'family' | 'crime' | 'social' | 'activities' | 'news'
+type GameTab = 'timeline' | 'education' | 'career' | 'business' | 'relationships' | 'family' | 'migration' | 'crime' | 'social' | 'activities' | 'news'
 
-const GAME_TABS: GameTab[] = ['timeline', 'education', 'career', 'business', 'relationships', 'family', 'crime', 'social', 'activities', 'news']
+const GAME_TABS: GameTab[] = ['timeline', 'education', 'career', 'business', 'relationships', 'family', 'migration', 'crime', 'social', 'activities', 'news']
 const TAB_META: Record<GameTab, { icon: string; label: string }> = {
   timeline: { icon: '♥', label: 'Vida' },
   education: { icon: '📚', label: 'Estudos' },
@@ -33,6 +34,7 @@ const TAB_META: Record<GameTab, { icon: string; label: string }> = {
   business: { icon: '🏢', label: 'Negócios' },
   relationships: { icon: '👥', label: 'Relações' },
   family: { icon: '🌳', label: 'Família' },
+  migration: { icon: '✈️', label: 'Imigração' },
   crime: { icon: '⚖', label: 'Crime' },
   social: { icon: '💬', label: 'Social' },
   activities: { icon: '⚡', label: 'Atividades' },
@@ -267,6 +269,15 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
             )}
 
             {activeTab === 'family' && <FamilyPanel state={state} onMarry={marryCharacter} onHaveChild={haveChildAction} disabled={controlsDisabled} />}
+
+            {activeTab === 'migration' && (
+              <MigrationPanel
+                state={state}
+                translate={t}
+                onUpdateState={(newState) => useGameStore.setState({ state: newState })}
+                disabled={controlsDisabled}
+              />
+            )}
 
             {(activeTab === 'crime' || activeTab === 'social' || activeTab === 'activities') && (
               <div className={styles.placeholderPanel}>

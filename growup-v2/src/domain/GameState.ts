@@ -4,6 +4,7 @@ import type { NPC } from './characters/NPC'
 import type { RelationshipRecord } from './relationships/RelationshipDefinition'
 import type { LifeMemory } from './memories/LifeMemory'
 import type { WorldState } from './world/WorldState'
+import type { MigrationState } from './migration/MigrationDefinition'
 
 export const CURRENT_SCHEMA_VERSION = 3
 
@@ -209,6 +210,7 @@ export interface GameState {
   finances: FinanceState
   business: BusinessState
   relationships: RelationshipState
+  migration: MigrationState
   npcs: NPC[]
   contacts: Array<{ npcId: string; areas: string[]; strength: number }>
   reputations: Record<ReputationContext, number>

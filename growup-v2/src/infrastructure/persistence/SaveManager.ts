@@ -1,6 +1,7 @@
 import type { GameState } from '../../domain/GameState'
 import { CURRENT_SCHEMA_VERSION } from '../../domain/GameState'
 import { createWorldState } from '../../domain/world/WorldState'
+import { MigrationService } from '../../application/services/MigrationService'
 
 export interface SaveResult {
   success: boolean
@@ -86,6 +87,7 @@ export class SaveManager {
         familyAffinity: state.relationships.familyAffinity ?? 50,
         records: state.relationships.records ?? [],
       },
+      migration: state.migration ?? MigrationService.createInitialState(state.character?.countryId ?? 'brazil', state.simulation?.currentDate ?? { year: 1990, month: 1, day: 1 }),
       npcs: state.npcs ?? [],
       contacts: state.contacts ?? [],
       reputations: state.reputations ?? { professional: 0, academic: 0, family: 0, social: 0, public: 0, online: 0, sports: 0 },

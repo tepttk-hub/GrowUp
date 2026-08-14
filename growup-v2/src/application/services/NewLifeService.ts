@@ -12,6 +12,8 @@ import { CULTURE_BY_COUNTRY, NAME_POOLS, SURNAME_POOLS } from '../../domain/char
 import { createWorldState } from '../../domain/world/WorldState'
 import { refreshJobMarket } from './LaborMarketService'
 import { generateFamily } from './FamilyGeneratorService'
+import { MigrationService } from './MigrationService'
+import { HistoricalNameEngine } from './HistoricalNameEngine'
 import { NPCSchema } from '../../domain/characters/NPC'
 
 export interface NewLifeConfig {
@@ -41,16 +43,31 @@ export function startNewLife(config: NewLifeConfig): GameState {
   const birthYear = mode.fixedStartYear ?? generated?.birthYear ?? config.birthYear ?? 1990
   const birthDate: SimulationDate = { year: birthYear, month: 1, day: 1 }
   const startDate: SimulationDate = { year: birthYear, month: 1, day: 1 }
+  const countryId = generated?.countryId ?? config.countryId ?? mode.availableCountryIds?.[0] ?? 'brazil'
+  const gender = generated?.gender ?? config.gender ?? 'male'
 
-  const charName = generated?.name ?? (config.characterName?.trim() || 'Alex')
-  const charSurname = generated?.surname ?? (config.characterSurname?.trim() || '')
+  // RESOLUÇÃO DE NOME HISTÓRICO OBRIGATÓRIA PELO ANO DE NASCIMENTO
+  const historicalName = HistoricalNameEngine.generateName({
+    gender,
+    birthYear,
+    countryId,
+    random,
+  })
+
+  const charName = (config.characterName && config.characterName.trim().length > 0)
+    ? config.characterName.trim()
+    : (generated?.name || historicalName.name)
+
+  const charSurname = config.characterSurname !== undefined
+    ? config.characterSurname.trim()
+    : (config.characterName ? '' : (generated?.surname || historicalName.surname))
 
   const character: CharacterState = {
     name: charName,
     surname: charSurname,
-    gender: generated?.gender ?? config.gender ?? 'male',
+    gender,
     birthDate,
-    countryId: generated?.countryId ?? config.countryId ?? mode.availableCountryIds?.[0] ?? 'brazil',
+    countryId,
     socialClass: generated?.socialClass ?? config.socialClass ?? 'middle',
     familyType: generated?.familyType ?? config.familyType ?? 'small',
     attributes: {
@@ -131,6 +148,7 @@ export function startNewLife(config: NewLifeConfig): GameState {
       familyAffinity: 50,
       records: generatedNpcs.map(npc => ({ npcId: npc.id, type: npc.relation, affinity: npc.affinity, metAt: { ...startDate }, isActive: npc.status === 'alive', origin: npc.relation === 'friend' ? 'social' : 'family' })),
     },
+    migration: MigrationService.createInitialState(character.countryId, startDate),
     business: { ownedCompanyIds: [], equityByCompanyId: {}, activeVentureId: null },
     npcs: generatedNpcs,
     contacts: [],
@@ -178,13 +196,20 @@ export function generateAnonymousCharacter(random: () => number = Math.random): 
     random() * (era.birthYearRange.maximumBirthYear - era.birthYearRange.minimumBirthYear + 1),
   )
 
+  const historicalName = HistoricalNameEngine.generateName({
+    gender,
+    birthYear,
+    countryId,
+    random,
+  })
+
   return {
     eraId: era.id,
     countryId,
     birthYear,
     gender,
-    name: pick(NAME_POOLS[culture][gender], random),
-    surname: pick(SURNAME_POOLS[culture], random),
+    name: historicalName.name,
+    surname: historicalName.surname,
     socialClass: pick(['poor', 'middle', 'wealthy', 'nobility'] as const, random),
     familyType: random() < 0.5 ? 'small' : 'large',
   }

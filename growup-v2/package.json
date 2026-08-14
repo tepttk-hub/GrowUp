@@ -6,9 +6,9 @@
   "main": "dist-electron/main/index.js",
   "scripts": {
     "dev": "node scripts/start-vite.mjs",
-    "build": "tsc && node scripts/build-vite.mjs && npm run build:electron",
-    "build:electron": "tsc -p tsconfig.electron.json",
-    "electron:dev": "concurrently \"npm:dev\" \"wait-on tcp:5173 && electron .\"",
+    "build": "npx tsc && node scripts/build-vite.mjs && npm run build:electron",
+    "build:electron": "npx tsc -p tsconfig.electron.json",
+    "electron:dev": "npx concurrently \"npm:dev\" \"npx wait-on tcp:5173 && npx electron .\"",
     "app": "npm run build && electron .",
     "steam:folder": "npm run build && node scripts/build-steam-folder.mjs",
     "electron:build": "npm run build && electron-builder",

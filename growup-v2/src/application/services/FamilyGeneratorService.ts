@@ -1,6 +1,8 @@
 import type { NPC } from '../../domain/characters/NPC'
-import { CULTURE_BY_COUNTRY, NAME_POOLS, SURNAME_POOLS } from '../../domain/characters/NamePools'
+import { CULTURE_BY_COUNTRY } from '../../domain/characters/NamePools'
 import type { CultureGroup } from '../../domain/characters/NamePools'
+import { FamilyOriginService } from './FamilyOriginService'
+import { HistoricalNameEngine } from './HistoricalNameEngine'
 
 /** Mulberry32 seeded PRNG — deterministic given the same seed */
 function createSeededRng(seed: number) {
@@ -45,14 +47,27 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
   const rng = createSeededRng(seed)
 
   const culture: CultureGroup = CULTURE_BY_COUNTRY[input.countryId] ?? 'generic'
-  const namePool = NAME_POOLS[culture]
-  const surnamePool = SURNAME_POOLS[culture]
-
   const usedFirstNames: string[] = [input.characterName]
-  const familySurname = pickFrom(surnamePool, rng)
 
-  function makeName(gender: 'male' | 'female'): string {
-    return pickUnique(namePool[gender], rng, usedFirstNames)
+  // Gera o sobrenome da família via HistoricalNameEngine
+  const initialFamilyName = HistoricalNameEngine.generateName({
+    gender: 'male',
+    birthYear: input.characterBirthYear,
+    countryId: input.countryId,
+    random: rng,
+  })
+  const familySurname = initialFamilyName.surname
+
+  function makeName(gender: 'male' | 'female', npcBirthYear: number): string {
+    const historicalRes = HistoricalNameEngine.generateName({
+      gender,
+      birthYear: npcBirthYear,
+      countryId: input.countryId,
+      familySurname,
+      random: rng,
+    })
+    usedFirstNames.push(historicalRes.name)
+    return historicalRes.name
   }
 
   function registerName(name: string) {
@@ -73,13 +88,14 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
   const npcs: NPC[] = []
 
   // Father
-  const fatherName = registerName(makeName('male'))
+  const fatherBirthYear = input.characterBirthYear - 25 - Math.floor(rng() * 15)
+  const fatherName = makeName('male', fatherBirthYear)
   npcs.push({
     id: `${input.lifeId}-father`,
     name: fatherName,
     surname: familySurname,
     gender: 'male',
-    birthYear: input.characterBirthYear - 25 - Math.floor(rng() * 15),
+    birthYear: fatherBirthYear,
     countryId: input.countryId,
     relation: 'parent',
     affinity: 60 + Math.floor(rng() * 40),
@@ -90,13 +106,14 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
   })
 
   // Mother
-  const motherName = registerName(makeName('female'))
+  const motherBirthYear = input.characterBirthYear - 23 - Math.floor(rng() * 15)
+  const motherName = makeName('female', motherBirthYear)
   npcs.push({
     id: `${input.lifeId}-mother`,
     name: motherName,
     surname: familySurname,
     gender: 'female',
-    birthYear: input.characterBirthYear - 23 - Math.floor(rng() * 15),
+    birthYear: motherBirthYear,
     countryId: input.countryId,
     relation: 'parent',
     affinity: 65 + Math.floor(rng() * 35),
@@ -107,13 +124,14 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
   })
 
   // Paternal grandparents
-  const grandfatherPaternalName = registerName(makeName('male'))
+  const gfBirthYear = input.characterBirthYear - 55 - Math.floor(rng() * 20)
+  const grandfatherPaternalName = makeName('male', gfBirthYear)
   npcs.push({
     id: `${input.lifeId}-gf-paternal`,
     name: grandfatherPaternalName,
     surname: familySurname,
     gender: 'male',
-    birthYear: input.characterBirthYear - 55 - Math.floor(rng() * 20),
+    birthYear: gfBirthYear,
     countryId: input.countryId,
     relation: 'grandparent',
     affinity: 50 + Math.floor(rng() * 50),
@@ -123,13 +141,14 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
     personalEvents: [],
   })
 
-  const grandmotherPaternalName = registerName(makeName('female'))
+  const gmBirthYear = input.characterBirthYear - 52 - Math.floor(rng() * 20)
+  const grandmotherPaternalName = makeName('female', gmBirthYear)
   npcs.push({
     id: `${input.lifeId}-gm-paternal`,
     name: grandmotherPaternalName,
     surname: familySurname,
     gender: 'female',
-    birthYear: input.characterBirthYear - 52 - Math.floor(rng() * 20),
+    birthYear: gmBirthYear,
     countryId: input.countryId,
     relation: 'grandparent',
     affinity: 55 + Math.floor(rng() * 45),
@@ -142,7 +161,8 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
   // Sibling (optional)
   if (rng() > 0.3) {
     const sibGender: 'male' | 'female' = rng() > 0.5 ? 'male' : 'female'
-    const sibName = registerName(makeName(sibGender))
+    const sibBirthYear = input.characterBirthYear + Math.floor(rng() * 6) - 3
+    const sibName = makeName(sibGender, sibBirthYear)
     npcs.push({
       id: `${input.lifeId}-sibling-1`,
       name: sibName,
@@ -163,13 +183,19 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
   const friendCount = 2 + Math.floor(rng() * 2)
   for (let i = 0; i < friendCount; i++) {
     const friendGender: 'male' | 'female' = rng() > 0.5 ? 'male' : 'female'
-    const friendName = registerName(makeName(friendGender))
+    const friendBirthYear = input.characterBirthYear + Math.floor((rng() - 0.5) * 4)
+    const friendHistoricalName = HistoricalNameEngine.generateName({
+      gender: friendGender,
+      birthYear: friendBirthYear,
+      countryId: input.countryId,
+      random: rng,
+    })
     npcs.push({
       id: `${input.lifeId}-friend-${i}`,
-      name: friendName,
-      surname: pickFrom(surnamePool, rng),
+      name: friendHistoricalName.name,
+      surname: friendHistoricalName.surname,
       gender: friendGender,
-      birthYear: input.characterBirthYear + Math.floor((rng() - 0.5) * 4),
+      birthYear: friendBirthYear,
       countryId: input.countryId,
       relation: 'friend',
       affinity: 30 + Math.floor(rng() * 50),
@@ -180,7 +206,7 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
     })
   }
 
-  return npcs
+  return npcs.map(npc => FamilyOriginService.enrichNPCWithMigration(npc, npc.birthYear, input.countryId))
 }
 
 export function getNPCResponse(

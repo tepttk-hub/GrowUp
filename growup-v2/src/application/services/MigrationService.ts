@@ -1,0 +1,215 @@
+import type { GameState, TimelineEntry } from '../../domain/GameState'
+import type { SimulationDate } from '../../domain/time/SimulationDate'
+import type {
+  CitizenshipRecord,
+  CitizenshipType,
+  MigrationMotive,
+  MigrationRecord,
+  MigrationScope,
+  MigrationState,
+  MigrationType,
+  ResidenceStatus,
+} from '../../domain/migration/MigrationDefinition'
+
+export interface MigrateParams {
+  targetCountryId: string
+  targetCityId?: string
+  type: MigrationType
+  motive: MigrationMotive
+  scope: MigrationScope
+  status: ResidenceStatus
+  familyMemberIds?: string[]
+  historicalContext?: string
+}
+
+export interface MigrationResult {
+  success: boolean
+  newState?: GameState
+  error?: string
+  logMessage?: string
+}
+
+export class MigrationService {
+  /**
+   * Initializes safe default migration state for a newborn character.
+   */
+  static createInitialState(
+    birthCountryId: string,
+    currentDate: SimulationDate,
+    heritageCountries: string[] = []
+  ): MigrationState {
+    const primaryCitizenship: CitizenshipRecord = {
+      countryId: birthCountryId,
+      type: 'birth_right',
+      acquiredAt: { ...currentDate },
+      isPrimary: true,
+    }
+
+    const citizenships: CitizenshipRecord[] = [primaryCitizenship]
+
+    // Add Jus Sanguinis blood right citizenships from parents' heritage
+    for (const heritage of heritageCountries) {
+      if (heritage && heritage !== birthCountryId && !citizenships.some(c => c.countryId === heritage)) {
+        citizenships.push({
+          countryId: heritage,
+          type: 'blood_right',
+          acquiredAt: { ...currentDate },
+          isPrimary: false,
+        })
+      }
+    }
+
+    const nationalities = Array.from(new Set([birthCountryId, ...heritageCountries].filter(Boolean)))
+
+    return {
+      birthCountryId,
+      currentCountryId: birthCountryId,
+      residenceStatus: 'citizen',
+      residenceSince: { ...currentDate },
+      citizenships,
+      nationalities,
+      history: [],
+    }
+  }
+
+  /**
+   * Performs migration to a new country or city.
+   */
+  static migrate(state: GameState, params: MigrateParams): MigrationResult {
+    if (state.status !== 'active') {
+      return { success: false, error: 'Character is not alive' }
+    }
+
+    const prevMigration = state.migration || this.createInitialState(state.character.countryId, state.simulation.currentDate)
+    const prevCountry = prevMigration.currentCountryId
+
+    if (prevCountry === params.targetCountryId && prevMigration.currentCityId === params.targetCityId) {
+      return { success: false, error: 'Already resident in target location' }
+    }
+
+    const currentDate = { ...state.simulation.currentDate }
+    const age = state.simulation.exactAge.years
+
+    const record: MigrationRecord = {
+      id: `mig_${currentDate.year}_${currentDate.month}_${Date.now()}`,
+      date: currentDate,
+      age,
+      fromCountryId: prevCountry,
+      fromCityId: prevMigration.currentCityId,
+      toCountryId: params.targetCountryId,
+      toCityId: params.targetCityId,
+      type: params.type,
+      motive: params.motive,
+      scope: params.scope,
+      status: params.status,
+      familyMemberIds: params.familyMemberIds,
+      historicalContext: params.historicalContext,
+    }
+
+    // Is character already a citizen of target country?
+    const isTargetCitizen = prevMigration.citizenships.some(c => c.countryId === params.targetCountryId)
+    const finalStatus: ResidenceStatus = isTargetCitizen ? 'citizen' : params.status
+
+    const newMigrationState: MigrationState = {
+      ...prevMigration,
+      currentCountryId: params.targetCountryId,
+      currentCityId: params.targetCityId,
+      residenceStatus: finalStatus,
+      residenceSince: currentDate,
+      history: [...prevMigration.history, record],
+    }
+
+    const timelineEntry: TimelineEntry = {
+      id: `tl_mig_${currentDate.year}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      lifeId: state.lifeId,
+      occurredAt: currentDate,
+      category: 'migration',
+      titleKey: 'timeline.migration.title',
+      descriptionKey: 'timeline.migration.description',
+      metadata: {
+        fromCountryId: prevCountry,
+        toCountryId: params.targetCountryId,
+        motive: params.motive,
+        type: params.type,
+        scope: params.scope,
+      },
+    }
+
+    const updatedCharacter = {
+      ...state.character,
+      countryId: params.targetCountryId,
+    }
+
+    // Refresh labor market for the new country
+    const updatedWorld = {
+      ...state.world,
+      jobMarket: {
+        vacancies: [],
+        lastRefreshYear: currentDate.year - 1, // Force job market refresh
+      },
+    }
+
+    const newState: GameState = {
+      ...state,
+      character: updatedCharacter,
+      migration: newMigrationState,
+      world: updatedWorld,
+      timeline: [...state.timeline, timelineEntry],
+    }
+
+    const logMessage = `Mudança realizada: ${prevCountry} ➔ ${params.targetCountryId} (${params.motive})`
+
+    return {
+      success: true,
+      newState,
+      logMessage,
+    }
+  }
+
+  /**
+   * Grants citizenship to the character (e.g. via naturalization, marriage, or jus sanguinis).
+   */
+  static grantCitizenship(state: GameState, countryId: string, type: CitizenshipType): GameState {
+    const prevMigration = state.migration || this.createInitialState(state.character.countryId, state.simulation.currentDate)
+    
+    if (prevMigration.citizenships.some(c => c.countryId === countryId)) {
+      return state // Already a citizen
+    }
+
+    const currentDate = { ...state.simulation.currentDate }
+
+    const newCitizenship: CitizenshipRecord = {
+      countryId,
+      type,
+      acquiredAt: currentDate,
+      isPrimary: false,
+    }
+
+    const isCurrentCountry = prevMigration.currentCountryId === countryId
+
+    const newMigrationState: MigrationState = {
+      ...prevMigration,
+      residenceStatus: isCurrentCountry ? 'citizen' : prevMigration.residenceStatus,
+      citizenships: [...prevMigration.citizenships, newCitizenship],
+    }
+
+    const timelineEntry: TimelineEntry = {
+      id: `tl_cit_${currentDate.year}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      lifeId: state.lifeId,
+      occurredAt: currentDate,
+      category: 'citizenship',
+      titleKey: 'timeline.citizenship.title',
+      descriptionKey: 'timeline.citizenship.description',
+      metadata: {
+        countryId,
+        type,
+      },
+    }
+
+    return {
+      ...state,
+      migration: newMigrationState,
+      timeline: [...state.timeline, timelineEntry],
+    }
+  }
+}

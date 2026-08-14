@@ -41,6 +41,18 @@ export const NPCSchema = z.object({
   goals: z.array(z.string()).default([]),
   simulationTier: z.enum(['close', 'known', 'background']).default('known'),
   lastSimulatedYear: z.number().optional(),
+  migration: z.any().optional(),
+  culturalOrigin: z.object({
+    primaryCulture: z.string(),
+    ethnicLineage: z.array(z.string()),
+    languagesSpoken: z.array(z.string()),
+  }).optional(),
+  fatherId: z.string().nullable().default(null),
+  motherId: z.string().nullable().default(null),
+  paternalGrandfatherId: z.string().nullable().default(null),
+  paternalGrandmotherId: z.string().nullable().default(null),
+  maternalGrandfatherId: z.string().nullable().default(null),
+  maternalGrandmotherId: z.string().nullable().default(null),
 })
 
 /** Input-compatible NPC keeps older generators valid; normalize with NPCSchema.parse before persistence. */
