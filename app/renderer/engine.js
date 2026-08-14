@@ -1314,11 +1314,14 @@ class GrowUpGameEngine {
             }
         });
 
-        document.getElementById('btnWorkShiftDedicated').addEventListener('click', () => {
-            if (!this.state.isAlive) return;
-            const currentJobObj = this.jobsData.find(j => j.title === this.state.job);
-            if (currentJobObj) this.workShift(currentJobObj);
-        });
+        const workShiftBtn = document.getElementById('btnWorkShiftDedicated');
+        if (workShiftBtn) {
+            workShiftBtn.addEventListener('click', () => {
+                if (!this.state.isAlive) return;
+                const currentJobObj = this.jobsData.find(j => j.title === this.state.job);
+                if (currentJobObj) this.workShift(currentJobObj);
+            });
+        }
 
         const reunionBtn = document.getElementById('btnFamilyReunion');
         if (reunionBtn) {
@@ -1328,18 +1331,21 @@ class GrowUpGameEngine {
             });
         }
 
-        document.getElementById('btnResignJob').addEventListener('click', () => {
-            if (!this.state.isAlive) return;
-            if (confirm("Deseja mesmo pedir demissão da sua profissão atual?")) {
-                this.addTimelineLog(`🚪 Você pediu demissão do cargo de ${this.state.job}.`);
-                this.state.job = "Nenhum";
-                this.state.jobPerformance = 0;
-                this.state.jobSalary = 0;
-                this.updatePortrait();
-                this.updateUI();
-                this.updateJobPanel();
-            }
-        });
+        const resignBtn = document.getElementById('btnResignJob');
+        if (resignBtn) {
+            resignBtn.addEventListener('click', () => {
+                if (!this.state.isAlive) return;
+                if (confirm("Deseja mesmo pedir demissão da sua profissão atual?")) {
+                    this.addTimelineLog(`🚪 Você pediu demissão do cargo de ${this.state.job}.`);
+                    this.state.job = "Nenhum";
+                    this.state.jobPerformance = 0;
+                    this.state.jobSalary = 0;
+                    this.updatePortrait();
+                    this.updateUI();
+                    this.updateJobPanel();
+                }
+            });
+        }
     }
 
     validateTimeSkip(currentYear, currentEra, daysRequested) {
