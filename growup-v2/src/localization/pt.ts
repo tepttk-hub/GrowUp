@@ -1,7 +1,7 @@
 export const pt: Record<string, string> = {
   // Menu
-  'menu.logo.grow': 'GROW',
-  'menu.logo.up': 'UP',
+  'menu.logo.grow': 'GROW A',
+  'menu.logo.up': 'LIFE',
   'menu.tagline': 'Uma vida. Eras diferentes. Possibilidades infinitas.',
   'menu.new_life': 'NOVA VIDA',
   'menu.continue': 'CONTINUAR',

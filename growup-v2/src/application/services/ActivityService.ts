@@ -59,6 +59,10 @@ export function performActivity(
     return { success: false, reason: 'activity.lock.insufficient_funds' }
   }
 
+  if (state.character.attributes.energy < activity.energyCost) {
+    return { success: false, reason: 'Energia insuficiente para esta atividade.' }
+  }
+
   // Skill requirement check
   if (activity.requirements.skills) {
     for (const [skillId, required] of Object.entries(activity.requirements.skills)) {
@@ -104,12 +108,35 @@ export function performActivity(
 
   const activitiesExtra: Record<string, unknown> = {}
   if (cooldownUntil) activitiesExtra[cooldownKey] = cooldownUntil
+  const newTalents = { ...state.talents }
+  if (activity.id === 'team_sports') {
+    newTalents.football = Math.min(100, (newTalents.football ?? 0) + 2)
+    newTalents.coordination = Math.min(100, (newTalents.coordination ?? 0) + 1)
+  }
+  if (activity.id === 'coding') newTalents.programming = Math.min(100, (newTalents.programming ?? 0) + 2)
 
   const newState: GameState = {
     ...state,
     skills: { skills: newSkills },
     habits: { habits: newHabits },
     finances: { ...state.finances, balance: state.finances.balance - activity.moneyCost },
+    character: {
+      ...state.character,
+      attributes: {
+        ...state.character.attributes,
+        energy: Math.max(0, state.character.attributes.energy - activity.energyCost),
+        happiness: Math.min(100, state.character.attributes.happiness + Math.max(1, Math.round(activity.energyCost / 12))),
+        stress: Math.max(0, state.character.attributes.stress - (activity.id === 'meditation' ? 12 : 2)),
+      },
+    },
+    wellbeing: {
+      ...state.wellbeing,
+      physical: Math.min(100, state.wellbeing.physical + (activity.id.includes('sport') || activity.id.includes('training') ? 5 : 1)),
+      mental: Math.min(100, state.wellbeing.mental + (activity.id === 'meditation' || activity.id === 'reading' || activity.id === 'music' ? 5 : 2)),
+      belonging: Math.min(100, state.wellbeing.belonging + (activity.id === 'play' || activity.id.includes('team') ? 5 : 1)),
+      purpose: Math.min(100, state.wellbeing.purpose + 3),
+    },
+    talents: newTalents,
     timeline: [...state.timeline, entry],
     activities: { ...state.activities, ...activitiesExtra } as GameState['activities'],
   }

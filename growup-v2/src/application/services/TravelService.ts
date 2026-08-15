@@ -14,16 +14,85 @@ export interface PlanTripInput {
 
 export interface TravelResult { success: boolean; state: GameState; reason?: string }
 
+export interface TripEstimate {
+  distance: number
+  transport: number
+  lodging: number
+  dailyExpenses: number
+  insurance: number
+  companion: number
+  total: number
+}
+
+const COUNTRY_COORDINATES: Record<string, [number, number]> = {
+  brazil: [-15.79, -47.88], portugal: [38.72, -9.14], usa: [38.9, -77.04], france: [48.86, 2.35],
+  germany: [52.52, 13.4], italy: [41.9, 12.5], japan: [35.68, 139.69], canada: [45.42, -75.7],
+  argentina: [-34.6, -58.38], uk: [51.51, -.13], china: [39.9, 116.4], russia: [55.75, 37.62],
+  south_africa: [-30.56, 22.94],
+}
+
+const toRadians = (degrees: number) => degrees * Math.PI / 180
+const haversine = (from: [number, number], to: [number, number]) => {
+  const dLat = toRadians(to[0] - from[0])
+  const dLon = toRadians(to[1] - from[1])
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRadians(from[0])) * Math.cos(toRadians(to[0])) * Math.sin(dLon / 2) ** 2
+  return Math.round(6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)))
+}
+
+export function getTripDistance(state: GameState, destinationId: string): number {
+  const destination = TRAVEL_DESTINATIONS.find(item => item.id === destinationId)
+  if (!destination) return 0
+  const originId = state.migration?.currentCountryId ?? state.character.countryId
+  const origin = COUNTRY_COORDINATES[originId]
+  const target = destination.latitude !== undefined && destination.longitude !== undefined
+    ? [destination.latitude, destination.longitude] as [number, number]
+    : undefined
+  if (!origin || !target) return destination.distance
+  const direct = haversine(origin, target)
+  return originId === destination.countryId ? Math.max(120, direct) : Math.max(350, direct)
+}
+
+export function getTravelEligibility(state: GameState, companionNpcId?: string): { allowed: boolean; reason?: string } {
+  const age = state.simulation.exactAge.years
+  if (age < 5) return { allowed: false, reason: 'Bebês e crianças pequenas viajam apenas em eventos familiares, nunca por decisão independente.' }
+  if (age >= 18) return { allowed: true }
+  const companion = companionNpcId ? state.npcs.find(npc => npc.id === companionNpcId && npc.status === 'alive') : undefined
+  const isGuardian = companion && ['parent', 'grandparent'].includes(companion.relation)
+  if (!isGuardian) return { allowed: false, reason: age < 16 ? 'Menores de 16 anos viajam somente com pai, mãe ou responsável.' : 'Aos 16 e 17 anos, selecione um responsável para representar autorização familiar.' }
+  return { allowed: true }
+}
+
 export function getTravelState(state: GameState): TravelState {
   return state.travel ?? { history: [], countriesVisited: [state.character.countryId], totalDistance: 0, cooldownUntilDay: 0 }
 }
 
-export function calculateTripCost(state: GameState, destinationId: string, comfort: TravelComfort, durationDays: number): number {
+export function estimateTripCost(state: GameState, destinationId: string, comfort: TravelComfort, durationDays: number, companionNpcId?: string): TripEstimate {
   const destination = TRAVEL_DESTINATIONS.find(item => item.id === destinationId)
-  if (!destination) return 0
+  if (!destination) return { distance: 0, transport: 0, lodging: 0, dailyExpenses: 0, insurance: 0, companion: 0, total: 0 }
   const eraFactor = state.eraId === 'stone_age' ? 0 : state.eraId === 'ancient_age' ? .2 : state.eraId === 'middle_ages' ? .35 : state.eraId === 'exploration_age' ? .55 : 1
-  const lodging = destination.baseCost * Math.max(1, durationDays / 7) * .18
-  return Math.round((destination.baseCost + lodging) * COMFORT_MULTIPLIER[comfort] * eraFactor * (state.world.economy.costOfLivingIndex / 100))
+  const distance = getTripDistance(state, destinationId)
+  const livingIndex = state.world.economy.costOfLivingIndex / 100
+  if (state.eraId !== 'contemporary_age') {
+    const total = Math.round((destination.baseCost + destination.baseCost * Math.max(1, durationDays / 7) * .18) * COMFORT_MULTIPLIER[comfort] * eraFactor * livingIndex)
+    return { distance, transport: total, lodging: 0, dailyExpenses: 0, insurance: 0, companion: 0, total }
+  }
+  const comfortRates: Record<TravelComfort, { transport: number; lodging: number; daily: number }> = {
+    budget: { transport: .76, lodging: 55, daily: 42 }, standard: { transport: 1, lodging: 105, daily: 68 },
+    premium: { transport: 1.9, lodging: 230, daily: 120 }, luxury: { transport: 3.4, lodging: 520, daily: 260 },
+  }
+  const rate = comfortRates[comfort]
+  const international = (state.migration?.currentCountryId ?? state.character.countryId) !== destination.countryId
+  const transport = Math.round((international ? 480 + distance * .5 : 90 + distance * .22) * rate.transport * livingIndex)
+  const lodging = Math.round(Math.max(1, durationDays) * rate.lodging * livingIndex)
+  const dailyExpenses = Math.round(Math.max(1, durationDays) * rate.daily * livingIndex)
+  const insurance = international ? Math.round((85 + durationDays * 7) * livingIndex) : 0
+  const companion = companionNpcId ? Math.round(transport * .78 + lodging * .18 + dailyExpenses * .7) : 0
+  const total = transport + lodging + dailyExpenses + insurance + companion
+  return { distance, transport, lodging, dailyExpenses, insurance, companion, total }
+}
+
+export function calculateTripCost(state: GameState, destinationId: string, comfort: TravelComfort, durationDays: number, companionNpcId?: string): number {
+  return estimateTripCost(state, destinationId, comfort, durationDays, companionNpcId).total
 }
 
 export function takeTrip(state: GameState, input: PlanTripInput, random: () => number = Math.random): TravelResult {
@@ -34,7 +103,10 @@ export function takeTrip(state: GameState, input: PlanTripInput, random: () => n
   if (state.simulation.dayOfSimulation < travel.cooldownUntilDay) return { success: false, state, reason: 'Você precisa descansar antes de viajar novamente.' }
   const companion = input.companionNpcId ? state.npcs.find(npc => npc.id === input.companionNpcId && npc.status === 'alive') : undefined
   if (input.companionNpcId && !companion) return { success: false, state, reason: 'O acompanhante não está disponível.' }
-  const cost = calculateTripCost(state, input.destinationId, input.comfort, input.durationDays)
+  const eligibility = getTravelEligibility(state, input.companionNpcId)
+  if (!eligibility.allowed) return { success: false, state, reason: eligibility.reason }
+  const estimate = estimateTripCost(state, input.destinationId, input.comfort, input.durationDays, input.companionNpcId)
+  const cost = estimate.total
   if (state.finances.balance < cost) return { success: false, state, reason: `Saldo insuficiente. A viagem custa $${cost}.` }
 
   const comfortBonus = { budget: -3, standard: 0, premium: 4, luxury: 8 }[input.comfort]
@@ -56,7 +128,7 @@ export function takeTrip(state: GameState, input: PlanTripInput, random: () => n
       ...state,
       character: { ...state.character, attributes: { ...state.character.attributes, happiness: clamp(state.character.attributes.happiness + happinessGain), stress: clamp(state.character.attributes.stress + stressDelta), energy: clamp(state.character.attributes.energy - Math.max(4, input.durationDays / 3)) } },
       finances: { ...state.finances, balance: state.finances.balance - cost, annualExpenses: state.finances.annualExpenses + cost, transactions: [...state.finances.transactions, { date: { ...state.simulation.currentDate }, description: `travel.${destination.id}`, amount: -cost, type: 'expense' }] },
-      travel: { history: [...travel.history, record], countriesVisited, totalDistance: travel.totalDistance + destination.distance, cooldownUntilDay: state.simulation.dayOfSimulation + 30 },
+      travel: { history: [...travel.history, record], countriesVisited, totalDistance: travel.totalDistance + estimate.distance, cooldownUntilDay: state.simulation.dayOfSimulation + 30 },
       npcs,
       eventFlags: [...new Set([...state.eventFlags, 'recent_travel', `visited_${destination.countryId}`, `trip_outcome_${outcome}`])],
       timeline: [...state.timeline, { id: uuidv4(), lifeId: state.lifeId, occurredAt: { ...state.simulation.currentDate }, category: 'travel', titleKey: `${destination.icon} Viagem para ${destination.name}`, descriptionKey: outcome === 'great' ? 'Uma experiência inesquecível.' : outcome === 'difficult' ? 'A viagem trouxe imprevistos e histórias.' : 'A viagem correu bem e ampliou seus horizontes.', metadata: { destinationId: destination.id, purpose: input.purpose, comfort: input.comfort, cost, companionNpcId: companion?.id, outcome } }],

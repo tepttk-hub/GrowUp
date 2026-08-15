@@ -1,15 +1,21 @@
-# Continuidade do GROWLIFE v5.0
+# Continuidade do Grow a Life v5.2
 
-Este arquivo registra o estado entregue depois da atualização **Carreiras & Viagens**.
+Este arquivo registra o estado entregue depois da atualização **Efeito Borboleta**.
 
 ## O que está pronto
 
 - Correção da tela branca causada pela lista de países do modo Segunda Guerra.
 - Carreiras 2.0 com entrevista, experiência, desempenho, jornada semanal, aumentos, promoções, demissão, aposentadoria e pensão.
 - Viagens 1.0 com 14 destinos históricos, propósito, conforto, duração, acompanhante, custo, risco, passaporte e diário.
+- Preços de viagem contemporânea recalibrados por distância real desde a residência e divididos em transporte, hospedagem, gastos diários, seguro e acompanhante.
+- Regras etárias para viagem, migração, naturalização e amizades; árvore genealógica visual e marcos sociais progressivos.
+- Banco validado de 1.000 eventos contemporâneos conectado ao fluxo de nova vida.
 - Integração das duas mecânicas com finanças, atributos, relacionamentos, timeline e passagem do tempo.
-- Migração automática de saves para o schema 4.
-- Versão atualizada para 5.0.0 e documentação principal revisada.
+- Migração automática de saves para o schema 6, incluindo equilíbrio, desenvolvimento, provas e futebol.
+- Centro de Vida com cinco dimensões de bem-estar, planos de rotina e atividades funcionais.
+- Central de Carreira redesenhada com adequação de vagas, filtros e orientação do próximo passo.
+- Teste de estabilidade com 100 vidas completas simuladas automaticamente.
+- Versão atualizada para 5.2.0 e documentação principal revisada.
 
 ## Como executar
 
@@ -30,8 +36,8 @@ npm run electron:dev
 ## Validação de referência
 
 ```text
-Test Files  29 passed (29)
-Tests       184 passed (184)
+Test Files  32 passed (32)
+Tests       200 passed (200)
 Build       TypeScript + Vite + Electron aprovado
 ```
 

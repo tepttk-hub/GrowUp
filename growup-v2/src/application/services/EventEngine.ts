@@ -252,6 +252,15 @@ export function resolveEventChoice(
     : evt.category === 'fama' || evt.category === 'sociedade' ? 'public' : 'social'
   const reputations = { ...state.reputations }
   if (consequences.reputation !== undefined) reputations[reputationContext] = Math.max(-100, Math.min(100, reputations[reputationContext] + consequences.reputation))
+  const talents = { ...state.talents }
+  Object.entries(consequences.talents ?? {}).forEach(([talent, delta]) => {
+    talents[talent] = Math.max(0, Math.min(100, (talents[talent] ?? 0) + delta))
+  })
+  const skills = { ...state.skills.skills }
+  Object.entries(consequences.skills ?? {}).forEach(([skill, delta]) => {
+    const current = skills[skill] ?? { level: 0, xp: 0 }
+    skills[skill] = { ...current, level: Math.max(0, Math.min(100, current.level + delta)) }
+  })
 
   const status = consequences.isFatal || attrs.health <= 0 ? 'dead' : state.status
 
@@ -297,6 +306,12 @@ export function resolveEventChoice(
     career,
     education,
     relationships,
+    skills: { skills },
+    talents,
+    development: Object.keys(consequences.talents ?? {}).length ? {
+      ...state.development,
+      butterflyMoments: [...state.development.butterflyMoments, { eventId: evt.eventId, choiceId, occurredAt: { ...evt.triggeredAt }, effects: { ...(consequences.talents ?? {}) } }],
+    } : state.development,
     reputations,
     narrative: { ...state.narrative, memories },
     timeline: [...state.timeline, timelineEntry],

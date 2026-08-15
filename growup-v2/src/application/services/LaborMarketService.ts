@@ -11,6 +11,7 @@ const marketJobs = (state: GameState) => JOBS_SEED.filter(job =>
 
 export function refreshJobMarket(state: GameState, random: () => number = Math.random): GameState {
   const year = state.simulation.currentDate.year
+  if (state.simulation.exactAge.years < 16) return { ...state, world: { ...state.world, jobMarket: { vacancies: [], lastRefreshYear: year } } }
   if (state.world.jobMarket.lastRefreshYear === year && state.world.jobMarket.vacancies.some(v => v.expiresYear >= year)) return state
   const economy = state.world.economy
   const activeCompanies = state.world.companies.filter(company => company.active)

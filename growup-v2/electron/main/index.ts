@@ -34,8 +34,8 @@ function createWindow() {
       mainWindow.loadFile(indexPath)
     } else {
       dialog.showErrorBox(
-        'GROW UP - arquivos ausentes',
-        'O aplicativo não encontrou o build do jogo. Execute GROWUP.cmd novamente.',
+        'Grow a Life - arquivos ausentes',
+        'O aplicativo não encontrou o build do jogo. Execute o iniciador novamente.',
       )
       app.quit()
       return

@@ -12,8 +12,8 @@ await mkdir(outputRoot, { recursive: true })
 await cp(electronDist, outputRoot, { recursive: true })
 
 const electronExe = path.join(outputRoot, 'electron.exe')
-const growupExe = path.join(outputRoot, 'GROWUP.exe')
-await rename(electronExe, growupExe)
+const gameExe = path.join(outputRoot, 'GrowALife.exe')
+await rename(electronExe, gameExe)
 
 await mkdir(appDir, { recursive: true })
 await cp(path.join(projectRoot, 'dist'), path.join(appDir, 'dist'), { recursive: true })
@@ -22,7 +22,7 @@ await cp(path.join(projectRoot, 'dist-electron'), path.join(appDir, 'dist-electr
 const sourcePackage = JSON.parse(await readFile(path.join(projectRoot, 'package.json'), 'utf8'))
 await writeFile(path.join(appDir, 'package.json'), JSON.stringify({
   name: sourcePackage.name,
-  productName: 'GROW UP',
+  productName: 'Grow a Life',
   version: sourcePackage.version,
   main: 'dist-electron/main/index.js',
 }, null, 2))

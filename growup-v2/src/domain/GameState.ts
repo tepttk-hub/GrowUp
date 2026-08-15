@@ -6,7 +6,7 @@ import type { LifeMemory } from './memories/LifeMemory'
 import type { WorldState } from './world/WorldState'
 import type { MigrationState } from './migration/MigrationDefinition'
 
-export const CURRENT_SCHEMA_VERSION = 4
+export const CURRENT_SCHEMA_VERSION = 6
 
 export type GameStatus = 'active' | 'dead' | 'completed'
 
@@ -65,6 +65,16 @@ export interface EducationState {
   level: 'none' | 'early_childhood' | 'primary' | 'secondary' | 'higher'
   progress: number // 0-100
   performance: number // 0-100
+  lastExamYear?: number
+  examHistory: Array<{ year: number; score: number; strategy: 'prepared' | 'creative' | 'quick'; knowledgeGain: number }>
+}
+
+export type LearningProfile = 'balanced' | 'variable_attention' | 'deep_focus' | 'kinesthetic'
+
+export interface DevelopmentState {
+  learningProfile: LearningProfile
+  learningProfileRevealed: boolean
+  butterflyMoments: Array<{ eventId: string; choiceId: string; occurredAt: SimulationDate; effects: Record<string, number> }>
 }
 
 export interface ActivityState {
@@ -96,6 +106,15 @@ export interface CareerState {
   pendingVacancyId?: string
   pendingInterview?: import('./careers/InterviewSystem').InterviewState
   lastActionAtDay?: number
+  football?: {
+    matchesPlayed: number
+    goals: number
+    assists: number
+    condition: number
+    injuryDaysRemaining: number
+    nextMatchDay: number
+    pendingMatch?: { id: string; opponent: string; difficulty: number; minute: number }
+  }
 }
 
 export type TravelPurpose = 'vacation' | 'family' | 'business' | 'pilgrimage' | 'exploration'
@@ -162,6 +181,15 @@ export interface RoutineState {
   sports: number; hobbies: number; rest: number; personalProjects: number
 }
 
+export interface WellbeingState {
+  physical: number
+  mental: number
+  belonging: number
+  security: number
+  purpose: number
+  lastUpdatedDay: number
+}
+
 export interface NewsState {
   recentHeadlines: string[]
 }
@@ -199,6 +227,8 @@ export interface EventChoice {
     friendship?: number
     familyRelationship?: number
     professionalExperience?: number
+    talents?: Record<string, number>
+    skills?: Record<string, number>
   }
   readonly flagsAdd?: string[]
   readonly flagsRemove?: string[]
@@ -237,6 +267,7 @@ export interface GameState {
   family: FamilyState
   simulation: SimulationState
   education: EducationState
+  development: DevelopmentState
   activities: ActivityState
   habits: HabitState
   skills: SkillState
@@ -251,6 +282,7 @@ export interface GameState {
   reputations: Record<ReputationContext, number>
   narrative: NarrativeState
   routine: RoutineState
+  wellbeing: WellbeingState
   talents: Record<string, number>
   world: WorldState
   news: NewsState

@@ -9,6 +9,7 @@ export const JobDefinitionSchema = z.object({
   minimumAge: z.number().min(16),
   educationRequired: z.string().optional(),
   skillsRequired: z.record(z.number()).optional(),
+  talentsRequired: z.record(z.number()).optional(),
   monthlySalary: z.number().min(0),
   scheduleDaysPerWeek: z.number().min(1).max(7),
   recruitmentMethod: z.enum(['application', 'apprenticeship', 'guild', 'patronage', 'military', 'family']),

@@ -8,6 +8,35 @@ export interface EducationEnrollResult {
   newState?: GameState
 }
 
+export type ExamStrategy = 'prepared' | 'creative' | 'quick'
+
+export function canTakeAnnualExam(state: GameState): { allowed: boolean; reason?: string } {
+  const age = state.simulation.exactAge.years
+  if (!state.education.isEnrolled) return { allowed: false, reason: 'Matricule-se para fazer provas.' }
+  if (age < 6 || age > 18) return { allowed: false, reason: 'A prova anual está disponível dos 6 aos 18 anos.' }
+  if (state.education.lastExamYear === state.simulation.currentDate.year) return { allowed: false, reason: 'A prova deste ano já foi realizada.' }
+  return { allowed: true }
+}
+
+export function takeAnnualExam(state: GameState, strategy: ExamStrategy, random: () => number = Math.random): EducationEnrollResult {
+  const eligibility = canTakeAnnualExam(state)
+  if (!eligibility.allowed) return { success: false, reason: eligibility.reason }
+  const profile = state.development.learningProfile
+  const strategyBonus = strategy === 'prepared' ? state.character.attributes.discipline * .16 : strategy === 'creative' ? (state.talents.creativity ?? 0) * .18 + state.character.attributes.confidence * .08 : random() * 18
+  const profileBonus = profile === 'balanced' ? 6 : profile === 'deep_focus' && strategy === 'prepared' ? 10 : profile === 'variable_attention' && strategy === 'creative' ? 11 : profile === 'kinesthetic' && strategy === 'creative' ? 6 : -2
+  const score = Math.max(0, Math.min(100, Math.round(state.education.performance * .42 + state.character.attributes.intelligence * .28 + strategyBonus + profileBonus + (random() - .5) * 10)))
+  const knowledgeGain = Math.max(1, Math.round(score / 18))
+  const energyCost = strategy === 'prepared' ? 14 : strategy === 'creative' ? 10 : 5
+  const entry = { id: uuidv4(), lifeId: state.lifeId, occurredAt: { ...state.simulation.currentDate }, category: 'education', titleKey: score >= 70 ? '📝 Prova anual concluída com destaque' : '📝 Prova anual concluída', descriptionKey: `Resultado: ${score}/100. Conhecimento adquirido: +${knowledgeGain}.`, metadata: { score, strategy, learningProfile: profile } }
+  return { success: true, newState: {
+    ...state,
+    education: { ...state.education, lastExamYear: state.simulation.currentDate.year, performance: Math.min(100, state.education.performance + (score >= 70 ? 4 : 1)), examHistory: [...state.education.examHistory, { year: state.simulation.currentDate.year, score, strategy, knowledgeGain }] },
+    character: { ...state.character, attributes: { ...state.character.attributes, energy: Math.max(0, state.character.attributes.energy - energyCost), stress: Math.min(100, state.character.attributes.stress + (strategy === 'quick' ? 2 : 5)), intelligence: Math.min(100, state.character.attributes.intelligence + knowledgeGain) } },
+    talents: { ...state.talents, academic: Math.min(100, (state.talents.academic ?? 0) + Math.round(score / 20)) },
+    timeline: [...state.timeline, entry],
+  } }
+}
+
 function levelForAge(age: number): GameState['education']['level'] {
   if (age < 4) return 'none'
   if (age < 6) return 'early_childhood'

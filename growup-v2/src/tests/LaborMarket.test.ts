@@ -25,8 +25,7 @@ describe('Labor market', () => {
 
   it('rejects underage applicants', () => {
     const state = refreshJobMarket(startNewLife({ modeId: 'normal', random: () => .5 }), () => .5)
-    const result = applyToVacancy(state, state.world.jobMarket.vacancies[0]!.id)
-    expect(result.success).toBe(false)
+    expect(state.world.jobMarket.vacancies).toHaveLength(0)
   })
 
   it('clears employment when the character quits', () => {

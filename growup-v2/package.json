@@ -1,8 +1,8 @@
 {
   "name": "growup-v2",
   "private": true,
-  "version": "5.0.0",
-  "description": "GROW UP — Life Simulation Game V2",
+  "version": "5.2.0",
+  "description": "Grow a Life — Life Simulation Game",
   "main": "dist-electron/main/index.js",
   "scripts": {
     "dev": "node scripts/start-vite.mjs",
@@ -21,39 +21,39 @@
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
   },
   "dependencies": {
+    "i18next": "^23.11.5",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "zustand": "^4.5.2",
-    "zod": "^3.23.8",
-    "i18next": "^23.11.5",
     "react-i18next": "^14.1.2",
     "use-sync-external-store": "1.2.0",
-    "uuid": "^9.0.1"
+    "uuid": "^11.1.1",
+    "zod": "^3.23.8",
+    "zustand": "^4.5.2"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^6.4.6",
+    "@testing-library/react": "^16.0.0",
+    "@types/node": "^20.14.9",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@types/uuid": "^9.0.8",
-    "@types/node": "^20.14.9",
+    "@typescript-eslint/eslint-plugin": "^7.15.0",
+    "@typescript-eslint/parser": "^7.15.0",
     "@vitejs/plugin-react": "^4.3.1",
-    "typescript": "^5.2.2",
-    "vite": "^5.3.1",
-    "vitest": "^1.6.0",
     "@vitest/ui": "^1.6.0",
-    "@testing-library/react": "^16.0.0",
-    "@testing-library/jest-dom": "^6.4.6",
-    "jsdom": "^24.1.0",
     "concurrently": "^8.2.2",
-    "wait-on": "^7.2.0",
     "electron": "^31.0.0",
     "electron-builder": "^24.13.3",
     "eslint": "^8.57.0",
-    "@typescript-eslint/eslint-plugin": "^7.15.0",
-    "@typescript-eslint/parser": "^7.15.0"
+    "jsdom": "^24.1.0",
+    "typescript": "^5.2.2",
+    "vite": "^5.3.1",
+    "vitest": "^1.6.0",
+    "wait-on": "^7.2.0"
   },
   "build": {
     "appId": "com.growup.v2",
-    "productName": "GROW UP",
+    "productName": "Grow a Life",
     "directories": {
       "output": "release"
     },
@@ -62,18 +62,22 @@
       "dist-electron/**/*"
     ],
     "win": {
-      "executableName": "GROWUP",
+      "executableName": "GrowALife",
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         },
         {
           "target": "portable",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ]
     },
-    "artifactName": "GROWUP-${version}-${arch}.${ext}"
+    "artifactName": "Grow-a-Life-${version}-${arch}.${ext}"
   }
 }

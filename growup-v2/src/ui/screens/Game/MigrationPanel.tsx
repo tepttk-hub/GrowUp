@@ -1,74 +1,101 @@
-import { useState } from 'react'
-import type { GameState } from '../../../domain/GameState'
-import { MigrationService } from '../../../application/services/MigrationService'
-import type { MigrationMotive, MigrationType, ResidenceStatus } from '../../../domain/migration/MigrationDefinition'
-import styles from './MigrationPanel.module.css'
+import { useState } from "react";
+import type { GameState } from "../../../domain/GameState";
+import { MigrationService } from "../../../application/services/MigrationService";
+import type {
+  MigrationMotive,
+  MigrationType,
+  ResidenceStatus,
+} from "../../../domain/migration/MigrationDefinition";
+import styles from "./MigrationPanel.module.css";
 
 interface Props {
-  state: GameState
-  translate: (key: string) => string
-  onUpdateState: (newState: GameState) => void
-  disabled: boolean
+  state: GameState;
+  translate: (key: string) => string;
+  onUpdateState: (newState: GameState) => void;
+  disabled: boolean;
 }
 
 const AVAILABLE_DESTINATIONS = [
-  { id: 'brazil', label: 'Brasil 🇧🇷' },
-  { id: 'portugal', label: 'Portugal 🇵🇹' },
-  { id: 'usa', label: 'Estados Unidos 🇺🇸' },
-  { id: 'france', label: 'França 🇫🇷' },
-  { id: 'germany', label: 'Alemanha 🇩🇪' },
-  { id: 'italy', label: 'Itália 🇮🇹' },
-  { id: 'japan', label: 'Japão 🇯🇵' },
-  { id: 'canada', label: 'Canadá 🇨🇦' },
-  { id: 'argentina', label: 'Argentina 🇦🇷' },
-  { id: 'uk', label: 'Reino Unido 🇬🇧' },
-]
+  { id: "brazil", label: "Brasil 🇧🇷" },
+  { id: "portugal", label: "Portugal 🇵🇹" },
+  { id: "usa", label: "Estados Unidos 🇺🇸" },
+  { id: "france", label: "França 🇫🇷" },
+  { id: "germany", label: "Alemanha 🇩🇪" },
+  { id: "italy", label: "Itália 🇮🇹" },
+  { id: "japan", label: "Japão 🇯🇵" },
+  { id: "canada", label: "Canadá 🇨🇦" },
+  { id: "argentina", label: "Argentina 🇦🇷" },
+  { id: "uk", label: "Reino Unido 🇬🇧" },
+];
 
 export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
-  const [selectedTarget, setSelectedTarget] = useState<string>('')
-  const [selectedMotive, setSelectedMotive] = useState<MigrationMotive>('job')
-  const [selectedType] = useState<MigrationType>('permanent')
-  const [selectedStatus, setSelectedStatus] = useState<ResidenceStatus>('work_visa')
+  const [selectedTarget, setSelectedTarget] = useState<string>("");
+  const [selectedMotive, setSelectedMotive] = useState<MigrationMotive>("job");
+  const [selectedType] = useState<MigrationType>("permanent");
+  const [selectedStatus, setSelectedStatus] =
+    useState<ResidenceStatus>("work_visa");
 
-  const migrationState = state.migration || MigrationService.createInitialState(state.character.countryId, state.simulation.currentDate)
+  const migrationState =
+    state.migration ||
+    MigrationService.createInitialState(
+      state.character.countryId,
+      state.simulation.currentDate,
+    );
+  const migrationEligibility = MigrationService.getMigrationEligibility(state, {
+    scope: "individual",
+  });
+  const naturalizationEligibility =
+    MigrationService.getNaturalizationEligibility(state);
 
-  const currentCountryLabel = AVAILABLE_DESTINATIONS.find(d => d.id === migrationState.currentCountryId)?.label || migrationState.currentCountryId.toUpperCase()
-  const birthCountryLabel = AVAILABLE_DESTINATIONS.find(d => d.id === migrationState.birthCountryId)?.label || migrationState.birthCountryId.toUpperCase()
+  const currentCountryLabel =
+    AVAILABLE_DESTINATIONS.find((d) => d.id === migrationState.currentCountryId)
+      ?.label || migrationState.currentCountryId.toUpperCase();
+  const birthCountryLabel =
+    AVAILABLE_DESTINATIONS.find((d) => d.id === migrationState.birthCountryId)
+      ?.label || migrationState.birthCountryId.toUpperCase();
 
   const handleMigrate = () => {
-    if (!selectedTarget || disabled) return
+    if (!selectedTarget || disabled) return;
     const result = MigrationService.migrate(state, {
       targetCountryId: selectedTarget,
       type: selectedType,
       motive: selectedMotive,
-      scope: 'individual',
+      scope: "individual",
       status: selectedStatus,
-    })
+    });
     if (result.success && result.newState) {
-      onUpdateState(result.newState)
-      setSelectedTarget('')
+      onUpdateState(result.newState);
+      setSelectedTarget("");
     }
-  }
+  };
 
   const handleNaturalize = () => {
-    if (disabled) return
-    const newState = MigrationService.grantCitizenship(state, migrationState.currentCountryId, 'naturalization')
-    onUpdateState(newState)
-  }
+    if (disabled) return;
+    const newState = MigrationService.grantCitizenship(
+      state,
+      migrationState.currentCountryId,
+      "naturalization",
+    );
+    onUpdateState(newState);
+  };
 
   const handleReturnHome = () => {
-    if (disabled || migrationState.currentCountryId === migrationState.birthCountryId) return
+    if (
+      disabled ||
+      migrationState.currentCountryId === migrationState.birthCountryId
+    )
+      return;
     const result = MigrationService.migrate(state, {
       targetCountryId: migrationState.birthCountryId,
-      type: 'permanent',
-      motive: 'return',
-      scope: 'individual',
-      status: 'citizen',
-    })
+      type: "permanent",
+      motive: "return",
+      scope: "individual",
+      status: "citizen",
+    });
     if (result.success && result.newState) {
-      onUpdateState(result.newState)
+      onUpdateState(result.newState);
     }
-  }
+  };
 
   return (
     <div className={styles.panel}>
@@ -76,7 +103,10 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
         <div>
           <span>IMIGRAÇÃO & RESIDÊNCIA</span>
           <h3>Trajetória e Cidadania</h3>
-          <p>Acompanhe sua naturalidade, residência atual, passaportes e deslocamentos.</p>
+          <p>
+            Acompanhe sua naturalidade, residência atual, passaportes e
+            deslocamentos.
+          </p>
         </div>
       </header>
 
@@ -85,26 +115,36 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
           <span className={styles.cardLabel}>📍 Residência Atual</span>
           <div className={styles.cardValue}>
             {currentCountryLabel}
-            <span className={styles.badge}>{migrationState.residenceStatus}</span>
+            <span className={styles.badge}>
+              {migrationState.residenceStatus}
+            </span>
           </div>
-          <small style={{ color: '#9ca3af', fontSize: '0.8rem' }}>
+          <small style={{ color: "#9ca3af", fontSize: "0.8rem" }}>
             Residente desde o ano {migrationState.residenceSince.year}
           </small>
         </div>
 
         <div className={styles.card}>
-          <span className={styles.cardLabel}>👶 Naturalidade (Local de Nascimento)</span>
+          <span className={styles.cardLabel}>
+            👶 Naturalidade (Local de Nascimento)
+          </span>
           <div className={styles.cardValue}>{birthCountryLabel}</div>
-          <small style={{ color: '#9ca3af', fontSize: '0.8rem' }}>Jus Soli · Inalterável</small>
+          <small style={{ color: "#9ca3af", fontSize: "0.8rem" }}>
+            Jus Soli · Inalterável
+          </small>
         </div>
 
         <div className={styles.card}>
           <span className={styles.cardLabel}>🌍 Herança Cultural & Étnica</span>
           <div className={styles.cardValue}>
-            {migrationState.nationalities.map(n => {
-              const label = AVAILABLE_DESTINATIONS.find(d => d.id === n)?.label || n.toUpperCase()
-              return label
-            }).join(', ')}
+            {migrationState.nationalities
+              .map((n) => {
+                const label =
+                  AVAILABLE_DESTINATIONS.find((d) => d.id === n)?.label ||
+                  n.toUpperCase();
+                return label;
+              })
+              .join(", ")}
           </div>
         </div>
       </div>
@@ -114,15 +154,17 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
       </div>
 
       <div className={styles.citizenshipsList}>
-        {migrationState.citizenships.map(cit => {
-          const label = AVAILABLE_DESTINATIONS.find(d => d.id === cit.countryId)?.label || cit.countryId.toUpperCase()
+        {migrationState.citizenships.map((cit) => {
+          const label =
+            AVAILABLE_DESTINATIONS.find((d) => d.id === cit.countryId)?.label ||
+            cit.countryId.toUpperCase();
           return (
             <div key={cit.countryId} className={styles.citizenshipPill}>
               <span>🛂 {label}</span>
               <small>({cit.type})</small>
               {cit.isPrimary && <span className={styles.badge}>Principal</span>}
             </div>
-          )
+          );
         })}
       </div>
 
@@ -132,45 +174,104 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
 
       <div className={styles.actionsGrid}>
         {migrationState.currentCountryId !== migrationState.birthCountryId && (
-          <button className={styles.actionButton} onClick={handleReturnHome} disabled={disabled}>
+          <button
+            className={styles.actionButton}
+            onClick={handleReturnHome}
+            disabled={disabled}
+          >
             <strong>🏠 Retornar à Pátria de Origem</strong>
             <small>Voltar a viver em {birthCountryLabel}</small>
           </button>
         )}
 
-        {!migrationState.citizenships.some(c => c.countryId === migrationState.currentCountryId) && (
-          <button className={styles.actionButton} onClick={handleNaturalize} disabled={disabled}>
+        {!migrationState.citizenships.some(
+          (c) => c.countryId === migrationState.currentCountryId,
+        ) && (
+          <button
+            className={styles.actionButton}
+            onClick={handleNaturalize}
+            disabled={disabled || !naturalizationEligibility.allowed}
+          >
             <strong>📜 Solicitar Naturalização / Cidadania</strong>
-            <small>Adquirir o passaporte de {currentCountryLabel}</small>
+            <small>
+              {naturalizationEligibility.allowed
+                ? `Adquirir o passaporte de ${currentCountryLabel}`
+                : naturalizationEligibility.reason}
+            </small>
           </button>
         )}
       </div>
 
-      <div style={{ background: 'rgba(0,0,0,0.2)', padding: '16px', borderRadius: '10px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+      <div
+        style={{
+          background: "rgba(0,0,0,0.2)",
+          padding: "16px",
+          borderRadius: "10px",
+          display: "flex",
+          flexDirection: "column",
+          gap: "12px",
+        }}
+      >
         <h5 style={{ margin: 0 }}>🌍 Solicitar Mudança de País</h5>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '10px' }}>
+        {!migrationEligibility.allowed && (
+          <div className={styles.ageRule}>
+            🛡️ {migrationEligibility.reason} Mudanças familiares podem ocorrer
+            por eventos e decisões dos responsáveis.
+          </div>
+        )}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+            gap: "10px",
+          }}
+        >
           <div>
-            <label style={{ fontSize: '0.8rem', color: '#9ca3af' }}>País de Destino:</label>
+            <label style={{ fontSize: "0.8rem", color: "#9ca3af" }}>
+              País de Destino:
+            </label>
             <select
               value={selectedTarget}
-              onChange={e => setSelectedTarget(e.target.value)}
-              style={{ width: '100%', padding: '8px', background: '#111', color: '#fff', borderRadius: '6px', border: '1px solid #444' }}
-              disabled={disabled}
+              onChange={(e) => setSelectedTarget(e.target.value)}
+              style={{
+                width: "100%",
+                padding: "8px",
+                background: "#111",
+                color: "#fff",
+                borderRadius: "6px",
+                border: "1px solid #444",
+              }}
+              disabled={disabled || !migrationEligibility.allowed}
             >
               <option value="">Selecione o Destino...</option>
-              {AVAILABLE_DESTINATIONS.filter(d => d.id !== migrationState.currentCountryId).map(d => (
-                <option key={d.id} value={d.id}>{d.label}</option>
+              {AVAILABLE_DESTINATIONS.filter(
+                (d) => d.id !== migrationState.currentCountryId,
+              ).map((d) => (
+                <option key={d.id} value={d.id}>
+                  {d.label}
+                </option>
               ))}
             </select>
           </div>
 
           <div>
-            <label style={{ fontSize: '0.8rem', color: '#9ca3af' }}>Motivo da Mudança:</label>
+            <label style={{ fontSize: "0.8rem", color: "#9ca3af" }}>
+              Motivo da Mudança:
+            </label>
             <select
               value={selectedMotive}
-              onChange={e => setSelectedMotive(e.target.value as MigrationMotive)}
-              style={{ width: '100%', padding: '8px', background: '#111', color: '#fff', borderRadius: '6px', border: '1px solid #444' }}
-              disabled={disabled}
+              onChange={(e) =>
+                setSelectedMotive(e.target.value as MigrationMotive)
+              }
+              style={{
+                width: "100%",
+                padding: "8px",
+                background: "#111",
+                color: "#fff",
+                borderRadius: "6px",
+                border: "1px solid #444",
+              }}
+              disabled={disabled || !migrationEligibility.allowed}
             >
               <option value="job">Trabalho / Carreira 💼</option>
               <option value="education">Estudos / Universidade 🎓</option>
@@ -182,12 +283,23 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
           </div>
 
           <div>
-            <label style={{ fontSize: '0.8rem', color: '#9ca3af' }}>Tipo de Visto/Residência:</label>
+            <label style={{ fontSize: "0.8rem", color: "#9ca3af" }}>
+              Tipo de Visto/Residência:
+            </label>
             <select
               value={selectedStatus}
-              onChange={e => setSelectedStatus(e.target.value as ResidenceStatus)}
-              style={{ width: '100%', padding: '8px', background: '#111', color: '#fff', borderRadius: '6px', border: '1px solid #444' }}
-              disabled={disabled}
+              onChange={(e) =>
+                setSelectedStatus(e.target.value as ResidenceStatus)
+              }
+              style={{
+                width: "100%",
+                padding: "8px",
+                background: "#111",
+                color: "#fff",
+                borderRadius: "6px",
+                border: "1px solid #444",
+              }}
+              disabled={disabled || !migrationEligibility.allowed}
             >
               <option value="work_visa">Visto de Trabalho</option>
               <option value="student_visa">Visto de Estudante</option>
@@ -199,9 +311,11 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
 
         <button
           className="btn btn-primary"
-          style={{ alignSelf: 'flex-start', marginTop: '6px' }}
+          style={{ alignSelf: "flex-start", marginTop: "6px" }}
           onClick={handleMigrate}
-          disabled={disabled || !selectedTarget}
+          disabled={
+            disabled || !selectedTarget || !migrationEligibility.allowed
+          }
         >
           Confirmar Mudança de País
         </button>
@@ -212,16 +326,24 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
       </div>
 
       {migrationState.history.length === 0 ? (
-        <p className={styles.emptyText}>Você permaneceu em seu país de nascimento durante toda a vida.</p>
+        <p className={styles.emptyText}>
+          Você permaneceu em seu país de nascimento durante toda a vida.
+        </p>
       ) : (
         <div className={styles.historyTimeline}>
-          {migrationState.history.map(item => {
-            const fromName = AVAILABLE_DESTINATIONS.find(d => d.id === item.fromCountryId)?.label || item.fromCountryId.toUpperCase()
-            const toName = AVAILABLE_DESTINATIONS.find(d => d.id === item.toCountryId)?.label || item.toCountryId.toUpperCase()
+          {migrationState.history.map((item) => {
+            const fromName =
+              AVAILABLE_DESTINATIONS.find((d) => d.id === item.fromCountryId)
+                ?.label || item.fromCountryId.toUpperCase();
+            const toName =
+              AVAILABLE_DESTINATIONS.find((d) => d.id === item.toCountryId)
+                ?.label || item.toCountryId.toUpperCase();
             return (
               <div key={item.id} className={styles.timelineItem}>
                 <div className={styles.timelineLeft}>
-                  <span className={styles.timelineDate}>Ano {item.date.year} (Aos {item.age} Anos)</span>
+                  <span className={styles.timelineDate}>
+                    Ano {item.date.year} (Aos {item.age} Anos)
+                  </span>
                   <div className={styles.timelineMove}>
                     {fromName} ➔ {toName}
                   </div>
@@ -230,10 +352,10 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
                   </span>
                 </div>
               </div>
-            )
+            );
           })}
         </div>
       )}
     </div>
-  )
+  );
 }

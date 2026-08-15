@@ -51,7 +51,9 @@ describe('Living world foundations', () => {
     delete (legacy as unknown as Record<string, unknown>).world
     delete (legacy as unknown as Record<string, unknown>).narrative
     const migrated = SaveManager.migrate(legacy)
-    expect(migrated.schemaVersion).toBe(4)
+    expect(migrated.schemaVersion).toBe(6)
+    expect(migrated.development.learningProfile).toBeDefined()
+    expect(migrated.education.examHistory).toEqual([])
     expect(migrated.world.economy.costOfLivingIndex).toBe(100)
     expect(migrated.narrative.memories).toEqual([])
   })

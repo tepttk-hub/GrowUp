@@ -13,6 +13,9 @@ import { refreshJobMarket } from './LaborMarketService'
 import { simulateFamilyLife } from './FamilyLifeService'
 import { evaluateMortality } from './MortalityService'
 import { simulateCareer } from './CareerService'
+import { simulateWellbeing } from './WellbeingService'
+import { simulateSocialDevelopment } from './SocialDevelopmentService'
+import { simulateDevelopment } from './DevelopmentService'
 
 export type TimeAdvanceResult =
   | { advanced: true; daysProcessed: number }
@@ -98,7 +101,7 @@ export function advanceTime(
       }]
     : state.timeline
 
-  const simulatedState: GameState = simulateCareer(simulateFamilyLife(refreshJobMarket(processEconomicCycle(simulateCompanies(simulateLifeDevelopment(simulatePersistentWorld({
+  const simulatedState: GameState = simulateDevelopment(simulateSocialDevelopment(simulateWellbeing(simulateCareer(simulateFamilyLife(refreshJobMarket(processEconomicCycle(simulateCompanies(simulateLifeDevelopment(simulatePersistentWorld({
     ...state,
     simulation: {
       ...state.simulation,
@@ -109,7 +112,7 @@ export function advanceTime(
     achievements,
     timeline,
     status: reachedModeEnd ? 'completed' : state.status,
-  }, processedDays), processedDays), processedDays), processedDays)), processedDays), processedDays)
+  }, processedDays), processedDays), processedDays), processedDays)), processedDays), processedDays), processedDays), state.simulation.exactAge.years), state.simulation.exactAge.years)
   const newState = reachedModeEnd ? simulatedState : evaluateMortality(simulatedState, processedDays)
 
   return { newState, result: { advanced: true, daysProcessed: processedDays } }

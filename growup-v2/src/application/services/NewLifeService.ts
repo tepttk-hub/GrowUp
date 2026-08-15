@@ -14,6 +14,7 @@ import { generateFamily } from './FamilyGeneratorService'
 import { MigrationService } from './MigrationService'
 import { HistoricalNameEngine } from './HistoricalNameEngine'
 import { NPCSchema } from '../../domain/characters/NPC'
+import { createInitialWellbeing } from './WellbeingService'
 
 export interface NewLifeConfig {
   modeId: GameModeId
@@ -121,6 +122,12 @@ export function startNewLife(config: NewLifeConfig): GameState {
       level: 'none',
       progress: 0,
       performance: 50,
+      examHistory: [],
+    },
+    development: {
+      learningProfile: random() < .55 ? 'balanced' : random() < .34 ? 'variable_attention' : random() < .5 ? 'deep_focus' : 'kinesthetic',
+      learningProfileRevealed: false,
+      butterflyMoments: [],
     },
     activities: { activeActivityIds: [] },
     habits: { habits: {} },
@@ -161,6 +168,7 @@ export function startNewLife(config: NewLifeConfig): GameState {
     reputations: { professional: 0, academic: 0, family: 0, social: 0, public: 0, online: 0, sports: 0 },
     narrative: { memories: [], dreams: [], regrets: [] },
     routine: { work: 0, study: 0, family: 20, relationship: 0, friends: 10, sports: 10, hobbies: 20, rest: 40, personalProjects: 0 },
+    wellbeing: createInitialWellbeing(),
     talents: {},
     world: createWorldState(startDate.year),
     news: { recentHeadlines: [] },

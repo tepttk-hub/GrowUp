@@ -49,6 +49,8 @@ describe('REGRA MÁXIMA — Full System Integrity Audit & Lifetime Regression', 
     expect(result.advanced).toBe(true)
     state = newState
 
+    state = { ...state, simulation: { ...state.simulation, currentDate: { year: 2010, month: 1, day: 1 }, exactAge: { years: 20, months: 0, days: 0 } } }
+
     // 2. Perform voluntary migration BR -> PT
     const migResult = MigrationService.migrate(state, {
       targetCountryId: 'portugal',
@@ -61,6 +63,7 @@ describe('REGRA MÁXIMA — Full System Integrity Audit & Lifetime Regression', 
     state = migResult.newState!
 
     // 3. Grant citizenship / naturalization in PT
+    state = { ...state, simulation: { ...state.simulation, currentDate: { year: 2015, month: 1, day: 1 }, exactAge: { years: 25, months: 0, days: 0 } } }
     state = MigrationService.grantCitizenship(state, 'portugal', 'naturalization')
     expect(state.migration.citizenships).toHaveLength(2)
 
