@@ -1,10 +1,13 @@
+import { useState } from "react";
 import type { GameState } from "../../../domain/GameState";
 import styles from "./FamilyPanel.module.css";
+import { formatMoney } from "../../../application/services/EconomyPresentationService";
 
 interface Props {
   state: GameState;
+  onStartDating: (npcId: string) => void;
   onMarry: (npcId: string) => void;
-  onHaveChild: () => void;
+  onHaveChild: (name: string) => void;
   disabled: boolean;
 }
 const relationLabel: Record<string, string> = {
@@ -15,7 +18,8 @@ const relationLabel: Record<string, string> = {
   child: "Filhos",
 };
 
-export function FamilyPanel({ state, onMarry, onHaveChild, disabled }: Props) {
+export function FamilyPanel({ state, onStartDating, onMarry, onHaveChild, disabled }: Props) {
+  const [childName, setChildName] = useState('');
   const family = state.npcs.filter((npc) =>
     ["parent", "grandparent", "sibling", "partner", "child"].includes(
       npc.relation,
@@ -24,11 +28,12 @@ export function FamilyPanel({ state, onMarry, onHaveChild, disabled }: Props) {
   const partner = state.npcs.find(
     (npc) => npc.id === state.relationships.romanticPartnerId,
   );
+  const dating = state.npcs.find((npc) => npc.id === state.relationships.datingPartnerId);
   const candidates = state.npcs.filter(
     (npc) =>
       npc.status === "alive" &&
       ["friend", "classmate", "coworker"].includes(npc.relation) &&
-      npc.affinity >= 60,
+      npc.affinity >= 40,
   );
   const grouped = ["grandparent", "parent", "sibling", "partner", "child"]
     .map((relation) => ({
@@ -50,8 +55,7 @@ export function FamilyPanel({ state, onMarry, onHaveChild, disabled }: Props) {
           <span>Geração</span>
           <strong>{state.family.generation}</strong>
           <small>
-            Herança recebida: $
-            {state.family.inheritanceReceived.toLocaleString()}
+            Herança recebida: {formatMoney(state, state.family.inheritanceReceived)}
           </small>
         </div>
       </header>
@@ -59,7 +63,7 @@ export function FamilyPanel({ state, onMarry, onHaveChild, disabled }: Props) {
         <div>
           <span>💍</span>
           <small>Estado civil</small>
-          <strong>{partner ? `Casado com ${partner.name}` : "Solteiro"}</strong>
+          <strong>{partner ? `Casado com ${partner.name}` : dating ? `Namorando ${dating.name}` : "Solteiro"}</strong>
         </div>
         <div>
           <span>👶</span>
@@ -92,20 +96,16 @@ export function FamilyPanel({ state, onMarry, onHaveChild, disabled }: Props) {
                 herdeiro.
               </p>
             </div>
-            <button
-              className="btn btn-primary"
-              disabled={disabled || state.simulation.exactAge.years < 18}
-              onClick={onHaveChild}
-            >
-              Ter um filho
-            </button>
+            <div className={styles.candidates}><input value={childName} onChange={(event) => setChildName(event.target.value)} maxLength={30} placeholder="Escolha o nome do bebê" aria-label="Nome do bebê" /><button className="btn btn-primary" disabled={disabled || state.simulation.exactAge.years < 18 || childName.trim().length < 2} onClick={() => { onHaveChild(childName); setChildName(''); }}>Planejar um filho</button></div>
           </>
+        ) : dating ? (
+          <><div><strong>Construir o relacionamento</strong><p>Vocês começaram a namorar. Continue interagindo na aba Relações; o pedido exige 18 anos, seis meses de namoro, afinidade 70 e cinco momentos compartilhados.</p></div><button className="btn btn-primary" disabled={disabled || state.simulation.exactAge.years < 18} onClick={() => onMarry(dating.id)}>Fazer pedido a {dating.name}</button></>
         ) : (
           <>
             <div>
               <strong>Formar uma família</strong>
               <p>
-                É preciso ter 18 anos e afinidade mínima de 60 com um amigo.
+                Primeiro conversem e compartilhem ao menos três momentos. O namoro pode começar aos 16 anos com afinidade 55.
               </p>
             </div>
             {candidates.length ? (
@@ -114,10 +114,10 @@ export function FamilyPanel({ state, onMarry, onHaveChild, disabled }: Props) {
                   <button
                     key={candidate.id}
                     className="btn btn-primary"
-                    disabled={disabled || state.simulation.exactAge.years < 18}
-                    onClick={() => onMarry(candidate.id)}
+                    disabled={disabled || state.simulation.exactAge.years < 16 || candidate.affinity < 55 || candidate.memories.filter(memory => memory.eventId.startsWith('friend.action.')).length < 3}
+                    onClick={() => onStartDating(candidate.id)}
                   >
-                    Casar com {candidate.name}
+                    Conhecer melhor / namorar {candidate.name}
                   </button>
                 ))}
               </div>

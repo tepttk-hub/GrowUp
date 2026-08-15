@@ -1,0 +1,474 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 2px;
+  color: #17365d;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px;
+  border: 1px solid #cfdae7;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e9f2fc, #f7fafc);
+}
+.header > div:first-child {
+  max-width: 760px;
+}
+.header span,
+.current span,
+.title span,
+.profile small,
+.examHeader span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  color: #014cac;
+}
+.header h3 {
+  margin: 3px 0;
+  font: 700 24px var(--font-heading);
+}
+.header p {
+  margin: 0;
+  color: #718096;
+  line-height: 1.45;
+}
+.statusCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 170px;
+  padding: 11px 18px;
+  border: 1px solid #d5deea;
+  border-radius: 9px;
+  background: #fff;
+}
+.statusCard small {
+  color: #8190a3;
+}
+.statusCard strong {
+  font-size: 17px;
+}
+.statusCard span {
+  color: #718096;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.nextStep {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 17px;
+  border: 1px solid #bcd3eb;
+  border-radius: 11px;
+  background: #f1f7fd;
+}
+.nextStep > span {
+  font-size: 27px;
+}
+.nextStep div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.nextStep small {
+  color: #075bb0;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.11em;
+}
+.nextStep strong {
+  font-size: 13px;
+}
+.earlyYears {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  border: 1px solid #c6d8eb;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #f2f8ff, #fff);
+}
+.earlyYears > span {
+  font-size: 42px;
+}
+.earlyYears small {
+  color: #075bb0;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+.earlyYears h4 {
+  margin: 4px 0;
+  font-size: 20px;
+}
+.earlyYears p {
+  margin: 0;
+  color: #718096;
+}
+.earlyYears > b {
+  padding: 7px 10px;
+  border-radius: 18px;
+  background: #eaf3fd;
+  color: #075bb0;
+  font-size: 11px;
+}
+.current {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  border: 1px solid #b9d8c1;
+  border-radius: 11px;
+  background: #f4faf6;
+}
+.schoolIcon {
+  display: grid;
+  place-items: center;
+  width: 51px;
+  height: 51px;
+  border-radius: 13px;
+  background: #e0f1e5;
+  font-size: 25px;
+}
+.current h4 {
+  margin: 2px 0;
+  font: 700 19px var(--font-heading);
+}
+.current p {
+  margin: 0;
+  color: #718096;
+  font-size: 12px;
+}
+.stageBadge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.stageBadge small {
+  color: #718096;
+}
+.stageBadge strong {
+  font-size: 20px;
+  color: #16803a;
+}
+.stageBadge span {
+  color: #718096;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.dashboard > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 15px;
+  border: 1px solid #d5deea;
+  border-radius: 10px;
+  background: #fafcff;
+}
+.dashboard span,
+.dashboard small {
+  font-size: 11px;
+  color: #728198;
+}
+.dashboard strong {
+  font-size: 19px;
+}
+.dashboard i {
+  height: 6px;
+  border-radius: 9px;
+  background: #dfe6ef;
+  overflow: hidden;
+}
+.dashboard i b {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #2f6fdb, #23a35a);
+}
+.title {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+}
+.title h4 {
+  margin: 2px 0 0;
+  font: 700 18px var(--font-heading);
+}
+.title > small {
+  color: #7a899b;
+}
+.actionsSection,
+.curriculumSection,
+.pathSection {
+  padding: 17px;
+  border: 1px solid #d5deea;
+  border-radius: 11px;
+  background: #f9fbfd;
+}
+.curriculumSection {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.actionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 13px;
+}
+.actionGrid button,
+.examActions button {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px;
+  border: 1px solid #cad7e8;
+  border-radius: 9px;
+  background: #fff;
+  color: #17365d;
+  text-align: left;
+  cursor: pointer;
+}
+.actionGrid button:hover:not(:disabled),
+.examActions button:hover:not(:disabled) {
+  border-color: #2f6fdb;
+  background: #eef5ff;
+}
+.actionGrid button:disabled,
+.examActions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.actionGrid .primaryAction {
+  grid-column: 1/-1;
+  border-color: #7bbd91;
+  background: #f0faf3;
+}
+.actionGrid small,
+.examActions small {
+  color: #7c899b;
+}
+.practiceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.practiceGrid article {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 11px;
+  padding: 14px;
+  border: 1px solid #d5deea;
+  border-radius: 10px;
+  background: #f9fafb;
+}
+.practiceGrid article > span {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 10px;
+  background: #eaf3fd;
+  font-size: 20px;
+}
+.practiceGrid article > div {
+  display: flex;
+  flex-direction: column;
+}
+.practiceGrid small {
+  color: #79889b;
+}
+.practiceGrid article > b {
+  padding: 4px 7px;
+  border-radius: 14px;
+  background: #e1f3e6;
+  color: #16803a;
+  font-size: 9px;
+}
+.empty {
+  padding: 25px;
+  text-align: center;
+  color: #7a899b;
+  border: 1px dashed #c4cfda;
+  border-radius: 10px;
+}
+.profile {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 15px;
+  padding: 18px;
+  border: 1px solid #d9ccef;
+  border-radius: 11px;
+  background: #faf7ff;
+}
+.profileIcon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: #eee6fb;
+  font-size: 25px;
+}
+.profile h4 {
+  margin: 3px 0;
+  font-size: 18px;
+}
+.profile p {
+  margin: 0 0 10px;
+  color: #718096;
+}
+.profile > div:last-child > div {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.profile > div:last-child > div span {
+  padding: 5px 8px;
+  border-radius: 15px;
+  background: #fff;
+  border: 1px solid #d9ccef;
+  font-size: 10px;
+}
+.profile em {
+  display: block;
+  margin-top: 10px;
+  color: #7b6c8c;
+  font-size: 10px;
+  font-style: normal;
+}
+.exam {
+  position: relative;
+  padding: 20px;
+  border: 2px solid #2f6fdb;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #f4f8ff, #fff);
+}
+.examHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+.examHeader h4 {
+  margin: 4px 0;
+  font-size: 19px;
+}
+.examHeader p {
+  margin: 0;
+  color: #718096;
+}
+.examHeader > div:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 115px;
+}
+.examHeader > div:last-child strong {
+  font-size: 24px;
+}
+.examHeader > div:last-child span {
+  color: #718096;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+.examActions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 15px;
+}
+.lastExam {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #dfe5ed;
+}
+.lastExam span,
+.lastExam small {
+  color: #718096;
+}
+.lastExam strong {
+  font-size: 17px;
+}
+.path {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 13px;
+}
+.path article {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px;
+  border: 1px solid #dbe4ed;
+  border-radius: 9px;
+  background: #fff;
+}
+.path i {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #edf1f5;
+  color: #728198;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 800;
+}
+.path article > div {
+  display: flex;
+  flex-direction: column;
+}
+.path small {
+  color: #7b899a;
+}
+.path .currentStage {
+  border-color: #2476c8;
+  background: #eaf3fd;
+}
+.path .currentStage i {
+  background: #2476c8;
+  color: #fff;
+}
+.path .completedStage i {
+  background: #23a35a;
+  color: #fff;
+}
+@media (max-width: 950px) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .dashboard,
+  .examActions,
+  .path {
+    grid-template-columns: 1fr;
+  }
+  .practiceGrid,
+  .actionGrid {
+    grid-template-columns: 1fr;
+  }
+  .earlyYears,
+  .current {
+    grid-template-columns: auto 1fr;
+  }
+  .earlyYears > b,
+  .stageBadge {
+    grid-column: 1/-1;
+    align-items: flex-start;
+  }
+}

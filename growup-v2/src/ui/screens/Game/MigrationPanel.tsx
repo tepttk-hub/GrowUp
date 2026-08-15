@@ -28,6 +28,13 @@ const AVAILABLE_DESTINATIONS = [
   { id: "uk", label: "Reino Unido 🇬🇧" },
 ];
 
+const PREHISTORIC_CAMPS = [
+  { id: 'river_camp', label: 'Acampamento do Grande Rio', detail: 'Água abundante, pesca e risco de enchentes.' },
+  { id: 'forest_edge', label: 'Clareira da Floresta', detail: 'Madeira, frutos e animais próximos.' },
+  { id: 'stone_shelter', label: 'Abrigo das Rochas', detail: 'Proteção contra o clima e pouca área de coleta.' },
+  { id: 'open_plains', label: 'Planície dos Rebanhos', detail: 'Boa caça, pouca proteção e longas caminhadas.' },
+];
+
 export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
   const [selectedTarget, setSelectedTarget] = useState<string>("");
   const [selectedMotive, setSelectedMotive] = useState<MigrationMotive>("job");
@@ -59,9 +66,10 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
     const result = MigrationService.migrate(state, {
       targetCountryId: selectedTarget,
       type: selectedType,
-      motive: selectedMotive,
+      motive: state.eraId === 'stone_age' ? 'economy' : selectedMotive,
       scope: "individual",
-      status: selectedStatus,
+      status: state.eraId === 'stone_age' ? 'temporary_resident' : selectedStatus,
+      historicalContext: state.eraId === 'stone_age' ? 'Mudança entre acampamentos do clã' : undefined,
     });
     if (result.success && result.newState) {
       onUpdateState(result.newState);
@@ -96,6 +104,19 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
       onUpdateState(result.newState);
     }
   };
+
+  if (state.eraId === 'stone_age') {
+    return <div className={styles.panel}>
+      <header className={styles.header}><div><span>TERRITÓRIO & ACAMPAMENTO</span><h3>Mudar com segurança</h3><p>Não existem países, vistos ou cidadanias. Mudanças representam acompanhar o clã ou, quando adulto, procurar outro acampamento.</p></div></header>
+      <div className={styles.currentGrid}><div className={styles.card}><span className={styles.cardLabel}>🔥 Local atual</span><div className={styles.cardValue}>{PREHISTORIC_CAMPS.find(camp => camp.id === migrationState.currentCountryId)?.label ?? 'Acampamento de origem'}</div><small>Seu grupo compartilha abrigo, alimento e proteção.</small></div><div className={styles.card}><span className={styles.cardLabel}>🪶 Pertencimento</span><div className={styles.cardValue}>Clã de nascimento</div><small>Laços são sociais e familiares, não documentos.</small></div></div>
+      <div className={styles.sectionTitle}><h4>🗺️ Possíveis territórios</h4></div>
+      {!migrationEligibility.allowed && <div className={styles.ageRule}>🛡️ Crianças não mudam de acampamento sozinhas. Uma mudança familiar poderá acontecer por evento.</div>}
+      <div className={styles.actionsGrid}>{PREHISTORIC_CAMPS.filter(camp => camp.id !== migrationState.currentCountryId).map(camp => <button key={camp.id} className={styles.actionButton} disabled={disabled || !migrationEligibility.allowed} onClick={() => setSelectedTarget(camp.id)}><strong>{selectedTarget === camp.id ? '✓ ' : ''}{camp.label}</strong><small>{camp.detail}</small></button>)}</div>
+      <button className="btn btn-primary" disabled={disabled || !migrationEligibility.allowed || !selectedTarget} onClick={handleMigrate}>Conversar com o clã e partir</button>
+      <div className={styles.sectionTitle}><h4>👣 Caminho percorrido</h4></div>
+      {migrationState.history.length ? <div className={styles.historyTimeline}>{migrationState.history.map(item => <div key={item.id} className={styles.timelineItem}><div className={styles.timelineLeft}><span className={styles.timelineDate}>Ano {item.date.year} · {item.age} anos</span><div className={styles.timelineMove}>{PREHISTORIC_CAMPS.find(c => c.id === item.fromCountryId)?.label ?? 'Acampamento de origem'} ➔ {PREHISTORIC_CAMPS.find(c => c.id === item.toCountryId)?.label ?? item.toCountryId}</div></div></div>)}</div> : <p className={styles.emptyText}>Seu clã ainda permanece no território de origem.</p>}
+    </div>
+  }
 
   return (
     <div className={styles.panel}>

@@ -4,6 +4,8 @@ app/node_modules/
 app/dist/
 .DS_Store
 *.log
+growup-v2/ui-*.png
+growup-v2/*-check.png
 .npm-cache/
 steam-build/
 Unity/Library/

@@ -3,6 +3,7 @@ import { useGameStore } from '../../../state/gameStore'
 import { SAMPLE_EVENTS } from '../../../data/events/sample-events'
 import { CONTEMPORARY_EVENTS } from '../../../data/events/EventDatabase'
 import { BUTTERFLY_EVENTS } from '../../../data/events/butterfly-events'
+import { EARLY_LIFE_EVENTS } from '../../../data/events/early-life-events'
 import { useTranslation } from 'react-i18next'
 import styles from './MainMenuScreen.module.css'
 
@@ -30,7 +31,7 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
   const [tipIndex] = useState(() => Math.floor(Math.random() * TIPS.length))
 
   useEffect(() => {
-    loadEvents([...SAMPLE_EVENTS, ...BUTTERFLY_EVENTS, ...CONTEMPORARY_EVENTS])
+    loadEvents([...SAMPLE_EVENTS, ...EARLY_LIFE_EVENTS, ...BUTTERFLY_EVENTS, ...CONTEMPORARY_EVENTS])
   }, [loadEvents])
 
   useEffect(() => {
@@ -73,7 +74,7 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
           </div>
         </div>
 
-        <div className={styles.versionBadge}>v5.2.0 — Efeito Borboleta</div>
+        <div className={styles.versionBadge}>v5.3.0 — Vida com Lógica</div>
       </div>
 
       {/* Right: Menu panel */}

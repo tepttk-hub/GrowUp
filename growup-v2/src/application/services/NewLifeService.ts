@@ -154,6 +154,7 @@ export function startNewLife(config: NewLifeConfig): GameState {
     },
     relationships: {
       romanticPartnerId: null,
+      datingPartnerId: null,
       friends: generatedNpcs.filter(npc => npc.relation === 'friend').map(npc => npc.id),
       romanticAffinity: 50,
       friendshipAffinity: 50,

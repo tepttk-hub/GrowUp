@@ -87,6 +87,7 @@
   flex-wrap: wrap;
   justify-content: flex-end;
 }
+.candidates input { min-width: 210px; padding: 10px 12px; border: 1px solid #b9c9d8; border-radius: 8px; background: #fff; color: #17365d; }
 .hint {
   color: #7d8998;
   font-size: 12px;
