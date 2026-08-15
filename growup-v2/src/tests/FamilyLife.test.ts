@@ -9,6 +9,20 @@ const adult = () => {
   return simulateSocialDevelopment(aged, 0, () => .5)
 }
 
+const readyToMarry = () => {
+  const state = adult()
+  const candidate = state.npcs.find(npc => npc.relation === 'friend')!
+  const memories = Array.from({ length: 5 }, (_, index) => ({ eventId: `friend.action.talk.${index}`, sentiment: 'positive' as const, occurredAt: { ...state.simulation.currentDate } }))
+  return {
+    candidate,
+    state: {
+      ...state,
+      relationships: { ...state.relationships, datingPartnerId: candidate.id, datingStartedAt: { year: state.simulation.currentDate.year - 1, month: 1, day: 1 } },
+      npcs: state.npcs.map(npc => npc.id === candidate.id ? { ...npc, affinity: 80, memories } : npc),
+    },
+  }
+}
+
 describe('Family life', () => {
   it('starts a life with persistent relatives', () => {
     const state = startNewLife({ modeId: 'normal', random: () => .5 })
@@ -17,23 +31,22 @@ describe('Family life', () => {
   })
 
   it('marries an adult to a high-affinity friend', () => {
-    const state = adult()
-    const candidate = state.npcs.find(npc => npc.relation === 'friend')!
-    const prepared = { ...state, npcs: state.npcs.map(npc => npc.id === candidate.id ? { ...npc, affinity: 80 } : npc) }
-    const result = marryNpc(prepared, candidate.id)
+    const { state, candidate } = readyToMarry()
+    const result = marryNpc(state, candidate.id)
     expect(result.success).toBe(true)
     expect(result.state.relationships.romanticPartnerId).toBe(candidate.id)
   })
 
   it('creates a persistent child and chooses the first heir', () => {
-    const state = adult()
-    const candidate = state.npcs.find(npc => npc.relation === 'friend')!
-    const married = marryNpc({ ...state, npcs: state.npcs.map(npc => npc.id === candidate.id ? { ...npc, affinity: 80 } : npc) }, candidate.id).state
-    const result = haveChild(married, () => .25)
+    const { state, candidate } = readyToMarry()
+    const married = marryNpc(state, candidate.id).state
+    const result = haveChild(married, 'Lia', () => .25)
     const child = result.state.npcs.find(npc => npc.relation === 'child')
     expect(result.success).toBe(true)
     expect(child).toBeDefined()
     expect(result.state.family.heirId).toBe(child?.id)
+    expect(child?.name).toBe('Lia')
+    expect(haveChild(result.state, 'Nina', () => .25).success).toBe(false)
   })
 
   it('prevents children without a partner', () => {

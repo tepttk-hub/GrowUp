@@ -37,6 +37,16 @@ export function getEligibleEvents(
   const modeId = state.modeId
 
   const eligible = events.filter(evt => {
+    // The bulk contemporary database is written for autonomous adolescents/adults.
+    // Infants and children use curated events whose choices match their development.
+    if (evt.id.startsWith('contemporary_') && currentAge < 13) {
+      rejectedAge++
+      return false
+    }
+    if (eraId === 'stone_age' && ['escola', 'universidade', 'carreira', 'negocios', 'tecnologia', 'fama'].includes(evt.category)) {
+      rejectedEra++
+      return false
+    }
     // Age filter
     if (currentAge < evt.minimumAge || currentAge > evt.maximumAge) {
       rejectedAge++

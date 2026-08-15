@@ -2,6 +2,7 @@ import type { GameState } from "../../../domain/GameState";
 import { JOBS_SEED } from "../../../data/careers/jobs-seed";
 import { canApplyForJob } from "../../../application/services/CareerService";
 import styles from "./CareerPanel.module.css";
+import { formatMoney } from "../../../application/services/EconomyPresentationService";
 import { useMemo, useState } from "react";
 import { getCareerDirections } from "../../../application/services/CareerPotentialService";
 import type { GoalZone } from "../../../application/services/FootballCareerService";
@@ -209,7 +210,7 @@ export function CareerPanel({
             </div>
             <div className={styles.salary}>
               <small>Salário mensal</small>
-              <strong>${state.career.salary.toLocaleString()}</strong>
+              <strong>{formatMoney(state, state.career.salary)}</strong>
               <span>{state.career.weeklyHours ?? 40}h por semana</span>
             </div>
           </section>
@@ -230,7 +231,7 @@ export function CareerPanel({
               <span>Experiência</span>
               <strong>{(state.career.experience / 12).toFixed(1)} anos</strong>
               <small>
-                Ganhos: ${(state.career.lifetimeEarnings ?? 0).toLocaleString()}
+                Ganhos: {formatMoney(state, state.career.lifetimeEarnings ?? 0)}
               </small>
             </div>
             <div>
@@ -303,7 +304,7 @@ export function CareerPanel({
             </h4>
             <p>
               {state.career.retired
-                ? `Pensão mensal: $${state.career.pension ?? 0}`
+                ? `Pensão mensal: ${formatMoney(state, state.career.pension ?? 0)}`
                 : "Candidate-se a vagas, passe pela entrevista e construa uma trajetória profissional."}
             </p>
           </div>
@@ -379,7 +380,7 @@ export function CareerPanel({
                 <div className={styles.jobBottom}>
                   <div>
                     <strong>
-                      ${vacancy.salary.toLocaleString()}
+                      {formatMoney(state, vacancy.salary)}
                       <small>/mês</small>
                     </strong>
                     <span>

@@ -12,6 +12,7 @@ import {
 } from "../../../application/services/TravelService";
 import { destinationsForEra } from "../../../domain/travel/TravelDefinition";
 import styles from "./TravelPanel.module.css";
+import { formatMoney } from "../../../application/services/EconomyPresentationService";
 
 interface Props {
   state: GameState;
@@ -135,7 +136,7 @@ export function TravelPanel({ state, onTakeTrip, disabled }: Props) {
             </div>
             <div>
               <small>Custo estimado</small>
-              <strong>${cost.toLocaleString()}</strong>
+              <strong>{formatMoney(state, cost)}</strong>
             </div>
           </div>
           <div className={styles.options}>
@@ -207,21 +208,21 @@ export function TravelPanel({ state, onTakeTrip, disabled }: Props) {
               <summary>Ver composição do preço</summary>
               <div>
                 <span>
-                  Transporte <b>${estimate.transport.toLocaleString()}</b>
+                  Transporte <b>{formatMoney(state, estimate.transport)}</b>
                 </span>
                 <span>
-                  Hospedagem <b>${estimate.lodging.toLocaleString()}</b>
+                  Hospedagem <b>{formatMoney(state, estimate.lodging)}</b>
                 </span>
                 <span>
                   Alimentação e gastos{" "}
-                  <b>${estimate.dailyExpenses.toLocaleString()}</b>
+                  <b>{formatMoney(state, estimate.dailyExpenses)}</b>
                 </span>
                 <span>
-                  Seguro <b>${estimate.insurance.toLocaleString()}</b>
+                  Seguro <b>{formatMoney(state, estimate.insurance)}</b>
                 </span>
                 {estimate.companion > 0 && (
                   <span>
-                    Acompanhante <b>${estimate.companion.toLocaleString()}</b>
+                    Acompanhante <b>{formatMoney(state, estimate.companion)}</b>
                   </span>
                 )}
               </div>
@@ -285,7 +286,7 @@ export function TravelPanel({ state, onTakeTrip, disabled }: Props) {
                       {record.purpose}
                     </small>
                   </div>
-                  <b>-${record.cost}</b>
+                  <b>-{formatMoney(state, record.cost)}</b>
                 </article>
               ))}
           </div>

@@ -12,6 +12,7 @@ export type ExamStrategy = 'prepared' | 'creative' | 'quick'
 
 export function canTakeAnnualExam(state: GameState): { allowed: boolean; reason?: string } {
   const age = state.simulation.exactAge.years
+  if (!getEducationModel(state.eraId ?? 'contemporary_age').hasExams) return { allowed: false, reason: 'Esta época não possui provas formais.' }
   if (!state.education.isEnrolled) return { allowed: false, reason: 'Matricule-se para fazer provas.' }
   if (age < 6 || age > 18) return { allowed: false, reason: 'A prova anual está disponível dos 6 aos 18 anos.' }
   if (state.education.lastExamYear === state.simulation.currentDate.year) return { allowed: false, reason: 'A prova deste ano já foi realizada.' }
@@ -47,11 +48,12 @@ function levelForAge(age: number): GameState['education']['level'] {
 
 export function enrollInEducation(state: GameState): EducationEnrollResult {
   if (state.education.isEnrolled) return { success: false, reason: 'edu.already_enrolled' }
-  const level = levelForAge(state.simulation.exactAge.years)
+  const tribal = state.eraId === 'stone_age'
+  const level = tribal ? (state.simulation.exactAge.years < 4 ? 'none' : 'early_childhood') : levelForAge(state.simulation.exactAge.years)
   if (level === 'none') return { success: false, reason: 'edu.too_young' }
   const entry = {
     id: uuidv4(), lifeId: state.lifeId, occurredAt: { ...state.simulation.currentDate },
-    category: 'education', titleKey: 'edu.timeline.enrolled', descriptionKey: `edu.level.${level}`,
+    category: 'education', titleKey: tribal ? 'Aprendizado com o clã iniciado' : 'edu.timeline.enrolled', descriptionKey: tribal ? 'Sua família e as pessoas mais experientes começaram a ensinar habilidades de sobrevivência por demonstração e prática.' : `edu.level.${level}`,
   }
   return {
     success: true,

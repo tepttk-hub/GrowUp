@@ -6,7 +6,7 @@ import type { LifeMemory } from './memories/LifeMemory'
 import type { WorldState } from './world/WorldState'
 import type { MigrationState } from './migration/MigrationDefinition'
 
-export const CURRENT_SCHEMA_VERSION = 6
+export const CURRENT_SCHEMA_VERSION = 7
 
 export type GameStatus = 'active' | 'dead' | 'completed'
 
@@ -52,6 +52,7 @@ export interface FamilyState {
   heirId: string | null
   inheritanceReceived: number
   marriedAt?: SimulationDate
+  lastChildBornAt?: SimulationDate
 }
 
 export interface SimulationState {
@@ -155,6 +156,8 @@ export interface FinanceState {
 
 export interface RelationshipState {
   romanticPartnerId: string | null
+  datingPartnerId: string | null
+  datingStartedAt?: SimulationDate
   friends: string[]
   romanticAffinity: number
   friendshipAffinity: number

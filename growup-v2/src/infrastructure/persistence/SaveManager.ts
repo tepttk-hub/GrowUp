@@ -80,7 +80,7 @@ export class SaveManager {
       } },
       education: { ...state.education, performance: state.education.performance ?? 50, examHistory: state.education.examHistory ?? [] },
       development: state.development ?? { learningProfile: 'balanced', learningProfileRevealed: state.simulation.exactAge.years >= 9, butterflyMoments: [] },
-      family: { members: state.family?.members ?? [], generation: state.family?.generation ?? 1, heirId: state.family?.heirId ?? null, inheritanceReceived: state.family?.inheritanceReceived ?? 0, marriedAt: state.family?.marriedAt },
+      family: { members: state.family?.members ?? [], generation: state.family?.generation ?? 1, heirId: state.family?.heirId ?? null, inheritanceReceived: state.family?.inheritanceReceived ?? 0, marriedAt: state.family?.marriedAt, lastChildBornAt: state.family?.lastChildBornAt },
       career: {
         ...state.career,
         experience: state.career.experience ?? 0,
@@ -94,6 +94,8 @@ export class SaveManager {
       },
       relationships: {
         ...state.relationships,
+        datingPartnerId: state.relationships.datingPartnerId ?? null,
+        datingStartedAt: state.relationships.datingStartedAt,
         romanticAffinity: state.relationships.romanticAffinity ?? 50,
         friendshipAffinity: state.relationships.friendshipAffinity ?? 50,
         familyAffinity: state.relationships.familyAffinity ?? 50,
