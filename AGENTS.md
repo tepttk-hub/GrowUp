@@ -1,21 +1,21 @@
-# Instruções para continuar o GROWLIFE
+# Instruções para continuar o Grow a Life
 
 ## Contexto do projeto
 
 - O aplicativo principal fica em `growup-v2/` e usa React, TypeScript, Zustand, Vitest e Electron.
-- A versão de referência é a `5.0.0`, chamada **Carreiras & Viagens**.
+- A versão de referência é a `5.2.0`, chamada **Efeito Borboleta**.
 - Execute comandos de desenvolvimento dentro de `growup-v2/`.
 - A aplicação desktop é a fonte de verdade para validação visual; o navegador usa o fallback de `localStorage`, mas não reproduz toda a ponte IPC do Electron.
 
 ## Regras de trabalho
 
-- Preserve compatibilidade com saves antigos. O schema atual é `4`; qualquer alteração persistida deve incluir migração em `src/infrastructure/persistence/SaveManager.ts`.
+- Preserve compatibilidade com saves antigos. O schema atual é `6`; qualquer alteração persistida deve incluir migração em `src/infrastructure/persistence/SaveManager.ts`.
 - Não coloque regras de jogo diretamente nos componentes. Serviços ficam em `src/application/services/` e tipos/regras de domínio em `src/domain/`.
 - Toda nova mecânica deve afetar o `GameState`, ser conectada ao `gameStore`, ter interface e testes.
 - Mantenha as seis eras históricas funcionando e evite conteúdo anacrônico.
 - Não versione `node_modules/`, `dist/`, `dist-electron/`, `release/`, logs ou saves locais.
 - Antes de concluir uma mudança, rode `npm test` e `npm run build`.
-- A linha de base saudável é: 29 arquivos de teste e 184 testes aprovados.
+- A linha de base saudável é: 32 arquivos de teste e 200 testes aprovados.
 
 ## Sistemas introduzidos na versão 5.0
 

@@ -41,6 +41,11 @@ export function canApplyForJob(
       }
     }
   }
+  if (job.talentsRequired) {
+    for (const [talentId, required] of Object.entries(job.talentsRequired)) {
+      if ((state.talents[talentId] ?? 0) < required) return { canApply: false, reason: `Potencial ${talentId}: exige ${required}, atual ${state.talents[talentId] ?? 0}.` }
+    }
+  }
 
   return { canApply: true }
 }
@@ -122,6 +127,7 @@ export function hireCharacter(
       pendingVacancyId: undefined,
       pendingInterview: undefined,
       retired: false,
+      football: job.id === 'football_player' ? { matchesPlayed: 0, goals: 0, assists: 0, condition: 100, injuryDaysRemaining: 0, nextMatchDay: state.simulation.dayOfSimulation + 7 } : undefined,
     },
     timeline: [...state.timeline, entry],
   }
@@ -137,7 +143,7 @@ export function simulateCareer(state: GameState, days: number): GameState {
   const hours = state.career.weeklyHours ?? 40
   const performanceDelta = (hours - 40) / 16 * months - state.character.attributes.stress / 500 * months
   const earned = state.career.salary * months
-  return {
+  const result: GameState = {
     ...state,
     career: {
       ...state.career,
@@ -147,6 +153,23 @@ export function simulateCareer(state: GameState, days: number): GameState {
       performance: clamp(state.career.performance + performanceDelta),
       cooldownDays: Math.max(0, state.career.cooldownDays - days),
     },
+  }
+  if (state.career.jobId !== 'football_player' || state.eventFlags.includes('career_manual_match_jump')) return result
+  const football = result.career.football ?? { matchesPlayed: 0, goals: 0, assists: 0, condition: 100, injuryDaysRemaining: 0, nextMatchDay: state.simulation.dayOfSimulation + 7 }
+  const matches = Math.max(0, Math.floor(days / 7))
+  if (!matches) return result
+  const athleticism = state.skills.skills.athleticism?.level ?? 0
+  const talent = state.talents.football ?? 0
+  const fitness = (state.character.attributes.health + state.character.attributes.energy + football.condition + Math.min(100, athleticism * 2)) / 4
+  const riskPerMatch = Math.max(.01, Math.min(.22, .015 + (100 - fitness) * .0015 + state.character.attributes.stress * .0008 + Math.max(0, (state.career.weeklyHours ?? 40) - 45) * .002))
+  const injuryRisk = 1 - Math.pow(1 - riskPerMatch, matches)
+  const injured = Math.random() < injuryRisk
+  const expectedGoals = Math.max(0, Math.round(matches * (.08 + athleticism / 180 + talent / 220)))
+  return {
+    ...result,
+    character: { ...result.character, attributes: { ...result.character.attributes, health: injured ? Math.max(20, result.character.attributes.health - 8) : result.character.attributes.health } },
+    career: { ...result.career, performance: clamp(result.career.performance + expectedGoals * .7 - (injured ? 5 : 0)), football: { ...football, matchesPlayed: football.matchesPlayed + matches, goals: football.goals + expectedGoals, assists: football.assists + Math.round(matches * .12), condition: clamp(football.condition - matches * 2 + days * .28), injuryDaysRemaining: injured ? 14 + Math.round(riskPerMatch * 80) : Math.max(0, football.injuryDaysRemaining - days), nextMatchDay: result.simulation.dayOfSimulation + 7 } },
+    timeline: injured ? [...result.timeline, { id: uuidv4(), lifeId: result.lifeId, occurredAt: { ...result.simulation.currentDate }, category: 'career', titleKey: '🩹 Lesão durante uma partida simulada', descriptionKey: `A carga e a condição física resultaram em ${14 + Math.round(riskPerMatch * 80)} dias de recuperação.`, metadata: { matchesSimulated: matches, injuryRisk } }] : result.timeline,
   }
 }
 

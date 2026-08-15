@@ -180,3 +180,12 @@
   color: var(--color-text-muted, #9ca3af);
   font-style: italic;
 }
+.ageRule {
+  padding: 11px 13px;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 8px;
+  background: rgba(245, 158, 11, 0.12);
+  color: #f6c76c;
+  font-size: 0.82rem;
+  font-weight: 650;
+}

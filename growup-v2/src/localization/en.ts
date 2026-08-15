@@ -1,6 +1,6 @@
 export const en: Record<string, string> = {
-  'menu.logo.grow': 'GROW',
-  'menu.logo.up': 'UP',
+  'menu.logo.grow': 'GROW A',
+  'menu.logo.up': 'LIFE',
   'menu.tagline': 'One life. Different eras. Infinite possibilities.',
   'menu.new_life': 'NEW LIFE',
   'menu.continue': 'CONTINUE',

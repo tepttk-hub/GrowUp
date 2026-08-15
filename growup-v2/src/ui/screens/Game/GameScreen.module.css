@@ -322,6 +322,24 @@
   flex-shrink: 0;
 }
 
+.lifePulsePill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.lifePulsePill strong { font-size: var(--text-sm); }
+.lifePulsePill.stable { border-color: #42a866; background: rgba(66,168,102,.1); }
+.lifePulsePill.strained { border-color: #e5a928; background: rgba(229,169,40,.12); }
+.lifePulsePill.critical { border-color: #d9534f; background: rgba(217,83,79,.12); }
+
 /* FEED E CONTEÚDO DAS ABAS */
 .feed {
   flex: 1;
@@ -472,6 +490,7 @@
   align-items: center;
   gap: var(--space-3);
 }
+.nextEventButton{padding:10px 18px;border:1px solid #8fd3a3;border-radius:10px;background:linear-gradient(135deg,#1b8a43,#126b31);color:#fff;font-weight:850;box-shadow:0 5px 14px rgba(18,107,49,.25);cursor:pointer}.nextEventButton:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}.nextEventButton:disabled{opacity:.5;cursor:not-allowed}
 
 .error {
   margin-top: var(--space-4);

@@ -2,6 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { startNewLife } from '../application/services/NewLifeService'
 import { MigrationService } from '../application/services/MigrationService'
 
+const adultLife = (countryId = 'brazil') => {
+  const state = startNewLife({ modeId: 'normal', countryId, birthYear: 1990 })
+  return { ...state, simulation: { ...state.simulation, currentDate: { year: 2010, month: 1, day: 1 }, exactAge: { years: 20, months: 0, days: 0 } } }
+}
+
 describe('MigrationService', () => {
   it('creates initial migration state with Jus Soli & Jus Sanguinis correctly', () => {
     const state = startNewLife({ modeId: 'normal', countryId: 'brazil' })
@@ -17,7 +22,7 @@ describe('MigrationService', () => {
   })
 
   it('performs voluntary migration from Brazil to Portugal and logs to history and timeline', () => {
-    const initialState = startNewLife({ modeId: 'normal', countryId: 'brazil' })
+    const initialState = adultLife()
 
     const result = MigrationService.migrate(initialState, {
       targetCountryId: 'portugal',
@@ -49,7 +54,7 @@ describe('MigrationService', () => {
   })
 
   it('allows naturalization without losing original citizenship (dual citizenship)', () => {
-    const initialState = startNewLife({ modeId: 'normal', countryId: 'brazil' })
+    const initialState = adultLife()
     const migrated = MigrationService.migrate(initialState, {
       targetCountryId: 'france',
       type: 'permanent',
@@ -58,7 +63,8 @@ describe('MigrationService', () => {
       status: 'permanent_resident',
     }).newState!
 
-    const naturalized = MigrationService.grantCitizenship(migrated, 'france', 'naturalization')
+    const eligible = { ...migrated, simulation: { ...migrated.simulation, currentDate: { year: 2015, month: 1, day: 1 }, exactAge: { years: 25, months: 0, days: 0 } } }
+    const naturalized = MigrationService.grantCitizenship(eligible, 'france', 'naturalization')
 
     expect(naturalized.migration.citizenships).toHaveLength(2)
     expect(naturalized.migration.citizenships.map(c => c.countryId)).toContain('brazil')
@@ -67,7 +73,7 @@ describe('MigrationService', () => {
   })
 
   it('supports multiple migrations and return to birth country (BR -> PT -> FR -> BR)', () => {
-    let state = startNewLife({ modeId: 'normal', countryId: 'brazil' })
+    let state = adultLife()
 
     state = MigrationService.migrate(state, {
       targetCountryId: 'portugal',
@@ -106,5 +112,12 @@ describe('MigrationService', () => {
 
     expect(state.migration.history[2].fromCountryId).toBe('france')
     expect(state.migration.history[2].toCountryId).toBe('brazil')
+  })
+
+  it('blocks a newborn from migrating alone', () => {
+    const state = startNewLife({ modeId: 'normal', countryId: 'brazil' })
+    const result = MigrationService.migrate(state, { targetCountryId: 'germany', type: 'permanent', motive: 'family_reunion', scope: 'individual', status: 'permanent_resident' })
+    expect(result.success).toBe(false)
+    expect(result.error).toContain('Menores de 18 anos')
   })
 })

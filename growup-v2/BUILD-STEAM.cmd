@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-title GROW UP - Build Steam
+title Grow a Life - Build Steam
 
 call npm.cmd install
 if errorlevel 1 goto :error

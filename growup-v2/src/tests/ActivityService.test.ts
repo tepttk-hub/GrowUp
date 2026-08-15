@@ -84,4 +84,20 @@ describe('ActivityService', () => {
     expect(result.success).toBe(true)
     expect(result.newState!.finances.balance).toBe(before - music.moneyCost)
   })
+
+  it('spends energy and improves wellbeing', () => {
+    const state = stateWithAge(10)
+    const result = performActivity(readingActivity, state)
+    expect(result.success).toBe(true)
+    expect(result.newState!.character.attributes.energy).toBe(state.character.attributes.energy - readingActivity.energyCost)
+    expect(result.newState!.wellbeing.mental).toBeGreaterThan(state.wellbeing.mental)
+  })
+
+  it('blocks an activity when energy is insufficient', () => {
+    const base = stateWithAge(10)
+    const state = { ...base, character: { ...base.character, attributes: { ...base.character.attributes, energy: 0 } } }
+    const result = performActivity(readingActivity, state)
+    expect(result.success).toBe(false)
+    expect(result.reason).toContain('Energia')
+  })
 })

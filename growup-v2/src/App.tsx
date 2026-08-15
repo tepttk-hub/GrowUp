@@ -20,7 +20,7 @@ function AppContent() {
 
 function App() {
   return (
-    <Suspense fallback={<div style={{display:'flex',alignItems:'center',justifyContent:'center',height:'100vh',color:'#d4a017',fontFamily:'serif',fontSize:'24px'}}>GROW UP...</div>}>
+    <Suspense fallback={<div style={{display:'flex',alignItems:'center',justifyContent:'center',height:'100vh',color:'#d4a017',fontFamily:'serif',fontSize:'24px'}}>GROW A LIFE...</div>}>
       <AppContent />
     </Suspense>
   )

@@ -161,33 +161,6 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
     })
   }
 
-  // 2-3 childhood friends
-  const friendCount = 2 + Math.floor(rng() * 2)
-  for (let i = 0; i < friendCount; i++) {
-    const friendGender: 'male' | 'female' = rng() > 0.5 ? 'male' : 'female'
-    const friendBirthYear = input.characterBirthYear + Math.floor((rng() - 0.5) * 4)
-    const friendHistoricalName = HistoricalNameEngine.generateName({
-      gender: friendGender,
-      birthYear: friendBirthYear,
-      countryId: input.countryId,
-      random: rng,
-    })
-    npcs.push({
-      id: `${input.lifeId}-friend-${i}`,
-      name: friendHistoricalName.name,
-      surname: friendHistoricalName.surname,
-      gender: friendGender,
-      birthYear: friendBirthYear,
-      countryId: input.countryId,
-      relation: 'friend',
-      affinity: 30 + Math.floor(rng() * 50),
-      personality: makePersonality(),
-      memories: [],
-      status: 'alive',
-      personalEvents: [],
-    })
-  }
-
   return npcs.map(npc => FamilyOriginService.enrichNPCWithMigration(npc, npc.birthYear, input.countryId))
 }
 

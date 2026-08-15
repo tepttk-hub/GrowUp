@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import { useGameStore } from '../../../state/gameStore'
 import { SAMPLE_EVENTS } from '../../../data/events/sample-events'
+import { CONTEMPORARY_EVENTS } from '../../../data/events/EventDatabase'
+import { BUTTERFLY_EVENTS } from '../../../data/events/butterfly-events'
 import { useTranslation } from 'react-i18next'
 import styles from './MainMenuScreen.module.css'
 
@@ -28,6 +30,10 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
   const [tipIndex] = useState(() => Math.floor(Math.random() * TIPS.length))
 
   useEffect(() => {
+    loadEvents([...SAMPLE_EVENTS, ...BUTTERFLY_EVENTS, ...CONTEMPORARY_EVENTS])
+  }, [loadEvents])
+
+  useEffect(() => {
     const updateTime = () => {
       const now = new Date()
       setTime(`${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`)
@@ -38,7 +44,6 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
   }, [])
 
   const handleNewLife = () => {
-    loadEvents(SAMPLE_EVENTS)
     onNavigate('newlife')
   }
 
@@ -64,11 +69,11 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
           </div>
           <div className={styles.artQuote}>
             <p className={styles.quoteText}>{t('menu.quote')}</p>
-            <p className={styles.quoteAuthor}>— GROW UP</p>
+            <p className={styles.quoteAuthor}>— GROW A LIFE</p>
           </div>
         </div>
 
-        <div className={styles.versionBadge}>v2.0.0 — Alpha</div>
+        <div className={styles.versionBadge}>v5.2.0 — Efeito Borboleta</div>
       </div>
 
       {/* Right: Menu panel */}

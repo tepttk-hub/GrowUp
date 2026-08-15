@@ -22,6 +22,8 @@ export const EventEffectsSchema = z.object({
   friendship: z.number().min(-100).max(100).optional(),
   familyRelationship: z.number().min(-100).max(100).optional(),
   professionalExperience: z.number().min(-100).max(100).optional(),
+  talents: z.record(z.number().min(-100).max(100)).optional(),
+  skills: z.record(z.number().min(-100).max(100)).optional(),
   isFatal: z.boolean().optional(),
 }).strict()
 

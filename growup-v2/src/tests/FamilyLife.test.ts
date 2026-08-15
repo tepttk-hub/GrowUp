@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { startNewLife } from '../application/services/NewLifeService'
 import { haveChild, marryNpc, simulateFamilyLife } from '../application/services/FamilyLifeService'
+import { simulateSocialDevelopment } from '../application/services/SocialDevelopmentService'
 
 const adult = () => {
   const state = startNewLife({ modeId: 'normal', random: () => .5 })
-  return { ...state, simulation: { ...state.simulation, exactAge: { years: 25, months: 0, days: 0 } } }
+  const aged = { ...state, simulation: { ...state.simulation, currentDate: { year: state.character.birthDate.year + 25, month: 1, day: 1 }, exactAge: { years: 25, months: 0, days: 0 } } }
+  return simulateSocialDevelopment(aged, 0, () => .5)
 }
 
 describe('Family life', () => {

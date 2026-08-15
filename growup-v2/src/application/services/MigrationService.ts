@@ -30,6 +30,29 @@ export interface MigrationResult {
 }
 
 export class MigrationService {
+  static getMigrationEligibility(state: GameState, params: Pick<MigrateParams, 'scope' | 'familyMemberIds'>): { allowed: boolean; reason?: string } {
+    const age = state.simulation.exactAge.years
+    if (age >= 18) return { allowed: true }
+    if (params.scope === 'individual') return { allowed: false, reason: 'Menores de 18 anos não podem se mudar sozinhos para outro país.' }
+    const guardianIds = new Set(params.familyMemberIds ?? [])
+    const hasGuardian = state.npcs.some(npc => guardianIds.has(npc.id) && npc.status === 'alive' && ['parent', 'grandparent'].includes(npc.relation))
+    return hasGuardian
+      ? { allowed: true }
+      : { allowed: false, reason: 'A mudança de um menor precisa incluir pai, mãe ou responsável vivo.' }
+  }
+
+  static getNaturalizationEligibility(state: GameState): { allowed: boolean; reason?: string; residenceYears: number } {
+    const migration = state.migration || this.createInitialState(state.character.countryId, state.simulation.currentDate)
+    const current = state.simulation.currentDate
+    const since = migration.residenceSince
+    let residenceYears = current.year - since.year
+    if (current.month < since.month || (current.month === since.month && current.day < since.day)) residenceYears--
+    residenceYears = Math.max(0, residenceYears)
+    if (state.simulation.exactAge.years < 18) return { allowed: false, reason: 'A solicitação individual exige 18 anos.', residenceYears }
+    if (residenceYears < 5) return { allowed: false, reason: `Residência insuficiente: ${residenceYears}/5 anos completos.`, residenceYears }
+    return { allowed: true, residenceYears }
+  }
+
   /**
    * Initializes safe default migration state for a newborn character.
    */
@@ -79,6 +102,9 @@ export class MigrationService {
     if (state.status !== 'active') {
       return { success: false, error: 'Character is not alive' }
     }
+
+    const eligibility = this.getMigrationEligibility(state, params)
+    if (!eligibility.allowed) return { success: false, error: eligibility.reason }
 
     const prevMigration = state.migration || this.createInitialState(state.character.countryId, state.simulation.currentDate)
     const prevCountry = prevMigration.currentCountryId
@@ -175,6 +201,8 @@ export class MigrationService {
     if (prevMigration.citizenships.some(c => c.countryId === countryId)) {
       return state // Already a citizen
     }
+
+    if (type === 'naturalization' && !this.getNaturalizationEligibility(state).allowed) return state
 
     const currentDate = { ...state.simulation.currentDate }
 

@@ -2,19 +2,19 @@ import { describe, it, expect } from 'vitest'
 import { performFriendAction, addFriendFromSchool } from '../application/services/RelationshipService'
 import { isNewsUnlocked } from '../domain/news/NewsDefinition'
 import { startNewLife } from '../application/services/NewLifeService'
-import { generateFamily } from '../application/services/FamilyGeneratorService'
+import { simulateSocialDevelopment } from '../application/services/SocialDevelopmentService'
 
-const BASE_LIFE = startNewLife({ modeId: 'normal', eraId: 'contemporary_age', birthYear: 1990 })
-
-const SAMPLE_NPC = generateFamily({
-  lifeId: BASE_LIFE.lifeId,
-  characterName: 'Carlos',
-  characterGender: 'male',
-  characterBirthYear: 1990,
-  countryId: 'brazil',
-}).find(n => n.relation === 'friend')!
+const NEWBORN = startNewLife({ modeId: 'normal', eraId: 'contemporary_age', birthYear: 1990 })
+const BASE_LIFE = simulateSocialDevelopment({ ...NEWBORN, simulation: { ...NEWBORN.simulation, currentDate: { year: 1996, month: 1, day: 1 }, exactAge: { years: 6, months: 0, days: 0 } } }, 0, () => .5)
+const SAMPLE_NPC = BASE_LIFE.npcs.find(n => n.relation === 'classmate')!
 
 describe('RelationshipService', () => {
+  it('creates the first social bond only at school age', () => {
+    expect(NEWBORN.relationships.friends).toHaveLength(0)
+    expect(BASE_LIFE.relationships.friends).toHaveLength(1)
+    expect(BASE_LIFE.timeline.at(-1)?.metadata?.['milestoneAge']).toBe(6)
+  })
+
   it('talk action adds timeline entry', () => {
     const before = BASE_LIFE.timeline.length
     const result = performFriendAction(BASE_LIFE, SAMPLE_NPC, 'talk')

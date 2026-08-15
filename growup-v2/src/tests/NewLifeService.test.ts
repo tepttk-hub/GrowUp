@@ -17,7 +17,7 @@ describe('NewLifeService', () => {
 
   it('initializes with correct schema version', () => {
     const life = startNewLife({ modeId: 'normal' })
-    expect(life.schemaVersion).toBe(4)
+    expect(life.schemaVersion).toBe(6)
   })
 
   it('clears pending events on new life', () => {
@@ -66,5 +66,11 @@ describe('NewLifeService', () => {
   it('seenEventIds is empty on new life', () => {
     const life = startNewLife({ modeId: 'normal' })
     expect(life.seenEventIds).toHaveLength(0)
+  })
+
+  it('does not invent friends for a newborn', () => {
+    const life = startNewLife({ modeId: 'normal', eraId: 'contemporary_age' })
+    expect(life.relationships.friends).toHaveLength(0)
+    expect(life.npcs.some(npc => ['friend', 'classmate'].includes(npc.relation))).toBe(false)
   })
 })

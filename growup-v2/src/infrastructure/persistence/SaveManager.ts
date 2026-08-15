@@ -2,6 +2,7 @@ import type { GameState } from '../../domain/GameState'
 import { CURRENT_SCHEMA_VERSION } from '../../domain/GameState'
 import { createWorldState } from '../../domain/world/WorldState'
 import { MigrationService } from '../../application/services/MigrationService'
+import { createInitialWellbeing } from '../../application/services/WellbeingService'
 
 export interface SaveResult {
   success: boolean
@@ -77,7 +78,8 @@ export class SaveManager {
         morality: state.character.attributes.morality ?? 50,
         confidence: state.character.attributes.confidence ?? 50,
       } },
-      education: { ...state.education, performance: state.education.performance ?? 50 },
+      education: { ...state.education, performance: state.education.performance ?? 50, examHistory: state.education.examHistory ?? [] },
+      development: state.development ?? { learningProfile: 'balanced', learningProfileRevealed: state.simulation.exactAge.years >= 9, butterflyMoments: [] },
       family: { members: state.family?.members ?? [], generation: state.family?.generation ?? 1, heirId: state.family?.heirId ?? null, inheritanceReceived: state.family?.inheritanceReceived ?? 0, marriedAt: state.family?.marriedAt },
       career: {
         ...state.career,
@@ -88,6 +90,7 @@ export class SaveManager {
         lifetimeEarnings: state.career.lifetimeEarnings ?? 0,
         pension: state.career.pension ?? 0,
         retired: state.career.retired ?? false,
+        football: state.career.football,
       },
       relationships: {
         ...state.relationships,
@@ -103,6 +106,7 @@ export class SaveManager {
       reputations: state.reputations ?? { professional: 0, academic: 0, family: 0, social: 0, public: 0, online: 0, sports: 0 },
       narrative: state.narrative ?? { memories: [], dreams: [], regrets: [] },
       routine: state.routine ?? { work: 0, study: 0, family: 20, relationship: 0, friends: 10, sports: 10, hobbies: 20, rest: 40, personalProjects: 0 },
+      wellbeing: state.wellbeing ?? createInitialWellbeing(),
       talents: state.talents ?? {},
       world: state.world ? { ...state.world, jobMarket: state.world.jobMarket ?? { vacancies: [], lastRefreshYear: state.simulation.currentDate.year - 1 }, companies: (state.world.companies ?? []).map(company => ({
         ...company,

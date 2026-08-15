@@ -5,7 +5,7 @@ import { destinationsForEra } from '../domain/travel/TravelDefinition'
 
 const fundedLife = () => {
   const state = startNewLife({ modeId: 'normal', eraId: 'contemporary_age', countryId: 'brazil', birthYear: 1990, random: () => .5 })
-  return { ...state, finances: { ...state.finances, balance: 10_000 } }
+  return { ...state, simulation: { ...state.simulation, currentDate: { year: 2015, month: 1, day: 1 }, exactAge: { years: 25, months: 0, days: 0 } }, finances: { ...state.finances, balance: 100_000 } }
 }
 
 describe('Travel 1.0', () => {
@@ -43,5 +43,18 @@ describe('Travel 1.0', () => {
     expect(takeTrip(poor, { destinationId: 'tokyo', purpose: 'vacation', comfort: 'luxury', durationDays: 30 }).success).toBe(false)
     const first = takeTrip(fundedLife(), { destinationId: 'rio', purpose: 'vacation', comfort: 'standard', durationDays: 7 }, () => .5).state
     expect(takeTrip(first, { destinationId: 'paris', purpose: 'vacation', comfort: 'standard', durationDays: 7 }).success).toBe(false)
+  })
+
+  it('blocks independent travel for newborns', () => {
+    const newborn = startNewLife({ modeId: 'normal', eraId: 'contemporary_age', countryId: 'brazil', birthYear: 2020 })
+    const result = takeTrip({ ...newborn, finances: { ...newborn.finances, balance: 100_000 } }, { destinationId: 'lisbon', purpose: 'vacation', comfort: 'standard', durationDays: 7 })
+    expect(result.success).toBe(false)
+    expect(result.reason).toContain('Bebês')
+  })
+
+  it('prices a contemporary Brazil-Lisbon trip in a realistic multi-thousand range', () => {
+    const price = calculateTripCost(fundedLife(), 'lisbon', 'standard', 7)
+    expect(price).toBeGreaterThan(4_000)
+    expect(price).toBeLessThan(8_000)
   })
 })
