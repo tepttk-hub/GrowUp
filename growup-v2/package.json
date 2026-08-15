@@ -1,7 +1,7 @@
 {
   "name": "growup-v2",
   "private": true,
-  "version": "5.3.0",
+  "version": "5.4.0",
   "description": "Grow a Life — Life Simulation Game",
   "main": "dist-electron/main/index.js",
   "scripts": {

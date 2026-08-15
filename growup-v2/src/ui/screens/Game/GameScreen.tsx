@@ -22,7 +22,10 @@ import {
   getWellbeingAverage,
 } from "../../../application/services/WellbeingService";
 import { canTakeAnnualExam } from "../../../application/services/EducationService";
-import { formatMoney, getCurrencyProfile } from "../../../application/services/EconomyPresentationService";
+import {
+  formatMoney,
+  getCurrencyProfile,
+} from "../../../application/services/EconomyPresentationService";
 
 const STAT_CONFIG = [
   { key: "health", icon: "❤️", color: "health" as const },
@@ -114,8 +117,6 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
     performActivityAction,
     setRoutinePresetAction,
     lastError,
-    annualSummary,
-    dismissAnnualSummary,
   } = useGameStore();
   const [activeTab, setActiveTab] = useState<GameTab>("timeline");
   const [isFullscreen, setIsFullscreen] = useState(
@@ -163,22 +164,83 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
     ? `${state.character.name} ${state.character.surname}`
     : state.character.name;
   const examEligibility = canTakeAnnualExam(state);
-  const recentRelationship = state.npcs.find(npc => npc.id === (state.relationships.romanticPartnerId ?? state.relationships.datingPartnerId))
-    ?? state.npcs.find(npc => ['friend', 'classmate', 'coworker'].includes(npc.relation));
-  const timelineGroups = [...state.timeline].reverse().reduce<Array<{ year: number; entries: typeof state.timeline }>>((groups, entry) => {
-    const current = groups.at(-1);
-    if (current?.year === entry.occurredAt.year) current.entries.push(entry);
-    else groups.push({ year: entry.occurredAt.year, entries: [entry] });
-    return groups;
-  }, []);
-  const categoryIcon = (category: string) => ({ birth: '🌱', education: '🎓', family: '🌳', relationship: '💬', career: '💼', event: '✨', travel: '🧳', migration: '🧭', achievement: '🏆', activity: '⚡' } as Record<string, string>)[category] ?? '•';
-  const formatYearLabel = (year: number) => year < 0 ? `${Math.abs(year).toLocaleString('pt-BR')} a.C.` : year.toLocaleString('pt-BR');
+  const recentRelationship =
+    state.npcs.find(
+      (npc) =>
+        npc.id ===
+        (state.relationships.romanticPartnerId ??
+          state.relationships.datingPartnerId),
+    ) ??
+    state.npcs.find((npc) =>
+      ["friend", "classmate", "coworker"].includes(npc.relation),
+    );
+  const timelineGroups = [...state.timeline]
+    .reverse()
+    .reduce<Array<{ year: number; entries: typeof state.timeline }>>(
+      (groups, entry) => {
+        const current = groups.at(-1);
+        if (current?.year === entry.occurredAt.year)
+          current.entries.push(entry);
+        else groups.push({ year: entry.occurredAt.year, entries: [entry] });
+        return groups;
+      },
+      [],
+    );
+  const categoryIcon = (category: string) =>
+    (
+      ({
+        birth: "🌱",
+        education: "🎓",
+        family: "🌳",
+        relationship: "💬",
+        career: "💼",
+        event: "✨",
+        travel: "🧳",
+        migration: "🧭",
+        achievement: "🏆",
+        activity: "⚡",
+      }) as Record<string, string>
+    )[category] ?? "•";
+  const timelineText = (value: string) => {
+    const translated = t(value);
+    if (translated !== value) return translated;
+    const known: Record<string, string> = {
+      "timeline.citizenship.title": "Nova cidadania adquirida",
+      "timeline.citizenship.description":
+        "Você concluiu o processo e passou a ter uma nova cidadania.",
+      "friend.action.study_together": "Estudo em conjunto",
+      "friend.action.study": "Estudo em conjunto",
+      "friend.action.play": "Tempo de lazer juntos",
+      "friend.action.invite_club": "Convite para um grupo",
+    };
+    if (known[value]) return known[value];
+    if (/^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$/i.test(value)) {
+      const readable = value.split(".").at(-1)?.replaceAll("_", " ") ?? value;
+      return readable.charAt(0).toUpperCase() + readable.slice(1);
+    }
+    return value;
+  };
+  const formatYearLabel = (year: number) =>
+    year < 0
+      ? `${Math.abs(year).toLocaleString("pt-BR")} a.C.`
+      : year.toLocaleString("pt-BR");
   const tabGroups = isPrehistoric
     ? TAB_GROUPS.map((group) => ({
         ...group,
         tabs: group.tabs.map((tab) => ({
           ...tab,
-          label: ({ education: 'Aprender com o Clã', career: 'Papel no Clã', business: 'Trocas & Recursos', migration: 'Mudar de Acampamento', news: 'Histórias Orais', crime: 'Regras do Clã', social: 'Prestígio na Tribo' } as Partial<Record<GameTab, string>>)[tab.id] ?? tab.label,
+          label:
+            (
+              {
+                education: "Aprender com o Clã",
+                career: "Papel no Clã",
+                business: "Trocas & Recursos",
+                migration: "Mudar de Acampamento",
+                news: "Histórias Orais",
+                crime: "Regras do Clã",
+                social: "Prestígio na Tribo",
+              } as Partial<Record<GameTab, string>>
+            )[tab.id] ?? tab.label,
         })),
       }))
     : TAB_GROUPS;
@@ -213,7 +275,9 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
               </span>
             </div>
             <div className={styles.topbarMeta}>
-              <span>📅 Ano {formatYearLabel(state.simulation.currentDate.year)}</span>
+              <span>
+                📅 Ano {formatYearLabel(state.simulation.currentDate.year)}
+              </span>
               <span>📍 {t(`country.${state.character.countryId}`)}</span>
             </div>
           </div>
@@ -364,8 +428,6 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                 translations={t}
               />
             )}
-            {annualSummary && <div className={styles.summaryBackdrop}><section className={styles.yearSummary}><span className={styles.summaryEyebrow}>CAPÍTULO CONCLUÍDO</span><h3>Resumo de {formatYearLabel(annualSummary.year)}</h3><p>Você terminou este período com {annualSummary.age} {annualSummary.age === 1 ? 'ano' : 'anos'}.</p><div>{annualSummary.highlights.map((highlight, index) => <article key={`${highlight}-${index}`}><b>{index + 1}</b><span>{highlight}</span></article>)}</div><small>Variação de recursos: {formatMoney(state, annualSummary.balanceChange)}</small><button className="btn btn-primary" onClick={dismissAnnualSummary}>Continuar minha história</button></section></div>}
-
             <div className={styles.tabContent}>
               {activeTab === "timeline" && (
                 <div className={styles.timeline}>
@@ -375,10 +437,65 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                       {state.timeline.length} eventos registrados
                     </span>
                   </div>
+                  <section className={styles.lifeObjective}>
+                    <span>🧭</span>
+                    <div>
+                      <small>COMO JOGAR</small>
+                      <h4>Construa uma vida que faça sentido para você</h4>
+                      <p>
+                        Avance o tempo, responda aos eventos e cuide de saúde,
+                        relações, estudos e recursos. Suas escolhas abrem e
+                        fecham caminhos; não existe uma única forma de vencer.
+                      </p>
+                    </div>
+                    <ol>
+                      <li>
+                        <b>1</b> Escolha ações adequadas à idade
+                      </li>
+                      <li>
+                        <b>2</b> Crie vínculos e desenvolva habilidades
+                      </li>
+                      <li>
+                        <b>3</b> Enfrente as consequências da sua história
+                      </li>
+                    </ol>
+                  </section>
                   {state.timeline.length === 0 ? (
                     <p className={styles.empty}>{t("game.timeline.empty")}</p>
                   ) : (
-                    timelineGroups.map(group => <section className={styles.yearChapter} key={group.year}><header><span>ANO</span><strong>{group.year < 0 ? `${Math.abs(group.year)} a.C.` : group.year}</strong><small>{group.entries.length} marco(s)</small></header><div>{group.entries.map(entry => <div key={entry.id} className={styles.entry}><div className={styles.entryIcon}>{categoryIcon(entry.category)}</div><div className={styles.entryDate}>{entry.occurredAt.day}/{entry.occurredAt.month}</div><div className={styles.entryText}><span className={styles.entryTitle}>{t(entry.titleKey)}</span><span className={styles.entryDesc}>{t(entry.descriptionKey)}</span></div></div>)}</div></section>)
+                    timelineGroups.map((group) => (
+                      <section className={styles.yearChapter} key={group.year}>
+                        <header>
+                          <span>ANO</span>
+                          <strong>
+                            {group.year < 0
+                              ? `${Math.abs(group.year)} a.C.`
+                              : group.year}
+                          </strong>
+                          <small>{group.entries.length} marco(s)</small>
+                        </header>
+                        <div>
+                          {group.entries.map((entry) => (
+                            <div key={entry.id} className={styles.entry}>
+                              <div className={styles.entryIcon}>
+                                {categoryIcon(entry.category)}
+                              </div>
+                              <div className={styles.entryDate}>
+                                {entry.occurredAt.day}/{entry.occurredAt.month}
+                              </div>
+                              <div className={styles.entryText}>
+                                <span className={styles.entryTitle}>
+                                  {timelineText(entry.titleKey)}
+                                </span>
+                                <span className={styles.entryDesc}>
+                                  {timelineText(entry.descriptionKey)}
+                                </span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </section>
+                    ))
                   )}
                 </div>
               )}
@@ -396,27 +513,86 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                 />
               )}
 
-              {activeTab === "career" && (
-                isPrehistoric ? <div className={styles.contextPanel}><span>🪶</span><h3>Seu papel no clã</h3><p>Não existem vagas, currículos ou salários. A partir da adolescência, habilidades praticadas com o clã podem levar a papéis como coleta, caça, cuidado, preparo de alimentos, criação de ferramentas ou preservação de histórias.</p><div className={styles.contextCards}><article><b>Agora</b><small>{state.simulation.exactAge.years < 9 ? 'Brincar, observar e criar confiança' : state.simulation.exactAge.years < 15 ? 'Aprender tarefas supervisionadas' : 'Assumir responsabilidades conforme suas habilidades'}</small></article><article><b>Como desbloquear</b><small>Pratique atividades coerentes com sua idade. Seus talentos e decisões definirão o papel — não uma lista moderna de empregos.</small></article></div></div> : <CareerPanel
-                  state={state}
-                  translate={t}
-                  onApply={applyForVacancy}
-                  onAnswerInterview={answerInterview}
-                  onQuit={quitJob}
-                  onRefresh={refreshVacancies}
-                  onWorkHarder={workHarderAction}
-                  onRequestRaise={requestRaiseAction}
-                  onRequestPromotion={requestPromotionAction}
-                  onSetHours={setWorkHoursAction}
-                  onRetire={retireAction}
-                  onFootballShot={footballShotAction}
-                  disabled={controlsDisabled}
-                />
-              )}
+              {activeTab === "career" &&
+                (isPrehistoric ? (
+                  <div className={styles.contextPanel}>
+                    <span>🪶</span>
+                    <h3>Seu papel no clã</h3>
+                    <p>
+                      Não existem vagas, currículos ou salários. A partir da
+                      adolescência, habilidades praticadas com o clã podem levar
+                      a papéis como coleta, caça, cuidado, preparo de alimentos,
+                      criação de ferramentas ou preservação de histórias.
+                    </p>
+                    <div className={styles.contextCards}>
+                      <article>
+                        <b>Agora</b>
+                        <small>
+                          {state.simulation.exactAge.years < 9
+                            ? "Brincar, observar e criar confiança"
+                            : state.simulation.exactAge.years < 15
+                              ? "Aprender tarefas supervisionadas"
+                              : "Assumir responsabilidades conforme suas habilidades"}
+                        </small>
+                      </article>
+                      <article>
+                        <b>Como desbloquear</b>
+                        <small>
+                          Pratique atividades coerentes com sua idade. Seus
+                          talentos e decisões definirão o papel — não uma lista
+                          moderna de empregos.
+                        </small>
+                      </article>
+                    </div>
+                  </div>
+                ) : (
+                  <CareerPanel
+                    state={state}
+                    translate={t}
+                    onApply={applyForVacancy}
+                    onAnswerInterview={answerInterview}
+                    onQuit={quitJob}
+                    onRefresh={refreshVacancies}
+                    onWorkHarder={workHarderAction}
+                    onRequestRaise={requestRaiseAction}
+                    onRequestPromotion={requestPromotionAction}
+                    onSetHours={setWorkHoursAction}
+                    onRetire={retireAction}
+                    onFootballShot={footballShotAction}
+                    disabled={controlsDisabled}
+                  />
+                ))}
 
-              {activeTab === "business" && (
-                isPrehistoric ? <div className={styles.contextPanel}><span>🧺</span><h3>Trocas & recursos</h3><p>Nesta época não existem empresas, ações ou dinheiro nacional. O patrimônio representa comida conservada, peles, ferramentas, favores e outros recursos úteis para o grupo.</p><div className={styles.contextCards}><article><b>Recursos disponíveis</b><small>{formatMoney(state, state.finances.balance)}</small></article><article><b>Economia</b><small>Reciprocidade, partilha e trocas diretas entre famílias e grupos próximos.</small></article></div></div> : <BusinessPanel state={state} locale={i18n.language} />
-              )}
+              {activeTab === "business" &&
+                (isPrehistoric ? (
+                  <div className={styles.contextPanel}>
+                    <span>🧺</span>
+                    <h3>Trocas & recursos</h3>
+                    <p>
+                      Nesta época não existem empresas, ações ou dinheiro
+                      nacional. O patrimônio representa comida conservada,
+                      peles, ferramentas, favores e outros recursos úteis para o
+                      grupo.
+                    </p>
+                    <div className={styles.contextCards}>
+                      <article>
+                        <b>Recursos disponíveis</b>
+                        <small>
+                          {formatMoney(state, state.finances.balance)}
+                        </small>
+                      </article>
+                      <article>
+                        <b>Economia</b>
+                        <small>
+                          Reciprocidade, partilha e trocas diretas entre
+                          famílias e grupos próximos.
+                        </small>
+                      </article>
+                    </div>
+                  </div>
+                ) : (
+                  <BusinessPanel state={state} locale={i18n.language} />
+                ))}
 
               {activeTab === "relationships" && (
                 <RelationshipsPanel
@@ -478,12 +654,26 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
 
               {activeTab === "news" && (
                 <div className={styles.placeholderPanel}>
-                  <div style={{ fontSize: 48 }}>{isPrehistoric ? '🔥' : '📰'}</div>
-                  <h3>{isPrehistoric ? 'Histórias ao redor do fogo' : t("news.panel.title")}</h3>
+                  <div style={{ fontSize: 48 }}>
+                    {isPrehistoric ? "🔥" : "📰"}
+                  </div>
+                  <h3>
+                    {isPrehistoric
+                      ? "Histórias ao redor do fogo"
+                      : t("news.panel.title")}
+                  </h3>
                   {state.simulation.exactAge.years < 6 ? (
-                    <p>{isPrehistoric ? 'Você ainda é pequeno demais para acompanhar relatos longos do clã.' : t("news.locked")}</p>
+                    <p>
+                      {isPrehistoric
+                        ? "Você ainda é pequeno demais para acompanhar relatos longos do clã."
+                        : t("news.locked")}
+                    </p>
                   ) : (
-                    <p>{isPrehistoric ? 'Caçadas, mudanças do tempo e histórias dos antepassados chegam pela voz de viajantes e pessoas mais velhas — nunca por leitura.' : t("news.no_headlines")}</p>
+                    <p>
+                      {isPrehistoric
+                        ? "Caçadas, mudanças do tempo e histórias dos antepassados chegam pela voz de viajantes e pessoas mais velhas — nunca por leitura."
+                        : t("news.no_headlines")}
+                    </p>
                   )}
                 </div>
               )}
@@ -504,7 +694,27 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
             </div>
 
             <div className={styles.timeButtonsGroup}>
-              {(state.career.jobId === "football_player" || examEligibility.allowed) && <button disabled={controlsDisabled} id="btn-next-event" className={styles.nextEventButton} onClick={() => { setActiveTab(state.career.jobId === "football_player" ? "career" : "education"); nextPlayableEventAction(); }}>▶ {state.career.jobId === "football_player" ? 'Próxima partida' : 'Fazer prova anual'}</button>}
+              {(state.career.jobId === "football_player" ||
+                examEligibility.allowed) && (
+                <button
+                  disabled={controlsDisabled}
+                  id="btn-next-event"
+                  className={styles.nextEventButton}
+                  onClick={() => {
+                    setActiveTab(
+                      state.career.jobId === "football_player"
+                        ? "career"
+                        : "education",
+                    );
+                    nextPlayableEventAction();
+                  }}
+                >
+                  ▶{" "}
+                  {state.career.jobId === "football_player"
+                    ? "Próxima partida"
+                    : "Fazer prova anual"}
+                </button>
+              )}
               {isWW2 ? (
                 <>
                   <button
@@ -556,10 +766,84 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
           </footer>
         </section>
         <aside className={styles.rightRail}>
-          <section><header><span>STATUS</span><b>{state.status === 'active' ? '● Vivo' : state.status}</b></header>{STAT_CONFIG.slice(0, 4).map(stat => <div className={styles.railStat} key={stat.key}><span>{stat.icon} {t(`stat.${stat.key}`)}</span><strong>{Math.round(state.character.attributes[stat.key as keyof typeof state.character.attributes])}</strong></div>)}</section>
-          <section><header><span>FINANÇAS</span></header><strong className={styles.railMoney}>{formatMoney(state, state.finances.balance)}</strong><small>{getCurrencyProfile(state).label} · residência atual</small><div className={styles.railSplit}><span>Entradas<b>{formatMoney(state, state.finances.annualIncome, true)}</b></span><span>Saídas<b>{formatMoney(state, state.finances.annualExpenses, true)}</b></span></div></section>
-          <section><header><span>RELAÇÕES</span></header>{recentRelationship ? <div className={styles.railPerson}><i>{recentRelationship.name[0]}{recentRelationship.surname[0]}</i><span><b>{recentRelationship.name}</b><small>{recentRelationship.relation} · afinidade {Math.round(recentRelationship.affinity)}</small></span></div> : <p>Ainda não há amizades. Elas surgem com idade e convivência.</p>}<button onClick={() => setActiveTab('relationships')}>Abrir relações</button></section>
-          <section className={styles.railMilestone}><header><span>PRÓXIMO PASSO</span></header><p>{state.simulation.exactAge.years < 4 ? 'Crescer com cuidado da família.' : state.education.isEnrolled ? 'Continuar o aprendizado sem esquecer descanso e vínculos.' : state.career.jobId ? `Avançar na carreira de ${state.career.jobTitle}.` : 'Explorar atividades coerentes com sua idade e época.'}</p></section>
+          <section>
+            <header>
+              <span>STATUS</span>
+              <b>{state.status === "active" ? "● Vivo" : state.status}</b>
+            </header>
+            {STAT_CONFIG.slice(0, 4).map((stat) => (
+              <div className={styles.railStat} key={stat.key}>
+                <span>
+                  {stat.icon} {t(`stat.${stat.key}`)}
+                </span>
+                <strong>
+                  {Math.round(
+                    state.character.attributes[
+                      stat.key as keyof typeof state.character.attributes
+                    ],
+                  )}
+                </strong>
+              </div>
+            ))}
+          </section>
+          <section>
+            <header>
+              <span>FINANÇAS</span>
+            </header>
+            <strong className={styles.railMoney}>
+              {formatMoney(state, state.finances.balance)}
+            </strong>
+            <small>{getCurrencyProfile(state).label} · residência atual</small>
+            <div className={styles.railSplit}>
+              <span>
+                Entradas
+                <b>{formatMoney(state, state.finances.annualIncome, true)}</b>
+              </span>
+              <span>
+                Saídas
+                <b>{formatMoney(state, state.finances.annualExpenses, true)}</b>
+              </span>
+            </div>
+          </section>
+          <section>
+            <header>
+              <span>RELAÇÕES</span>
+            </header>
+            {recentRelationship ? (
+              <div className={styles.railPerson}>
+                <i>
+                  {recentRelationship.name[0]}
+                  {recentRelationship.surname[0]}
+                </i>
+                <span>
+                  <b>{recentRelationship.name}</b>
+                  <small>
+                    {recentRelationship.relation} · afinidade{" "}
+                    {Math.round(recentRelationship.affinity)}
+                  </small>
+                </span>
+              </div>
+            ) : (
+              <p>Ainda não há amizades. Elas surgem com idade e convivência.</p>
+            )}
+            <button onClick={() => setActiveTab("relationships")}>
+              Abrir relações
+            </button>
+          </section>
+          <section className={styles.railMilestone}>
+            <header>
+              <span>PRÓXIMO PASSO</span>
+            </header>
+            <p>
+              {state.simulation.exactAge.years < 4
+                ? "Crescer com cuidado da família."
+                : state.education.isEnrolled
+                  ? "Continuar o aprendizado sem esquecer descanso e vínculos."
+                  : state.career.jobId
+                    ? `Avançar na carreira de ${state.career.jobTitle}.`
+                    : "Explorar atividades coerentes com sua idade e época."}
+            </p>
+          </section>
         </aside>
       </div>
     </div>

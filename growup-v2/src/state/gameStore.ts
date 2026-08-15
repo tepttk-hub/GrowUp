@@ -40,7 +40,11 @@ import {
 } from "../application/services/TravelService";
 import { performFriendAction } from "../application/services/RelationshipService";
 import type { FriendAction } from "../domain/relationships/RelationshipDefinition";
-import { haveChild, marryNpc, startDating } from "../application/services/FamilyLifeService";
+import {
+  haveChild,
+  marryNpc,
+  startDating,
+} from "../application/services/FamilyLifeService";
 import { performActivity } from "../application/services/ActivityService";
 import { ACTIVITIES_SEED } from "../data/activities/activities-seed";
 import {
@@ -59,7 +63,6 @@ interface GameStore {
   isLoading: boolean;
   lastError: string | null;
   diagnostics: Record<string, unknown> | null;
-  annualSummary: { year: number; age: number; highlights: string[]; balanceChange: number } | null;
 
   // Actions
   newLife: (config: NewLifeConfig) => void;
@@ -69,7 +72,7 @@ interface GameStore {
   saveToSlot: (slot: number) => Promise<void>;
   loadFromSlot: (slot: number) => Promise<void>;
   triggerEventRoll: () => void;
-  enrollEducation: () => void;
+  enrollEducation: (courseId?: string) => void;
   leaveEducation: () => void;
   studyEducation: () => void;
   takeExamAction: (strategy: ExamStrategy) => void;
@@ -91,7 +94,6 @@ interface GameStore {
   haveChildAction: (name: string) => void;
   performActivityAction: (activityId: string) => void;
   setRoutinePresetAction: (presetId: RoutinePresetId) => void;
-  dismissAnnualSummary: () => void;
 }
 
 export const useGameStore = create<GameStore>((set, get) => ({
@@ -100,11 +102,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
   isLoading: false,
   lastError: null,
   diagnostics: null,
-  annualSummary: null,
 
   newLife: (config) => {
     const newState = startNewLife(config);
-    set({ state: newState, lastError: null, annualSummary: null });
+    set({ state: newState, lastError: null });
     // Autosave slot 0
     SaveManager.saveGame(0, newState).catch(console.error);
   },
@@ -121,9 +122,6 @@ export const useGameStore = create<GameStore>((set, get) => ({
       return;
     }
 
-    const startingTimelineLength = state.timeline.length;
-    const startingBalance = state.finances.balance;
-    const startingYear = state.simulation.currentDate.year;
     let current = { ...state, remainingAdvanceDays: 0 };
     let remaining = days;
     while (remaining > 0) {
@@ -164,17 +162,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       if (advanced.newState.status !== "active") break;
     }
     const finished = { ...current, remainingAdvanceDays: 0 };
-    const newEntries = finished.timeline.slice(startingTimelineLength);
-    const highlights = newEntries.slice(-5).map(entry => `${entry.titleKey}: ${entry.descriptionKey}`);
-    if (!highlights.length) {
-      highlights.push(finished.simulation.exactAge.years < 4
-        ? 'Você cresceu, dormiu bastante e obrigou os adultos a reorganizarem toda a rotina.'
-        : finished.eraId === 'stone_age'
-          ? 'O clã atravessou mais uma estação; comida, abrigo e histórias continuaram sendo o centro da vida.'
-          : 'Foi um período tranquilo — o tipo de capítulo que raramente vira filme, mas mantém uma vida inteira de pé.');
-    }
-    const shouldSummarize = days >= 180 && finished.simulation.currentDate.year !== startingYear;
-    set({ state: finished, lastError: null, annualSummary: shouldSummarize ? { year: finished.simulation.currentDate.year, age: finished.simulation.exactAge.years, highlights, balanceChange: Math.round(finished.finances.balance - startingBalance) } : null });
+    set({ state: finished, lastError: null });
     SaveManager.saveGame(0, current).catch(console.error);
   },
 
@@ -207,10 +195,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
     }
   },
 
-  enrollEducation: () => {
+  enrollEducation: (courseId) => {
     const { state } = get();
     if (!state) return;
-    const result = enrollInEducation(state);
+    const result = enrollInEducation(state, courseId);
     if (!result.success || !result.newState)
       return set({ lastError: result.reason ?? "Enrollment failed" });
     set({ state: result.newState, lastError: null });
@@ -381,8 +369,14 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const { state } = get();
     if (!state) return;
     const result = startDating(state, npcId);
-    set({ state: result.state, lastError: result.success ? null : (result.reason ?? "Namoro indisponível.") });
-    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
+    set({
+      state: result.state,
+      lastError: result.success
+        ? null
+        : (result.reason ?? "Namoro indisponível."),
+    });
+    if (result.success)
+      SaveManager.saveGame(0, result.state).catch(console.error);
   },
 
   haveChildAction: (name) => {
@@ -463,7 +457,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
       return set({
         lastError: "Sua prova anual está disponível agora na aba Estudos.",
       });
-    set({ lastError: "O próximo evento jogável só aparece para uma carreira ativa ou prova disponível." });
+    set({
+      lastError:
+        "O próximo evento jogável só aparece para uma carreira ativa ou prova disponível.",
+    });
   },
 
   footballShotAction: (zone) => {
@@ -474,8 +471,6 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (result.success)
       SaveManager.saveGame(0, result.state).catch(console.error);
   },
-
-  dismissAnnualSummary: () => set({ annualSummary: null }),
 
   performActivityAction: (activityId) => {
     const { state } = get();
