@@ -74,7 +74,7 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
           </div>
         </div>
 
-        <div className={styles.versionBadge}>v5.3.0 — Vida com Lógica</div>
+        <div className={styles.versionBadge}>v5.4.0 — Caminhos Claros</div>
       </div>
 
       {/* Right: Menu panel */}

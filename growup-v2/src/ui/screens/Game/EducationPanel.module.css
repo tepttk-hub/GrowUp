@@ -219,6 +219,65 @@
   flex-direction: column;
   gap: 13px;
 }
+.courseSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid #b8ccea;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f4f8ff, #fff);
+}
+.courseIntro {
+  margin: 0;
+  color: #68798d;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.courseGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.courseGrid button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 11px;
+  padding: 14px;
+  border: 1px solid #d1dce9;
+  border-radius: 10px;
+  background: #fff;
+  color: #17365d;
+  text-align: left;
+  cursor: pointer;
+}
+.courseGrid button:hover,
+.courseGrid .selectedCourse {
+  border-color: #2476c8;
+  background: #edf5ff;
+  box-shadow: 0 4px 14px #17365d16;
+}
+.courseGrid button > span {
+  font-size: 25px;
+}
+.courseGrid button > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.courseGrid small {
+  color: #718096;
+}
+.courseGrid em {
+  color: #2c6cae;
+  font-size: 9px;
+  font-style: normal;
+}
+.courseGrid button > b {
+  font-size: 10px;
+  color: #2476c8;
+}
 .actionGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -459,6 +518,7 @@
     grid-template-columns: 1fr;
   }
   .practiceGrid,
+  .courseGrid,
   .actionGrid {
     grid-template-columns: 1fr;
   }

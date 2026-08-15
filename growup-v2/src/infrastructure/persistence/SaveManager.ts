@@ -1,19 +1,19 @@
-import type { GameState } from '../../domain/GameState'
-import { CURRENT_SCHEMA_VERSION } from '../../domain/GameState'
-import { createWorldState } from '../../domain/world/WorldState'
-import { MigrationService } from '../../application/services/MigrationService'
-import { createInitialWellbeing } from '../../application/services/WellbeingService'
+import type { GameState } from "../../domain/GameState";
+import { CURRENT_SCHEMA_VERSION } from "../../domain/GameState";
+import { createWorldState } from "../../domain/world/WorldState";
+import { MigrationService } from "../../application/services/MigrationService";
+import { createInitialWellbeing } from "../../application/services/WellbeingService";
 
 export interface SaveResult {
-  success: boolean
-  error?: string
+  success: boolean;
+  error?: string;
 }
 
 export interface LoadResult {
-  success: boolean
-  state?: GameState
-  error?: string
-  recoveredFromBackup?: boolean
+  success: boolean;
+  state?: GameState;
+  error?: string;
+  recoveredFromBackup?: boolean;
 }
 
 /**
@@ -22,46 +22,49 @@ export interface LoadResult {
  */
 export class SaveManager {
   private static isElectron(): boolean {
-    return typeof window !== 'undefined' && 'growup' in window
+    return typeof window !== "undefined" && "growup" in window;
   }
 
   static async saveGame(slot: number, state: GameState): Promise<SaveResult> {
-    const serialized = JSON.stringify({ ...state, schemaVersion: CURRENT_SCHEMA_VERSION })
+    const serialized = JSON.stringify({
+      ...state,
+      schemaVersion: CURRENT_SCHEMA_VERSION,
+    });
 
     if (this.isElectron()) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return (window as any).growup.saveGame(slot, serialized)
+      return (window as any).growup.saveGame(slot, serialized);
     }
 
     // Browser fallback
     try {
-      localStorage.setItem(`growup_save_${slot}`, serialized)
-      return { success: true }
+      localStorage.setItem(`growup_save_${slot}`, serialized);
+      return { success: true };
     } catch (e) {
-      return { success: false, error: String(e) }
+      return { success: false, error: String(e) };
     }
   }
 
   static async loadGame(slot: number): Promise<LoadResult> {
-    let rawData: string | null = null
+    let rawData: string | null = null;
 
     if (this.isElectron()) {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const result = await (window as any).growup.loadGame(slot)
-      if (!result.success) return { success: false, error: result.error }
-      rawData = result.data
+      const result = await (window as any).growup.loadGame(slot);
+      if (!result.success) return { success: false, error: result.error };
+      rawData = result.data;
     } else {
-      rawData = localStorage.getItem(`growup_save_${slot}`)
+      rawData = localStorage.getItem(`growup_save_${slot}`);
     }
 
-    if (!rawData) return { success: false, error: 'No save data found' }
+    if (!rawData) return { success: false, error: "No save data found" };
 
     try {
-      const parsed = JSON.parse(rawData) as GameState
-      const migrated = this.migrate(parsed)
-      return { success: true, state: migrated }
+      const parsed = JSON.parse(rawData) as GameState;
+      const migrated = this.migrate(parsed);
+      return { success: true, state: migrated };
     } catch (e) {
-      return { success: false, error: `Parse error: ${String(e)}` }
+      return { success: false, error: `Parse error: ${String(e)}` };
     }
   }
 
@@ -69,18 +72,37 @@ export class SaveManager {
     return {
       ...state,
       schemaVersion: CURRENT_SCHEMA_VERSION,
-      character: { ...state.character, attributes: {
-        ...state.character.attributes,
-        energy: state.character.attributes.energy ?? 100,
-        stress: state.character.attributes.stress ?? 0,
-        discipline: state.character.attributes.discipline ?? 50,
-        reputation: state.character.attributes.reputation ?? 50,
-        morality: state.character.attributes.morality ?? 50,
-        confidence: state.character.attributes.confidence ?? 50,
-      } },
-      education: { ...state.education, performance: state.education.performance ?? 50, examHistory: state.education.examHistory ?? [] },
-      development: state.development ?? { learningProfile: 'balanced', learningProfileRevealed: state.simulation.exactAge.years >= 9, butterflyMoments: [] },
-      family: { members: state.family?.members ?? [], generation: state.family?.generation ?? 1, heirId: state.family?.heirId ?? null, inheritanceReceived: state.family?.inheritanceReceived ?? 0, marriedAt: state.family?.marriedAt, lastChildBornAt: state.family?.lastChildBornAt },
+      character: {
+        ...state.character,
+        attributes: {
+          ...state.character.attributes,
+          energy: state.character.attributes.energy ?? 100,
+          stress: state.character.attributes.stress ?? 0,
+          discipline: state.character.attributes.discipline ?? 50,
+          reputation: state.character.attributes.reputation ?? 50,
+          morality: state.character.attributes.morality ?? 50,
+          confidence: state.character.attributes.confidence ?? 50,
+        },
+      },
+      education: {
+        ...state.education,
+        performance: state.education.performance ?? 50,
+        examHistory: state.education.examHistory ?? [],
+        completedCourseIds: state.education.completedCourseIds ?? [],
+      },
+      development: state.development ?? {
+        learningProfile: "balanced",
+        learningProfileRevealed: state.simulation.exactAge.years >= 9,
+        butterflyMoments: [],
+      },
+      family: {
+        members: state.family?.members ?? [],
+        generation: state.family?.generation ?? 1,
+        heirId: state.family?.heirId ?? null,
+        inheritanceReceived: state.family?.inheritanceReceived ?? 0,
+        marriedAt: state.family?.marriedAt,
+        lastChildBornAt: state.family?.lastChildBornAt,
+      },
       career: {
         ...state.career,
         experience: state.career.experience ?? 0,
@@ -101,31 +123,72 @@ export class SaveManager {
         familyAffinity: state.relationships.familyAffinity ?? 50,
         records: state.relationships.records ?? [],
       },
-      migration: state.migration ?? MigrationService.createInitialState(state.character?.countryId ?? 'brazil', state.simulation?.currentDate ?? { year: 1990, month: 1, day: 1 }),
-      travel: state.travel ?? { history: [], countriesVisited: [state.character?.countryId ?? 'brazil'], totalDistance: 0, cooldownUntilDay: 0 },
+      migration:
+        state.migration ??
+        MigrationService.createInitialState(
+          state.character?.countryId ?? "brazil",
+          state.simulation?.currentDate ?? { year: 1990, month: 1, day: 1 },
+        ),
+      travel: state.travel ?? {
+        history: [],
+        countriesVisited: [state.character?.countryId ?? "brazil"],
+        totalDistance: 0,
+        cooldownUntilDay: 0,
+      },
       npcs: state.npcs ?? [],
       contacts: state.contacts ?? [],
-      reputations: state.reputations ?? { professional: 0, academic: 0, family: 0, social: 0, public: 0, online: 0, sports: 0 },
+      reputations: state.reputations ?? {
+        professional: 0,
+        academic: 0,
+        family: 0,
+        social: 0,
+        public: 0,
+        online: 0,
+        sports: 0,
+      },
       narrative: state.narrative ?? { memories: [], dreams: [], regrets: [] },
-      routine: state.routine ?? { work: 0, study: 0, family: 20, relationship: 0, friends: 10, sports: 10, hobbies: 20, rest: 40, personalProjects: 0 },
+      routine: state.routine ?? {
+        work: 0,
+        study: 0,
+        family: 20,
+        relationship: 0,
+        friends: 10,
+        sports: 10,
+        hobbies: 20,
+        rest: 40,
+        personalProjects: 0,
+      },
       wellbeing: state.wellbeing ?? createInitialWellbeing(),
       talents: state.talents ?? {},
-      world: state.world ? { ...state.world, jobMarket: state.world.jobMarket ?? { vacancies: [], lastRefreshYear: state.simulation.currentDate.year - 1 }, companies: (state.world.companies ?? []).map(company => ({
-        ...company,
-        cash: company.cash ?? 1000,
-        monthlyRevenue: company.monthlyRevenue ?? 100,
-        monthlyExpenses: company.monthlyExpenses ?? 80,
-        valuation: company.valuation ?? 1500,
-        growth: company.growth ?? 0,
-        reputation: company.reputation ?? 0,
-        products: company.products ?? [],
-        history: company.history ?? [],
-      })) } : createWorldState(state.simulation.currentDate.year),
-      business: state.business ?? { ownedCompanyIds: [], equityByCompanyId: {}, activeVentureId: null },
+      world: state.world
+        ? {
+            ...state.world,
+            jobMarket: state.world.jobMarket ?? {
+              vacancies: [],
+              lastRefreshYear: state.simulation.currentDate.year - 1,
+            },
+            companies: (state.world.companies ?? []).map((company) => ({
+              ...company,
+              cash: company.cash ?? 1000,
+              monthlyRevenue: company.monthlyRevenue ?? 100,
+              monthlyExpenses: company.monthlyExpenses ?? 80,
+              valuation: company.valuation ?? 1500,
+              growth: company.growth ?? 0,
+              reputation: company.reputation ?? 0,
+              products: company.products ?? [],
+              history: company.history ?? [],
+            })),
+          }
+        : createWorldState(state.simulation.currentDate.year),
+      business: state.business ?? {
+        ownedCompanyIds: [],
+        equityByCompanyId: {},
+        activeVentureId: null,
+      },
       eventFlags: state.eventFlags ?? [],
       scheduledEvents: state.scheduledEvents ?? [],
       remainingAdvanceDays: state.remainingAdvanceDays ?? 0,
       lifeEnd: state.lifeEnd,
-    }
+    };
   }
 }

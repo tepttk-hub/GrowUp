@@ -1,29 +1,51 @@
-import { useState, Suspense } from 'react'
-import { MainMenuScreen } from './ui/screens/MainMenu/MainMenuScreen'
-import { GameScreen } from './ui/screens/Game/GameScreen'
-import { NewLifeScreen } from './ui/screens/NewLife/NewLifeScreen'
-import './App.css'
+import { useState, Suspense } from "react";
+import { MainMenuScreen } from "./ui/screens/MainMenu/MainMenuScreen";
+import { GameScreen } from "./ui/screens/Game/GameScreen";
+import { NewLifeScreen } from "./ui/screens/NewLife/NewLifeScreen";
+import "./App.css";
+import { SettingsScreen } from "./ui/screens/Settings/SettingsScreen";
 
-type Screen = 'menu' | 'game' | 'newlife' | 'load' | 'settings'
+type Screen = "menu" | "game" | "newlife" | "load" | "settings";
 
 function AppContent() {
-  const [currentScreen, setCurrentScreen] = useState<Screen>('menu')
+  const [currentScreen, setCurrentScreen] = useState<Screen>("menu");
 
-  const navigate = (screen: string) => setCurrentScreen(screen as Screen)
+  const navigate = (screen: string) => setCurrentScreen(screen as Screen);
 
   switch (currentScreen) {
-    case 'game': return <GameScreen onNavigate={navigate} />
-    case 'newlife': return <NewLifeScreen onNavigate={navigate} />
-    default: return <MainMenuScreen onNavigate={navigate} />
+    case "game":
+      return <GameScreen onNavigate={navigate} />;
+    case "newlife":
+      return <NewLifeScreen onNavigate={navigate} />;
+    case "settings":
+      return <SettingsScreen onNavigate={navigate} />;
+    default:
+      return <MainMenuScreen onNavigate={navigate} />;
   }
 }
 
 function App() {
   return (
-    <Suspense fallback={<div style={{display:'flex',alignItems:'center',justifyContent:'center',height:'100vh',color:'#d4a017',fontFamily:'serif',fontSize:'24px'}}>GROW A LIFE...</div>}>
+    <Suspense
+      fallback={
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            height: "100vh",
+            color: "#d4a017",
+            fontFamily: "serif",
+            fontSize: "24px",
+          }}
+        >
+          GROW A LIFE...
+        </div>
+      }
+    >
       <AppContent />
     </Suspense>
-  )
+  );
 }
 
-export default App
+export default App;
