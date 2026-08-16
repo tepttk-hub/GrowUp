@@ -6,7 +6,7 @@ import type { LifeMemory } from "./memories/LifeMemory";
 import type { WorldState } from "./world/WorldState";
 import type { MigrationState } from "./migration/MigrationDefinition";
 
-export const CURRENT_SCHEMA_VERSION = 8;
+export const CURRENT_SCHEMA_VERSION = 9;
 
 export type GameStatus = "active" | "dead" | "completed";
 
@@ -16,6 +16,15 @@ export type FamilyType = "small" | "large";
 
 export type SocialClass = "poor" | "middle" | "wealthy" | "nobility";
 
+export type HairStyle = "short" | "long" | "curly" | "braids" | "bun" | "bald";
+export type HairColor = "black" | "brown" | "blonde" | "red" | "gray";
+
+export interface CharacterAppearance {
+  skinTone: number;
+  hairStyle: HairStyle;
+  hairColor: HairColor;
+}
+
 export interface CharacterState {
   readonly name: string;
   readonly surname: string;
@@ -24,6 +33,7 @@ export interface CharacterState {
   readonly countryId: string;
   readonly socialClass: SocialClass;
   readonly familyType: FamilyType;
+  appearance: CharacterAppearance;
   attributes: {
     health: number; // 0-100
     happiness: number; // 0-100

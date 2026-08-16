@@ -6,6 +6,7 @@ import type { GameModeId } from "../../../domain/modes/ModeDefinition";
 import { EventModal } from "../../components/Modal/EventModal";
 import { StatBar } from "../../components/HUD/StatBar";
 import { CountryFlag } from "../../components/Flag/CountryFlag";
+import { CharacterPortrait } from "../../components/Character/CharacterPortrait";
 import { useTranslation } from "react-i18next";
 import { FullscreenService } from "../../../application/services/FullscreenService";
 import styles from "./GameScreen.module.css";
@@ -262,6 +263,12 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
 
         <div className={styles.topbarIdentity}>
           <div className={styles.topbarAvatar}>
+            <CharacterPortrait
+              appearance={state.character.appearance}
+              gender={state.character.gender}
+              eraId={state.eraId}
+              className={styles.hudPortrait}
+            />
             <CountryFlag
               countryId={state.character.countryId}
               className={styles.avatarFlag}

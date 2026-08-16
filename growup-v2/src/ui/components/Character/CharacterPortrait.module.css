@@ -1,0 +1,253 @@
+.frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.person {
+  position: relative;
+  width: 74%;
+  height: 91%;
+}
+.person i {
+  position: absolute;
+  display: block;
+}
+.body {
+  z-index: 1;
+  left: 10%;
+  right: 10%;
+  bottom: -8%;
+  height: 49%;
+  border-radius: 46% 46% 8% 8%;
+  background: var(--cloth);
+  box-shadow: inset -13px 0 #00000018;
+}
+.outfitDetail {
+  z-index: 2;
+  left: 49%;
+  bottom: -6%;
+  width: 3%;
+  height: 44%;
+  background: var(--trim);
+}
+.neck {
+  z-index: 2;
+  left: 40%;
+  top: 43%;
+  width: 20%;
+  height: 18%;
+  background: var(--skin);
+}
+.head {
+  z-index: 4;
+  left: 29%;
+  top: 13%;
+  width: 42%;
+  height: 43%;
+  border-radius: 44% 44% 42% 42%;
+  background: var(--skin);
+  box-shadow: inset -7px -3px #512f1b1a;
+}
+.ear {
+  z-index: 3;
+  left: 25%;
+  top: 31%;
+  width: 50%;
+  height: 10%;
+  border-radius: 30%;
+  background: var(--skin);
+}
+.face {
+  z-index: 6;
+  left: 39%;
+  top: 33%;
+  width: 23%;
+  height: 15%;
+  border-bottom: 2px solid #9c5b4f;
+  border-radius: 0 0 50% 50%;
+}
+.face:before,
+.face:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #263033;
+}
+.face:before {
+  left: 1px;
+}
+.face:after {
+  right: 1px;
+}
+.frontHair {
+  z-index: 7;
+  left: 27%;
+  top: 8%;
+  width: 47%;
+  height: 24%;
+  border-radius: 60% 60% 22% 20%;
+  background: var(--hair);
+  transform: rotate(-3deg);
+}
+.frontHair:after {
+  content: "";
+  position: absolute;
+  right: 2%;
+  bottom: -37%;
+  width: 16%;
+  height: 60%;
+  border-radius: 0 80% 50% 0;
+  background: var(--hair);
+}
+.backHair {
+  z-index: 3;
+  display: none !important;
+  background: var(--hair);
+}
+.long .backHair,
+.braids .backHair,
+.bun .backHair {
+  display: block !important;
+  left: 23%;
+  top: 13%;
+  width: 55%;
+  height: 53%;
+  border-radius: 45% 45% 35% 35%;
+}
+.long .frontHair:after {
+  height: 180%;
+  width: 26%;
+  right: -8%;
+}
+.curly .frontHair {
+  left: 23%;
+  width: 55%;
+  height: 27%;
+  border-radius: 50%;
+  box-shadow:
+    -7px 6px var(--hair),
+    7px 6px var(--hair),
+    -9px 15px var(--hair),
+    9px 15px var(--hair);
+}
+.braids .backHair:before,
+.braids .backHair:after {
+  content: "";
+  position: absolute;
+  top: 30%;
+  width: 15%;
+  height: 78%;
+  border-radius: 45%;
+  background: repeating-linear-gradient(180deg, var(--hair) 0 8%, #0004 9% 13%);
+}
+.braids .backHair:before {
+  left: -4%;
+  transform: rotate(4deg);
+}
+.braids .backHair:after {
+  right: -4%;
+  transform: rotate(-4deg);
+}
+.bun .backHair:after {
+  content: "";
+  position: absolute;
+  right: -3%;
+  top: -21%;
+  width: 34%;
+  height: 34%;
+  border-radius: 50%;
+  background: var(--hair);
+}
+.bald .frontHair {
+  display: none;
+}
+.bald .backHair {
+  display: none !important;
+}
+.short .frontHair {
+  height: 20%;
+}
+.female.short .frontHair {
+  height: 24%;
+}
+.cape .body:before {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 5%;
+  height: 22%;
+  border-radius: 50%;
+  background: var(--trim);
+}
+.collar .body:before {
+  content: "";
+  position: absolute;
+  left: 26%;
+  right: 26%;
+  top: 0;
+  height: 20%;
+  background: var(--trim);
+  clip-path: polygon(0 0, 100% 0, 72% 100%, 50% 45%, 28% 100%);
+}
+.vest .body:before {
+  content: "";
+  position: absolute;
+  left: 23%;
+  right: 23%;
+  top: 0;
+  bottom: 0;
+  border-left: 9px solid var(--trim);
+  border-right: 9px solid var(--trim);
+}
+.tooth .body:before {
+  content: "◆ ◆ ◆";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  top: 3%;
+  color: var(--trim);
+  font-size: 8px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+.brooch .body:before {
+  content: "●";
+  position: absolute;
+  left: 45%;
+  top: 4%;
+  color: var(--trim);
+  font-size: 13px;
+}
+.lapel .body:before {
+  content: "";
+  position: absolute;
+  left: 26%;
+  right: 26%;
+  top: 0;
+  height: 37%;
+  border-left: 12px solid var(--trim);
+  border-right: 12px solid var(--trim);
+  clip-path: polygon(0 0, 100% 0, 70% 100%, 50% 50%, 30% 100%);
+}
+.outfitLabel {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 3%;
+  z-index: 10;
+  padding: 4px 6px;
+  border: 1px solid #ffffff20;
+  border-radius: 8px;
+  background: #07121cdd;
+  color: #ddca91;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}

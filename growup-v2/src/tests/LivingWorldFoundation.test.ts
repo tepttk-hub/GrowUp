@@ -100,8 +100,14 @@ describe("Living world foundations", () => {
     const legacy = { ...current, schemaVersion: 2 } as typeof current;
     delete (legacy as unknown as Record<string, unknown>).world;
     delete (legacy as unknown as Record<string, unknown>).narrative;
+    delete (legacy.character as unknown as Record<string, unknown>).appearance;
     const migrated = SaveManager.migrate(legacy);
-    expect(migrated.schemaVersion).toBe(8);
+    expect(migrated.schemaVersion).toBe(9);
+    expect(migrated.character.appearance).toEqual({
+      skinTone: 1,
+      hairStyle: "short",
+      hairColor: "brown",
+    });
     expect(migrated.education.completedCourseIds).toEqual([]);
     expect(migrated.relationships.datingPartnerId).toBeNull();
     expect(migrated.development.learningProfile).toBeDefined();

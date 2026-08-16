@@ -1,5 +1,9 @@
 import { v4 as uuidv4 } from "uuid";
-import type { GameState, CharacterState } from "../../domain/GameState";
+import type {
+  GameState,
+  CharacterState,
+  CharacterAppearance,
+} from "../../domain/GameState";
 import { CURRENT_SCHEMA_VERSION } from "../../domain/GameState";
 import type { SimulationDate } from "../../domain/time/SimulationDate";
 import { calculateExactAge } from "../../domain/time/ExactAge";
@@ -24,6 +28,7 @@ export interface NewLifeConfig {
   socialClass?: CharacterState["socialClass"];
   familyType?: CharacterState["familyType"];
   birthYear?: number;
+  appearance?: CharacterAppearance;
   /** Test seam for deterministic generation. Never persisted in GameState. */
   random?: () => number;
 }
@@ -78,6 +83,15 @@ export function startNewLife(config: NewLifeConfig): GameState {
     countryId,
     socialClass: generated?.socialClass ?? config.socialClass ?? "middle",
     familyType: generated?.familyType ?? config.familyType ?? "small",
+    appearance: config.appearance ?? {
+      skinTone: Math.floor(random() * 5),
+      hairStyle: (["short", "long", "curly", "braids", "bun", "bald"] as const)[
+        Math.floor(random() * 6)
+      ]!,
+      hairColor: (["black", "brown", "blonde", "red", "gray"] as const)[
+        Math.floor(random() * 5)
+      ]!,
+    },
     attributes: {
       health: 100,
       happiness: 80,
