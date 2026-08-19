@@ -144,26 +144,20 @@ export const useGameStore = create<GameStore>((set, get) => ({
           ? pickAndTriggerEvent(get().events, current)
           : undefined);
       if (rolled?.triggered) {
-        const importance = rolled.newState.pendingEvent?.importance ?? "media";
-        if (importance === "alta" || importance === "critica") {
-          current = { ...rolled.newState, remainingAdvanceDays: remaining };
-          set({
-            state: current,
-            diagnostics: rolled.diagnostics,
-            lastError: null,
-          });
-          return;
-        }
-        const summaryChoice = rolled.newState.pendingEvent?.choices[0];
-        current = summaryChoice
-          ? resolveEventChoice(rolled.newState, summaryChoice.id)
-          : rolled.newState;
+        current = { ...rolled.newState, remainingAdvanceDays: remaining };
+        set({
+          state: current,
+          diagnostics: rolled.diagnostics,
+          lastError: null,
+        });
+        SaveManager.saveGame(0, current).catch(console.error);
+        return;
       }
       if (advanced.newState.status !== "active") break;
     }
     const finished = { ...current, remainingAdvanceDays: 0 };
     set({ state: finished, lastError: null });
-    SaveManager.saveGame(0, current).catch(console.error);
+    SaveManager.saveGame(0, finished).catch(console.error);
   },
 
   resolveChoice: (choiceId) => {
@@ -185,9 +179,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const { state, events } = get();
     if (!state || state.pendingEvent) return;
 
-    // 25% chance per advance or 100% if no events seen
-    const roll = state.seenEventIds.length === 0 ? 1.0 : Math.random();
-    if (roll < 0.25) return;
+    // 25% chance per advance or 100% if no events have been seen yet.
+    const shouldTrigger =
+      state.seenEventIds.length === 0 || Math.random() < 0.25;
+    if (!shouldTrigger) return;
 
     const result = pickAndTriggerEvent(events, state);
     if (result.triggered) {

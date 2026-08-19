@@ -27,6 +27,7 @@ import {
   formatMoney,
   getCurrencyProfile,
 } from "../../../application/services/EconomyPresentationService";
+import { getLifeGuidance } from "../../../application/services/LifeGuidanceService";
 
 const STAT_CONFIG = [
   { key: "health", icon: "❤️", color: "health" as const },
@@ -160,6 +161,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
   const isPending = !!state.pendingEvent;
   const isLifeOver = state.status === "dead";
   const controlsDisabled = isPending || isLifeOver;
+  const guidance = getLifeGuidance(state);
 
   const fullName = state.character.surname
     ? `${state.character.name} ${state.character.surname}`
@@ -278,7 +280,8 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
             <div className={styles.topbarNameGroup}>
               <span className={styles.topbarName}>{fullName}</span>
               <span className={styles.topbarAgeBadge}>
-                {state.simulation.exactAge.years} anos
+                {state.simulation.exactAge.years}{" "}
+                {state.simulation.exactAge.years === 1 ? "ano" : "anos"}
               </span>
             </div>
             <div className={styles.topbarMeta}>
@@ -412,7 +415,11 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                   <small>FIM DA VIDA</small>
                   <h2>
                     {fullName} faleceu aos{" "}
-                    {state.lifeEnd?.age ?? state.simulation.exactAge.years} anos
+                    {state.lifeEnd?.age ?? state.simulation.exactAge.years}{" "}
+                    {(state.lifeEnd?.age ?? state.simulation.exactAge.years) ===
+                    1
+                      ? "ano"
+                      : "anos"}
                   </h2>
                   <p>
                     {state.lifeEnd?.description ?? "Esta vida chegou ao fim."}
@@ -447,24 +454,20 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                   <section className={styles.lifeObjective}>
                     <span>🧭</span>
                     <div>
-                      <small>COMO JOGAR</small>
-                      <h4>Construa uma vida que faça sentido para você</h4>
-                      <p>
-                        Avance o tempo, responda aos eventos e cuide de saúde,
-                        relações, estudos e recursos. Suas escolhas abrem e
-                        fecham caminhos; não existe uma única forma de vencer.
-                      </p>
+                      <small>{guidance.chapter}</small>
+                      <h4>{guidance.headline}</h4>
+                      <p>{guidance.description}</p>
                     </div>
                     <ol>
-                      <li>
-                        <b>1</b> Escolha ações adequadas à idade
-                      </li>
-                      <li>
-                        <b>2</b> Crie vínculos e desenvolva habilidades
-                      </li>
-                      <li>
-                        <b>3</b> Enfrente as consequências da sua história
-                      </li>
+                      {guidance.goals.map((goal) => (
+                        <li key={goal.id}>
+                          <b>{goal.icon}</b>
+                          <span>
+                            {goal.title}
+                            <i>{goal.progress}%</i>
+                          </span>
+                        </li>
+                      ))}
                     </ol>
                   </section>
                   {state.timeline.length === 0 ? (
@@ -839,17 +842,29 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
           </section>
           <section className={styles.railMilestone}>
             <header>
-              <span>PRÓXIMO PASSO</span>
+              <span>{guidance.chapter}</span>
             </header>
-            <p>
-              {state.simulation.exactAge.years < 4
-                ? "Crescer com cuidado da família."
-                : state.education.isEnrolled
-                  ? "Continuar o aprendizado sem esquecer descanso e vínculos."
-                  : state.career.jobId
-                    ? `Avançar na carreira de ${state.career.jobTitle}.`
-                    : "Explorar atividades coerentes com sua idade e época."}
-            </p>
+            <strong className={styles.guidanceHeadline}>
+              {guidance.headline}
+            </strong>
+            <div className={styles.guidanceGoals}>
+              {guidance.goals.map((goal) => (
+                <button
+                  key={goal.id}
+                  onClick={() => setActiveTab(goal.destination)}
+                >
+                  <span>{goal.icon}</span>
+                  <i>
+                    <b>{goal.title}</b>
+                    <small>{goal.detail}</small>
+                    <em>
+                      <u style={{ width: `${goal.progress}%` }} />
+                    </em>
+                  </i>
+                  <strong>{goal.progress}%</strong>
+                </button>
+              ))}
+            </div>
           </section>
         </aside>
       </div>
