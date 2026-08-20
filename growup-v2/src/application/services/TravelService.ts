@@ -73,7 +73,9 @@ export function estimateTripCost(state: GameState, destinationId: string, comfor
   const distance = getTripDistance(state, destinationId)
   const livingIndex = state.world.economy.costOfLivingIndex / 100
   if (state.eraId !== 'contemporary_age') {
-    const total = Math.round((destination.baseCost + destination.baseCost * Math.max(1, durationDays / 7) * .18) * COMFORT_MULTIPLIER[comfort] * eraFactor * livingIndex)
+    const safeDuration = Math.max(2, Math.min(60, durationDays))
+    const stayCost = destination.baseCost * (safeDuration / 7) * .18
+    const total = Math.round((destination.baseCost + stayCost) * COMFORT_MULTIPLIER[comfort] * eraFactor * livingIndex)
     return { distance, transport: total, lodging: 0, dailyExpenses: 0, insurance: 0, companion: 0, total }
   }
   const comfortRates: Record<TravelComfort, { transport: number; lodging: number; daily: number }> = {
@@ -81,11 +83,12 @@ export function estimateTripCost(state: GameState, destinationId: string, comfor
     premium: { transport: 1.9, lodging: 230, daily: 120 }, luxury: { transport: 3.4, lodging: 520, daily: 260 },
   }
   const rate = comfortRates[comfort]
+  const safeDuration = Math.max(2, Math.min(60, durationDays))
   const international = (state.migration?.currentCountryId ?? state.character.countryId) !== destination.countryId
   const transport = Math.round((international ? 480 + distance * .5 : 90 + distance * .22) * rate.transport * livingIndex)
-  const lodging = Math.round(Math.max(1, durationDays) * rate.lodging * livingIndex)
-  const dailyExpenses = Math.round(Math.max(1, durationDays) * rate.daily * livingIndex)
-  const insurance = international ? Math.round((85 + durationDays * 7) * livingIndex) : 0
+  const lodging = Math.round(safeDuration * rate.lodging * livingIndex)
+  const dailyExpenses = Math.round(safeDuration * rate.daily * livingIndex)
+  const insurance = international ? Math.round((85 + safeDuration * 7) * livingIndex) : 0
   const companion = companionNpcId ? Math.round(transport * .78 + lodging * .18 + dailyExpenses * .7) : 0
   const total = transport + lodging + dailyExpenses + insurance + companion
   return { distance, transport, lodging, dailyExpenses, insurance, companion, total }

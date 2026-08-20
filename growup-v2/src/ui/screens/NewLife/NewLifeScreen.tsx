@@ -1,11 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useGameStore } from "../../../state/gameStore";
-import { SAMPLE_EVENTS } from "../../../data/events/sample-events";
-import { CONTEMPORARY_EVENTS } from "../../../data/events/EventDatabase";
-import { EMERGENT_LIFE_EVENTS } from "../../../data/events/emergent-life-events";
-import { EARLY_LIFE_EVENTS } from "../../../data/events/early-life-events";
-import { BUTTERFLY_EVENTS } from "../../../data/events/butterfly-events";
+import { GAME_EVENTS } from "../../../data/events/GameEventCatalog";
 import { ERA_DEFINITIONS } from "../../../domain/eras/EraDefinition";
 import { MODE_DEFINITIONS } from "../../../domain/modes/ModeDefinition";
 import type { NewLifeDraftState } from "../../../domain/modes/ModeDefinition";
@@ -245,13 +241,7 @@ export function NewLifeScreen({ onNavigate }: Props) {
     });
 
   const startLife = () => {
-    loadEvents([
-      ...SAMPLE_EVENTS,
-      ...EARLY_LIFE_EVENTS,
-      ...BUTTERFLY_EVENTS,
-      ...CONTEMPORARY_EVENTS,
-      ...EMERGENT_LIFE_EVENTS,
-    ]);
+    loadEvents(GAME_EVENTS);
     if (draft.selectedModeId === "normal")
       newLife({
         modeId: "normal",

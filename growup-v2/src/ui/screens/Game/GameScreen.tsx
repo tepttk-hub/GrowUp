@@ -18,6 +18,10 @@ import { MigrationPanel } from "./MigrationPanel";
 import { TravelPanel } from "./TravelPanel";
 import { ActivitiesPanel } from "./ActivitiesPanel";
 import { EducationPanel } from "./EducationPanel";
+import { NewsPanel } from "./NewsPanel";
+import { SocialStatusPanel } from "./SocialStatusPanel";
+import { LawPanel } from "./LawPanel";
+import { PhonePanel } from "./PhonePanel";
 import {
   getLifePressure,
   getWellbeingAverage,
@@ -58,30 +62,30 @@ interface TabGroup {
 
 const TAB_GROUPS: TabGroup[] = [
   {
-    title: "VIDA",
+    title: "group.life",
     tabs: [
-      { id: "timeline", icon: "📜", label: "História da Vida" },
-      { id: "family", icon: "🌳", label: "Família" },
-      { id: "relationships", icon: "👥", label: "Relações" },
-      { id: "education", icon: "🎓", label: "Estudos" },
-      { id: "career", icon: "💼", label: "Carreira" },
-      { id: "business", icon: "🏢", label: "Negócios" },
+      { id: "timeline", icon: "📜", label: "tab.timeline" },
+      { id: "family", icon: "🌳", label: "tab.family" },
+      { id: "relationships", icon: "👥", label: "tab.relationships" },
+      { id: "education", icon: "🎓", label: "tab.education" },
+      { id: "career", icon: "💼", label: "tab.career" },
+      { id: "business", icon: "🏢", label: "tab.business" },
     ],
   },
   {
-    title: "MUNDO",
+    title: "group.world",
     tabs: [
-      { id: "travel", icon: "🧳", label: "Viajar" },
-      { id: "migration", icon: "✈️", label: "Imigração & Cidadania" },
-      { id: "activities", icon: "⚡", label: "Atividades" },
-      { id: "news", icon: "📰", label: "Notícias" },
+      { id: "travel", icon: "🧳", label: "tab.travel" },
+      { id: "migration", icon: "✈️", label: "tab.migration" },
+      { id: "activities", icon: "⚡", label: "tab.activities" },
+      { id: "news", icon: "📰", label: "tab.news" },
     ],
   },
   {
-    title: "GESTÃO",
+    title: "group.management",
     tabs: [
-      { id: "crime", icon: "⚖", label: "Submundo & Leis" },
-      { id: "social", icon: "💬", label: "Redes & Status" },
+      { id: "crime", icon: "⚖", label: "tab.crime" },
+      { id: "social", icon: "💬", label: "tab.social" },
     ],
   },
 ];
@@ -118,6 +122,11 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
     haveChildAction,
     performActivityAction,
     setRoutinePresetAction,
+    startBusinessAction,
+    manageBusinessAction,
+    applyForForeignJobAction,
+    meetNewPersonAction,
+    performCivicAction,
     lastError,
   } = useGameStore();
   const [activeTab, setActiveTab] = useState<GameTab>("timeline");
@@ -235,13 +244,13 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
           label:
             (
               {
-                education: "Aprender com o Clã",
-                career: "Papel no Clã",
-                business: "Trocas & Recursos",
-                migration: "Mudar de Acampamento",
-                news: "Histórias Orais",
-                crime: "Regras do Clã",
-                social: "Prestígio na Tribo",
+                education: "tab.prehistoric.education",
+                career: "tab.prehistoric.career",
+                business: "tab.prehistoric.business",
+                migration: "tab.prehistoric.migration",
+                news: "tab.prehistoric.news",
+                crime: "tab.prehistoric.crime",
+                social: "tab.prehistoric.social",
               } as Partial<Record<GameTab, string>>
             )[tab.id] ?? tab.label,
         })),
@@ -335,7 +344,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
           <nav className={styles.sidebarNav}>
             {tabGroups.map((group) => (
               <div key={group.title} className={styles.navGroup}>
-                <div className={styles.navGroupTitle}>{group.title}</div>
+                <div className={styles.navGroupTitle}>{t(group.title)}</div>
                 {group.tabs.map((tab) => (
                   <button
                     key={tab.id}
@@ -343,7 +352,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                     onClick={() => setActiveTab(tab.id)}
                   >
                     <span className={styles.navIcon}>{tab.icon}</span>
-                    <span className={styles.navLabel}>{tab.label}</span>
+                    <span className={styles.navLabel}>{t(tab.label)}</span>
                   </button>
                 ))}
               </div>
@@ -601,7 +610,13 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                     </div>
                   </div>
                 ) : (
-                  <BusinessPanel state={state} locale={i18n.language} />
+                  <BusinessPanel
+                    state={state}
+                    locale={i18n.language}
+                    onStart={startBusinessAction}
+                    onManage={manageBusinessAction}
+                    disabled={controlsDisabled}
+                  />
                 ))}
 
               {activeTab === "relationships" && (
@@ -651,42 +666,11 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                 />
               )}
 
-              {(activeTab === "crime" || activeTab === "social") && (
-                <div className={styles.placeholderPanel}>
-                  <div style={{ fontSize: 48 }}>⚡</div>
-                  <h3>Atividades & Ações</h3>
-                  <p>
-                    Esta área fará parte das próximas atividades interativas do
-                    personagem.
-                  </p>
-                </div>
-              )}
+              {activeTab === "crime" && <LawPanel state={state} disabled={controlsDisabled} onAction={performCivicAction} />}
 
-              {activeTab === "news" && (
-                <div className={styles.placeholderPanel}>
-                  <div style={{ fontSize: 48 }}>
-                    {isPrehistoric ? "🔥" : "📰"}
-                  </div>
-                  <h3>
-                    {isPrehistoric
-                      ? "Histórias ao redor do fogo"
-                      : t("news.panel.title")}
-                  </h3>
-                  {state.simulation.exactAge.years < 6 ? (
-                    <p>
-                      {isPrehistoric
-                        ? "Você ainda é pequeno demais para acompanhar relatos longos do clã."
-                        : t("news.locked")}
-                    </p>
-                  ) : (
-                    <p>
-                      {isPrehistoric
-                        ? "Caçadas, mudanças do tempo e histórias dos antepassados chegam pela voz de viajantes e pessoas mais velhas — nunca por leitura."
-                        : t("news.no_headlines")}
-                    </p>
-                  )}
-                </div>
-              )}
+              {activeTab === "social" && <SocialStatusPanel state={state} />}
+
+              {activeTab === "news" && <NewsPanel state={state} t={t} />}
             </div>
 
             {lastError && <div className={styles.error}>{lastError}</div>}
@@ -868,6 +852,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
           </section>
         </aside>
       </div>
+      <PhonePanel state={state} disabled={controlsDisabled} onForeignJob={applyForForeignJobAction} onMeetPerson={meetNewPersonAction} />
     </div>
   );
 }

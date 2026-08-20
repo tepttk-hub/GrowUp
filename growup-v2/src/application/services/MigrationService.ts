@@ -106,6 +106,17 @@ export class MigrationService {
     const eligibility = this.getMigrationEligibility(state, params)
     if (!eligibility.allowed) return { success: false, error: eligibility.reason }
 
+    const isAlreadyCitizen = state.migration?.citizenships.some(citizenship => citizenship.countryId === params.targetCountryId) ?? false
+    if (params.status === 'work_visa' && !isAlreadyCitizen && !state.eventFlags.includes(`foreign_job_offer_${params.targetCountryId}`)) {
+      return { success: false, error: 'Consiga primeiro uma oferta de trabalho no país de destino pelo telefone.' }
+    }
+    if (params.status === 'student_visa' && !isAlreadyCitizen && !(state.education.isEnrolled && state.education.level === 'higher')) {
+      return { success: false, error: 'O visto de estudante exige matrícula ativa no ensino superior.' }
+    }
+    if (params.status === 'permanent_resident' && !isAlreadyCitizen) {
+      return { success: false, error: 'Residência permanente não é concedida na primeira mudança. Comece com um visto temporário.' }
+    }
+
     const prevMigration = state.migration || this.createInitialState(state.character.countryId, state.simulation.currentDate)
     const prevCountry = prevMigration.currentCountryId
 
@@ -181,6 +192,7 @@ export class MigrationService {
       migration: newMigrationState,
       world: updatedWorld,
       timeline: [...state.timeline, timelineEntry],
+      eventFlags: state.eventFlags.filter(flag => flag !== `foreign_job_offer_${params.targetCountryId}`),
     }
 
     const logMessage = `Mudança realizada: ${prevCountry} ➔ ${params.targetCountryId} (${params.motive})`

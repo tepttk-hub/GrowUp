@@ -56,6 +56,19 @@ import {
   resolveFootballShot,
   type GoalZone,
 } from "../application/services/FootballCareerService";
+import {
+  managePlayerBusiness,
+  startPlayerBusiness,
+  type BusinessAction,
+} from "../application/services/CompanySimulationService";
+import {
+  applyForForeignJobOffer,
+  meetNewPerson,
+} from "../application/services/PhoneService";
+import {
+  performCivicAction,
+  type CivicAction,
+} from "../application/services/CivicActionService";
 
 interface GameStore {
   state: GameState | null;
@@ -94,6 +107,11 @@ interface GameStore {
   haveChildAction: (name: string) => void;
   performActivityAction: (activityId: string) => void;
   setRoutinePresetAction: (presetId: RoutinePresetId) => void;
+  startBusinessAction: (name: string, starterId: string) => void;
+  manageBusinessAction: (action: BusinessAction) => void;
+  applyForForeignJobAction: (countryId: string) => void;
+  meetNewPersonAction: () => void;
+  performCivicAction: (action: CivicAction) => void;
 }
 
 export const useGameStore = create<GameStore>((set, get) => ({
@@ -493,6 +511,46 @@ export const useGameStore = create<GameStore>((set, get) => ({
         "Plano de rotina atualizado. As consequências aparecem ao avançar o tempo.",
     });
     SaveManager.saveGame(0, next).catch(console.error);
+  },
+
+  startBusinessAction: (name, starterId) => {
+    const { state } = get();
+    if (!state) return;
+    const result = startPlayerBusiness(state, { name, starterId });
+    set({ state: result.state, lastError: result.reason });
+    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
+  },
+
+  manageBusinessAction: (action) => {
+    const { state } = get();
+    if (!state) return;
+    const result = managePlayerBusiness(state, action);
+    set({ state: result.state, lastError: result.reason });
+    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
+  },
+
+  applyForForeignJobAction: (countryId) => {
+    const { state } = get();
+    if (!state) return;
+    const result = applyForForeignJobOffer(state, countryId);
+    set({ state: result.state, lastError: result.reason });
+    SaveManager.saveGame(0, result.state).catch(console.error);
+  },
+
+  meetNewPersonAction: () => {
+    const { state } = get();
+    if (!state) return;
+    const result = meetNewPerson(state);
+    set({ state: result.state, lastError: result.reason });
+    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
+  },
+
+  performCivicAction: (action) => {
+    const { state } = get();
+    if (!state) return;
+    const result = performCivicAction(state, action);
+    set({ state: result.state, lastError: result.reason });
+    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
   },
 
   saveToSlot: async (slot) => {

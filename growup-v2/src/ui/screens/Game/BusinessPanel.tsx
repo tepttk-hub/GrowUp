@@ -1,11 +1,16 @@
+import { useState } from 'react'
 import type { GameState } from '../../../domain/GameState'
 import type { WorldCompany } from '../../../domain/world/WorldState'
 import styles from './BusinessPanel.module.css'
 import { formatMoney } from '../../../application/services/EconomyPresentationService'
+import { BUSINESS_STARTERS, type BusinessAction } from '../../../application/services/CompanySimulationService'
 
 interface BusinessPanelProps {
   state: GameState
   locale: string
+  onStart: (name: string, starterId: string) => void
+  onManage: (action: BusinessAction) => void
+  disabled: boolean
 }
 
 const percent = (value: number) => `${value >= 0 ? '+' : ''}${value.toFixed(1)}%`
@@ -26,7 +31,9 @@ function CompanyCard({ company, state, owned }: { company: WorldCompany; state: 
   </article>
 }
 
-export function BusinessPanel({ state }: BusinessPanelProps) {
+export function BusinessPanel({ state, onStart, onManage, disabled }: BusinessPanelProps) {
+  const [name, setName] = useState('')
+  const [starterId, setStarterId] = useState('services')
   const { economy, companies } = state.world
   const ownedIds = new Set(state.business.ownedCompanyIds)
   const ownedCompanies = companies.filter(company => ownedIds.has(company.id))
@@ -62,8 +69,16 @@ export function BusinessPanel({ state }: BusinessPanelProps) {
         <div className={styles.detailCard}><h5>Produtos e serviços</h5>{activeVenture.products.length ? activeVenture.products.map(product => <div className={styles.product} key={product.id}><div><strong>{product.name}</strong><small>Qualidade {product.quality}%</small></div><span>Demanda {product.demand}%</span></div>) : <p>Nenhum produto lançado ainda.</p>}</div>
         <div className={styles.detailCard}><h5>Histórico recente</h5>{activeVenture.history.length ? [...activeVenture.history].reverse().slice(0, 4).map((entry, index) => <div className={styles.history} key={`${entry.year}-${entry.type}-${index}`}><b>{entry.year}</b><span>{entry.description}</span></div>) : <p>A história desta empresa está apenas começando.</p>}</div>
       </section>
+      <section className={styles.management}>
+        <div><span>DECISÕES DE GESTÃO</span><h4>Escolha uma prioridade para hoje</h4><p>Cada decisão usa o caixa da empresa e muda receita, equipe, produtos ou reputação.</p></div>
+        <div className={styles.managementActions}>
+          <button disabled={disabled} onClick={() => onManage('marketing')}><b>📣 Marketing</b><small>Atrair clientes e fortalecer a marca</small></button>
+          <button disabled={disabled} onClick={() => onManage('hire')}><b>👥 Contratar</b><small>Aumentar capacidade e despesas fixas</small></button>
+          <button disabled={disabled} onClick={() => onManage('launch_product')}><b>💡 Lançar produto</b><small>Criar uma nova fonte de demanda</small></button>
+        </div>
+      </section>
       {ownedCompanies.length > 1 && <section><div className={styles.sectionTitle}><div><span>PORTFÓLIO</span><h4>Outras empresas</h4></div></div><div className={styles.companyList}>{ownedCompanies.filter(c => c.id !== activeVenture.id).map(company => <CompanyCard key={company.id} company={company} state={state} owned />)}</div></section>}
-    </> : <section className={styles.emptyBusiness}><span>🏢</span><div><h4>Você ainda não possui uma empresa</h4><p>Oportunidades de empreendedorismo podem surgir em eventos e decisões da sua carreira.</p></div></section>}
+    </> : <section className={styles.businessBuilder}><div className={styles.builderIntro}><span>🏢</span><div><h4>Construa seu primeiro negócio</h4><p>Escolha um setor coerente com a época, invista capital próprio e depois administre caixa, equipe, produtos e reputação.</p></div></div><div className={styles.builderForm}><label>Nome da empresa<input value={name} maxLength={32} onChange={event => setName(event.target.value)} placeholder="Ex.: Horizonte" /></label><label>Modelo inicial<select value={starterId} onChange={event => setStarterId(event.target.value)}>{BUSINESS_STARTERS.filter(item => (item.eraIds as readonly string[]).includes(state.eraId ?? 'contemporary_age')).map(item => <option key={item.id} value={item.id}>{item.label} · {formatMoney(state, item.minimumCapital)}</option>)}</select></label><button disabled={disabled || state.simulation.exactAge.years < 18 || name.trim().length < 3} onClick={() => onStart(name, starterId)}>Abrir empresa</button></div>{state.simulation.exactAge.years < 18 && <small className={styles.builderLock}>Empreendedorismo formal é liberado aos 18 anos.</small>}</section>}
 
     <section><div className={styles.sectionTitle}><div><span>MERCADO</span><h4>Empresas do mundo</h4></div><small>{marketCompanies.filter(c => c.active).length} empresas ativas</small></div>{marketCompanies.length ? <div className={styles.companyList}>{marketCompanies.slice(0, 8).map(company => <CompanyCard key={company.id} company={company} state={state} owned={false} />)}</div> : <p className={styles.noMarket}>Nenhuma empresa relevante foi criada neste período ainda.</p>}</section>
   </div>

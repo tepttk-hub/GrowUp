@@ -22,7 +22,7 @@ describe('MigrationService', () => {
   })
 
   it('performs voluntary migration from Brazil to Portugal and logs to history and timeline', () => {
-    const initialState = adultLife()
+    const initialState = { ...adultLife(), eventFlags: ['foreign_job_offer_portugal'] }
 
     const result = MigrationService.migrate(initialState, {
       targetCountryId: 'portugal',
@@ -60,7 +60,7 @@ describe('MigrationService', () => {
       type: 'permanent',
       motive: 'economy',
       scope: 'individual',
-      status: 'permanent_resident',
+      status: 'temporary_resident',
     }).newState!
 
     const eligible = { ...migrated, simulation: { ...migrated.simulation, currentDate: { year: 2015, month: 1, day: 1 }, exactAge: { years: 25, months: 0, days: 0 } } }
@@ -73,9 +73,9 @@ describe('MigrationService', () => {
   })
 
   it('supports multiple migrations and return to birth country (BR -> PT -> FR -> BR)', () => {
-    let state = adultLife()
+    let state = { ...adultLife(), eventFlags: ['foreign_job_offer_portugal'] }
 
-    state = MigrationService.migrate(state, {
+    state = MigrationService.migrate({ ...state, education: { ...state.education, isEnrolled: true, level: 'higher', currentCourseId: 'business' } }, {
       targetCountryId: 'portugal',
       type: 'voluntary',
       motive: 'job',
@@ -119,5 +119,14 @@ describe('MigrationService', () => {
     const result = MigrationService.migrate(state, { targetCountryId: 'germany', type: 'permanent', motive: 'family_reunion', scope: 'individual', status: 'permanent_resident' })
     expect(result.success).toBe(false)
     expect(result.error).toContain('Menores de 18 anos')
+  })
+
+  it('requires a foreign offer before granting a work visa', () => {
+    const blocked = MigrationService.migrate(adultLife(), { targetCountryId: 'germany', type: 'voluntary', motive: 'job', scope: 'individual', status: 'work_visa' })
+    expect(blocked.success).toBe(false)
+    expect(blocked.error).toContain('oferta de trabalho')
+    const approved = MigrationService.migrate({ ...adultLife(), eventFlags: ['foreign_job_offer_germany'] }, { targetCountryId: 'germany', type: 'voluntary', motive: 'job', scope: 'individual', status: 'work_visa' })
+    expect(approved.success).toBe(true)
+    expect(approved.newState?.eventFlags).not.toContain('foreign_job_offer_germany')
   })
 })

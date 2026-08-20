@@ -9,7 +9,7 @@ describe('FamilyOriginService', () => {
     let state = startNewLife({ modeId: 'normal', countryId: 'brazil', birthYear: 1990 })
     state = { ...state, simulation: { ...state.simulation, currentDate: { year: 2010, month: 1, day: 1 }, exactAge: { years: 20, months: 0, days: 0 } } }
 
-    state = MigrationService.migrate(state, {
+    state = MigrationService.migrate({ ...state, eventFlags: ['foreign_job_offer_france'] }, {
       targetCountryId: 'france',
       type: 'voluntary',
       motive: 'job',
@@ -55,7 +55,7 @@ describe('FamilyOriginService', () => {
       type: 'permanent',
       motive: 'job',
       scope: 'individual',
-      status: 'permanent_resident',
+      status: 'temporary_resident',
     }).newState!.migration
 
     const npcs = [fatherNpc]

@@ -40,6 +40,83 @@ export function createPlayerVenture(state: GameState, name: string, industry: st
   return { ...state, finances: { ...state.finances, balance: state.finances.balance - capital }, world: { ...state.world, companies: [...state.world.companies, company] }, business: { ownedCompanyIds: [...state.business.ownedCompanyIds, company.id], equityByCompanyId: { ...state.business.equityByCompanyId, [company.id]: 100 }, activeVentureId: company.id } }
 }
 
+export type BusinessAction = 'marketing' | 'hire' | 'launch_product'
+
+export interface BusinessResult {
+  success: boolean
+  state: GameState
+  reason: string
+}
+
+export const BUSINESS_STARTERS = [
+  { id: 'services', label: 'Serviços locais', minimumCapital: 1_500, eraIds: ['middle_ages', 'exploration_age', 'modern_age', 'contemporary_age'] },
+  { id: 'commerce', label: 'Comércio', minimumCapital: 4_000, eraIds: ['ancient_age', 'middle_ages', 'exploration_age', 'modern_age', 'contemporary_age'] },
+  { id: 'technology', label: 'Tecnologia', minimumCapital: 15_000, eraIds: ['contemporary_age'] },
+] as const
+
+export function startPlayerBusiness(state: GameState, input: { name: string; starterId: string }): BusinessResult {
+  const starter = BUSINESS_STARTERS.find(item => item.id === input.starterId)
+  const eraId = state.eraId ?? 'contemporary_age'
+  if (state.status !== 'active') return { success: false, state, reason: 'Esta vida já terminou.' }
+  if (state.simulation.exactAge.years < 18) return { success: false, state, reason: 'É preciso ter 18 anos para abrir uma empresa.' }
+  if (!starter || !(starter.eraIds as readonly string[]).includes(eraId)) return { success: false, state, reason: 'Este modelo de negócio não existe nesta época.' }
+  const name = input.name.trim()
+  if (name.length < 3) return { success: false, state, reason: 'Escolha um nome com pelo menos 3 caracteres.' }
+  if (state.finances.balance < starter.minimumCapital) return { success: false, state, reason: `Capital insuficiente: são necessários ${starter.minimumCapital}.` }
+  const next = createPlayerVenture(state, name, starter.id, starter.minimumCapital)
+  const companyId = next.business.activeVentureId
+  return {
+    success: true,
+    reason: `${name} abriu as portas. Agora suas decisões afetam caixa, equipe e reputação.`,
+    state: {
+      ...next,
+      finances: {
+        ...next.finances,
+        transactions: [...next.finances.transactions, { date: { ...next.simulation.currentDate }, description: `business.open.${starter.id}`, amount: -starter.minimumCapital, type: 'expense' }],
+      },
+      timeline: [...next.timeline, { id: uuidv4(), lifeId: next.lifeId, occurredAt: { ...next.simulation.currentDate }, category: 'business', titleKey: `Empresa fundada: ${name}`, descriptionKey: `Você investiu capital próprio para abrir um negócio de ${starter.label.toLowerCase()}.`, metadata: { companyId, starterId: starter.id, capital: starter.minimumCapital } }],
+    },
+  }
+}
+
+export function managePlayerBusiness(state: GameState, action: BusinessAction): BusinessResult {
+  const companyId = state.business.activeVentureId
+  const company = state.world.companies.find(item => item.id === companyId && item.active)
+  if (!company) return { success: false, state, reason: 'Selecione uma empresa ativa primeiro.' }
+  const alreadyManagedToday = state.timeline.some(entry => entry.category === 'business_action' && entry.occurredAt.year === state.simulation.currentDate.year && entry.occurredAt.month === state.simulation.currentDate.month && entry.occurredAt.day === state.simulation.currentDate.day)
+  if (alreadyManagedToday) return { success: false, state, reason: 'A equipe já executou uma decisão estratégica hoje. Avance o tempo.' }
+
+  const cost = action === 'marketing' ? Math.max(100, Math.round(company.valuation * .025)) : action === 'hire' ? Math.max(150, Math.round(company.monthlyExpenses * .35)) : Math.max(300, Math.round(company.valuation * .06))
+  if (company.cash < cost) return { success: false, state, reason: 'O caixa da empresa não cobre esta decisão.' }
+  const descriptions: Record<BusinessAction, string> = {
+    marketing: 'Uma campanha aumentou a visibilidade e trouxe novos clientes.',
+    hire: 'Uma nova pessoa entrou para a equipe e ampliou a capacidade de entrega.',
+    launch_product: 'Um novo produto foi lançado e agora precisa conquistar demanda.',
+  }
+  const updated: WorldCompany = {
+    ...company,
+    cash: company.cash - cost,
+    reputation: clamp(company.reputation + (action === 'marketing' ? 7 : action === 'launch_product' ? 4 : 2), 0, 100),
+    health: clamp(company.health + (action === 'hire' ? 4 : 2), 0, 100),
+    employeeCount: company.employeeCount + (action === 'hire' ? 1 : 0),
+    monthlyExpenses: company.monthlyExpenses + (action === 'hire' ? Math.max(80, company.monthlyExpenses * .12) : 0),
+    monthlyRevenue: company.monthlyRevenue * (action === 'marketing' ? 1.08 : action === 'launch_product' ? 1.05 : 1.02),
+    products: action === 'launch_product' ? [...company.products, { id: uuidv4(), name: `Oferta ${company.products.length + 1}`, quality: 58, demand: 45 }] : company.products,
+    history: [...company.history, { year: state.simulation.currentDate.year, type: action, description: descriptions[action] }],
+  }
+  updated.size = sizeForEmployees(updated.employeeCount)
+  return {
+    success: true,
+    reason: `${descriptions[action]} Custo: ${cost}.`,
+    state: {
+      ...state,
+      world: { ...state.world, companies: state.world.companies.map(item => item.id === company.id ? updated : item) },
+      reputations: { ...state.reputations, professional: clamp(state.reputations.professional + 1, -100, 100) },
+      timeline: [...state.timeline, { id: uuidv4(), lifeId: state.lifeId, occurredAt: { ...state.simulation.currentDate }, category: 'business_action', titleKey: `Decisão na ${company.name}`, descriptionKey: descriptions[action], metadata: { companyId: company.id, action, cost } }],
+    },
+  }
+}
+
 export function processEconomicCycle(state: GameState, days: number): GameState {
   const months = days / 30
   const ageYears = state.simulation.exactAge.years

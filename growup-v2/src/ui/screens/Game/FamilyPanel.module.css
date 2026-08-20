@@ -269,3 +269,6 @@
     flex-direction: column;
   }
 }
+
+/* A árvore familiar acompanha o tema escuro e usa tons de madeira, não uma folha branca. */
+.panel{color:#ede7d9}.header{border-color:#69523b;background:linear-gradient(135deg,#2c2118,#1b2721)}.header span,.title span{color:#d5ad6d}.header p,.legacy small,.overview small,.hint,.generation article small,.history small,.history p{color:#aaa69b}.legacy,.tree,.history{border-color:#584937;background:#211d18}.overview>div,.generation article{border-color:#4b443a;background:#1a2221}.actions{border-color:#53664d;background:#1b2920}.actions p{color:#a8afa6}.candidates input{border-color:#554b3d;background:#151b1b;color:#fff}.treeFlow{border-color:#514636;background:radial-gradient(circle at top,#38291d,#171d1b 68%)}.treeLevel:not(:last-child)::after{background:#8a6a45}.treeLevel>small,.generation h5,.registryTitle{color:#c39c68}.treeLevel article{border-color:#66533b;background:#252019;box-shadow:0 7px 18px #0005}.treeLevel article>span,.generation article>span{background:#443421;color:#e8c98e}.treeLevel article small{color:#aaa397}.treeLevel .playerNode{border-color:#7eb17f;background:#1e3023}.treeLevel .playerNode>span{background:#47734d}.generation{border-color:#443d34}.generation article b{color:#78bd86}.history>div:not(.title){border-color:#433b32}.history>div>b{color:#d5ad6d}

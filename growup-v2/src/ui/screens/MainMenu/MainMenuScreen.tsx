@@ -1,10 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useGameStore } from "../../../state/gameStore";
-import { SAMPLE_EVENTS } from "../../../data/events/sample-events";
-import { CONTEMPORARY_EVENTS } from "../../../data/events/EventDatabase";
-import { BUTTERFLY_EVENTS } from "../../../data/events/butterfly-events";
-import { EARLY_LIFE_EVENTS } from "../../../data/events/early-life-events";
+import { GAME_EVENTS } from "../../../data/events/GameEventCatalog";
 import { CountryFlag } from "../../components/Flag/CountryFlag";
 import styles from "./MainMenuScreen.module.css";
 
@@ -65,12 +62,7 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
   const [tipIndex] = useState(() => Math.floor(Math.random() * TIPS.length));
 
   useEffect(() => {
-    loadEvents([
-      ...SAMPLE_EVENTS,
-      ...EARLY_LIFE_EVENTS,
-      ...BUTTERFLY_EVENTS,
-      ...CONTEMPORARY_EVENTS,
-    ]);
+    loadEvents(GAME_EVENTS);
   }, [loadEvents]);
 
   useEffect(() => {
@@ -134,15 +126,15 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
             <strong>
               GROW <em>A</em> LIFE
             </strong>
-            <small>SIMULADOR DE VIDAS</small>
+            <small>{t('menu.simulator')}</small>
           </div>
         </div>
         <div className={styles.topActions}>
-          <span className={styles.version}>v5.4.0 · CAMINHOS CLAROS</span>
-          <button onClick={() => onNavigate("settings")} title="Configurações">
+          <span className={styles.version}>v5.5.0 · {t('menu.version')}</span>
+          <button onClick={() => onNavigate("settings")} title={t('menu.settings')}>
             ⚙
           </button>
-          <button onClick={() => window.close()} title="Sair">
+          <button onClick={() => window.close()} title={t('menu.exit')}>
             ↗
           </button>
         </div>
@@ -151,41 +143,34 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
       <section className={styles.hero}>
         <div className={styles.storyPitch}>
           <span className={styles.eyebrow}>
-            <i /> SUA HISTÓRIA AINDA NÃO FOI ESCRITA
+            <i /> {t('menu.hero.eyebrow')}
           </span>
           <h1>
-            Uma vida.
+            {t('menu.hero.title')}
             <br />
-            <em>Infinitos destinos.</em>
+            <em>{t('menu.hero.destinations')}</em>
           </h1>
-          <p>
-            Nasça em qualquer época, construa relações, enfrente escolhas e
-            descubra quem você poderia ter sido. Cada decisão deixa uma marca.
-          </p>
+          <p>{t('menu.hero.description')}</p>
           <div className={styles.promiseRow}>
             <span>
               <b>6</b>
-              <small>ERAS HISTÓRICAS</small>
+              <small>{t('menu.hero.eras')}</small>
             </span>
             <span>
               <b>1000+</b>
-              <small>EVENTOS DE VIDA</small>
+              <small>{t('menu.hero.events')}</small>
             </span>
             <span>
               <b>∞</b>
-              <small>HISTÓRIAS POSSÍVEIS</small>
+              <small>{t('menu.hero.stories')}</small>
             </span>
           </div>
         </div>
 
         <aside className={styles.commandCard}>
           <div className={styles.cardGlow} />
-          <span className={styles.cardLabel}>COMECE SUA JORNADA</span>
-          <h2>
-            Que história você
-            <br />
-            vai viver hoje?
-          </h2>
+          <span className={styles.cardLabel}>{t('menu.journey.start')}</span>
+          <h2>{t('menu.journey.question')}</h2>
           <button
             id="btn-new-life"
             className={styles.newLife}
@@ -194,7 +179,7 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
             <span className={styles.actionIcon}>✦</span>
             <span>
               <strong>{t("menu.new_life")}</strong>
-              <small>Crie uma pessoa e escolha seu destino</small>
+              <small>{t('menu.new_life.hint')}</small>
             </span>
             <b>→</b>
           </button>
@@ -210,7 +195,7 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
                 className={styles.saveFlag}
               />
               <span>
-                <small>CONTINUAR HISTÓRIA</small>
+                <small>{t('menu.continue_story')}</small>
                 <strong>{fullName}</strong>
                 <em>
                   {state.simulation.exactAge.years} anos ·{" "}
@@ -222,34 +207,34 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
           ) : (
             <div className={styles.noSave}>
               <span>◌</span>
-              <p>Sua primeira vida começa com uma escolha.</p>
+              <p>{t('menu.first_life')}</p>
             </div>
           )}
 
           <div className={styles.secondaryActions}>
             <button id="btn-load" onClick={() => onNavigate("load")}>
               <span>▣</span>
-              <small>CARREGAR</small>
+              <small>{t('menu.load.short')}</small>
             </button>
             <button id="btn-settings" onClick={() => onNavigate("settings")}>
               <span>⚙</span>
-              <small>OPÇÕES</small>
+              <small>{t('menu.options')}</small>
             </button>
             <button onClick={() => onNavigate("newlife")}>
               <span>⚄</span>
-              <small>ALEATÓRIA</small>
+              <small>{t('menu.random.short')}</small>
             </button>
           </div>
           <p className={styles.cardFootnote}>
-            Nenhuma vida é perfeita. É isso que torna cada uma inesquecível.
+            {t('menu.footnote')}
           </p>
         </aside>
       </section>
 
       <section className={styles.eraJourney}>
         <div className={styles.eraHeading}>
-          <span>VIAJE ATRAVÉS DO TEMPO</span>
-          <small>Escolha onde sua história começa</small>
+          <span>{t('menu.travel_time')}</span>
+          <small>{t('menu.choose_start')}</small>
         </div>
         <div className={styles.eraTrack}>
           {ERAS.map((era, index) => (
@@ -270,18 +255,18 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
           <span>♛</span>
           <p>
             <small>{t("menu.achievements")}</small>
-            <strong>0 de 20 desbloqueadas</strong>
+            <strong>{t('menu.unlocked')}</strong>
           </p>
         </div>
         <div className={styles.dailyThought}>
           <span>“</span>
           <p>
-            <small>LEMBRE-SE</small>
+            <small>{t('menu.remember')}</small>
             <strong>{t(TIPS[tipIndex]!)}</strong>
           </p>
         </div>
         <div className={styles.clock}>
-          <small>SEU MOMENTO</small>
+          <small>{t('menu.your_moment')}</small>
           <strong>{time}</strong>
         </div>
       </footer>
