@@ -70,8 +70,8 @@ describe('Localization', () => {
     expect(es[key]).toBeTruthy()
   })
 
-  it('lists every current Steam platform language without duplicate codes', () => {
-    expect(STEAM_LANGUAGES).toHaveLength(31)
+  it('lists the ten selected launch languages with flags and no duplicate codes', () => {
+    expect(STEAM_LANGUAGES).toHaveLength(10)
     expect(new Set(STEAM_LANGUAGES.map(language => language.code)).size).toBe(STEAM_LANGUAGES.length)
     expect(STEAM_LANGUAGES.every(language => language.flag && language.nativeName && language.steamCode)).toBe(true)
   })

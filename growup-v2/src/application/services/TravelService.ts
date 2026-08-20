@@ -1,6 +1,7 @@
 import { v4 as uuidv4 } from 'uuid'
 import type { GameState, TravelComfort, TravelPurpose, TravelState } from '../../domain/GameState'
 import { COMFORT_MULTIPLIER, TRAVEL_DESTINATIONS } from '../../domain/travel/TravelDefinition'
+import { formatMoney } from './EconomyPresentationService'
 
 const clamp = (value: number) => Math.max(0, Math.min(100, value))
 
@@ -29,6 +30,9 @@ const COUNTRY_COORDINATES: Record<string, [number, number]> = {
   germany: [52.52, 13.4], italy: [41.9, 12.5], japan: [35.68, 139.69], canada: [45.42, -75.7],
   argentina: [-34.6, -58.38], uk: [51.51, -.13], china: [39.9, 116.4], russia: [55.75, 37.62],
   south_africa: [-30.56, 22.94],
+  netherlands: [52.37, 4.9], mexico: [19.43, -99.13], india: [28.61, 77.21],
+  south_korea: [37.57, 126.98], sweden: [59.33, 18.07], norway: [59.91, 10.75],
+  poland: [52.23, 21.01], turkey: [39.93, 32.86],
 }
 
 const toRadians = (degrees: number) => degrees * Math.PI / 180
@@ -110,7 +114,7 @@ export function takeTrip(state: GameState, input: PlanTripInput, random: () => n
   if (!eligibility.allowed) return { success: false, state, reason: eligibility.reason }
   const estimate = estimateTripCost(state, input.destinationId, input.comfort, input.durationDays, input.companionNpcId)
   const cost = estimate.total
-  if (state.finances.balance < cost) return { success: false, state, reason: `Saldo insuficiente. A viagem custa $${cost}.` }
+  if (state.finances.balance < cost) return { success: false, state, reason: `Saldo insuficiente. A viagem custa ${formatMoney(state, cost)}.` }
 
   const comfortBonus = { budget: -3, standard: 0, premium: 4, luxury: 8 }[input.comfort]
   const riskRoll = random() * 100

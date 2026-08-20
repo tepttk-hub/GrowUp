@@ -683,6 +683,25 @@
 .railStat strong {
   color: white;
 }
+.railBalance {
+  display: grid !important;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+}
+.railBalance > span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+.railBalance b { color: #e4ece9; font-size: 10px; }
+.railBalance small { color: #71858b; font-size: 7px; }
+.railBalance > strong { color: #9fd080; font-size: 14px; }
+.railBalance.stable { border-color: #3d8557; background: #183326; }
+.railBalance.strained { border-color: #a57a31; background: #382b18; }
+.railBalance.critical { border-color: #9e493f; background: #3a201f; }
 .railMoney {
   font-size: 21px;
   color: var(--color-gold-300);

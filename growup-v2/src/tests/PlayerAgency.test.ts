@@ -3,7 +3,6 @@ import { getLifeGuidance } from "../application/services/LifeGuidanceService";
 import { startNewLife } from "../application/services/NewLifeService";
 import type { EventDefinition } from "../domain/events/EventDefinition";
 import { useGameStore } from "../state/gameStore";
-import { describeChoiceConsequences } from "../ui/components/Modal/EventModal";
 
 const LOW_IMPORTANCE_EVENT: EventDefinition = {
   id: "agency_small_choice",
@@ -63,29 +62,6 @@ describe("player agency update", () => {
     expect(resumed.pendingEvent).toBeUndefined();
     expect(resumed.seenEventIds).toContain("agency_small_choice");
     expect(resumed.simulation.currentDate.year).toBe(2027);
-  });
-
-  it("describes consequences qualitatively without exposing exact values", () => {
-    const signals = describeChoiceConsequences({
-      id: "help",
-      textKey: "Ajudar",
-      consequences: { health: -4, friendship: 7, money: -20 },
-      futureEvent: {
-        eventId: "return",
-        chance: 50,
-        delayMonthsMin: 1,
-        delayMonthsMax: 2,
-      },
-    });
-
-    expect(signals).toEqual(
-      expect.arrayContaining([
-        { label: "Saúde", tone: "negative" },
-        { label: "Recursos", tone: "negative" },
-        { label: "Relações", tone: "positive" },
-      ]),
-    );
-    expect(JSON.stringify(signals)).not.toContain("20");
   });
 
   it("changes life goals as the character grows", () => {

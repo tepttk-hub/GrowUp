@@ -21,6 +21,15 @@ function artwork(countryId: string): ReactNode {
     case 'germany': return horizontal(['#161616', '#dd0000', '#ffce00'])
     case 'russia': return horizontal(['#fff', '#1c57a7', '#d52b1e'])
     case 'netherlands': return horizontal(['#ae1c28', '#fff', '#21468b'])
+    case 'mexico': return <>{vertical(['#006847', '#fff', '#ce1126'])}<circle cx="30" cy="20" r="3" fill="#8b6f3e" /></>
+    case 'argentina': return <>{horizontal(['#74acdf', '#fff', '#74acdf'])}<circle cx="30" cy="20" r="4" fill="#f6b40e" /></>
+    case 'india': return <>{horizontal(['#ff9933', '#fff', '#138808'])}<circle cx="30" cy="20" r="4" fill="none" stroke="#000080" strokeWidth="1.5" /></>
+    case 'south_africa': return <><rect width="60" height="40" fill="#007749"/><path d="M0 0 L24 20 L0 40" fill="#000" stroke="#ffb81c" strokeWidth="6"/><path d="M17 20 H60" stroke="#fff" strokeWidth="12"/><path d="M17 20 H60" stroke="#007749" strokeWidth="7"/></>
+    case 'south_korea': return <><rect width="60" height="40" fill="#fff"/><circle cx="30" cy="20" r="8" fill="#cd2e3a"/><path d="M22 20a8 8 0 0 0 16 0" fill="#0047a0"/></>
+    case 'sweden': return <><rect width="60" height="40" fill="#006aa7"/><path d="M20 0V40M0 20H60" stroke="#fecc00" strokeWidth="6"/></>
+    case 'norway': return <><rect width="60" height="40" fill="#ba0c2f"/><path d="M20 0V40M0 20H60" stroke="#fff" strokeWidth="8"/><path d="M20 0V40M0 20H60" stroke="#00205b" strokeWidth="4"/></>
+    case 'poland': return horizontal(['#fff', '#dc143c'])
+    case 'turkey': return <><rect width="60" height="40" fill="#e30a17"/><circle cx="25" cy="20" r="9" fill="#fff"/><circle cx="28" cy="20" r="7" fill="#e30a17"/><text x="35" y="24" fill="#fff" fontSize="11">★</text></>
     case 'spain': return <>{horizontal(['#aa151b', '#f1bf00', '#f1bf00', '#aa151b'])}<circle cx="22" cy="20" r="3" fill="#aa151b" /></>
     case 'uk':
     case 'england': return <>

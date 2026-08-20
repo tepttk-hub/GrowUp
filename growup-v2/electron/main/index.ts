@@ -4,6 +4,9 @@ import { readFile, writeFile, mkdir, readdir } from 'fs/promises'
 import { existsSync } from 'fs'
 
 const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged
+const appIconPath = () => isDev
+  ? join(app.getAppPath(), 'build', 'icon.png')
+  : join(process.resourcesPath, 'icon.png')
 
 let mainWindow: BrowserWindow | null = null
 
@@ -14,6 +17,7 @@ function createWindow() {
     minWidth: 1024,
     minHeight: 768,
     fullscreen: true,
+    icon: appIconPath(),
     autoHideMenuBar: true,
     frame: true,
     show: false,
@@ -132,6 +136,8 @@ ipcMain.handle('growup:listSaveSlots', async () => {
 ipcMain.handle('growup:getApplicationVersion', () => {
   return { success: true, version: app.getVersion() }
 })
+
+app.setAppUserModelId('com.growup.v2')
 
 app.whenReady().then(() => {
   createWindow()

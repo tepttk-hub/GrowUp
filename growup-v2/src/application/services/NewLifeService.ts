@@ -17,6 +17,8 @@ import { MigrationService } from "./MigrationService";
 import { HistoricalNameEngine } from "./HistoricalNameEngine";
 import { NPCSchema } from "../../domain/characters/NPC";
 import { createInitialWellbeing } from "./WellbeingService";
+import { selectSignatureIdentity } from "./DefaultNameAchievementService";
+import { EYE_COLORS } from "../../domain/appearance/AppearanceCatalog";
 
 export interface NewLifeConfig {
   modeId: GameModeId;
@@ -54,6 +56,10 @@ export function startNewLife(config: NewLifeConfig): GameState {
     mode.availableCountryIds?.[0] ??
     "brazil";
   const gender = generated?.gender ?? config.gender ?? "male";
+  const signatureIdentity =
+    modeId === "normal" && eraId === "contemporary_age" && !config.characterName?.trim()
+      ? selectSignatureIdentity(random)
+      : undefined;
 
   // RESOLUÇÃO DE NOME HISTÓRICO OBRIGATÓRIA PELO ANO DE NASCIMENTO
   const historicalName = HistoricalNameEngine.generateName({
@@ -66,14 +72,14 @@ export function startNewLife(config: NewLifeConfig): GameState {
   const charName =
     config.characterName && config.characterName.trim().length > 0
       ? config.characterName.trim()
-      : generated?.name || historicalName.name;
+      : generated?.name || signatureIdentity?.name || historicalName.name;
 
   const charSurname =
     config.characterSurname !== undefined
       ? config.characterSurname.trim()
       : config.characterName
         ? ""
-        : generated?.surname || historicalName.surname;
+        : generated?.surname || signatureIdentity?.surname || historicalName.surname;
 
   const character: CharacterState = {
     name: charName,
@@ -85,11 +91,13 @@ export function startNewLife(config: NewLifeConfig): GameState {
     familyType: generated?.familyType ?? config.familyType ?? "small",
     appearance: config.appearance ?? {
       skinTone: Math.floor(random() * 5),
-      hairStyle: (["short", "long", "curly", "braids", "bun", "bald"] as const)[
-        Math.floor(random() * 6)
-      ]!,
-      hairColor: (["black", "brown", "blonde", "red", "gray"] as const)[
-        Math.floor(random() * 5)
+      eyeColor: EYE_COLORS[Math.floor(random() * EYE_COLORS.length)]!.id,
+      hairStyle: (gender === "female"
+        ? (["long", "curly", "braids", "bun", "bob", "ponytail", "waves", "pigtails", "locs"] as const)
+        : (["short", "curly", "bald", "fade", "sidepart", "afro", "mohawk", "locs"] as const)
+      )[Math.floor(random() * (gender === "female" ? 9 : 8))]!,
+      hairColor: (["black", "dark_brown", "brown", "light_brown", "blonde", "platinum", "red", "gray"] as const)[
+        Math.floor(random() * 8)
       ]!,
     },
     attributes: {

@@ -13,6 +13,7 @@ import {
 import { destinationsForEra } from "../../../domain/travel/TravelDefinition";
 import styles from "./TravelPanel.module.css";
 import { formatMoney } from "../../../application/services/EconomyPresentationService";
+import { CountryFlag } from "../../components/Flag/CountryFlag";
 
 interface Props {
   state: GameState;
@@ -40,6 +41,8 @@ export function TravelPanel({ state, onTakeTrip, disabled }: Props) {
     [state.eraId],
   );
   const [selectedId, setSelectedId] = useState(destinations[0]?.id ?? "");
+  const [destinationSearch, setDestinationSearch] = useState("");
+  const visibleDestinations = destinations.filter((destination) => destination.name.toLowerCase().includes(destinationSearch.trim().toLowerCase()));
   const selected =
     destinations.find((item) => item.id === selectedId) ?? destinations[0];
   const availablePurposes = PURPOSES.filter((item) =>
@@ -78,6 +81,7 @@ export function TravelPanel({ state, onTakeTrip, disabled }: Props) {
     state.finances.balance >= cost &&
     state.simulation.dayOfSimulation >= travel.cooldownUntilDay &&
     !disabled;
+  const originCountryId = state.migration?.currentCountryId ?? state.character.countryId;
 
   return (
     <div className={styles.panel}>
@@ -97,22 +101,28 @@ export function TravelPanel({ state, onTakeTrip, disabled }: Props) {
         </div>
       </header>
 
+      <div className={styles.routeBoard}>
+        <div><CountryFlag countryId={originCountryId} /><small>PARTIDA</small><strong>{originCountryId.toUpperCase()}</strong></div>
+        <span><i />✈<i /></span>
+        <div><CountryFlag countryId={selected?.countryId ?? originCountryId} /><small>DESTINO</small><strong>{selected?.name ?? "Escolha uma rota"}</strong></div>
+      </div>
+
       <section>
         <div className={styles.sectionTitle}>
           <div>
             <span>DESTINOS DA ÉPOCA</span>
             <h4>Para onde você quer ir?</h4>
           </div>
-          <small>{destinations.length} rotas disponíveis</small>
+          <label className={styles.destinationSearch}><span>⌕</span><input value={destinationSearch} onChange={(event) => setDestinationSearch(event.target.value)} placeholder={`Buscar entre ${destinations.length} rotas...`} /></label>
         </div>
         <div className={styles.destinationGrid}>
-          {destinations.map((destination) => (
+          {visibleDestinations.map((destination) => (
             <button
               key={destination.id}
               className={`${styles.destination} ${selected?.id === destination.id ? styles.selected : ""}`}
               onClick={() => setSelectedId(destination.id)}
             >
-              <span className={styles.destinationIcon}>{destination.icon}</span>
+              <span className={styles.destinationIcon}><CountryFlag countryId={destination.countryId} /><i>{destination.icon}</i></span>
               <div>
                 <strong>{destination.name}</strong>
                 <small>
@@ -122,6 +132,7 @@ export function TravelPanel({ state, onTakeTrip, disabled }: Props) {
               </div>
             </button>
           ))}
+          {!visibleDestinations.length && <p className={styles.empty}>Nenhuma rota encontrada.</p>}
         </div>
       </section>
 
@@ -229,7 +240,7 @@ export function TravelPanel({ state, onTakeTrip, disabled }: Props) {
             </details>
           )}
           <div className={styles.tripSummary}>
-            <span>😊 Felicidade potencial +{selected.happiness}</span>
+            <span>😊 Potencial {selected.happiness >= 22 ? "muito renovador" : "renovador"}</span>
             <span>⚠️ Risco {selected.risk}%</span>
             <span>📍 {(estimate?.distance ?? 0).toLocaleString()} km</span>
             <button

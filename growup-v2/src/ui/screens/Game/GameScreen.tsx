@@ -4,7 +4,6 @@ import { formatDate } from "../../../domain/time/SimulationDate";
 import { formatExactAge } from "../../../domain/time/ExactAge";
 import type { GameModeId } from "../../../domain/modes/ModeDefinition";
 import { EventModal } from "../../components/Modal/EventModal";
-import { StatBar } from "../../components/HUD/StatBar";
 import { CountryFlag } from "../../components/Flag/CountryFlag";
 import { CharacterPortrait } from "../../components/Character/CharacterPortrait";
 import { useTranslation } from "react-i18next";
@@ -22,6 +21,7 @@ import { NewsPanel } from "./NewsPanel";
 import { SocialStatusPanel } from "./SocialStatusPanel";
 import { LawPanel } from "./LawPanel";
 import { PhonePanel } from "./PhonePanel";
+import { AppearancePanel } from "./AppearancePanel";
 import {
   getLifePressure,
   getWellbeingAverage,
@@ -53,7 +53,8 @@ type GameTab =
   | "crime"
   | "social"
   | "activities"
-  | "news";
+  | "news"
+  | "appearance";
 
 interface TabGroup {
   title: string;
@@ -65,6 +66,7 @@ const TAB_GROUPS: TabGroup[] = [
     title: "group.life",
     tabs: [
       { id: "timeline", icon: "📜", label: "tab.timeline" },
+      { id: "appearance", icon: "✂️", label: "tab.appearance" },
       { id: "family", icon: "🌳", label: "tab.family" },
       { id: "relationships", icon: "👥", label: "tab.relationships" },
       { id: "education", icon: "🎓", label: "tab.education" },
@@ -127,6 +129,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
     applyForForeignJobAction,
     meetNewPersonAction,
     performCivicAction,
+    changeAppearanceAction,
     lastError,
   } = useGameStore();
   const [activeTab, setActiveTab] = useState<GameTab>("timeline");
@@ -278,6 +281,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
               appearance={state.character.appearance}
               gender={state.character.gender}
               eraId={state.eraId}
+              ageYears={state.simulation.exactAge.years}
               className={styles.hudPortrait}
             />
             <CountryFlag
@@ -377,44 +381,6 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
 
         {/* ÁREA CENTRAL E CONTEÚDO */}
         <section className={styles.workspace}>
-          {/* BARRA DE ATRIBUTOS E FINANÇAS COMPACTA */}
-          <div className={styles.statsSummaryBar}>
-            <div className={styles.statsGrid}>
-              {STAT_CONFIG.map((stat) => (
-                <div
-                  key={stat.key}
-                  className={styles.statCell}
-                  title={t(`stat.${stat.key}`)}
-                >
-                  <StatBar
-                    label={t(`stat.${stat.key}`)}
-                    value={
-                      state.character.attributes[
-                        stat.key as keyof typeof state.character.attributes
-                      ]
-                    }
-                    color={stat.color}
-                    icon={stat.icon}
-                  />
-                </div>
-              ))}
-            </div>
-            <div className={styles.financePill}>
-              <span>{getCurrencyProfile(state).icon} Saldo:</span>
-              <strong>{formatMoney(state, state.finances.balance)}</strong>
-            </div>
-            <button
-              className={`${styles.lifePulsePill} ${styles[getLifePressure(state)]}`}
-              onClick={() => setActiveTab("activities")}
-              title="Abrir centro de equilíbrio da vida"
-            >
-              <span>🧭 Equilíbrio</span>
-              <strong>
-                {getWellbeingAverage(state.wellbeing).toFixed(0)}%
-              </strong>
-            </button>
-          </div>
-
           {/* FOCAL CORE FEED */}
           <main className={styles.feed}>
             {isLifeOver && (
@@ -627,6 +593,14 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                 />
               )}
 
+              {activeTab === "appearance" && (
+                <AppearancePanel
+                  state={state}
+                  disabled={controlsDisabled}
+                  onChange={changeAppearanceAction}
+                />
+              )}
+
               {activeTab === "family" && (
                 <FamilyPanel
                   state={state}
@@ -765,7 +739,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
               <span>STATUS</span>
               <b>{state.status === "active" ? "● Vivo" : state.status}</b>
             </header>
-            {STAT_CONFIG.slice(0, 4).map((stat) => (
+            {STAT_CONFIG.map((stat) => (
               <div className={styles.railStat} key={stat.key}>
                 <span>
                   {stat.icon} {t(`stat.${stat.key}`)}
@@ -779,6 +753,14 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                 </strong>
               </div>
             ))}
+            <button
+              className={`${styles.railBalance} ${styles[getLifePressure(state)]}`}
+              onClick={() => setActiveTab("activities")}
+              title="Média de corpo, mente, pertencimento, segurança e propósito"
+            >
+              <span><b>🧭 Equilíbrio da vida</b><small>Corpo · mente · vínculos · segurança · propósito</small></span>
+              <strong>{getWellbeingAverage(state.wellbeing).toFixed(0)}%</strong>
+            </button>
           </section>
           <section>
             <header>

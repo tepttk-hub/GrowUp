@@ -4,6 +4,7 @@ import { useGameStore } from "../../../state/gameStore";
 import { GAME_EVENTS } from "../../../data/events/GameEventCatalog";
 import { CountryFlag } from "../../components/Flag/CountryFlag";
 import styles from "./MainMenuScreen.module.css";
+import packageInfo from "../../../../package.json";
 
 const ERAS = [
   {
@@ -81,6 +82,10 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
   const fullName = state
     ? `${state.character.name}${state.character.surname ? ` ${state.character.surname}` : ""}`
     : "";
+  const beginAtEra = (eraId: string) => {
+    sessionStorage.setItem("growalife_newlife_era", eraId);
+    onNavigate("newlife");
+  };
 
   return (
     <main className={styles.container}>
@@ -130,7 +135,7 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
           </div>
         </div>
         <div className={styles.topActions}>
-          <span className={styles.version}>v5.5.0 · {t('menu.version')}</span>
+          <span className={styles.version}>v{packageInfo.version} · {t('menu.version')}</span>
           <button onClick={() => onNavigate("settings")} title={t('menu.settings')}>
             ⚙
           </button>
@@ -238,7 +243,7 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
         </div>
         <div className={styles.eraTrack}>
           {ERAS.map((era, index) => (
-            <button key={era.era} onClick={() => onNavigate("newlife")}>
+            <button key={era.era} onClick={() => beginAtEra(era.era)}>
               <i>{era.icon}</i>
               <span>
                 <strong>{t(era.label)}</strong>

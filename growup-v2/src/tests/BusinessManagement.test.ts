@@ -4,7 +4,12 @@ import { managePlayerBusiness, startPlayerBusiness } from '../application/servic
 
 const adult = () => {
   const state = startNewLife({ modeId: 'normal', eraId: 'contemporary_age', countryId: 'brazil', birthYear: 1990, random: () => .5 })
-  return { ...state, simulation: { ...state.simulation, currentDate: { year: 2020, month: 2, day: 3 }, exactAge: { years: 30, months: 0, days: 0 } }, finances: { ...state.finances, balance: 100_000 } }
+  return {
+    ...state,
+    simulation: { ...state.simulation, currentDate: { year: 2020, month: 2, day: 3 }, exactAge: { years: 30, months: 0, days: 0 } },
+    finances: { ...state.finances, balance: 300_000 },
+    career: { ...state.career, jobId: 'job-accounting', salary: 4_500, monthsInRole: 24 },
+  }
 }
 
 describe('Business management', () => {
@@ -12,7 +17,7 @@ describe('Business management', () => {
     const result = startPlayerBusiness(adult(), { name: 'Horizonte', starterId: 'technology' })
     expect(result.success).toBe(true)
     expect(result.state.business.ownedCompanyIds).toHaveLength(1)
-    expect(result.state.finances.balance).toBe(85_000)
+    expect(result.state.finances.balance).toBe(150_000)
     expect(result.state.timeline.at(-1)?.category).toBe('business')
   })
 
@@ -24,5 +29,12 @@ describe('Business management', () => {
     expect(managed.success).toBe(true)
     expect(managed.state.world.companies[0]?.products).toHaveLength(1)
     expect(managePlayerBusiness(managed.state, 'marketing').success).toBe(false)
+  })
+
+  it('requires professional experience before allowing a company to open', () => {
+    const unemployed = { ...adult(), career: { ...adult().career, jobId: null } }
+    const result = startPlayerBusiness(unemployed, { name: 'Sem Atalho', starterId: 'services' })
+    expect(result.success).toBe(false)
+    expect(result.reason).toContain('emprego')
   })
 })

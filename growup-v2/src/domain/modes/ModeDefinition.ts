@@ -17,6 +17,7 @@ export interface CustomLifeDraft {
   name: string;
   gender: "male" | "female";
   skinTone: number;
+  eyeColor?: import("../GameState").EyeColor;
   hairStyle: import("../GameState").HairStyle;
   hairColor: import("../GameState").HairColor;
   eraId: string;

@@ -16,11 +16,45 @@ export type FamilyType = "small" | "large";
 
 export type SocialClass = "poor" | "middle" | "wealthy" | "nobility";
 
-export type HairStyle = "short" | "long" | "curly" | "braids" | "bun" | "bald";
-export type HairColor = "black" | "brown" | "blonde" | "red" | "gray";
+export type HairStyle =
+  | "short"
+  | "long"
+  | "curly"
+  | "braids"
+  | "bun"
+  | "bald"
+  | "fade"
+  | "sidepart"
+  | "afro"
+  | "mohawk"
+  | "bob"
+  | "ponytail"
+  | "waves"
+  | "pigtails"
+  | "locs";
+export type HairColor =
+  | "black"
+  | "dark_brown"
+  | "brown"
+  | "light_brown"
+  | "blonde"
+  | "platinum"
+  | "red"
+  | "gray"
+  | "blue"
+  | "pink";
+
+export type EyeColor =
+  | "dark_brown"
+  | "brown"
+  | "hazel"
+  | "green"
+  | "blue"
+  | "gray";
 
 export interface CharacterAppearance {
   skinTone: number;
+  eyeColor?: EyeColor;
   hairStyle: HairStyle;
   hairColor: HairColor;
 }

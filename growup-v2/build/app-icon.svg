@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="72" y1="50" x2="442" y2="474" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#315f44"/>
+      <stop offset="1" stop-color="#0d2018"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="160" y1="112" x2="333" y2="407" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff1b2"/>
+      <stop offset="0.5" stop-color="#f4d889"/>
+      <stop offset="1" stop-color="#d2a43d"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="20" stdDeviation="18" flood-color="#000" flood-opacity=".48"/>
+    </filter>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="118" fill="url(#bg)" stroke="#f5c96d" stroke-width="10"/>
+  <rect x="43" y="43" width="426" height="426" rx="101" fill="none" stroke="#fff2b0" stroke-opacity=".12" stroke-width="3"/>
+  <g filter="url(#shadow)">
+    <text x="252" y="374" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="320" font-weight="900" fill="url(#gold)">G</text>
+    <path d="M325 114c35-54 93-56 118-45-4 51-42 88-105 78-14-2-20-21-13-33Z" fill="#93db5d"/>
+    <path d="M332 139c28-24 58-42 93-55" fill="none" stroke="#c8f58d" stroke-width="8" stroke-linecap="round"/>
+    <path d="M322 126c-11-48-52-68-76-65-5 40 17 76 64 82 14 2 17-8 12-17Z" fill="#72bd45"/>
+    <path d="M313 133c-17-24-34-40-55-57" fill="none" stroke="#b0eb7b" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</svg>

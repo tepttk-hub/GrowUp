@@ -23,6 +23,16 @@ const COUNTRY_CURRENCIES: Record<string, CurrencyProfile> = {
   ussr: { code: 'RUB', locale: 'ru-RU', label: 'rublo', icon: '₽' },
   canada: { code: 'CAD', locale: 'en-CA', label: 'dólar canadense', icon: 'CA$' },
   australia: { code: 'AUD', locale: 'en-AU', label: 'dólar australiano', icon: 'A$' },
+  netherlands: { code: 'EUR', locale: 'nl-NL', label: 'euro', icon: '€' },
+  mexico: { code: 'MXN', locale: 'es-MX', label: 'peso mexicano', icon: 'MX$' },
+  argentina: { code: 'ARS', locale: 'es-AR', label: 'peso argentino', icon: 'AR$' },
+  india: { code: 'INR', locale: 'en-IN', label: 'rupia', icon: '₹' },
+  south_africa: { code: 'ZAR', locale: 'en-ZA', label: 'rand', icon: 'R' },
+  south_korea: { code: 'KRW', locale: 'ko-KR', label: 'won', icon: '₩' },
+  sweden: { code: 'SEK', locale: 'sv-SE', label: 'coroa sueca', icon: 'kr' },
+  norway: { code: 'NOK', locale: 'nb-NO', label: 'coroa norueguesa', icon: 'kr' },
+  poland: { code: 'PLN', locale: 'pl-PL', label: 'złoty', icon: 'zł' },
+  turkey: { code: 'TRY', locale: 'tr-TR', label: 'lira turca', icon: '₺' },
 }
 
 export function getCurrencyProfile(state: Pick<GameState, 'eraId' | 'character' | 'migration'>): CurrencyProfile {

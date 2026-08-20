@@ -49,9 +49,9 @@ export interface BusinessResult {
 }
 
 export const BUSINESS_STARTERS = [
-  { id: 'services', label: 'Serviços locais', minimumCapital: 1_500, eraIds: ['middle_ages', 'exploration_age', 'modern_age', 'contemporary_age'] },
-  { id: 'commerce', label: 'Comércio', minimumCapital: 4_000, eraIds: ['ancient_age', 'middle_ages', 'exploration_age', 'modern_age', 'contemporary_age'] },
-  { id: 'technology', label: 'Tecnologia', minimumCapital: 15_000, eraIds: ['contemporary_age'] },
+  { id: 'services', label: 'Serviços locais', minimumCapital: 25_000, eraIds: ['middle_ages', 'exploration_age', 'modern_age', 'contemporary_age'] },
+  { id: 'commerce', label: 'Comércio', minimumCapital: 75_000, eraIds: ['ancient_age', 'middle_ages', 'exploration_age', 'modern_age', 'contemporary_age'] },
+  { id: 'technology', label: 'Tecnologia', minimumCapital: 150_000, eraIds: ['contemporary_age'] },
 ] as const
 
 export function startPlayerBusiness(state: GameState, input: { name: string; starterId: string }): BusinessResult {
@@ -59,6 +59,7 @@ export function startPlayerBusiness(state: GameState, input: { name: string; sta
   const eraId = state.eraId ?? 'contemporary_age'
   if (state.status !== 'active') return { success: false, state, reason: 'Esta vida já terminou.' }
   if (state.simulation.exactAge.years < 18) return { success: false, state, reason: 'É preciso ter 18 anos para abrir uma empresa.' }
+  if (!state.career.jobId) return { success: false, state, reason: 'Primeiro construa experiência e renda conseguindo um emprego.' }
   if (!starter || !(starter.eraIds as readonly string[]).includes(eraId)) return { success: false, state, reason: 'Este modelo de negócio não existe nesta época.' }
   const name = input.name.trim()
   if (name.length < 3) return { success: false, state, reason: 'Escolha um nome com pelo menos 3 caracteres.' }

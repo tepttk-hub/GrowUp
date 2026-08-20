@@ -105,6 +105,7 @@ describe("Living world foundations", () => {
     expect(migrated.schemaVersion).toBe(9);
     expect(migrated.character.appearance).toEqual({
       skinTone: 1,
+      eyeColor: "dark_brown",
       hairStyle: "short",
       hairColor: "brown",
     });

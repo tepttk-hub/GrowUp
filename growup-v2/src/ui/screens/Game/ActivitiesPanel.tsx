@@ -68,7 +68,7 @@ export function ActivitiesPanel({ state, translate, onActivity, onRoutinePreset,
         return <article key={activity.id}>
           <div className={styles.activityTop}><span>⚡ {activity.energyCost}</span><span>💰 {activity.moneyCost}</span><span>⏱ {activity.timeCostDays}d</span></div>
           <h4>{label(translate, activity.titleKey)}</h4><p>{label(translate, activity.descriptionKey)}</p>
-          <div className={styles.effects}>{Object.entries(activity.skillEffects).slice(0, 3).map(([skill, gain]) => <span key={skill}>+{gain} {skill.replaceAll('_', ' ')}</span>)}</div>
+          <div className={styles.privateEffects}>Os resultados aparecem naturalmente no desenvolvimento da personagem.</div>
           <button className="btn btn-primary" disabled={disabled || locked} title={reason} onClick={() => onActivity(activity.id)}>{locked ? reason || 'Bloqueada' : 'Realizar atividade'}</button>
         </article>
       })}</div>

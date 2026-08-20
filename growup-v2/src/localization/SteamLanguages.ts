@@ -7,7 +7,7 @@ export interface SteamLanguage {
 }
 
 /** Languages currently listed by Steamworks as platform-supported. */
-export const STEAM_LANGUAGES: SteamLanguage[] = [
+const ALL_STEAM_LANGUAGES: SteamLanguage[] = [
   {
     code: "ar",
     steamCode: "arabic",
@@ -226,3 +226,10 @@ export const STEAM_LANGUAGES: SteamLanguage[] = [
     translationStatus: "fallback",
   },
 ];
+
+/** Ten launch languages shown in-game. Every entry has an explicit regional flag. */
+const LAUNCH_LANGUAGE_CODES = ["pt-BR", "en", "es", "zh-CN", "de", "fr", "it", "ja", "ko", "ru"] as const;
+
+export const STEAM_LANGUAGES = LAUNCH_LANGUAGE_CODES.map(
+  (code) => ALL_STEAM_LANGUAGES.find((language) => language.code === code)!,
+);

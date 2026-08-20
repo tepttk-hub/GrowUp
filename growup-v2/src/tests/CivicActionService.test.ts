@@ -16,4 +16,12 @@ describe('Law and underworld choices', () => {
     expect(result.state.reputations.public).toBeLessThan(state.reputations.public)
     expect(result.state.timeline.at(-1)?.category).toBe('law')
   })
+
+  it('offers deeper crimes with different requirements and consequences', () => {
+    const state = adult()
+    const burglary = performCivicAction(state, 'burglary', () => .99)
+    expect(burglary.success).toBe(true)
+    expect(burglary.state.eventFlags).toContain('law_action_burglary')
+    expect(performCivicAction({ ...state, character: { ...state.character, attributes: { ...state.character.attributes, intelligence: 20 } } }, 'cybercrime').success).toBe(false)
+  })
 })

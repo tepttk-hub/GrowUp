@@ -1,7 +1,7 @@
 {
   "name": "growup-v2",
   "private": true,
-  "version": "5.6.0",
+  "version": "5.8.0",
   "description": "Grow a Life — Life Simulation Game",
   "main": "dist-electron/main/index.js",
   "scripts": {
@@ -61,7 +61,14 @@
       "dist/**/*",
       "dist-electron/**/*"
     ],
+    "extraResources": [
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      }
+    ],
     "win": {
+      "icon": "build/icon.ico",
       "executableName": "GrowALife",
       "target": [
         {
