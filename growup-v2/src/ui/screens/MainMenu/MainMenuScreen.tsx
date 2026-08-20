@@ -1,163 +1,275 @@
-import { useState, useEffect } from 'react'
-import { useGameStore } from '../../../state/gameStore'
-import { SAMPLE_EVENTS } from '../../../data/events/sample-events'
-import { CONTEMPORARY_EVENTS } from '../../../data/events/EventDatabase'
-import { BUTTERFLY_EVENTS } from '../../../data/events/butterfly-events'
-import { EARLY_LIFE_EVENTS } from '../../../data/events/early-life-events'
-import { useTranslation } from 'react-i18next'
-import styles from './MainMenuScreen.module.css'
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useGameStore } from "../../../state/gameStore";
+import { GAME_EVENTS } from "../../../data/events/GameEventCatalog";
+import { CountryFlag } from "../../components/Flag/CountryFlag";
+import styles from "./MainMenuScreen.module.css";
 
-const ERA_STRIP = [
-  { icon: '🦴', label: 'menu.era.stone', era: 'stone_age' },
-  { icon: '🏛️', label: 'menu.era.ancient', era: 'ancient_age' },
-  { icon: '🏰', label: 'menu.era.medieval', era: 'middle_ages' },
-  { icon: '⛵', label: 'menu.era.exploration', era: 'exploration_age' },
-  { icon: '⚙️', label: 'menu.era.modern', era: 'modern_age' },
-  { icon: '🌐', label: 'menu.era.contemporary', era: 'contemporary_age' },
-]
+const ERAS = [
+  {
+    icon: "🪨",
+    label: "menu.era.stone",
+    era: "stone_age",
+    period: "10.000 a.C.",
+  },
+  {
+    icon: "🏛",
+    label: "menu.era.ancient",
+    era: "ancient_age",
+    period: "3.000 a.C.",
+  },
+  { icon: "♜", label: "menu.era.medieval", era: "middle_ages", period: "476" },
+  {
+    icon: "⚓",
+    label: "menu.era.exploration",
+    era: "exploration_age",
+    period: "1400",
+  },
+  { icon: "⚙", label: "menu.era.modern", era: "modern_age", period: "1800" },
+  {
+    icon: "◈",
+    label: "menu.era.contemporary",
+    era: "contemporary_age",
+    period: "Hoje",
+  },
+];
+
+const ERA_LABELS: Record<string, string> = {
+  stone_age: "Pré-História",
+  ancient_age: "Antiguidade",
+  middle_ages: "Idade Média",
+  exploration_age: "Era das Navegações",
+  modern_age: "Era Moderna",
+  contemporary_age: "Era Contemporânea",
+};
 
 const TIPS = [
-  'menu.tip.1', 'menu.tip.2', 'menu.tip.3', 'menu.tip.4', 'menu.tip.5',
-]
+  "menu.tip.1",
+  "menu.tip.2",
+  "menu.tip.3",
+  "menu.tip.4",
+  "menu.tip.5",
+];
 
 interface MainMenuScreenProps {
-  onNavigate: (screen: string) => void
+  onNavigate: (screen: string) => void;
 }
 
 export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
-  const { t } = useTranslation()
-  const { state, loadEvents } = useGameStore()
-  const [time, setTime] = useState('')
-  const [tipIndex] = useState(() => Math.floor(Math.random() * TIPS.length))
+  const { t } = useTranslation();
+  const { state, loadEvents } = useGameStore();
+  const [time, setTime] = useState("");
+  const [tipIndex] = useState(() => Math.floor(Math.random() * TIPS.length));
 
   useEffect(() => {
-    loadEvents([...SAMPLE_EVENTS, ...EARLY_LIFE_EVENTS, ...BUTTERFLY_EVENTS, ...CONTEMPORARY_EVENTS])
-  }, [loadEvents])
+    loadEvents(GAME_EVENTS);
+  }, [loadEvents]);
 
   useEffect(() => {
-    const updateTime = () => {
-      const now = new Date()
-      setTime(`${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`)
-    }
-    updateTime()
-    const interval = setInterval(updateTime, 10000)
-    return () => clearInterval(interval)
-  }, [])
+    const updateTime = () =>
+      setTime(
+        new Date().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        }),
+      );
+    updateTime();
+    const interval = setInterval(updateTime, 10000);
+    return () => clearInterval(interval);
+  }, []);
 
-  const handleNewLife = () => {
-    onNavigate('newlife')
-  }
+  const fullName = state
+    ? `${state.character.name}${state.character.surname ? ` ${state.character.surname}` : ""}`
+    : "";
 
   return (
-    <div className={styles.container}>
-      {/* Left: Illustrated panel */}
-      <div className={styles.leftPanel}>
-        {/* Era timeline strip */}
-        <div className={styles.eraStrip}>
-          {ERA_STRIP.map(era => (
-            <div key={era.era} className={styles.eraNode}>
-              <div className={styles.eraIcon}>{era.icon}</div>
-              <span className={styles.eraLabel}>{t(era.label)}</span>
-            </div>
-          ))}
+    <main className={styles.container}>
+      <div className={styles.atmosphere} aria-hidden="true">
+        <div className={styles.sun} />
+        <div className={styles.cloudOne} />
+        <div className={styles.cloudTwo} />
+        <div className={styles.mountains} />
+        <div className={styles.oldWorld}>
+          <i />
+          <i />
+          <i />
+          <i />
+          <i />
         </div>
-
-        {/* Atmospheric artwork */}
-        <div className={styles.artArea}>
-          <div className={styles.candleGroup}>
-            <div className={styles.candle}><div className={styles.flame} /></div>
-            <div className={`${styles.candle} ${styles.candleShort}`}><div className={styles.flame} /></div>
-          </div>
-          <div className={styles.artQuote}>
-            <p className={styles.quoteText}>{t('menu.quote')}</p>
-            <p className={styles.quoteAuthor}>— GROW A LIFE</p>
-          </div>
+        <div className={styles.bridge} />
+        <div className={styles.futureCity}>
+          <i />
+          <i />
+          <i />
+          <i />
+          <i />
+          <i />
         </div>
-
-        <div className={styles.versionBadge}>v5.4.0 — Caminhos Claros</div>
+        <div className={styles.ground} />
+        <div className={styles.lifeSilhouettes}>
+          <i />
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className={styles.grain} />
       </div>
 
-      {/* Right: Menu panel */}
-      <div className={styles.rightPanel}>
-        {/* Logo */}
-        <div className={styles.logo}>
-          <span className={styles.logoGrow}>{t('menu.logo.grow')}</span>
-          <span className={styles.logoUp}>{t('menu.logo.up')}</span>
-          <span className={styles.logoLeaf}>🌱</span>
+      <header className={styles.topbar}>
+        <div className={styles.brand}>
+          <div className={styles.brandMark}>
+            <span>G</span>
+            <i />
+          </div>
+          <div>
+            <strong>
+              GROW <em>A</em> LIFE
+            </strong>
+            <small>{t('menu.simulator')}</small>
+          </div>
         </div>
-        <p className={styles.logoSub}>{t('menu.tagline')}</p>
+        <div className={styles.topActions}>
+          <span className={styles.version}>v5.5.0 · {t('menu.version')}</span>
+          <button onClick={() => onNavigate("settings")} title={t('menu.settings')}>
+            ⚙
+          </button>
+          <button onClick={() => window.close()} title={t('menu.exit')}>
+            ↗
+          </button>
+        </div>
+      </header>
 
-        {/* Menu Buttons */}
-        <nav className={styles.menuNav} data-focus-group>
+      <section className={styles.hero}>
+        <div className={styles.storyPitch}>
+          <span className={styles.eyebrow}>
+            <i /> {t('menu.hero.eyebrow')}
+          </span>
+          <h1>
+            {t('menu.hero.title')}
+            <br />
+            <em>{t('menu.hero.destinations')}</em>
+          </h1>
+          <p>{t('menu.hero.description')}</p>
+          <div className={styles.promiseRow}>
+            <span>
+              <b>6</b>
+              <small>{t('menu.hero.eras')}</small>
+            </span>
+            <span>
+              <b>1000+</b>
+              <small>{t('menu.hero.events')}</small>
+            </span>
+            <span>
+              <b>∞</b>
+              <small>{t('menu.hero.stories')}</small>
+            </span>
+          </div>
+        </div>
+
+        <aside className={styles.commandCard}>
+          <div className={styles.cardGlow} />
+          <span className={styles.cardLabel}>{t('menu.journey.start')}</span>
+          <h2>{t('menu.journey.question')}</h2>
           <button
             id="btn-new-life"
-            className={`btn btn-lg btn-primary ${styles.menuBtn}`}
-            onClick={handleNewLife}
+            className={styles.newLife}
+            onClick={() => onNavigate("newlife")}
           >
-            <span className="btn-icon-prefix">🌱</span>
-            {t('menu.new_life')}
+            <span className={styles.actionIcon}>✦</span>
+            <span>
+              <strong>{t("menu.new_life")}</strong>
+              <small>{t('menu.new_life.hint')}</small>
+            </span>
+            <b>→</b>
           </button>
 
-          <button
-            id="btn-continue"
-            className={`btn btn-lg ${styles.menuBtn} ${styles.menuBtnTeal}`}
-            onClick={() => state && onNavigate('game')}
-            disabled={!state}
-            data-tooltip={!state ? t('menu.continue.disabled') : undefined}
-          >
-            <span className="btn-icon-prefix">⏳</span>
-            {t('menu.continue')}
-          </button>
-
-          <button
-            id="btn-load"
-            className={`btn btn-lg btn-secondary ${styles.menuBtn}`}
-            onClick={() => onNavigate('load')}
-          >
-            <span className="btn-icon-prefix">📁</span>
-            {t('menu.load_game')}
-          </button>
-
-          <button
-            id="btn-settings"
-            className={`btn btn-lg btn-secondary ${styles.menuBtn}`}
-            onClick={() => onNavigate('settings')}
-          >
-            <span className="btn-icon-prefix">⚙️</span>
-            {t('menu.settings')}
-          </button>
-
-          <button
-            id="btn-exit"
-            className={`btn btn-lg btn-danger ${styles.menuBtn}`}
-            onClick={() => window.close()}
-          >
-            <span className="btn-icon-prefix">🚪</span>
-            {t('menu.exit')}
-          </button>
-        </nav>
-
-        {/* Bottom row */}
-        <div className={styles.bottomRow}>
-          <div className={styles.achievBadge}>
-            <span>🏆</span>
-            <div>
-              <div className={styles.achievTitle}>{t('menu.achievements')}</div>
-              <div className={styles.achievSub}>0 / 20</div>
+          {state ? (
+            <button
+              id="btn-continue"
+              className={styles.continueLife}
+              onClick={() => onNavigate("game")}
+            >
+              <CountryFlag
+                countryId={state.character.countryId}
+                className={styles.saveFlag}
+              />
+              <span>
+                <small>{t('menu.continue_story')}</small>
+                <strong>{fullName}</strong>
+                <em>
+                  {state.simulation.exactAge.years} anos ·{" "}
+                  {ERA_LABELS[state.eraId ?? ""] ?? "Uma vida em andamento"}
+                </em>
+              </span>
+              <b>▶</b>
+            </button>
+          ) : (
+            <div className={styles.noSave}>
+              <span>◌</span>
+              <p>{t('menu.first_life')}</p>
             </div>
-          </div>
+          )}
 
-          <div className={styles.clock}>{time}</div>
-
-          <div className={styles.tip}>
-            <span>💡</span>
-            <div>
-              <div className={styles.tipTitle}>{t('menu.tip_of_day')}</div>
-              <div className={styles.tipText}>{t(TIPS[tipIndex]!)}</div>
-            </div>
+          <div className={styles.secondaryActions}>
+            <button id="btn-load" onClick={() => onNavigate("load")}>
+              <span>▣</span>
+              <small>{t('menu.load.short')}</small>
+            </button>
+            <button id="btn-settings" onClick={() => onNavigate("settings")}>
+              <span>⚙</span>
+              <small>{t('menu.options')}</small>
+            </button>
+            <button onClick={() => onNavigate("newlife")}>
+              <span>⚄</span>
+              <small>{t('menu.random.short')}</small>
+            </button>
           </div>
+          <p className={styles.cardFootnote}>
+            {t('menu.footnote')}
+          </p>
+        </aside>
+      </section>
+
+      <section className={styles.eraJourney}>
+        <div className={styles.eraHeading}>
+          <span>{t('menu.travel_time')}</span>
+          <small>{t('menu.choose_start')}</small>
         </div>
-      </div>
-    </div>
-  )
+        <div className={styles.eraTrack}>
+          {ERAS.map((era, index) => (
+            <button key={era.era} onClick={() => onNavigate("newlife")}>
+              <i>{era.icon}</i>
+              <span>
+                <strong>{t(era.label)}</strong>
+                <small>{era.period}</small>
+              </span>
+              {index < ERAS.length - 1 && <b>›</b>}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <footer className={styles.footer}>
+        <div className={styles.achievement}>
+          <span>♛</span>
+          <p>
+            <small>{t("menu.achievements")}</small>
+            <strong>{t('menu.unlocked')}</strong>
+          </p>
+        </div>
+        <div className={styles.dailyThought}>
+          <span>“</span>
+          <p>
+            <small>{t('menu.remember')}</small>
+            <strong>{t(TIPS[tipIndex]!)}</strong>
+          </p>
+        </div>
+        <div className={styles.clock}>
+          <small>{t('menu.your_moment')}</small>
+          <strong>{time}</strong>
+        </div>
+      </footer>
+    </main>
+  );
 }

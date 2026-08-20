@@ -45,6 +45,13 @@ describe('Travel 1.0', () => {
     expect(takeTrip(first, { destinationId: 'paris', purpose: 'vacation', comfort: 'standard', durationDays: 7 }).success).toBe(false)
   })
 
+  it('charges more when the stay is longer in every era', () => {
+    const contemporary = fundedLife()
+    expect(calculateTripCost(contemporary, 'lisbon', 'standard', 7)).toBeGreaterThan(calculateTripCost(contemporary, 'lisbon', 'standard', 3))
+    const exploration = startNewLife({ modeId: 'normal', eraId: 'exploration_age', countryId: 'portugal', birthYear: 1500, random: () => .5 })
+    expect(calculateTripCost(exploration, 'lisbon', 'standard', 7)).toBeGreaterThan(calculateTripCost(exploration, 'lisbon', 'standard', 3))
+  })
+
   it('blocks independent travel for newborns', () => {
     const newborn = startNewLife({ modeId: 'normal', eraId: 'contemporary_age', countryId: 'brazil', birthYear: 2020 })
     const result = takeTrip({ ...newborn, finances: { ...newborn.finances, balance: 100_000 } }, { destinationId: 'lisbon', purpose: 'vacation', comfort: 'standard', durationDays: 7 })

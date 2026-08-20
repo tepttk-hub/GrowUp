@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { changeLanguage } from "../../../localization/i18n";
 import { STEAM_LANGUAGES } from "../../../localization/SteamLanguages";
@@ -8,55 +9,53 @@ interface Props {
 }
 
 export function SettingsScreen({ onNavigate }: Props) {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const [confirmation, setConfirmation] = useState('');
   const activeCode = i18n.language;
+  const isActive = (code: string) => activeCode.toLowerCase() === code.toLowerCase() || (code === 'pt-BR' && activeCode === 'pt') || (code === 'es-419' && activeCode === 'es-MX');
+  const selectLanguage = async (code: string, nativeName: string) => {
+    await changeLanguage(code);
+    setConfirmation(t('settings.language.changed', { language: nativeName }));
+  };
   return (
     <main className={styles.screen}>
       <header>
-        <button onClick={() => onNavigate("menu")}>← Voltar</button>
+        <button onClick={() => onNavigate("menu")}>← {t('nav.back')}</button>
         <div>
-          <small>CONFIGURAÇÕES</small>
-          <h1>Idioma do jogo</h1>
-          <p>
-            Escolha o idioma usado pela interface. A preferência fica salva
-            neste computador e poderá ser integrada à seleção da Steam.
-          </p>
+          <small>{t('settings.title')}</small>
+          <h1>{t('settings.language.title')}</h1>
+          <p>{t('settings.language.description')}</p>
         </div>
       </header>
       <section className={styles.notice}>
         <span>🌐</span>
         <div>
-          <strong>Idiomas da plataforma Steam</strong>
-          <p>
-            Português, inglês e espanhol já possuem tradução completa. Os demais
-            idiomas usam inglês temporariamente nas telas ainda não traduzidas;
-            eles estão visíveis para preparar a localização oficial sem
-            apresentar texto técnico ou quebrado.
-          </p>
+          <strong>{t('settings.language.steam')}</strong>
+          <p>{t('settings.language.notice')}</p>
         </div>
       </section>
+      {confirmation && <div className={styles.confirmation} role="status">✓ {confirmation}</div>}
       <section className={styles.languages}>
         {STEAM_LANGUAGES.map((language) => (
           <button
             key={language.code}
             className={
-              activeCode === language.code ||
-              (language.code === "pt-BR" && activeCode === "pt")
+              isActive(language.code)
                 ? styles.active
                 : ""
             }
-            onClick={() => changeLanguage(language.code)}
+            onClick={() => selectLanguage(language.code, language.nativeName)}
           >
             <span>{language.flag}</span>
             <div>
               <strong>{language.nativeName}</strong>
               <small>
                 {language.translationStatus === "complete"
-                  ? "Tradução disponível"
-                  : "Inglês temporário"}
+                  ? t('settings.language.available')
+                  : t('settings.language.fallback')}
               </small>
             </div>
-            <b>{activeCode === language.code ? "✓" : ""}</b>
+            <b>{isActive(language.code) ? "✓" : ""}</b>
           </button>
         ))}
       </section>

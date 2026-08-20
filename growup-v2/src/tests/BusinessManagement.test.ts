@@ -1,0 +1,28 @@
+import { describe, expect, it } from 'vitest'
+import { startNewLife } from '../application/services/NewLifeService'
+import { managePlayerBusiness, startPlayerBusiness } from '../application/services/CompanySimulationService'
+
+const adult = () => {
+  const state = startNewLife({ modeId: 'normal', eraId: 'contemporary_age', countryId: 'brazil', birthYear: 1990, random: () => .5 })
+  return { ...state, simulation: { ...state.simulation, currentDate: { year: 2020, month: 2, day: 3 }, exactAge: { years: 30, months: 0, days: 0 } }, finances: { ...state.finances, balance: 100_000 } }
+}
+
+describe('Business management', () => {
+  it('opens a business with capital, ownership and a timeline record', () => {
+    const result = startPlayerBusiness(adult(), { name: 'Horizonte', starterId: 'technology' })
+    expect(result.success).toBe(true)
+    expect(result.state.business.ownedCompanyIds).toHaveLength(1)
+    expect(result.state.finances.balance).toBe(85_000)
+    expect(result.state.timeline.at(-1)?.category).toBe('business')
+  })
+
+  it('blocks minors and lets an adult manage only once per day', () => {
+    const minor = startNewLife({ modeId: 'normal', eraId: 'contemporary_age', countryId: 'brazil', birthYear: 2020 })
+    expect(startPlayerBusiness(minor, { name: 'Precoce', starterId: 'services' }).success).toBe(false)
+    const opened = startPlayerBusiness(adult(), { name: 'Horizonte', starterId: 'services' }).state
+    const managed = managePlayerBusiness(opened, 'launch_product')
+    expect(managed.success).toBe(true)
+    expect(managed.state.world.companies[0]?.products).toHaveLength(1)
+    expect(managePlayerBusiness(managed.state, 'marketing').success).toBe(false)
+  })
+})

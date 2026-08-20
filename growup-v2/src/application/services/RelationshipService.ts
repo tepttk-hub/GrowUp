@@ -65,7 +65,11 @@ export function performFriendAction(
       affinityDelta: 0,
       newState: state,
     };
-  const response = getNPCResponse(npc, action);
+  const response = getNPCResponse(npc, action, {
+    currentAge: state.simulation.exactAge.years,
+    eraId: state.eraId,
+    currentDate: state.simulation.currentDate,
+  });
   const newAffinity = Math.max(
     -100,
     Math.min(100, npc.affinity + response.affinityDelta),

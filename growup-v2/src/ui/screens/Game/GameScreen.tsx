@@ -6,6 +6,7 @@ import type { GameModeId } from "../../../domain/modes/ModeDefinition";
 import { EventModal } from "../../components/Modal/EventModal";
 import { StatBar } from "../../components/HUD/StatBar";
 import { CountryFlag } from "../../components/Flag/CountryFlag";
+import { CharacterPortrait } from "../../components/Character/CharacterPortrait";
 import { useTranslation } from "react-i18next";
 import { FullscreenService } from "../../../application/services/FullscreenService";
 import styles from "./GameScreen.module.css";
@@ -17,6 +18,10 @@ import { MigrationPanel } from "./MigrationPanel";
 import { TravelPanel } from "./TravelPanel";
 import { ActivitiesPanel } from "./ActivitiesPanel";
 import { EducationPanel } from "./EducationPanel";
+import { NewsPanel } from "./NewsPanel";
+import { SocialStatusPanel } from "./SocialStatusPanel";
+import { LawPanel } from "./LawPanel";
+import { PhonePanel } from "./PhonePanel";
 import {
   getLifePressure,
   getWellbeingAverage,
@@ -26,6 +31,7 @@ import {
   formatMoney,
   getCurrencyProfile,
 } from "../../../application/services/EconomyPresentationService";
+import { getLifeGuidance } from "../../../application/services/LifeGuidanceService";
 
 const STAT_CONFIG = [
   { key: "health", icon: "❤️", color: "health" as const },
@@ -56,30 +62,30 @@ interface TabGroup {
 
 const TAB_GROUPS: TabGroup[] = [
   {
-    title: "VIDA",
+    title: "group.life",
     tabs: [
-      { id: "timeline", icon: "📜", label: "História da Vida" },
-      { id: "family", icon: "🌳", label: "Família" },
-      { id: "relationships", icon: "👥", label: "Relações" },
-      { id: "education", icon: "🎓", label: "Estudos" },
-      { id: "career", icon: "💼", label: "Carreira" },
-      { id: "business", icon: "🏢", label: "Negócios" },
+      { id: "timeline", icon: "📜", label: "tab.timeline" },
+      { id: "family", icon: "🌳", label: "tab.family" },
+      { id: "relationships", icon: "👥", label: "tab.relationships" },
+      { id: "education", icon: "🎓", label: "tab.education" },
+      { id: "career", icon: "💼", label: "tab.career" },
+      { id: "business", icon: "🏢", label: "tab.business" },
     ],
   },
   {
-    title: "MUNDO",
+    title: "group.world",
     tabs: [
-      { id: "travel", icon: "🧳", label: "Viajar" },
-      { id: "migration", icon: "✈️", label: "Imigração & Cidadania" },
-      { id: "activities", icon: "⚡", label: "Atividades" },
-      { id: "news", icon: "📰", label: "Notícias" },
+      { id: "travel", icon: "🧳", label: "tab.travel" },
+      { id: "migration", icon: "✈️", label: "tab.migration" },
+      { id: "activities", icon: "⚡", label: "tab.activities" },
+      { id: "news", icon: "📰", label: "tab.news" },
     ],
   },
   {
-    title: "GESTÃO",
+    title: "group.management",
     tabs: [
-      { id: "crime", icon: "⚖", label: "Submundo & Leis" },
-      { id: "social", icon: "💬", label: "Redes & Status" },
+      { id: "crime", icon: "⚖", label: "tab.crime" },
+      { id: "social", icon: "💬", label: "tab.social" },
     ],
   },
 ];
@@ -116,6 +122,11 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
     haveChildAction,
     performActivityAction,
     setRoutinePresetAction,
+    startBusinessAction,
+    manageBusinessAction,
+    applyForForeignJobAction,
+    meetNewPersonAction,
+    performCivicAction,
     lastError,
   } = useGameStore();
   const [activeTab, setActiveTab] = useState<GameTab>("timeline");
@@ -159,6 +170,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
   const isPending = !!state.pendingEvent;
   const isLifeOver = state.status === "dead";
   const controlsDisabled = isPending || isLifeOver;
+  const guidance = getLifeGuidance(state);
 
   const fullName = state.character.surname
     ? `${state.character.name} ${state.character.surname}`
@@ -232,13 +244,13 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
           label:
             (
               {
-                education: "Aprender com o Clã",
-                career: "Papel no Clã",
-                business: "Trocas & Recursos",
-                migration: "Mudar de Acampamento",
-                news: "Histórias Orais",
-                crime: "Regras do Clã",
-                social: "Prestígio na Tribo",
+                education: "tab.prehistoric.education",
+                career: "tab.prehistoric.career",
+                business: "tab.prehistoric.business",
+                migration: "tab.prehistoric.migration",
+                news: "tab.prehistoric.news",
+                crime: "tab.prehistoric.crime",
+                social: "tab.prehistoric.social",
               } as Partial<Record<GameTab, string>>
             )[tab.id] ?? tab.label,
         })),
@@ -262,6 +274,12 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
 
         <div className={styles.topbarIdentity}>
           <div className={styles.topbarAvatar}>
+            <CharacterPortrait
+              appearance={state.character.appearance}
+              gender={state.character.gender}
+              eraId={state.eraId}
+              className={styles.hudPortrait}
+            />
             <CountryFlag
               countryId={state.character.countryId}
               className={styles.avatarFlag}
@@ -271,7 +289,8 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
             <div className={styles.topbarNameGroup}>
               <span className={styles.topbarName}>{fullName}</span>
               <span className={styles.topbarAgeBadge}>
-                {state.simulation.exactAge.years} anos
+                {state.simulation.exactAge.years}{" "}
+                {state.simulation.exactAge.years === 1 ? "ano" : "anos"}
               </span>
             </div>
             <div className={styles.topbarMeta}>
@@ -325,7 +344,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
           <nav className={styles.sidebarNav}>
             {tabGroups.map((group) => (
               <div key={group.title} className={styles.navGroup}>
-                <div className={styles.navGroupTitle}>{group.title}</div>
+                <div className={styles.navGroupTitle}>{t(group.title)}</div>
                 {group.tabs.map((tab) => (
                   <button
                     key={tab.id}
@@ -333,7 +352,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                     onClick={() => setActiveTab(tab.id)}
                   >
                     <span className={styles.navIcon}>{tab.icon}</span>
-                    <span className={styles.navLabel}>{tab.label}</span>
+                    <span className={styles.navLabel}>{t(tab.label)}</span>
                   </button>
                 ))}
               </div>
@@ -405,7 +424,11 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                   <small>FIM DA VIDA</small>
                   <h2>
                     {fullName} faleceu aos{" "}
-                    {state.lifeEnd?.age ?? state.simulation.exactAge.years} anos
+                    {state.lifeEnd?.age ?? state.simulation.exactAge.years}{" "}
+                    {(state.lifeEnd?.age ?? state.simulation.exactAge.years) ===
+                    1
+                      ? "ano"
+                      : "anos"}
                   </h2>
                   <p>
                     {state.lifeEnd?.description ?? "Esta vida chegou ao fim."}
@@ -440,24 +463,20 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                   <section className={styles.lifeObjective}>
                     <span>🧭</span>
                     <div>
-                      <small>COMO JOGAR</small>
-                      <h4>Construa uma vida que faça sentido para você</h4>
-                      <p>
-                        Avance o tempo, responda aos eventos e cuide de saúde,
-                        relações, estudos e recursos. Suas escolhas abrem e
-                        fecham caminhos; não existe uma única forma de vencer.
-                      </p>
+                      <small>{guidance.chapter}</small>
+                      <h4>{guidance.headline}</h4>
+                      <p>{guidance.description}</p>
                     </div>
                     <ol>
-                      <li>
-                        <b>1</b> Escolha ações adequadas à idade
-                      </li>
-                      <li>
-                        <b>2</b> Crie vínculos e desenvolva habilidades
-                      </li>
-                      <li>
-                        <b>3</b> Enfrente as consequências da sua história
-                      </li>
+                      {guidance.goals.map((goal) => (
+                        <li key={goal.id}>
+                          <b>{goal.icon}</b>
+                          <span>
+                            {goal.title}
+                            <i>{goal.progress}%</i>
+                          </span>
+                        </li>
+                      ))}
                     </ol>
                   </section>
                   {state.timeline.length === 0 ? (
@@ -591,7 +610,13 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                     </div>
                   </div>
                 ) : (
-                  <BusinessPanel state={state} locale={i18n.language} />
+                  <BusinessPanel
+                    state={state}
+                    locale={i18n.language}
+                    onStart={startBusinessAction}
+                    onManage={manageBusinessAction}
+                    disabled={controlsDisabled}
+                  />
                 ))}
 
               {activeTab === "relationships" && (
@@ -641,42 +666,11 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                 />
               )}
 
-              {(activeTab === "crime" || activeTab === "social") && (
-                <div className={styles.placeholderPanel}>
-                  <div style={{ fontSize: 48 }}>⚡</div>
-                  <h3>Atividades & Ações</h3>
-                  <p>
-                    Esta área fará parte das próximas atividades interativas do
-                    personagem.
-                  </p>
-                </div>
-              )}
+              {activeTab === "crime" && <LawPanel state={state} disabled={controlsDisabled} onAction={performCivicAction} />}
 
-              {activeTab === "news" && (
-                <div className={styles.placeholderPanel}>
-                  <div style={{ fontSize: 48 }}>
-                    {isPrehistoric ? "🔥" : "📰"}
-                  </div>
-                  <h3>
-                    {isPrehistoric
-                      ? "Histórias ao redor do fogo"
-                      : t("news.panel.title")}
-                  </h3>
-                  {state.simulation.exactAge.years < 6 ? (
-                    <p>
-                      {isPrehistoric
-                        ? "Você ainda é pequeno demais para acompanhar relatos longos do clã."
-                        : t("news.locked")}
-                    </p>
-                  ) : (
-                    <p>
-                      {isPrehistoric
-                        ? "Caçadas, mudanças do tempo e histórias dos antepassados chegam pela voz de viajantes e pessoas mais velhas — nunca por leitura."
-                        : t("news.no_headlines")}
-                    </p>
-                  )}
-                </div>
-              )}
+              {activeTab === "social" && <SocialStatusPanel state={state} />}
+
+              {activeTab === "news" && <NewsPanel state={state} t={t} />}
             </div>
 
             {lastError && <div className={styles.error}>{lastError}</div>}
@@ -832,20 +826,33 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
           </section>
           <section className={styles.railMilestone}>
             <header>
-              <span>PRÓXIMO PASSO</span>
+              <span>{guidance.chapter}</span>
             </header>
-            <p>
-              {state.simulation.exactAge.years < 4
-                ? "Crescer com cuidado da família."
-                : state.education.isEnrolled
-                  ? "Continuar o aprendizado sem esquecer descanso e vínculos."
-                  : state.career.jobId
-                    ? `Avançar na carreira de ${state.career.jobTitle}.`
-                    : "Explorar atividades coerentes com sua idade e época."}
-            </p>
+            <strong className={styles.guidanceHeadline}>
+              {guidance.headline}
+            </strong>
+            <div className={styles.guidanceGoals}>
+              {guidance.goals.map((goal) => (
+                <button
+                  key={goal.id}
+                  onClick={() => setActiveTab(goal.destination)}
+                >
+                  <span>{goal.icon}</span>
+                  <i>
+                    <b>{goal.title}</b>
+                    <small>{goal.detail}</small>
+                    <em>
+                      <u style={{ width: `${goal.progress}%` }} />
+                    </em>
+                  </i>
+                  <strong>{goal.progress}%</strong>
+                </button>
+              ))}
+            </div>
           </section>
         </aside>
       </div>
+      <PhonePanel state={state} disabled={controlsDisabled} onForeignJob={applyForForeignJobAction} onMeetPerson={meetNewPersonAction} />
     </div>
   );
 }

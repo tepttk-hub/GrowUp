@@ -61,6 +61,7 @@
   max-width: 1120px;
   margin: 0 auto 40px;
 }
+.confirmation{max-width:1120px;margin:0 auto 16px;padding:12px 15px;border:1px solid #4e9566;border-radius:10px;background:#173323;color:#9ce0ae;font-weight:700}
 .languages button {
   display: grid;
   grid-template-columns: auto 1fr auto;

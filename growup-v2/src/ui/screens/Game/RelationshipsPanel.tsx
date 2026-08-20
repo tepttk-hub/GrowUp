@@ -35,6 +35,35 @@ const actionName: Record<FriendAction, string> = {
   ignore: "Ignorar",
   end_friendship: "Encerrar vínculo",
 };
+const familyRelations = new Set(["parent", "grandparent", "sibling", "child"]);
+
+function contextualActionName(action: FriendAction, relation: string) {
+  if (familyRelations.has(relation)) {
+    const familyActions: Partial<Record<FriendAction, string>> = {
+      talk: "Conversar em família",
+      play: "Passar tempo juntos",
+      study_together: "Pedir ajuda nos estudos",
+      invite_club: "Convidar para uma atividade",
+      help: "Ajudar em casa",
+      defend: "Ficar ao lado desta pessoa",
+      ignore: "Manter distância",
+    };
+    return familyActions[action] ?? actionName[action];
+  }
+  if (relation === "partner") {
+    const partnerActions: Partial<Record<FriendAction, string>> = {
+      talk: "Ter uma conversa sincera",
+      play: "Sair juntos",
+      study_together: "Aprender algo juntos",
+      invite_club: "Planejar uma atividade",
+      help: "Oferecer apoio",
+      defend: "Demonstrar lealdade",
+      ignore: "Pedir espaço",
+    };
+    return partnerActions[action] ?? actionName[action];
+  }
+  return actionName[action];
+}
 const memoryName: Record<string, string> = {
   talk: "Vocês tiveram uma conversa",
   play: "Vocês aproveitaram um tempo juntos",
@@ -181,7 +210,13 @@ export function RelationshipsPanel({ state, onAction, disabled }: Props) {
                 <strong>{selected.goals?.length ?? 0}</strong>
               </span>
             </div>
-            <h5>Interagir e construir a amizade</h5>
+            <h5>
+              {familyRelations.has(selected.relation)
+                ? "Cuidar deste vínculo familiar"
+                : selected.relation === "partner"
+                  ? "Construir a vida a dois"
+                  : "Interagir e construir a amizade"}
+            </h5>
             {state.simulation.exactAge.years < 4 ? (
               <p className={styles.muted}>
                 Nesta idade, seus vínculos dependem do cuidado dos adultos.
@@ -210,7 +245,9 @@ export function RelationshipsPanel({ state, onAction, disabled }: Props) {
                       }
                       onClick={() => onAction(selected.id, action.id)}
                     >
-                      <strong>{actionName[action.id]}</strong>
+                      <strong>
+                        {contextualActionName(action.id, selected.relation)}
+                      </strong>
                       <small>⚡ {action.energyCost}</small>
                     </button>
                   ))}

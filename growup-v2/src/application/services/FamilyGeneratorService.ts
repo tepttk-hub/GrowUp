@@ -1,6 +1,8 @@
 import type { NPC } from "../../domain/characters/NPC";
 import { FamilyOriginService } from "./FamilyOriginService";
 import { HistoricalNameEngine } from "./HistoricalNameEngine";
+import { getContextualNPCResponse, type DialogueContext } from "./DialogueService";
+import type { FriendAction } from "../../domain/relationships/RelationshipDefinition";
 
 /** Mulberry32 seeded PRNG — deterministic given the same seed */
 function createSeededRng(seed: number) {
@@ -177,82 +179,8 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
 
 export function getNPCResponse(
   npc: NPC,
-  action: string,
+  action: FriendAction,
+  context: DialogueContext = {},
 ): { text: string; affinityDelta: number } {
-  const isAgreeable = npc.personality.agreeableness > 60;
-  const isExtraverted = npc.personality.extraversion > 60;
-
-  const positiveMemories = npc.memories.filter(
-    (m) => m.sentiment === "positive",
-  ).length;
-  const negativeMemories = npc.memories.filter(
-    (m) => m.sentiment === "negative",
-  ).length;
-  const memoryBonus = (positiveMemories - negativeMemories) * 5;
-
-  switch (action) {
-    case "talk":
-      return isExtraverted
-        ? {
-            text: "npc.response.talk.enthusiastic",
-            affinityDelta: 3 + memoryBonus,
-          }
-        : {
-            text: "npc.response.talk.reserved",
-            affinityDelta: 1 + memoryBonus,
-          };
-    case "help":
-      return {
-        text: "npc.response.help.grateful",
-        affinityDelta: 8 + memoryBonus,
-      };
-    case "apologize":
-      return isAgreeable
-        ? { text: "npc.response.apologize.forgiving", affinityDelta: 5 }
-        : { text: "npc.response.apologize.stubborn", affinityDelta: 1 };
-    case "ignore":
-      return { text: "npc.response.ignore.hurt", affinityDelta: -10 };
-    case "end_friendship":
-      return { text: "npc.response.end_friendship", affinityDelta: -30 };
-    case "play":
-      return isExtraverted
-        ? {
-            text: "Vocês se divertiram bastante e criaram uma lembrança boa.",
-            affinityDelta: 6 + Math.min(4, memoryBonus),
-          }
-        : {
-            text: "O passeio foi tranquilo; a companhia pareceu confortável aos poucos.",
-            affinityDelta: 3 + Math.min(3, memoryBonus),
-          };
-    case "study_together":
-      return npc.personality.conscientiousness > 55
-        ? {
-            text: "Vocês organizaram o estudo, trocaram ideias e terminaram entendendo melhor a matéria.",
-            affinityDelta: 5 + Math.min(3, memoryBonus),
-          }
-        : {
-            text: "Houve mais conversa do que estudo, mas a experiência aproximou vocês.",
-            affinityDelta: 3,
-          };
-    case "invite_club":
-      return npc.personality.openness > 55
-        ? {
-            text: "O convite foi recebido com curiosidade e vocês combinaram participar juntos.",
-            affinityDelta: 6,
-          }
-        : {
-            text: "A pessoa ficou insegura com o grupo, mas agradeceu por você ter lembrado dela.",
-            affinityDelta: 2,
-          };
-    case "defend":
-      return {
-        text: "Você ficou ao lado dessa pessoa num momento difícil. Ela não vai esquecer.",
-        affinityDelta: 10,
-      };
-    default:
-      return {
-        text: "Vocês passaram algum tempo juntos, sem que nada marcante acontecesse.",
-        affinityDelta: 1,
-      };
-  }
+  return getContextualNPCResponse(npc, action, context);
 }

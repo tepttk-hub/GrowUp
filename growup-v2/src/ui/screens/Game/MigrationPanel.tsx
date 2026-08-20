@@ -35,6 +35,14 @@ const PREHISTORIC_CAMPS = [
   { id: 'open_plains', label: 'Planície dos Rebanhos', detail: 'Boa caça, pouca proteção e longas caminhadas.' },
 ];
 
+const RESIDENCE_LABELS: Record<ResidenceStatus, string> = {
+  citizen: 'Cidadão', permanent_resident: 'Residente permanente', temporary_resident: 'Residente temporário',
+  student_visa: 'Visto de estudante', work_visa: 'Visto de trabalho', refugee: 'Proteção humanitária', visitor: 'Visitante',
+}
+const CITIZENSHIP_LABELS: Record<string, string> = { birth_right: 'Cidadania de nascimento', blood_right: 'Cidadania por ascendência', naturalization: 'Naturalização', marriage: 'Cidadania por casamento', honorary: 'Cidadania honorária' }
+const MOTIVE_LABELS: Record<string, string> = { job: 'Trabalho', education: 'Estudos', marriage: 'Casamento', economy: 'Condições de vida', family_reunion: 'Reunião familiar', refugee: 'Refúgio', return: 'Retorno ao país de origem' }
+const MIGRATION_TYPE_LABELS: Record<string, string> = { voluntary: 'Mudança voluntária', forced: 'Deslocamento forçado', permanent: 'Mudança permanente', temporary: 'Mudança temporária', return: 'Retorno' }
+
 export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
   const [selectedTarget, setSelectedTarget] = useState<string>("");
   const [selectedMotive, setSelectedMotive] = useState<MigrationMotive>("job");
@@ -53,6 +61,8 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
   });
   const naturalizationEligibility =
     MigrationService.getNaturalizationEligibility(state);
+  const hasWorkOffer = selectedTarget ? state.eventFlags.includes(`foreign_job_offer_${selectedTarget}`) : false;
+  const hasStudentEligibility = state.education.isEnrolled && state.education.level === 'higher';
 
   const currentCountryLabel =
     AVAILABLE_DESTINATIONS.find((d) => d.id === migrationState.currentCountryId)
@@ -137,7 +147,7 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
           <div className={styles.cardValue}>
             {currentCountryLabel}
             <span className={styles.badge}>
-              {migrationState.residenceStatus}
+              {RESIDENCE_LABELS[migrationState.residenceStatus]}
             </span>
           </div>
           <small style={{ color: "#9ca3af", fontSize: "0.8rem" }}>
@@ -151,7 +161,7 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
           </span>
           <div className={styles.cardValue}>{birthCountryLabel}</div>
           <small style={{ color: "#9ca3af", fontSize: "0.8rem" }}>
-            Jus Soli · Inalterável
+            Cidadania atribuída ao nascer · origem inalterável
           </small>
         </div>
 
@@ -182,7 +192,7 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
           return (
             <div key={cit.countryId} className={styles.citizenshipPill}>
               <span>🛂 {label}</span>
-              <small>({cit.type})</small>
+              <small>{CITIZENSHIP_LABELS[cit.type] ?? 'Forma de aquisição registrada'}</small>
               {cit.isPrimary && <span className={styles.badge}>Principal</span>}
             </div>
           );
@@ -325,17 +335,21 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
               <option value="work_visa">Visto de Trabalho</option>
               <option value="student_visa">Visto de Estudante</option>
               <option value="temporary_resident">Residência Temporária</option>
-              <option value="permanent_resident">Residência Permanente</option>
             </select>
           </div>
         </div>
+
+        {selectedTarget && selectedStatus === 'work_visa' && !hasWorkOffer && <div className={styles.ageRule}>📱 Antes do visto, abra o telefone e conquiste uma oferta de trabalho em {AVAILABLE_DESTINATIONS.find(item => item.id === selectedTarget)?.label ?? selectedTarget}.</div>}
+        {selectedStatus === 'student_visa' && !hasStudentEligibility && <div className={styles.ageRule}>🎓 O visto de estudante exige matrícula ativa no ensino superior.</div>}
 
         <button
           className="btn btn-primary"
           style={{ alignSelf: "flex-start", marginTop: "6px" }}
           onClick={handleMigrate}
           disabled={
-            disabled || !selectedTarget || !migrationEligibility.allowed
+            disabled || !selectedTarget || !migrationEligibility.allowed ||
+            (selectedStatus === 'work_visa' && !hasWorkOffer) ||
+            (selectedStatus === 'student_visa' && !hasStudentEligibility)
           }
         >
           Confirmar Mudança de País
@@ -369,7 +383,7 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
                     {fromName} ➔ {toName}
                   </div>
                   <span className={styles.timelineMotive}>
-                    Motivo: {item.motive} · Visto: {item.status} · ({item.type})
+                    Motivo: {MOTIVE_LABELS[item.motive] ?? item.motive} · Situação: {RESIDENCE_LABELS[item.status]} · {MIGRATION_TYPE_LABELS[item.type] ?? item.type}
                   </span>
                 </div>
               </div>

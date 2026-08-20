@@ -126,6 +126,7 @@ export function getEligibleEvents(
 export function pickAndTriggerEvent(
   events: EventDefinition[],
   state: GameState,
+  randomSource: () => number = Math.random,
 ): EventEngineResult {
   if (state.pendingEvent) {
     return {
@@ -165,7 +166,7 @@ export function pickAndTriggerEvent(
 
   // Weighted random selection
   const totalWeight = eligible.reduce((sum, e) => sum + e.weight, 0)
-  let random = Math.random() * totalWeight
+  let random = randomSource() * totalWeight
   let chosen = eligible[0]!
   for (const evt of eligible) {
     random -= evt.weight

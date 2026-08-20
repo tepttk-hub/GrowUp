@@ -52,7 +52,7 @@ describe('REGRA MÁXIMA — Full System Integrity Audit & Lifetime Regression', 
     state = { ...state, simulation: { ...state.simulation, currentDate: { year: 2010, month: 1, day: 1 }, exactAge: { years: 20, months: 0, days: 0 } } }
 
     // 2. Perform voluntary migration BR -> PT
-    const migResult = MigrationService.migrate(state, {
+    const migResult = MigrationService.migrate({ ...state, eventFlags: [...state.eventFlags, 'foreign_job_offer_portugal'] }, {
       targetCountryId: 'portugal',
       type: 'voluntary',
       motive: 'job',
