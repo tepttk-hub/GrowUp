@@ -74,10 +74,11 @@ export class SaveManager {
       schemaVersion: CURRENT_SCHEMA_VERSION,
       character: {
         ...state.character,
-        appearance: state.character.appearance ?? {
-          skinTone: 1,
-          hairStyle: "short",
-          hairColor: "brown",
+        appearance: {
+          skinTone: state.character.appearance?.skinTone ?? 1,
+          eyeColor: state.character.appearance?.eyeColor ?? "dark_brown",
+          hairStyle: state.character.appearance?.hairStyle ?? "short",
+          hairColor: state.character.appearance?.hairColor ?? "brown",
         },
         attributes: {
           ...state.character.attributes,

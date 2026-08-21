@@ -5,10 +5,23 @@ import styles from "./CharacterPortrait.module.css";
 const SKINS = ["#f4d4bd", "#dfad86", "#b97850", "#7e482f", "#43271f"];
 const HAIR = {
   black: "#171717",
+  dark_brown: "#2d1c16",
   brown: "#4b3023",
+  light_brown: "#815a3b",
   blonde: "#c99545",
+  platinum: "#e8dfc8",
   red: "#873d25",
   gray: "#9aa1a3",
+  blue: "#315d8c",
+  pink: "#b85778",
+};
+const EYES = {
+  dark_brown: "#302019",
+  brown: "#68432c",
+  hazel: "#8a713c",
+  green: "#47705a",
+  blue: "#497aa4",
+  gray: "#77848a",
 };
 const OUTFITS: Record<
   string,
@@ -64,6 +77,7 @@ interface Props {
   eraId?: string;
   className?: string;
   showOutfitLabel?: boolean;
+  ageYears?: number;
 }
 
 export function getEraOutfit(eraId?: string) {
@@ -76,14 +90,36 @@ export function CharacterPortrait({
   eraId,
   className = "",
   showOutfitLabel = false,
+  ageYears = 18,
 }: Props) {
   const outfit = getEraOutfit(eraId);
   const style = {
     "--skin": SKINS[Math.max(0, Math.min(4, appearance.skinTone))],
     "--hair": HAIR[appearance.hairColor],
+    "--eyes": EYES[appearance.eyeColor ?? "dark_brown"],
     "--cloth": outfit.primary,
     "--trim": outfit.secondary,
   } as CSSProperties;
+  const lifeStage =
+    ageYears < 1
+      ? "baby"
+      : ageYears < 5
+        ? "toddler"
+        : ageYears < 12
+          ? "child"
+          : ageYears < 18
+            ? "teen"
+            : ageYears >= 65
+              ? "elder"
+              : "adult";
+  const yearClass = ageYears >= 1 && ageYears <= 4 ? `age${Math.floor(ageYears)}` : "";
+  const hairGrowthClass = ageYears < 1
+    ? "newbornHairless"
+    : ageYears < 2
+      ? "babyFuzz"
+      : ageYears < 3
+        ? "toddlerCrop"
+        : "grownHair";
   return (
     <div
       className={`${styles.frame} ${className}`}
@@ -91,7 +127,7 @@ export function CharacterPortrait({
       title={outfit.label}
     >
       <div
-        className={`${styles.person} ${styles[appearance.hairStyle]} ${gender === "female" ? styles.female : ""} ${styles[outfit.accessory]}`}
+        className={`${styles.person} ${styles[appearance.hairStyle]} ${gender === "female" ? styles.female : ""} ${styles[outfit.accessory]} ${styles[lifeStage]} ${styles[hairGrowthClass]} ${yearClass ? styles[yearClass] : ""}`}
       >
         <i className={styles.backHair} />
         <i className={styles.ear} />

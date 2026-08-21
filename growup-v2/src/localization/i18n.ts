@@ -3,6 +3,7 @@ import { initReactI18next } from "react-i18next";
 import { pt } from "./pt";
 import { en } from "./en";
 import { es } from "./es";
+import { de, fr, it, ja, ko, ru, zhCN } from './extendedLocales';
 
 i18n.use(initReactI18next).init({
   resources: {
@@ -11,46 +12,33 @@ i18n.use(initReactI18next).init({
     en: { translation: en },
     es: { translation: es },
     "es-419": { translation: es },
+    "zh-CN": { translation: zhCN },
+    de: { translation: de },
+    fr: { translation: fr },
+    it: { translation: it },
+    ja: { translation: ja },
+    ko: { translation: ko },
+    ru: { translation: ru },
   },
   lng:
     typeof localStorage !== "undefined"
       ? (localStorage.getItem("growalife_language") ?? "pt-BR")
       : "pt-BR",
   fallbackLng: "en",
+  load: "currentOnly",
   supportedLngs: [
-    "pt",
     "pt-BR",
     "en",
     "es",
-    "es-419",
-    "ar",
-    "bg",
     "zh-CN",
-    "zh-TW",
-    "cs",
-    "da",
-    "nl",
-    "fi",
     "fr",
     "de",
-    "el",
-    "hu",
-    "id",
     "it",
     "ja",
     "ko",
-    "ms",
-    "no",
-    "pl",
-    "ro",
     "ru",
-    "sv",
-    "th",
-    "tr",
-    "uk",
-    "vi",
   ],
-  nonExplicitSupportedLngs: true,
+  nonExplicitSupportedLngs: false,
   interpolation: { escapeValue: false },
 });
 

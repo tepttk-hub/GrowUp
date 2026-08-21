@@ -15,7 +15,9 @@ export function SettingsScreen({ onNavigate }: Props) {
   const isActive = (code: string) => activeCode.toLowerCase() === code.toLowerCase() || (code === 'pt-BR' && activeCode === 'pt') || (code === 'es-419' && activeCode === 'es-MX');
   const selectLanguage = async (code: string, nativeName: string) => {
     await changeLanguage(code);
-    setConfirmation(t('settings.language.changed', { language: nativeName }));
+    document.documentElement.lang = code;
+    const translated = i18n.getFixedT(code);
+    setConfirmation(translated('settings.language.changed', { language: nativeName }));
   };
   return (
     <main className={styles.screen}>

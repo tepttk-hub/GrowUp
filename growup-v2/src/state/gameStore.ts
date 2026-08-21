@@ -55,6 +55,7 @@ import {
   prepareFootballMatch,
   resolveFootballShot,
   type GoalZone,
+  type ShotStyle,
 } from "../application/services/FootballCareerService";
 import {
   managePlayerBusiness,
@@ -69,6 +70,8 @@ import {
   performCivicAction,
   type CivicAction,
 } from "../application/services/CivicActionService";
+import { isSignatureIdentity, recordSignatureName } from "../application/services/DefaultNameAchievementService";
+import { changeCharacterAppearance, type AppearanceChangeInput } from "../application/services/AppearanceService";
 
 interface GameStore {
   state: GameState | null;
@@ -90,7 +93,7 @@ interface GameStore {
   studyEducation: () => void;
   takeExamAction: (strategy: ExamStrategy) => void;
   nextPlayableEventAction: () => void;
-  footballShotAction: (zone: GoalZone) => void;
+  footballShotAction: (zone: GoalZone, style: ShotStyle) => void;
   applyForVacancy: (vacancyId: string) => void;
   quitJob: () => void;
   refreshVacancies: () => void;
@@ -112,6 +115,7 @@ interface GameStore {
   applyForForeignJobAction: (countryId: string) => void;
   meetNewPersonAction: () => void;
   performCivicAction: (action: CivicAction) => void;
+  changeAppearanceAction: (input: AppearanceChangeInput) => void;
 }
 
 export const useGameStore = create<GameStore>((set, get) => ({
@@ -122,7 +126,38 @@ export const useGameStore = create<GameStore>((set, get) => ({
   diagnostics: null,
 
   newLife: (config) => {
-    const newState = startNewLife(config);
+    let newState = startNewLife(config);
+    const fullName = `${newState.character.name} ${newState.character.surname}`.trim();
+    const usedSignatureName =
+      config.modeId === "normal" &&
+      !config.characterName?.trim() &&
+      isSignatureIdentity(fullName);
+    if (usedSignatureName) {
+      const result = recordSignatureName(fullName);
+      if (result.unlockedNow) {
+        newState = {
+          ...newState,
+          achievements: [
+            ...newState.achievements,
+            {
+              id: result.achievementId,
+              unlockedAt: { ...newState.simulation.currentDate },
+            },
+          ],
+          timeline: [
+            ...newState.timeline,
+            {
+              id: `signature-name-${newState.lifeId}`,
+              lifeId: newState.lifeId,
+              occurredAt: { ...newState.simulation.currentDate },
+              category: "achievement",
+              titleKey: "Três vezes o mesmo destino",
+              descriptionKey: `${fullName} foi sorteado pela terceira vez em uma vida sem nome.`,
+            },
+          ],
+        };
+      }
+    }
     set({ state: newState, lastError: null });
     // Autosave slot 0
     SaveManager.saveGame(0, newState).catch(console.error);
@@ -476,10 +511,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
     });
   },
 
-  footballShotAction: (zone) => {
+  footballShotAction: (zone, style) => {
     const { state } = get();
     if (!state) return;
-    const result = resolveFootballShot(state, zone);
+    const result = resolveFootballShot(state, zone, style);
     set({ state: result.state, lastError: result.reason });
     if (result.success)
       SaveManager.saveGame(0, result.state).catch(console.error);
@@ -549,6 +584,14 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const { state } = get();
     if (!state) return;
     const result = performCivicAction(state, action);
+    set({ state: result.state, lastError: result.reason });
+    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
+  },
+
+  changeAppearanceAction: (input) => {
+    const { state } = get();
+    if (!state) return;
+    const result = changeCharacterAppearance(state, input);
     set({ state: result.state, lastError: result.reason });
     if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
   },

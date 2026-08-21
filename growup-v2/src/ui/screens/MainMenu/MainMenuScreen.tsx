@@ -4,6 +4,9 @@ import { useGameStore } from "../../../state/gameStore";
 import { GAME_EVENTS } from "../../../data/events/GameEventCatalog";
 import { CountryFlag } from "../../components/Flag/CountryFlag";
 import styles from "./MainMenuScreen.module.css";
+import packageInfo from "../../../../package.json";
+import logoArt from "../../../assets/branding/grow-a-life-logo-v2.png";
+import backgroundArt from "../../../assets/branding/main-menu-background-v2.png";
 
 const ERAS = [
   {
@@ -81,10 +84,15 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
   const fullName = state
     ? `${state.character.name}${state.character.surname ? ` ${state.character.surname}` : ""}`
     : "";
+  const beginAtEra = (eraId: string) => {
+    sessionStorage.setItem("growalife_newlife_era", eraId);
+    onNavigate("newlife");
+  };
 
   return (
     <main className={styles.container}>
       <div className={styles.atmosphere} aria-hidden="true">
+        <img className={styles.backgroundArt} src={backgroundArt} alt="" />
         <div className={styles.sun} />
         <div className={styles.cloudOne} />
         <div className={styles.cloudTwo} />
@@ -118,19 +126,13 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
 
       <header className={styles.topbar}>
         <div className={styles.brand}>
-          <div className={styles.brandMark}>
-            <span>G</span>
-            <i />
-          </div>
+          <img className={styles.brandLogo} src={logoArt} alt="Grow a Life" />
           <div>
-            <strong>
-              GROW <em>A</em> LIFE
-            </strong>
             <small>{t('menu.simulator')}</small>
           </div>
         </div>
         <div className={styles.topActions}>
-          <span className={styles.version}>v5.5.0 · {t('menu.version')}</span>
+          <span className={styles.version}>v{packageInfo.version} · {t('menu.version')}</span>
           <button onClick={() => onNavigate("settings")} title={t('menu.settings')}>
             ⚙
           </button>
@@ -157,7 +159,7 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
               <small>{t('menu.hero.eras')}</small>
             </span>
             <span>
-              <b>1000+</b>
+              <b>6000+</b>
               <small>{t('menu.hero.events')}</small>
             </span>
             <span>
@@ -238,7 +240,7 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
         </div>
         <div className={styles.eraTrack}>
           {ERAS.map((era, index) => (
-            <button key={era.era} onClick={() => onNavigate("newlife")}>
+            <button key={era.era} onClick={() => beginAtEra(era.era)}>
               <i>{era.icon}</i>
               <span>
                 <strong>{t(era.label)}</strong>

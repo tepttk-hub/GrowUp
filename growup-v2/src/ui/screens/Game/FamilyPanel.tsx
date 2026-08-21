@@ -2,6 +2,9 @@ import { useState } from "react";
 import type { GameState } from "../../../domain/GameState";
 import styles from "./FamilyPanel.module.css";
 import { formatMoney } from "../../../application/services/EconomyPresentationService";
+import { CharacterPortrait } from "../../components/Character/CharacterPortrait";
+import type { CharacterAppearance, Gender } from "../../../domain/GameState";
+import type { NPC } from "../../../domain/characters/NPC";
 
 interface Props {
   state: GameState;
@@ -17,6 +20,22 @@ const relationLabel: Record<string, string> = {
   partner: "Cônjuge",
   child: "Filhos",
 };
+
+const avatarFor = (person: Pick<NPC, 'id' | 'gender' | 'birthYear'>, currentYear: number): { appearance: CharacterAppearance; gender: Gender; age: number } => {
+  const seed = [...person.id].reduce((sum, letter) => sum + letter.charCodeAt(0), 0)
+  const maleHair: CharacterAppearance['hairStyle'][] = ['short','curly','fade','sidepart','afro','waves','locs']
+  const femaleHair: CharacterAppearance['hairStyle'][] = ['long','curly','braids','bun','afro','bob','ponytail','waves','locs']
+  const colors: CharacterAppearance['hairColor'][] = ['black','dark_brown','brown','light_brown','blonde','red']
+  const eyes: NonNullable<CharacterAppearance['eyeColor']>[] = ['dark_brown','brown','hazel','green','blue','gray']
+  const gender: Gender = person.gender === 'female' ? 'female' : 'male'
+  const age = Math.max(0, currentYear - person.birthYear)
+  return { gender, age, appearance: { skinTone: seed % 5, eyeColor: eyes[(seed * 3) % eyes.length], hairStyle: (gender === 'female' ? femaleHair : maleHair)[seed % (gender === 'female' ? femaleHair.length : maleHair.length)]!, hairColor: age > 58 ? 'gray' : colors[(seed * 5) % colors.length]! } }
+}
+
+function FamilyAvatar({ person, currentYear, eraId }: { person: NPC; currentYear: number; eraId?: string }) {
+  const avatar = avatarFor(person, currentYear)
+  return <CharacterPortrait appearance={avatar.appearance} gender={avatar.gender} ageYears={avatar.age} eraId={eraId} className={styles.familyAvatar} />
+}
 
 export function FamilyPanel({ state, onStartDating, onMarry, onHaveChild, disabled }: Props) {
   const [childName, setChildName] = useState('');
@@ -144,7 +163,7 @@ export function FamilyPanel({ state, onStartDating, onMarry, onHaveChild, disabl
               <div>
                 {level.people.map((person) => (
                   <article key={person.id} className={person.status === "dead" ? styles.deceased : ""}>
-                    <span>{person.name[0]}{person.surname[0]}</span>
+                    <FamilyAvatar person={person} currentYear={state.simulation.currentDate.year} eraId={state.eraId} />
                     <strong>{person.name} {person.surname}</strong>
                     <small>{person.birthYear} · {person.status === "alive" ? "Vivo" : "Falecido"}</small>
                   </article>
@@ -156,15 +175,15 @@ export function FamilyPanel({ state, onStartDating, onMarry, onHaveChild, disabl
             <small>Sua geração</small>
             <div>
               {family.filter((npc) => npc.relation === "sibling").map((person) => (
-                <article key={person.id}><span>{person.name[0]}{person.surname[0]}</span><strong>{person.name} {person.surname}</strong><small>Irmão/ã · {person.birthYear}</small></article>
+                <article key={person.id}><FamilyAvatar person={person} currentYear={state.simulation.currentDate.year} eraId={state.eraId} /><strong>{person.name} {person.surname}</strong><small>Irmão/ã · {person.birthYear}</small></article>
               ))}
-              <article className={styles.playerNode}><span>{state.character.name[0]}{state.character.surname[0]}</span><strong>{state.character.name} {state.character.surname}</strong><small>Você · {state.character.birthDate.year}</small></article>
-              {partner && <article><span>{partner.name[0]}{partner.surname[0]}</span><strong>{partner.name} {partner.surname}</strong><small>Cônjuge · {partner.birthYear}</small></article>}
+              <article className={styles.playerNode}><CharacterPortrait appearance={state.character.appearance} gender={state.character.gender} ageYears={state.simulation.exactAge.years} eraId={state.eraId} className={styles.familyAvatar} /><strong>{state.character.name} {state.character.surname}</strong><small>Você · {state.character.birthDate.year}</small></article>
+              {partner && <article><FamilyAvatar person={partner} currentYear={state.simulation.currentDate.year} eraId={state.eraId} /><strong>{partner.name} {partner.surname}</strong><small>Cônjuge · {partner.birthYear}</small></article>}
             </div>
           </div>
           {family.some((npc) => npc.relation === "child") && <div className={styles.treeLevel}>
             <small>Filhos</small>
-            <div>{family.filter((npc) => npc.relation === "child").map((person) => <article key={person.id}><span>{person.name[0]}{person.surname[0]}</span><strong>{person.name} {person.surname}</strong><small>{person.birthYear} · {person.status === "alive" ? "Vivo" : "Falecido"}</small></article>)}</div>
+            <div>{family.filter((npc) => npc.relation === "child").map((person) => <article key={person.id}><FamilyAvatar person={person} currentYear={state.simulation.currentDate.year} eraId={state.eraId} /><strong>{person.name} {person.surname}</strong><small>{person.birthYear} · {person.status === "alive" ? "Vivo" : "Falecido"}</small></article>)}</div>
           </div>}
         </div>
         <div className={styles.registryTitle}>Detalhes dos familiares</div>
@@ -183,10 +202,7 @@ export function FamilyPanel({ state, onStartDating, onMarry, onHaveChild, disabl
                     key={person.id}
                     className={person.status === "dead" ? styles.deceased : ""}
                   >
-                    <span>
-                      {person.name[0]}
-                      {person.surname[0]}
-                    </span>
+                    <FamilyAvatar person={person} currentYear={state.simulation.currentDate.year} eraId={state.eraId} />
                     <div>
                       <strong>
                         {person.name} {person.surname}

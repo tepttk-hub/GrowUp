@@ -6,6 +6,7 @@ import type {
   MigrationType,
   ResidenceStatus,
 } from "../../../domain/migration/MigrationDefinition";
+import { CountryFlag } from "../../components/Flag/CountryFlag";
 import styles from "./MigrationPanel.module.css";
 
 interface Props {
@@ -233,75 +234,34 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
         )}
       </div>
 
-      <div
-        style={{
-          background: "rgba(0,0,0,0.2)",
-          padding: "16px",
-          borderRadius: "10px",
-          display: "flex",
-          flexDirection: "column",
-          gap: "12px",
-        }}
-      >
-        <h5 style={{ margin: 0 }}>🌍 Solicitar Mudança de País</h5>
+      <section className={styles.migrationPlanner}>
+        <div className={styles.plannerHeading}>
+          <div><span>PLANEJADOR DE MUDANÇA</span><h4>Construa um caminho legal para outro país</h4></div>
+          <small>Destino → motivo → autorização</small>
+        </div>
         {!migrationEligibility.allowed && (
           <div className={styles.ageRule}>
             🛡️ {migrationEligibility.reason} Mudanças familiares podem ocorrer
             por eventos e decisões dos responsáveis.
           </div>
         )}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-            gap: "10px",
-          }}
-        >
-          <div>
-            <label style={{ fontSize: "0.8rem", color: "#9ca3af" }}>
-              País de Destino:
-            </label>
-            <select
-              value={selectedTarget}
-              onChange={(e) => setSelectedTarget(e.target.value)}
-              style={{
-                width: "100%",
-                padding: "8px",
-                background: "#111",
-                color: "#fff",
-                borderRadius: "6px",
-                border: "1px solid #444",
-              }}
-              disabled={disabled || !migrationEligibility.allowed}
-            >
-              <option value="">Selecione o Destino...</option>
-              {AVAILABLE_DESTINATIONS.filter(
-                (d) => d.id !== migrationState.currentCountryId,
-              ).map((d) => (
-                <option key={d.id} value={d.id}>
-                  {d.label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label style={{ fontSize: "0.8rem", color: "#9ca3af" }}>
-              Motivo da Mudança:
-            </label>
+        <div className={styles.destinationGrid}>
+          {AVAILABLE_DESTINATIONS.filter(d => d.id !== migrationState.currentCountryId).map(destination => (
+            <button type="button" key={destination.id} className={selectedTarget === destination.id ? styles.destinationActive : ''} disabled={disabled || !migrationEligibility.allowed} onClick={() => setSelectedTarget(destination.id)}>
+              <CountryFlag countryId={destination.id} alt={`Bandeira: ${destination.label}`} />
+              <strong>{destination.label.replace(/\s[\u{1F1E6}-\u{1F1FF}]{2}$/u, '')}</strong>
+              <span>{selectedTarget === destination.id ? '✓ destino escolhido' : 'Selecionar'}</span>
+            </button>
+          ))}
+        </div>
+        <div className={styles.pathwayGrid}>
+          <label>
+            <span>2 · Motivo da mudança</span>
             <select
               value={selectedMotive}
               onChange={(e) =>
                 setSelectedMotive(e.target.value as MigrationMotive)
               }
-              style={{
-                width: "100%",
-                padding: "8px",
-                background: "#111",
-                color: "#fff",
-                borderRadius: "6px",
-                border: "1px solid #444",
-              }}
               disabled={disabled || !migrationEligibility.allowed}
             >
               <option value="job">Trabalho / Carreira 💼</option>
@@ -311,40 +271,28 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
               <option value="family_reunion">Reunião Familiar 👨‍👩‍👧</option>
               <option value="refugee">Refúgio de Guerra 🕊️</option>
             </select>
-          </div>
-
-          <div>
-            <label style={{ fontSize: "0.8rem", color: "#9ca3af" }}>
-              Tipo de Visto/Residência:
-            </label>
+          </label>
+          <label>
+            <span>3 · Autorização necessária</span>
             <select
               value={selectedStatus}
               onChange={(e) =>
                 setSelectedStatus(e.target.value as ResidenceStatus)
               }
-              style={{
-                width: "100%",
-                padding: "8px",
-                background: "#111",
-                color: "#fff",
-                borderRadius: "6px",
-                border: "1px solid #444",
-              }}
               disabled={disabled || !migrationEligibility.allowed}
             >
               <option value="work_visa">Visto de Trabalho</option>
               <option value="student_visa">Visto de Estudante</option>
               <option value="temporary_resident">Residência Temporária</option>
             </select>
-          </div>
+          </label>
         </div>
 
         {selectedTarget && selectedStatus === 'work_visa' && !hasWorkOffer && <div className={styles.ageRule}>📱 Antes do visto, abra o telefone e conquiste uma oferta de trabalho em {AVAILABLE_DESTINATIONS.find(item => item.id === selectedTarget)?.label ?? selectedTarget}.</div>}
         {selectedStatus === 'student_visa' && !hasStudentEligibility && <div className={styles.ageRule}>🎓 O visto de estudante exige matrícula ativa no ensino superior.</div>}
 
         <button
-          className="btn btn-primary"
-          style={{ alignSelf: "flex-start", marginTop: "6px" }}
+          className={styles.confirmMigration}
           onClick={handleMigrate}
           disabled={
             disabled || !selectedTarget || !migrationEligibility.allowed ||
@@ -352,9 +300,9 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
             (selectedStatus === 'student_visa' && !hasStudentEligibility)
           }
         >
-          Confirmar Mudança de País
+          Enviar solicitação de mudança
         </button>
-      </div>
+      </section>
 
       <div className={styles.sectionTitle}>
         <h4>🗺️ Histórico da Trajetória Migratória</h4>

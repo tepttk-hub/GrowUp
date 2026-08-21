@@ -4,7 +4,6 @@ import { formatDate } from "../../../domain/time/SimulationDate";
 import { formatExactAge } from "../../../domain/time/ExactAge";
 import type { GameModeId } from "../../../domain/modes/ModeDefinition";
 import { EventModal } from "../../components/Modal/EventModal";
-import { StatBar } from "../../components/HUD/StatBar";
 import { CountryFlag } from "../../components/Flag/CountryFlag";
 import { CharacterPortrait } from "../../components/Character/CharacterPortrait";
 import { useTranslation } from "react-i18next";
@@ -22,6 +21,7 @@ import { NewsPanel } from "./NewsPanel";
 import { SocialStatusPanel } from "./SocialStatusPanel";
 import { LawPanel } from "./LawPanel";
 import { PhonePanel } from "./PhonePanel";
+import { AppearancePanel } from "./AppearancePanel";
 import {
   getLifePressure,
   getWellbeingAverage,
@@ -53,7 +53,8 @@ type GameTab =
   | "crime"
   | "social"
   | "activities"
-  | "news";
+  | "news"
+  | "appearance";
 
 interface TabGroup {
   title: string;
@@ -65,6 +66,7 @@ const TAB_GROUPS: TabGroup[] = [
     title: "group.life",
     tabs: [
       { id: "timeline", icon: "📜", label: "tab.timeline" },
+      { id: "appearance", icon: "✂️", label: "tab.appearance" },
       { id: "family", icon: "🌳", label: "tab.family" },
       { id: "relationships", icon: "👥", label: "tab.relationships" },
       { id: "education", icon: "🎓", label: "tab.education" },
@@ -127,9 +129,11 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
     applyForForeignJobAction,
     meetNewPersonAction,
     performCivicAction,
+    changeAppearanceAction,
     lastError,
   } = useGameStore();
   const [activeTab, setActiveTab] = useState<GameTab>("timeline");
+  const [timelineFilter, setTimelineFilter] = useState<"all" | "story" | "people" | "progress">("all");
   const [isFullscreen, setIsFullscreen] = useState(
     FullscreenService.isFullscreen(),
   );
@@ -186,7 +190,13 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
     state.npcs.find((npc) =>
       ["friend", "classmate", "coworker"].includes(npc.relation),
     );
-  const timelineGroups = [...state.timeline]
+  const timelineEntries = [...state.timeline].filter((entry) => {
+    if (timelineFilter === "all") return true;
+    if (timelineFilter === "people") return ["family", "relationship"].includes(entry.category);
+    if (timelineFilter === "progress") return ["education", "career", "activity", "achievement"].includes(entry.category);
+    return ["birth", "event", "travel", "migration", "law"].includes(entry.category);
+  });
+  const timelineGroups = timelineEntries
     .reverse()
     .reduce<Array<{ year: number; entries: typeof state.timeline }>>(
       (groups, entry) => {
@@ -278,6 +288,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
               appearance={state.character.appearance}
               gender={state.character.gender}
               eraId={state.eraId}
+              ageYears={state.simulation.exactAge.years}
               className={styles.hudPortrait}
             />
             <CountryFlag
@@ -358,63 +369,10 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
               </div>
             ))}
           </nav>
-
-          <div className={styles.sidebarProgress}>
-            <div className={styles.progressHeader}>
-              <span>ENVELHECIMENTO</span>
-              <strong>{state.simulation.exactAge.years} / 100 ANOS</strong>
-            </div>
-            <div className={styles.progressBar}>
-              <div
-                className={styles.progressFill}
-                style={{
-                  width: `${Math.min(100, state.simulation.exactAge.years)}%`,
-                }}
-              />
-            </div>
-          </div>
         </aside>
 
         {/* ÁREA CENTRAL E CONTEÚDO */}
         <section className={styles.workspace}>
-          {/* BARRA DE ATRIBUTOS E FINANÇAS COMPACTA */}
-          <div className={styles.statsSummaryBar}>
-            <div className={styles.statsGrid}>
-              {STAT_CONFIG.map((stat) => (
-                <div
-                  key={stat.key}
-                  className={styles.statCell}
-                  title={t(`stat.${stat.key}`)}
-                >
-                  <StatBar
-                    label={t(`stat.${stat.key}`)}
-                    value={
-                      state.character.attributes[
-                        stat.key as keyof typeof state.character.attributes
-                      ]
-                    }
-                    color={stat.color}
-                    icon={stat.icon}
-                  />
-                </div>
-              ))}
-            </div>
-            <div className={styles.financePill}>
-              <span>{getCurrencyProfile(state).icon} Saldo:</span>
-              <strong>{formatMoney(state, state.finances.balance)}</strong>
-            </div>
-            <button
-              className={`${styles.lifePulsePill} ${styles[getLifePressure(state)]}`}
-              onClick={() => setActiveTab("activities")}
-              title="Abrir centro de equilíbrio da vida"
-            >
-              <span>🧭 Equilíbrio</span>
-              <strong>
-                {getWellbeingAverage(state.wellbeing).toFixed(0)}%
-              </strong>
-            </button>
-          </div>
-
           {/* FOCAL CORE FEED */}
           <main className={styles.feed}>
             {isLifeOver && (
@@ -455,10 +413,8 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
               {activeTab === "timeline" && (
                 <div className={styles.timeline}>
                   <div className={styles.timelineHeader}>
-                    <h3>📜 Histórico & Linha do Tempo</h3>
-                    <span className={styles.timelineCount}>
-                      {state.timeline.length} eventos registrados
-                    </span>
+                    <div><span>MEMÓRIAS DE UMA VIDA</span><h3>Histórico & Linha do Tempo</h3></div>
+                    <span className={styles.timelineCount}>{timelineEntries.length} de {state.timeline.length} registros</span>
                   </div>
                   <section className={styles.lifeObjective}>
                     <span>🧭</span>
@@ -479,7 +435,13 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                       ))}
                     </ol>
                   </section>
-                  {state.timeline.length === 0 ? (
+                  <nav className={styles.timelineFilters} aria-label="Filtros da linha do tempo">
+                    <button className={timelineFilter === "all" ? styles.timelineFilterActive : ""} onClick={() => setTimelineFilter("all")}>Tudo</button>
+                    <button className={timelineFilter === "story" ? styles.timelineFilterActive : ""} onClick={() => setTimelineFilter("story")}>📖 História</button>
+                    <button className={timelineFilter === "people" ? styles.timelineFilterActive : ""} onClick={() => setTimelineFilter("people")}>💬 Pessoas</button>
+                    <button className={timelineFilter === "progress" ? styles.timelineFilterActive : ""} onClick={() => setTimelineFilter("progress")}>🏆 Progresso</button>
+                  </nav>
+                  {timelineEntries.length === 0 ? (
                     <p className={styles.empty}>{t("game.timeline.empty")}</p>
                   ) : (
                     timelineGroups.map((group) => (
@@ -627,6 +589,14 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                 />
               )}
 
+              {activeTab === "appearance" && (
+                <AppearancePanel
+                  state={state}
+                  disabled={controlsDisabled}
+                  onChange={changeAppearanceAction}
+                />
+              )}
+
               {activeTab === "family" && (
                 <FamilyPanel
                   state={state}
@@ -765,7 +735,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
               <span>STATUS</span>
               <b>{state.status === "active" ? "● Vivo" : state.status}</b>
             </header>
-            {STAT_CONFIG.slice(0, 4).map((stat) => (
+            {STAT_CONFIG.map((stat) => (
               <div className={styles.railStat} key={stat.key}>
                 <span>
                   {stat.icon} {t(`stat.${stat.key}`)}
@@ -779,6 +749,14 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                 </strong>
               </div>
             ))}
+            <button
+              className={`${styles.railBalance} ${styles[getLifePressure(state)]}`}
+              onClick={() => setActiveTab("activities")}
+              title="Média de corpo, mente, pertencimento, segurança e propósito"
+            >
+              <span><b>🧭 Equilíbrio da vida</b><small>Corpo · mente · vínculos · segurança · propósito</small></span>
+              <strong>{getWellbeingAverage(state.wellbeing).toFixed(0)}%</strong>
+            </button>
           </section>
           <section>
             <header>

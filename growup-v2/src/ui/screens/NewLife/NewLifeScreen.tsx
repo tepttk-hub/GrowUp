@@ -6,29 +6,11 @@ import { ERA_DEFINITIONS } from "../../../domain/eras/EraDefinition";
 import { MODE_DEFINITIONS } from "../../../domain/modes/ModeDefinition";
 import type { NewLifeDraftState } from "../../../domain/modes/ModeDefinition";
 import { CountryFlag } from "../../components/Flag/CountryFlag";
-import {
-  CharacterPortrait,
-  getEraOutfit,
-} from "../../components/Character/CharacterPortrait";
-import type { HairColor, HairStyle } from "../../../domain/GameState";
+import { CharacterPortrait } from "../../components/Character/CharacterPortrait";
+import { EYE_COLORS, HAIR_COLORS, hairStylesForGender, SKIN_COLORS } from "../../../domain/appearance/AppearanceCatalog";
+import type { CharacterAppearance, Gender } from "../../../domain/GameState";
 import styles from "./NewLifeScreen.module.css";
 
-const SKIN_COLORS = ["#f4d4bd", "#dfad86", "#b97850", "#7e482f", "#43271f"];
-const HAIR_STYLES: Array<{ id: HairStyle; icon: string; label: string }> = [
-  { id: "short", icon: "✂", label: "Curto" },
-  { id: "long", icon: "〰", label: "Longo" },
-  { id: "curly", icon: "◌", label: "Cacheado" },
-  { id: "braids", icon: "⌁", label: "Tranças" },
-  { id: "bun", icon: "●", label: "Coque" },
-  { id: "bald", icon: "◯", label: "Careca" },
-];
-const HAIR_COLORS: Array<{ id: HairColor; color: string; label: string }> = [
-  { id: "black", color: "#171412", label: "Preto" },
-  { id: "brown", color: "#5c3825", label: "Castanho" },
-  { id: "blonde", color: "#d4ad5c", label: "Loiro" },
-  { id: "red", color: "#9c4428", label: "Ruivo" },
-  { id: "gray", color: "#a7a5a1", label: "Grisalho" },
-];
 const WW2_COUNTRIES = MODE_DEFINITIONS.ww2.availableCountryIds ?? [];
 const MODE_INFO = {
   normal: {
@@ -74,7 +56,10 @@ const FAMILY_INFO: Record<string, { icon: string; detail: string }> = {
   small: { icon: "👪", detail: "Poucos parentes e laços próximos" },
   large: { icon: "👨‍👩‍👧‍👦", detail: "Uma casa cheia de histórias" },
 };
-const FAMOUS_CHARACTERS = [
+const FAMOUS_CHARACTERS: Array<{
+  id: string; name: string; country: string; era: string; year: number;
+  bio: string; monogram: string; gender: Gender; appearance: CharacterAppearance; previewAge: number;
+}> = [
   {
     id: "napoleon",
     name: "Napoleon Bonaparte",
@@ -83,6 +68,9 @@ const FAMOUS_CHARACTERS = [
     year: 1769,
     bio: "famous.napoleon.bio",
     monogram: "NB",
+    gender: "male",
+    appearance: { skinTone: 0, eyeColor: "blue", hairStyle: "sidepart", hairColor: "dark_brown" },
+    previewAge: 38,
   },
   {
     id: "cleopatra",
@@ -92,6 +80,9 @@ const FAMOUS_CHARACTERS = [
     year: -69,
     bio: "famous.cleopatra.bio",
     monogram: "CV",
+    gender: "female",
+    appearance: { skinTone: 2, eyeColor: "hazel", hairStyle: "braids", hairColor: "black" },
+    previewAge: 30,
   },
   {
     id: "vinci",
@@ -101,6 +92,9 @@ const FAMOUS_CHARACTERS = [
     year: 1452,
     bio: "famous.vinci.bio",
     monogram: "LV",
+    gender: "male",
+    appearance: { skinTone: 0, eyeColor: "hazel", hairStyle: "long", hairColor: "brown" },
+    previewAge: 45,
   },
   {
     id: "einstein",
@@ -110,6 +104,9 @@ const FAMOUS_CHARACTERS = [
     year: 1879,
     bio: "famous.einstein.bio",
     monogram: "AE",
+    gender: "male",
+    appearance: { skinTone: 0, eyeColor: "brown", hairStyle: "curly", hairColor: "dark_brown" },
+    previewAge: 50,
   },
   {
     id: "zheng_he",
@@ -119,6 +116,33 @@ const FAMOUS_CHARACTERS = [
     year: 1371,
     bio: "famous.zhenghe.bio",
     monogram: "ZH",
+    gender: "male",
+    appearance: { skinTone: 1, eyeColor: "dark_brown", hairStyle: "sidepart", hairColor: "black" },
+    previewAge: 45,
+  },
+  {
+    id: "pele",
+    name: "Pelé",
+    country: "brazil",
+    era: "contemporary_age",
+    year: 1940,
+    bio: "famous.pele.bio",
+    monogram: "PE",
+    gender: "male",
+    appearance: { skinTone: 3, eyeColor: "dark_brown", hairStyle: "short", hairColor: "black" },
+    previewAge: 29,
+  },
+  {
+    id: "picasso",
+    name: "Pablo Picasso",
+    country: "spain",
+    era: "modern_age",
+    year: 1881,
+    bio: "famous.picasso.bio",
+    monogram: "PP",
+    gender: "male",
+    appearance: { skinTone: 0, eyeColor: "dark_brown", hairStyle: "bald", hairColor: "gray" },
+    previewAge: 65,
   },
 ];
 
@@ -176,17 +200,20 @@ interface Props {
 export function NewLifeScreen({ onNavigate }: Props) {
   const { t } = useTranslation();
   const { newLife, loadEvents } = useGameStore();
+  const requestedEraId = typeof sessionStorage !== "undefined" ? sessionStorage.getItem("growalife_newlife_era") : null;
+  const requestedEra = ERA_DEFINITIONS.find((item) => item.id === requestedEraId) ?? ERA_DEFINITIONS.find((item) => item.id === "contemporary_age")!;
   const [draft, setDraft] = useState<NewLifeDraftState>({
     selectedModeId: "normal",
     custom: {
       name: "",
       gender: "male",
       skinTone: 0,
+      eyeColor: "dark_brown",
       hairStyle: "short",
       hairColor: "brown",
-      eraId: "contemporary_age",
-      countryId: "brazil",
-      birthYear: 2026,
+      eraId: requestedEra.id,
+      countryId: requestedEra.availableCountryIds[0]!,
+      birthYear: requestedEra.birthYearRange.maximumBirthYear,
       socialClass: "middle",
       familyType: "small",
     },
@@ -194,6 +221,7 @@ export function NewLifeScreen({ onNavigate }: Props) {
     worldWarTwo: { countryId: "brazil" },
   });
   const [famousSearch, setFamousSearch] = useState("");
+  const [countrySearch, setCountrySearch] = useState("");
   const era = useMemo(
     () =>
       ERA_DEFINITIONS.find((item) => item.id === draft.custom.eraId) ??
@@ -205,6 +233,9 @@ export function NewLifeScreen({ onNavigate }: Props) {
       (item) => item.id === draft.famous.selectedFamousId,
     ) ?? FAMOUS_CHARACTERS[0]!;
   const availableCountries = era.availableCountryIds ?? ["brazil"];
+  const filteredCountries = availableCountries.filter((country) =>
+    t(`country.${country}`).toLowerCase().includes(countrySearch.trim().toLowerCase()),
+  );
   const selectedCountry =
     draft.selectedModeId === "ww2"
       ? draft.worldWarTwo.countryId
@@ -217,6 +248,7 @@ export function NewLifeScreen({ onNavigate }: Props) {
       ...previous,
       custom: { ...previous.custom, ...changes },
     }));
+  const selectGender = (gender: "male" | "female") => updateCustom({ gender });
   const selectEra = (eraId: string) => {
     const next = ERA_DEFINITIONS.find((item) => item.id === eraId);
     if (!next) return;
@@ -242,7 +274,9 @@ export function NewLifeScreen({ onNavigate }: Props) {
 
   const startLife = () => {
     loadEvents(GAME_EVENTS);
-    if (draft.selectedModeId === "normal")
+    if (draft.selectedModeId === "normal") {
+      const availableStyles = hairStylesForGender(draft.custom.gender).filter((item) => item.id !== "bald");
+      const naturalColors = HAIR_COLORS.filter((item) => item.natural && item.id !== "gray");
       newLife({
         modeId: "normal",
         eraId: draft.custom.eraId,
@@ -254,10 +288,12 @@ export function NewLifeScreen({ onNavigate }: Props) {
         birthYear: draft.custom.birthYear,
         appearance: {
           skinTone: draft.custom.skinTone,
-          hairStyle: draft.custom.hairStyle,
-          hairColor: draft.custom.hairColor,
+          eyeColor: draft.custom.eyeColor,
+          hairStyle: availableStyles[Math.floor(Math.random() * availableStyles.length)]!.id,
+          hairColor: naturalColors[Math.floor(Math.random() * naturalColors.length)]!.id,
         },
       });
+    }
     if (draft.selectedModeId === "random") newLife({ modeId: "random" });
     if (draft.selectedModeId === "famous") {
       const [name, ...surname] = famous.name.split(" ");
@@ -268,6 +304,8 @@ export function NewLifeScreen({ onNavigate }: Props) {
         characterName: name,
         characterSurname: surname.join(" "),
         birthYear: famous.year,
+        gender: famous.gender,
+        appearance: famous.appearance,
       });
     }
     if (draft.selectedModeId === "ww2")
@@ -361,12 +399,13 @@ export function NewLifeScreen({ onNavigate }: Props) {
           <div className={styles.portraitStage}>
             <div className={styles.halo} />
             <CharacterPortrait
-              appearance={{
+              appearance={draft.selectedModeId === "famous" ? famous.appearance : {
                 skinTone: draft.custom.skinTone,
+                eyeColor: draft.custom.eyeColor,
                 hairStyle: draft.custom.hairStyle,
                 hairColor: draft.custom.hairColor,
               }}
-              gender={draft.custom.gender}
+              gender={draft.selectedModeId === "famous" ? famous.gender : draft.custom.gender}
               eraId={
                 draft.selectedModeId === "ww2"
                   ? "ww2"
@@ -375,6 +414,7 @@ export function NewLifeScreen({ onNavigate }: Props) {
                     : draft.custom.eraId
               }
               className={styles.avatarPortrait}
+              ageYears={draft.selectedModeId === "famous" ? famous.previewAge : 0}
             />
             <div className={styles.flagSeal}>
               <CountryFlag
@@ -460,7 +500,7 @@ export function NewLifeScreen({ onNavigate }: Props) {
                         className={
                           draft.custom.gender === "male" ? styles.selected : ""
                         }
-                        onClick={() => updateCustom({ gender: "male" })}
+                        onClick={() => selectGender("male")}
                       >
                         ♂ Masculino
                       </button>
@@ -470,7 +510,7 @@ export function NewLifeScreen({ onNavigate }: Props) {
                             ? styles.selected
                             : ""
                         }
-                        onClick={() => updateCustom({ gender: "female" })}
+                        onClick={() => selectGender("female")}
                       >
                         ♀ Feminino
                       </button>
@@ -494,47 +534,21 @@ export function NewLifeScreen({ onNavigate }: Props) {
                       ))}
                     </div>
                   </div>
-                  <div className={styles.appearanceStudio}>
-                    <header>
-                      <div>
-                        <small>APARÊNCIA</small>
-                        <strong>Escolha seu cabelo</strong>
-                      </div>
-                      <span>{getEraOutfit(draft.custom.eraId).label}</span>
-                    </header>
-                    <div className={styles.hairOptions}>
-                      {HAIR_STYLES.map((hair) => (
+                  <div className={styles.optionField}>
+                    <span>Cor dos olhos</span>
+                    <div className={styles.eyeChoices}>
+                      {EYE_COLORS.map((eye) => (
                         <button
-                          key={hair.id}
-                          className={
-                            draft.custom.hairStyle === hair.id
-                              ? styles.selectedHair
-                              : ""
-                          }
-                          onClick={() => updateCustom({ hairStyle: hair.id })}
-                        >
-                          <i>{hair.icon}</i>
-                          <span>{hair.label}</span>
-                        </button>
-                      ))}
-                    </div>
-                    <div className={styles.hairColors}>
-                      <span>Cor do cabelo</span>
-                      {HAIR_COLORS.map((hair) => (
-                        <button
-                          key={hair.id}
-                          title={hair.label}
-                          className={
-                            draft.custom.hairColor === hair.id
-                              ? styles.selectedHairColor
-                              : ""
-                          }
-                          style={{ backgroundColor: hair.color }}
-                          onClick={() => updateCustom({ hairColor: hair.id })}
+                          key={eye.id}
+                          title={eye.label}
+                          aria-label={eye.label}
+                          className={draft.custom.eyeColor === eye.id ? styles.selectedEye : ""}
+                          style={{ background: eye.color }}
+                          onClick={() => updateCustom({ eyeColor: eye.id })}
                         />
                       ))}
                     </div>
-                    <p>A roupa acompanha automaticamente a época escolhida.</p>
+                    <small>Essa característica não poderá ser alterada durante a vida.</small>
                   </div>
                 </div>
               </section>
@@ -628,8 +642,13 @@ export function NewLifeScreen({ onNavigate }: Props) {
                     ))}
                   </div>
                 </div>
-                <div className={styles.countryGrid}>
-                  {availableCountries.map((country) => (
+                <div className={styles.countryBrowser}>
+                  <div className={styles.countryBrowserHeader}>
+                    <div><small>PAÍS DE NASCIMENTO</small><strong>{availableCountries.length} origens disponíveis nesta época</strong></div>
+                    <label><span>⌕</span><input value={countrySearch} onChange={(event) => setCountrySearch(event.target.value)} placeholder="Buscar país..." /></label>
+                  </div>
+                  <div className={styles.countryGrid}>
+                  {filteredCountries.map((country) => (
                     <button
                       id={`country-${country}`}
                       key={country}
@@ -648,6 +667,8 @@ export function NewLifeScreen({ onNavigate }: Props) {
                       <b>{draft.custom.countryId === country ? "✓" : ""}</b>
                     </button>
                   ))}
+                  {!filteredCountries.length && <p className={styles.noCountries}>Nenhum país encontrado nesta época.</p>}
+                  </div>
                 </div>
               </section>
 
@@ -761,7 +782,10 @@ export function NewLifeScreen({ onNavigate }: Props) {
                       }))
                     }
                   >
-                    <i>{item.monogram}</i>
+                    <div className={styles.famousPortraitFrame}>
+                      <CharacterPortrait appearance={item.appearance} gender={item.gender} eraId={item.era} ageYears={item.previewAge} className={styles.famousPortrait} />
+                      <i>{item.monogram}</i>
+                    </div>
                     <span>
                       <strong>{item.name}</strong>
                       <small>
