@@ -48,6 +48,11 @@ describe('CareerService', () => {
   const programmerJob = JOBS_SEED.find(j => j.id === 'programmer')!
   const factoryJob = JOBS_SEED.find(j => j.id === 'factory_worker')!
 
+  it('includes the expanded career paths across historical and contemporary eras', () => {
+    const expected = ['fire_keeper', 'ancient_physician', 'midwife', 'ship_surgeon', 'railway_engineer', 'electrician', 'psychologist', 'game_developer', 'esports_player', 'renewable_technician']
+    expect(expected.every(id => JOBS_SEED.some(job => job.id === id))).toBe(true)
+  })
+
   it('blocks job application before age 16', () => {
     const state = stateWithAge(15, 'modern_age')
     const result = canApplyForJob(factoryJob, state)

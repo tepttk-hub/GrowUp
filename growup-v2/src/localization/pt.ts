@@ -1,4 +1,7 @@
+import { PT_JOB_TRANSLATIONS } from './jobTranslations'
+
 export const pt: Record<string, string> = {
+  ...PT_JOB_TRANSLATIONS,
   // Menu
   'menu.logo.grow': 'GROW A',
   'menu.logo.up': 'LIFE',
@@ -50,7 +53,7 @@ export const pt: Record<string, string> = {
   'settings.language.title': 'Idioma do jogo',
   'settings.language.description': 'Escolha o idioma da interface. A preferência fica salva neste computador e acompanha esta instalação.',
   'settings.language.steam': '10 idiomas selecionados para o lançamento',
-  'settings.language.notice': 'Cada idioma aparece com sua bandeira. Português, inglês e espanhol já possuem tradução própria; os demais usam inglês enquanto a tradução oficial está em preparação.',
+  'settings.language.notice': 'Os 10 idiomas de lançamento possuem tradução própria no menu, criação de vida, navegação e informações essenciais da partida.',
   'settings.language.available': 'Tradução disponível',
   'settings.language.fallback': 'Tradução em preparação',
   'settings.language.changed': 'Idioma alterado para {{language}}.',

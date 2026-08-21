@@ -15,7 +15,20 @@ export function createViteOptions() {
     // on demand instead.
     optimizeDeps: {
       noDiscovery: true,
-      include: [],
+      // These packages include CommonJS entry points and must be normalized
+      // for the development server. Without this explicit list the app opens
+      // as a blank page even though the production bundle works.
+      include: [
+        'react',
+        'react-dom',
+        'react-dom/client',
+        'i18next',
+        'react-i18next',
+        'zustand',
+        'use-sync-external-store/shim/with-selector',
+        'html-parse-stringify',
+        'void-elements',
+      ],
     },
     resolve: {
       alias: {

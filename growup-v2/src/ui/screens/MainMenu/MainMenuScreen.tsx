@@ -5,6 +5,8 @@ import { GAME_EVENTS } from "../../../data/events/GameEventCatalog";
 import { CountryFlag } from "../../components/Flag/CountryFlag";
 import styles from "./MainMenuScreen.module.css";
 import packageInfo from "../../../../package.json";
+import logoArt from "../../../assets/branding/grow-a-life-logo-v2.png";
+import backgroundArt from "../../../assets/branding/main-menu-background-v2.png";
 
 const ERAS = [
   {
@@ -90,6 +92,7 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
   return (
     <main className={styles.container}>
       <div className={styles.atmosphere} aria-hidden="true">
+        <img className={styles.backgroundArt} src={backgroundArt} alt="" />
         <div className={styles.sun} />
         <div className={styles.cloudOne} />
         <div className={styles.cloudTwo} />
@@ -123,14 +126,8 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
 
       <header className={styles.topbar}>
         <div className={styles.brand}>
-          <div className={styles.brandMark}>
-            <span>G</span>
-            <i />
-          </div>
+          <img className={styles.brandLogo} src={logoArt} alt="Grow a Life" />
           <div>
-            <strong>
-              GROW <em>A</em> LIFE
-            </strong>
             <small>{t('menu.simulator')}</small>
           </div>
         </div>
@@ -162,7 +159,7 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
               <small>{t('menu.hero.eras')}</small>
             </span>
             <span>
-              <b>1000+</b>
+              <b>6000+</b>
               <small>{t('menu.hero.events')}</small>
             </span>
             <span>

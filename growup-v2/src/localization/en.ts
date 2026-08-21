@@ -1,4 +1,7 @@
+import { EN_JOB_TRANSLATIONS } from './jobTranslations'
+
 export const en: Record<string, string> = {
+  ...EN_JOB_TRANSLATIONS,
   'menu.logo.grow': 'GROW A',
   'menu.logo.up': 'LIFE',
   'menu.tagline': 'One life. Different eras. Infinite possibilities.',
@@ -49,7 +52,7 @@ export const en: Record<string, string> = {
   'settings.language.title': 'Game language',
   'settings.language.description': 'Choose the interface language. Your preference is saved on this computer for this installation.',
   'settings.language.steam': '10 selected launch languages',
-  'settings.language.notice': 'Portuguese, English, and Spanish are the main languages in this version. Other languages can be selected and use English where the official translation is still being prepared.',
+  'settings.language.notice': 'All 10 launch languages have dedicated translations for the menu, life creation, navigation, and essential game information.',
   'settings.language.available': 'Translation available',
   'settings.language.fallback': 'Translation in progress',
   'settings.language.changed': 'Language changed to {{language}}.',

@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { GameState } from '../../../domain/GameState'
 import type { RoutinePresetId } from '../../../application/services/WellbeingService'
 import { getLifePressure, getWellbeingAverage } from '../../../application/services/WellbeingService'
@@ -34,11 +35,26 @@ const label = (translate: Props['translate'], key: string) => {
 }
 
 export function ActivitiesPanel({ state, translate, onActivity, onRoutinePreset, disabled }: Props) {
+  const [view, setView] = useState<'recommended' | 'available' | 'locked' | 'all'>('recommended')
   const pressure = getLifePressure(state)
   const average = getWellbeingAverage(state.wellbeing)
+  const age = state.simulation.exactAge.years
   const activities = ACTIVITIES_SEED.filter(activity =>
     (!activity.eraIds.length || !state.eraId || activity.eraIds.includes(state.eraId)) &&
     (!activity.modeIds.length || activity.modeIds.includes(state.modeId)))
+  const rows = activities.map(activity => {
+    const cooldown = isActivityOnCooldown(activity, state)
+    const locked = age < activity.minAge || age > activity.maxAge || state.finances.balance < activity.moneyCost || state.character.attributes.energy < activity.energyCost || cooldown
+    const reason = age < activity.minAge ? `Libera aos ${activity.minAge} anos` : age > activity.maxAge ? 'Não combina mais com esta fase da vida' : cooldown ? 'Em recuperação' : state.character.attributes.energy < activity.energyCost ? 'Energia insuficiente' : state.finances.balance < activity.moneyCost ? 'Recursos insuficientes' : ''
+    return { activity, cooldown, locked, reason }
+  })
+  const visibleRows = (view === 'recommended'
+    ? rows.filter(row => !row.locked).slice(0, 6)
+    : view === 'available'
+      ? rows.filter(row => !row.locked)
+      : view === 'locked'
+        ? rows.filter(row => row.locked)
+        : rows)
 
   return <div className={styles.panel}>
     <header className={styles.hero}>
@@ -60,18 +76,20 @@ export function ActivitiesPanel({ state, translate, onActivity, onRoutinePreset,
 
     <section>
       <div className={styles.sectionTitle}><div><span>AÇÕES DISPONÍVEIS</span><h3>Desenvolva habilidades com custo real</h3></div><small>Energia atual: {state.character.attributes.energy.toFixed(0)}</small></div>
-      <div className={styles.activities}>{activities.map(activity => {
-        const age = state.simulation.exactAge.years
-        const cooldown = isActivityOnCooldown(activity, state)
-        const locked = age < activity.minAge || age > activity.maxAge || state.finances.balance < activity.moneyCost || state.character.attributes.energy < activity.energyCost || cooldown
-        const reason = age < activity.minAge ? `Disponível aos ${activity.minAge} anos` : cooldown ? 'Em recuperação' : state.character.attributes.energy < activity.energyCost ? 'Energia insuficiente' : state.finances.balance < activity.moneyCost ? 'Recursos insuficientes' : ''
+      <nav className={styles.filters} aria-label="Filtros de atividades">
+        <button className={view === 'recommended' ? styles.activeFilter : ''} onClick={() => setView('recommended')}>Para você</button>
+        <button className={view === 'available' ? styles.activeFilter : ''} onClick={() => setView('available')}>Disponíveis ({rows.filter(row => !row.locked).length})</button>
+        <button className={view === 'locked' ? styles.activeFilter : ''} onClick={() => setView('locked')}>Próximas ({rows.filter(row => row.locked).length})</button>
+        <button className={view === 'all' ? styles.activeFilter : ''} onClick={() => setView('all')}>Todas</button>
+      </nav>
+      {visibleRows.length === 0 ? <div className={styles.emptyState}><span>🌙</span><strong>Nenhuma atividade disponível agora</strong><small>Descanse, avance o tempo ou desenvolva os requisitos indicados.</small></div> : <div className={styles.activities}>{visibleRows.map(({ activity, locked, reason }) => {
         return <article key={activity.id}>
           <div className={styles.activityTop}><span>⚡ {activity.energyCost}</span><span>💰 {activity.moneyCost}</span><span>⏱ {activity.timeCostDays}d</span></div>
           <h4>{label(translate, activity.titleKey)}</h4><p>{label(translate, activity.descriptionKey)}</p>
           <div className={styles.privateEffects}>Os resultados aparecem naturalmente no desenvolvimento da personagem.</div>
           <button className="btn btn-primary" disabled={disabled || locked} title={reason} onClick={() => onActivity(activity.id)}>{locked ? reason || 'Bloqueada' : 'Realizar atividade'}</button>
         </article>
-      })}</div>
+      })}</div>}
     </section>
   </div>
 }

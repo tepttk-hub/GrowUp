@@ -55,6 +55,7 @@ import {
   prepareFootballMatch,
   resolveFootballShot,
   type GoalZone,
+  type ShotStyle,
 } from "../application/services/FootballCareerService";
 import {
   managePlayerBusiness,
@@ -92,7 +93,7 @@ interface GameStore {
   studyEducation: () => void;
   takeExamAction: (strategy: ExamStrategy) => void;
   nextPlayableEventAction: () => void;
-  footballShotAction: (zone: GoalZone) => void;
+  footballShotAction: (zone: GoalZone, style: ShotStyle) => void;
   applyForVacancy: (vacancyId: string) => void;
   quitJob: () => void;
   refreshVacancies: () => void;
@@ -510,10 +511,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
     });
   },
 
-  footballShotAction: (zone) => {
+  footballShotAction: (zone, style) => {
     const { state } = get();
     if (!state) return;
-    const result = resolveFootballShot(state, zone);
+    const result = resolveFootballShot(state, zone, style);
     set({ state: result.state, lastError: result.reason });
     if (result.success)
       SaveManager.saveGame(0, result.state).catch(console.error);

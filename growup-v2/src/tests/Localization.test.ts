@@ -3,6 +3,7 @@ import { pt } from '../localization/pt'
 import { en } from '../localization/en'
 import { es } from '../localization/es'
 import { STEAM_LANGUAGES } from '../localization/SteamLanguages'
+import { de, fr, it as itLocale, ja, ko, ru, zhCN } from '../localization/extendedLocales'
 
 describe('Localization', () => {
   it('pt has all required base keys', () => {
@@ -74,5 +75,15 @@ describe('Localization', () => {
     expect(STEAM_LANGUAGES).toHaveLength(10)
     expect(new Set(STEAM_LANGUAGES.map(language => language.code)).size).toBe(STEAM_LANGUAGES.length)
     expect(STEAM_LANGUAGES.every(language => language.flag && language.nativeName && language.steamCode)).toBe(true)
+  })
+
+  it('ships localized core navigation for all seven expanded languages', () => {
+    for (const locale of [zhCN, de, fr, itLocale, ja, ko, ru]) {
+      expect(locale['menu.new_life']).toBeTruthy()
+      expect(locale['newlife.start']).toBeTruthy()
+      expect(locale['settings.language.changed']).toContain('{{language}}')
+      expect(locale['tab.career']).toBeTruthy()
+      expect(locale['menu.new_life']).not.toBe(en['menu.new_life'])
+    }
   })
 })

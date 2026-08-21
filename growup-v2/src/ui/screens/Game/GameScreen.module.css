@@ -410,6 +410,7 @@
   font-size: var(--text-xl);
   color: #fff;
 }
+.timelineHeader > div > span{color:#d6b96f;font-size:9px;font-weight:900;letter-spacing:.16em}.timelineHeader h3{margin:3px 0 0}.timelineFilters{display:flex;flex-wrap:wrap;gap:7px;padding:6px;border:1px solid #34444b;border-radius:11px;background:#111a1f}.timelineFilters button{padding:8px 13px;border:0;border-radius:7px;background:transparent;color:#93a3aa;font:700 11px var(--font-body);cursor:pointer}.timelineFilters button:hover{background:#202c31;color:#eef2ec}.timelineFilters .timelineFilterActive{background:#d3b45e;color:#131916;box-shadow:0 3px 12px #0005}
 
 .timelineCount {
   font-size: var(--text-xs);
@@ -424,6 +425,7 @@
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-md);
 }
+.entry:hover{border-color:#6c6040;background:linear-gradient(90deg,#27271d,#192228);transform:translateX(2px)}
 
 .entryDate {
   font-size: var(--text-xs);
@@ -566,6 +568,7 @@
   padding-left: 15px;
   border-left: 2px solid rgba(250, 204, 21, 0.22);
 }
+.yearChapter>header{position:sticky;top:0}.yearChapter>div{position:relative}.yearChapter>div:before{position:absolute;left:-7px;top:20px;width:12px;height:12px;border:2px solid #1a2328;border-radius:50%;background:#d5b75f;content:"";box-shadow:0 0 0 4px #d5b75f22}
 
 .contextPanel {
   min-height: 360px;

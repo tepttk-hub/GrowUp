@@ -231,5 +231,5 @@ const ALL_STEAM_LANGUAGES: SteamLanguage[] = [
 const LAUNCH_LANGUAGE_CODES = ["pt-BR", "en", "es", "zh-CN", "de", "fr", "it", "ja", "ko", "ru"] as const;
 
 export const STEAM_LANGUAGES = LAUNCH_LANGUAGE_CODES.map(
-  (code) => ALL_STEAM_LANGUAGES.find((language) => language.code === code)!,
+  (code) => ({ ...ALL_STEAM_LANGUAGES.find((language) => language.code === code)!, translationStatus: 'complete' as const }),
 );

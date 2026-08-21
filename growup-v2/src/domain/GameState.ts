@@ -176,6 +176,8 @@ export interface CareerState {
       opponent: string;
       difficulty: number;
       minute: number;
+      situation?: "one_on_one" | "penalty" | "free_kick";
+      goalkeeperBias?: "left" | "center" | "right";
     };
   };
 }

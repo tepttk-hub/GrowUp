@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { resolveEventChoice, getEligibleEvents } from '../application/services/EventEngine'
+import { resolveEventChoice, getEligibleEvents, pickAndTriggerEvent } from '../application/services/EventEngine'
+import type { EventDefinition } from '../domain/events/EventDefinition'
 import { startNewLife } from '../application/services/NewLifeService'
 import { SAMPLE_EVENTS } from '../data/events/sample-events'
 import type { GameState, PendingEvent } from '../domain/GameState'
@@ -128,5 +129,19 @@ describe('EventEngine', () => {
       const resolved = resolveEventChoice(stateWithEvent, 'die')
       expect(resolved.status).toBe('dead')
     })
+  })
+
+  it('chooses a curated story before procedural fallback content', () => {
+    const state = stateWithAge(20, 'normal', 'contemporary_age')
+    const base = (id: string, weight: number): EventDefinition => ({
+      id, titleKey: id, descriptionKey: id, category: 'event', importance: 'media', frequency: 'comum',
+      modeIds: [], eraIds: [], countryIds: [], minimumAge: 0, maximumAge: 100, tone: 'serious', weight,
+      repeatable: false, requirements: {}, choices: [{ id: 'go', textKey: 'go', consequences: {} }],
+    })
+    const result = pickAndTriggerEvent([
+      base('historical_contemporary_age_0001', 100),
+      base('story_specific_scene', 1),
+    ], state, () => 0)
+    expect(result.diagnostics.chosen).toBe('story_specific_scene')
   })
 })

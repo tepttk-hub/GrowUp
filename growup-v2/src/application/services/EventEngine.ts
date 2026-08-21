@@ -164,11 +164,18 @@ export function pickAndTriggerEvent(
     }
   }
 
+  // Procedural catalogs keep age/era coverage, but should never drown out a
+  // concrete authored scene. They enter the draw only when no curated event
+  // is currently eligible.
+  const curated = eligible.filter(event =>
+    !event.id.startsWith('historical_') && !event.id.startsWith('contemporary_'))
+  const selectionPool = curated.length > 0 ? curated : eligible
+
   // Weighted random selection
-  const totalWeight = eligible.reduce((sum, e) => sum + e.weight, 0)
+  const totalWeight = selectionPool.reduce((sum, e) => sum + e.weight, 0)
   let random = randomSource() * totalWeight
-  let chosen = eligible[0]!
-  for (const evt of eligible) {
+  let chosen = selectionPool[0]!
+  for (const evt of selectionPool) {
     random -= evt.weight
     if (random <= 0) {
       chosen = evt

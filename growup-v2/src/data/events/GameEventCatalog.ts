@@ -5,6 +5,7 @@ import { BUTTERFLY_EVENTS } from "./butterfly-events";
 import { EMERGENT_LIFE_EVENTS } from "./emergent-life-events";
 import { CONTEMPORARY_EVENTS } from "./EventDatabase";
 import { HISTORICAL_EVENTS } from "./HistoricalEventCatalog";
+import { GROUNDED_STORY_EVENTS } from "./GroundedStoryEvents";
 
 /**
  * Single source of truth for every playable event. Keeping this list centralized
@@ -14,6 +15,7 @@ export const GAME_EVENTS: EventDefinition[] = [
   ...SAMPLE_EVENTS,
   ...EARLY_LIFE_EVENTS,
   ...BUTTERFLY_EVENTS,
+  ...GROUNDED_STORY_EVENTS,
   ...HISTORICAL_EVENTS,
   ...CONTEMPORARY_EVENTS,
   ...EMERGENT_LIFE_EVENTS,

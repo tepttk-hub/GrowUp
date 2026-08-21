@@ -22,6 +22,9 @@ export const JOBS_SEED: JobDefinition[] = [
     eraIds: ['stone_age'], countryIds: [], minimumAge: 16,
     monthlySalary: 0, scheduleDaysPerWeek: 5,
     recruitmentMethod: 'military', careerProgression: ['war_chief'] },
+  { id: 'fire_keeper', titleKey: 'job.fire_keeper.title', descriptionKey: 'job.fire_keeper.desc', eraIds: ['stone_age'], countryIds: [], minimumAge: 14, skillsRequired: { crafting: 8 }, monthlySalary: 0, scheduleDaysPerWeek: 7, recruitmentMethod: 'family', careerProgression: ['fire_master','camp_guardian'] },
+  { id: 'clan_healer', titleKey: 'job.clan_healer.title', descriptionKey: 'job.clan_healer.desc', eraIds: ['stone_age'], countryIds: [], minimumAge: 18, skillsRequired: { healing: 15 }, monthlySalary: 0, scheduleDaysPerWeek: 6, recruitmentMethod: 'apprenticeship', careerProgression: ['elder_healer'] },
+  { id: 'oral_storyteller', titleKey: 'job.oral_storyteller.title', descriptionKey: 'job.oral_storyteller.desc', eraIds: ['stone_age'], countryIds: [], minimumAge: 16, skillsRequired: { creativity: 12 }, monthlySalary: 0, scheduleDaysPerWeek: 3, recruitmentMethod: 'patronage', careerProgression: ['memory_keeper'] },
   // Ancient Age
   { id: 'soldier_rome', titleKey: 'job.soldier.title', descriptionKey: 'job.soldier.desc',
     eraIds: ['ancient_age'], countryIds: ['rome', 'greece', 'egypt'], minimumAge: 17,
@@ -43,6 +46,9 @@ export const JOBS_SEED: JobDefinition[] = [
     eraIds: ['ancient_age'], countryIds: ['greece'], minimumAge: 25,
     skillsRequired: { literacy: 50, intelligence: 60 }, monthlySalary: 60, scheduleDaysPerWeek: 3,
     recruitmentMethod: 'patronage', careerProgression: ['school_master'] },
+  { id: 'ancient_architect', titleKey: 'job.ancient_architect.title', descriptionKey: 'job.ancient_architect.desc', eraIds: ['ancient_age'], countryIds: ['rome','greece','egypt'], minimumAge: 20, skillsRequired: { literacy: 30, crafting: 25 }, monthlySalary: 110, scheduleDaysPerWeek: 6, recruitmentMethod: 'patronage', careerProgression: ['master_builder','royal_architect'] },
+  { id: 'ancient_physician', titleKey: 'job.ancient_physician.title', descriptionKey: 'job.ancient_physician.desc', eraIds: ['ancient_age'], countryIds: [], minimumAge: 21, skillsRequired: { healing: 30, literacy: 20 }, monthlySalary: 90, scheduleDaysPerWeek: 6, recruitmentMethod: 'apprenticeship', careerProgression: ['temple_physician'] },
+  { id: 'potter', titleKey: 'job.potter.title', descriptionKey: 'job.potter.desc', eraIds: ['ancient_age'], countryIds: [], minimumAge: 15, skillsRequired: { crafting: 12 }, monthlySalary: 35, scheduleDaysPerWeek: 6, recruitmentMethod: 'family', careerProgression: ['master_potter','workshop_owner'] },
   // Middle Ages
   { id: 'blacksmith', titleKey: 'job.blacksmith.title', descriptionKey: 'job.blacksmith.desc',
     eraIds: ['middle_ages'], countryIds: [], minimumAge: 16,
@@ -64,6 +70,9 @@ export const JOBS_SEED: JobDefinition[] = [
     eraIds: ['middle_ages'], countryIds: [], minimumAge: 16,
     skillsRequired: { creativity: 30 }, monthlySalary: 50, scheduleDaysPerWeek: 4,
     recruitmentMethod: 'patronage', careerProgression: [] },
+  { id: 'herbalist_medieval', titleKey: 'job.herbalist_medieval.title', descriptionKey: 'job.herbalist_medieval.desc', eraIds: ['middle_ages'], countryIds: [], minimumAge: 16, skillsRequired: { healing: 18 }, monthlySalary: 28, scheduleDaysPerWeek: 6, recruitmentMethod: 'apprenticeship', careerProgression: ['master_herbalist'] },
+  { id: 'midwife', titleKey: 'job.midwife.title', descriptionKey: 'job.midwife.desc', eraIds: ['middle_ages','exploration_age','modern_age'], countryIds: [], minimumAge: 18, skillsRequired: { healing: 25 }, monthlySalary: 45, scheduleDaysPerWeek: 7, recruitmentMethod: 'apprenticeship', careerProgression: ['senior_midwife'] },
+  { id: 'manuscript_illuminator', titleKey: 'job.manuscript_illuminator.title', descriptionKey: 'job.manuscript_illuminator.desc', eraIds: ['middle_ages'], countryIds: [], minimumAge: 16, skillsRequired: { literacy: 25, creativity: 25 }, monthlySalary: 42, scheduleDaysPerWeek: 5, recruitmentMethod: 'guild', careerProgression: ['master_illuminator'] },
   // Exploration Age
   { id: 'sailor', titleKey: 'job.sailor.title', descriptionKey: 'job.sailor.desc',
     eraIds: ['exploration_age'], countryIds: ['portugal', 'spain', 'england', 'netherlands'], minimumAge: 16,
@@ -85,6 +94,9 @@ export const JOBS_SEED: JobDefinition[] = [
     eraIds: ['exploration_age'], countryIds: [], minimumAge: 16,
     monthlySalary: 50, scheduleDaysPerWeek: 6,
     recruitmentMethod: 'guild', careerProgression: ['master_carpenter', 'shipwright'] },
+  { id: 'port_interpreter', titleKey: 'job.port_interpreter.title', descriptionKey: 'job.port_interpreter.desc', eraIds: ['exploration_age'], countryIds: [], minimumAge: 18, skillsRequired: { literacy: 35 }, monthlySalary: 75, scheduleDaysPerWeek: 6, recruitmentMethod: 'patronage', careerProgression: ['diplomatic_interpreter'] },
+  { id: 'ship_surgeon', titleKey: 'job.ship_surgeon.title', descriptionKey: 'job.ship_surgeon.desc', eraIds: ['exploration_age'], countryIds: [], minimumAge: 22, skillsRequired: { healing: 40, literacy: 30 }, monthlySalary: 120, scheduleDaysPerWeek: 7, recruitmentMethod: 'military', careerProgression: ['fleet_surgeon'] },
+  { id: 'printer', titleKey: 'job.printer.title', descriptionKey: 'job.printer.desc', eraIds: ['exploration_age','modern_age'], countryIds: [], minimumAge: 16, skillsRequired: { literacy: 30, crafting: 12 }, monthlySalary: 55, scheduleDaysPerWeek: 6, recruitmentMethod: 'guild', careerProgression: ['publisher','press_owner'] },
   // Modern Age (Industrial)
   { id: 'factory_worker', titleKey: 'job.factory_worker.title', descriptionKey: 'job.factory_worker.desc',
     eraIds: ['modern_age'], countryIds: [], minimumAge: 16,
@@ -106,6 +118,9 @@ export const JOBS_SEED: JobDefinition[] = [
     eraIds: ['modern_age', 'contemporary_age', 'ww2'], countryIds: [], minimumAge: 18,
     monthlySalary: 60, scheduleDaysPerWeek: 6,
     recruitmentMethod: 'military', careerProgression: ['sergeant', 'officer', 'general'] },
+  { id: 'railway_engineer', titleKey: 'job.railway_engineer.title', descriptionKey: 'job.railway_engineer.desc', eraIds: ['modern_age'], countryIds: [], minimumAge: 20, skillsRequired: { science: 35, crafting: 20 }, monthlySalary: 130, scheduleDaysPerWeek: 6, recruitmentMethod: 'application', careerProgression: ['chief_engineer','railway_director'] },
+  { id: 'telegraph_operator', titleKey: 'job.telegraph_operator.title', descriptionKey: 'job.telegraph_operator.desc', eraIds: ['modern_age'], countryIds: [], minimumAge: 16, skillsRequired: { literacy: 35 }, monthlySalary: 70, scheduleDaysPerWeek: 6, recruitmentMethod: 'application', careerProgression: ['station_supervisor'] },
+  { id: 'photographer_modern', titleKey: 'job.photographer_modern.title', descriptionKey: 'job.photographer_modern.desc', eraIds: ['modern_age','contemporary_age'], countryIds: [], minimumAge: 17, skillsRequired: { creativity: 25 }, monthlySalary: 95, scheduleDaysPerWeek: 5, recruitmentMethod: 'application', careerProgression: ['photojournalist','studio_owner'] },
   // Contemporary
   { id: 'programmer', titleKey: 'job.programmer.title', descriptionKey: 'job.programmer.desc',
     eraIds: ['contemporary_age'], countryIds: [], minimumAge: 18,
@@ -136,4 +151,13 @@ export const JOBS_SEED: JobDefinition[] = [
   { id: 'musician', titleKey: 'Músico', descriptionKey: 'Apresentações e produção musical', eraIds: ['contemporary_age'], countryIds: [], minimumAge: 16, monthlySalary: 280, scheduleDaysPerWeek: 5, recruitmentMethod: 'application', careerProgression: ['renowned_artist'] },
   { id: 'actor', titleKey: 'Ator', descriptionKey: 'Interpretação para palco e audiovisual', eraIds: ['contemporary_age'], countryIds: [], minimumAge: 16, monthlySalary: 350, scheduleDaysPerWeek: 5, recruitmentMethod: 'application', careerProgression: ['star'] },
   { id: 'influencer', titleKey: 'Influenciador', descriptionKey: 'Criação de conteúdo para plataformas digitais', eraIds: ['contemporary_age'], countryIds: [], minimumAge: 16, monthlySalary: 300, scheduleDaysPerWeek: 6, recruitmentMethod: 'application', careerProgression: ['media_owner'] },
+  { id: 'electrician', titleKey: 'job.electrician.title', descriptionKey: 'job.electrician.desc', eraIds: ['contemporary_age'], countryIds: [], minimumAge: 18, skillsRequired: { crafting: 20 }, monthlySalary: 420, scheduleDaysPerWeek: 5, recruitmentMethod: 'apprenticeship', careerProgression: ['master_electrician','technical_supervisor'] },
+  { id: 'mechanic', titleKey: 'job.mechanic.title', descriptionKey: 'job.mechanic.desc', eraIds: ['contemporary_age'], countryIds: [], minimumAge: 18, skillsRequired: { crafting: 25 }, monthlySalary: 390, scheduleDaysPerWeek: 6, recruitmentMethod: 'apprenticeship', careerProgression: ['chief_mechanic','garage_owner'] },
+  { id: 'psychologist', titleKey: 'job.psychologist.title', descriptionKey: 'job.psychologist.desc', eraIds: ['contemporary_age'], countryIds: [], minimumAge: 24, skillsRequired: { science: 45, literacy: 45 }, monthlySalary: 680, scheduleDaysPerWeek: 5, recruitmentMethod: 'application', careerProgression: ['clinical_specialist','clinic_director'] },
+  { id: 'veterinarian', titleKey: 'job.veterinarian.title', descriptionKey: 'job.veterinarian.desc', eraIds: ['contemporary_age'], countryIds: [], minimumAge: 24, skillsRequired: { science: 55, healing: 30 }, monthlySalary: 720, scheduleDaysPerWeek: 5, recruitmentMethod: 'application', careerProgression: ['specialist_vet','hospital_director'] },
+  { id: 'data_analyst', titleKey: 'job.data_analyst.title', descriptionKey: 'job.data_analyst.desc', eraIds: ['contemporary_age'], countryIds: [], minimumAge: 20, skillsRequired: { programming: 25, science: 30 }, monthlySalary: 650, scheduleDaysPerWeek: 5, recruitmentMethod: 'application', careerProgression: ['senior_analyst','data_lead'] },
+  { id: 'game_developer', titleKey: 'job.game_developer.title', descriptionKey: 'job.game_developer.desc', eraIds: ['contemporary_age'], countryIds: [], minimumAge: 18, skillsRequired: { programming: 30, creativity: 20 }, monthlySalary: 620, scheduleDaysPerWeek: 5, recruitmentMethod: 'application', careerProgression: ['senior_game_developer','game_director','studio_head'] },
+  { id: 'filmmaker', titleKey: 'job.filmmaker.title', descriptionKey: 'job.filmmaker.desc', eraIds: ['contemporary_age'], countryIds: [], minimumAge: 18, skillsRequired: { creativity: 35, writing: 20 }, monthlySalary: 480, scheduleDaysPerWeek: 6, recruitmentMethod: 'application', careerProgression: ['film_director','producer'] },
+  { id: 'esports_player', titleKey: 'job.esports_player.title', descriptionKey: 'job.esports_player.desc', eraIds: ['contemporary_age'], countryIds: [], minimumAge: 16, skillsRequired: { programming: 10 }, monthlySalary: 430, scheduleDaysPerWeek: 6, recruitmentMethod: 'application', careerProgression: ['team_captain','world_champion','coach'] },
+  { id: 'renewable_technician', titleKey: 'job.renewable_technician.title', descriptionKey: 'job.renewable_technician.desc', eraIds: ['contemporary_age'], countryIds: [], minimumAge: 18, skillsRequired: { science: 25, crafting: 20 }, monthlySalary: 510, scheduleDaysPerWeek: 5, recruitmentMethod: 'application', careerProgression: ['field_engineer','operations_manager'] },
 ]

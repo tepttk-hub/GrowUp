@@ -5,7 +5,7 @@ import styles from "./CareerPanel.module.css";
 import { formatMoney } from "../../../application/services/EconomyPresentationService";
 import { useMemo, useState } from "react";
 import { getCareerDirections } from "../../../application/services/CareerPotentialService";
-import type { GoalZone } from "../../../application/services/FootballCareerService";
+import type { GoalZone, ShotStyle } from "../../../application/services/FootballCareerService";
 
 interface Props {
   state: GameState;
@@ -19,7 +19,7 @@ interface Props {
   onRequestPromotion: () => void;
   onSetHours: (hours: number) => void;
   onRetire: () => void;
-  onFootballShot: (zone: GoalZone) => void;
+  onFootballShot: (zone: GoalZone, style: ShotStyle) => void;
   disabled: boolean;
 }
 
@@ -44,6 +44,7 @@ export function CareerPanel({
   const [vacancyFilter, setVacancyFilter] = useState<
     "recommended" | "eligible" | "all"
   >("recommended");
+  const [shotStyle, setShotStyle] = useState<ShotStyle>("placed");
   const companyById = new Map(
     state.world.companies.map((company) => [company.id, company]),
   );
@@ -217,7 +218,7 @@ export function CareerPanel({
           {state.career.jobId === "football_player" && state.career.football && <section className={styles.footballHub}>
             <div className={styles.footballStats}><div><small>PARTIDAS</small><strong>{state.career.football.matchesPlayed}</strong></div><div><small>GOLS</small><strong>{state.career.football.goals}</strong></div><div><small>ASSISTÊNCIAS</small><strong>{state.career.football.assists}</strong></div><div><small>CONDIÇÃO</small><strong>{state.career.football.condition.toFixed(0)}%</strong></div></div>
             {state.career.football.injuryDaysRemaining > 0 && <div className={styles.injuryNotice}>🩹 Em recuperação por {state.career.football.injuryDaysRemaining} dias. Condição, energia, saúde, estresse e carga influenciam novas lesões.</div>}
-            {state.career.football.pendingMatch && <div className={styles.matchMoment}><div><small>{state.career.football.pendingMatch.minute}' · CONTRA {state.career.football.pendingMatch.opponent.toUpperCase()}</small><h4>Cara a cara com o goleiro. Onde você chuta?</h4><p>Cantos são mais difíceis, mas menos previsíveis. Seu potencial, habilidade, confiança e cansaço alteram a chance.</p></div><div className={styles.goal}>{([['top_left','↖'],['top_center','↑'],['top_right','↗'],['low_left','↙'],['center','●'],['low_right','↘']] as Array<[GoalZone,string]>).map(([zone,label]) => <button key={zone} disabled={disabled} onClick={() => onFootballShot(zone)}>{label}</button>)}</div></div>}
+            {state.career.football.pendingMatch && <div className={styles.matchMoment}><div className={styles.matchBrief}><small>{state.career.football.pendingMatch.minute}' · CONTRA {state.career.football.pendingMatch.opponent.toUpperCase()}</small><h4>{state.career.football.pendingMatch.situation === 'penalty' ? 'Pênalti decisivo' : state.career.football.pendingMatch.situation === 'free_kick' ? 'Falta na entrada da área' : 'Cara a cara com o goleiro'}</h4><p>O goleiro parece inclinado para {state.career.football.pendingMatch.goalkeeperBias === 'left' ? 'a esquerda' : state.career.football.pendingMatch.goalkeeperBias === 'right' ? 'a direita' : 'o centro'}. Escolha a finalização e depois o alvo.</p><div className={styles.shotStyles}>{([['placed','🎯 Colocada'],['power','💥 Forte'],['chip','🪶 Cobertura']] as Array<[ShotStyle,string]>).map(([style,label]) => <button type="button" key={style} className={shotStyle === style ? styles.shotStyleActive : ''} onClick={() => setShotStyle(style)}>{label}</button>)}</div></div><div className={styles.goal} aria-label="Escolha onde finalizar">{([['top_left','↖'],['top_center','↑'],['top_right','↗'],['low_left','↙'],['center','●'],['low_right','↘']] as Array<[GoalZone,string]>).map(([zone,label]) => <button key={zone} disabled={disabled} onClick={() => onFootballShot(zone, shotStyle)} aria-label={`Chutar em ${humanize(zone)}`}>{label}</button>)}</div></div>}
           </section>}
           <section className={styles.dashboard}>
             <div>

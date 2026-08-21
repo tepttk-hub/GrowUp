@@ -164,6 +164,7 @@
   color: #014cac;
   font-weight: 800;
 }
+.familyAvatar{width:52px;height:58px;margin:0 auto 7px;border-radius:45% 45% 14px 14px;background:linear-gradient(#d9ecf5,#eef7f1);box-shadow:inset 0 0 0 1px #9db8c7,0 4px 10px #17365d22}.generation article>.familyAvatar{width:46px;height:50px;margin:0;border-radius:10px}.deceased .familyAvatar{filter:grayscale(1)}
 .treeLevel article small {
   color: #8290a1;
 }

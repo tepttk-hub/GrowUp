@@ -7,6 +7,8 @@ import {
   validateHistoricalEventCatalog,
 } from "../data/events/HistoricalEventCatalog";
 import { GAME_EVENTS } from "../data/events/GameEventCatalog";
+import { GROUNDED_STORY_EVENTS } from "../data/events/GroundedStoryEvents";
+import { EventDefinitionSchema } from "../domain/events/EventDefinition";
 
 describe("Historical event catalog", () => {
   it("provides exactly 1000 era-exclusive events for every playable era", () => {
@@ -58,5 +60,12 @@ describe("Historical event catalog", () => {
     const ids = GAME_EVENTS.map((event) => event.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(GAME_EVENTS.length).toBeGreaterThan(7000);
+  });
+
+  it("prioritizes a substantial hand-authored catalog with valid age windows", () => {
+    expect(GROUNDED_STORY_EVENTS.length).toBeGreaterThanOrEqual(30);
+    expect(new Set(GROUNDED_STORY_EVENTS.map(event => event.id)).size).toBe(GROUNDED_STORY_EVENTS.length);
+    expect(GROUNDED_STORY_EVENTS.every(event => event.weight >= 80 && event.maximumAge >= event.minimumAge)).toBe(true);
+    for (const event of GROUNDED_STORY_EVENTS) expect(EventDefinitionSchema.safeParse(event).success).toBe(true);
   });
 });

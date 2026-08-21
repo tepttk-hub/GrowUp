@@ -133,6 +133,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
     lastError,
   } = useGameStore();
   const [activeTab, setActiveTab] = useState<GameTab>("timeline");
+  const [timelineFilter, setTimelineFilter] = useState<"all" | "story" | "people" | "progress">("all");
   const [isFullscreen, setIsFullscreen] = useState(
     FullscreenService.isFullscreen(),
   );
@@ -189,7 +190,13 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
     state.npcs.find((npc) =>
       ["friend", "classmate", "coworker"].includes(npc.relation),
     );
-  const timelineGroups = [...state.timeline]
+  const timelineEntries = [...state.timeline].filter((entry) => {
+    if (timelineFilter === "all") return true;
+    if (timelineFilter === "people") return ["family", "relationship"].includes(entry.category);
+    if (timelineFilter === "progress") return ["education", "career", "activity", "achievement"].includes(entry.category);
+    return ["birth", "event", "travel", "migration", "law"].includes(entry.category);
+  });
+  const timelineGroups = timelineEntries
     .reverse()
     .reduce<Array<{ year: number; entries: typeof state.timeline }>>(
       (groups, entry) => {
@@ -362,21 +369,6 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
               </div>
             ))}
           </nav>
-
-          <div className={styles.sidebarProgress}>
-            <div className={styles.progressHeader}>
-              <span>ENVELHECIMENTO</span>
-              <strong>{state.simulation.exactAge.years} / 100 ANOS</strong>
-            </div>
-            <div className={styles.progressBar}>
-              <div
-                className={styles.progressFill}
-                style={{
-                  width: `${Math.min(100, state.simulation.exactAge.years)}%`,
-                }}
-              />
-            </div>
-          </div>
         </aside>
 
         {/* ÁREA CENTRAL E CONTEÚDO */}
@@ -421,10 +413,8 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
               {activeTab === "timeline" && (
                 <div className={styles.timeline}>
                   <div className={styles.timelineHeader}>
-                    <h3>📜 Histórico & Linha do Tempo</h3>
-                    <span className={styles.timelineCount}>
-                      {state.timeline.length} eventos registrados
-                    </span>
+                    <div><span>MEMÓRIAS DE UMA VIDA</span><h3>Histórico & Linha do Tempo</h3></div>
+                    <span className={styles.timelineCount}>{timelineEntries.length} de {state.timeline.length} registros</span>
                   </div>
                   <section className={styles.lifeObjective}>
                     <span>🧭</span>
@@ -445,7 +435,13 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                       ))}
                     </ol>
                   </section>
-                  {state.timeline.length === 0 ? (
+                  <nav className={styles.timelineFilters} aria-label="Filtros da linha do tempo">
+                    <button className={timelineFilter === "all" ? styles.timelineFilterActive : ""} onClick={() => setTimelineFilter("all")}>Tudo</button>
+                    <button className={timelineFilter === "story" ? styles.timelineFilterActive : ""} onClick={() => setTimelineFilter("story")}>📖 História</button>
+                    <button className={timelineFilter === "people" ? styles.timelineFilterActive : ""} onClick={() => setTimelineFilter("people")}>💬 Pessoas</button>
+                    <button className={timelineFilter === "progress" ? styles.timelineFilterActive : ""} onClick={() => setTimelineFilter("progress")}>🏆 Progresso</button>
+                  </nav>
+                  {timelineEntries.length === 0 ? (
                     <p className={styles.empty}>{t("game.timeline.empty")}</p>
                   ) : (
                     timelineGroups.map((group) => (

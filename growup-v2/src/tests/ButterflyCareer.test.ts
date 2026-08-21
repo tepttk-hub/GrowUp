@@ -51,6 +51,17 @@ describe('Butterfly careers and playable work', () => {
     expect(result.state.career.football?.pendingMatch).toBeUndefined()
   })
 
+  it('offers a match situation, goalkeeper reading and shot style', () => {
+    const job = JOBS_SEED.find(item => item.id === 'football_player')!
+    const hired = hireCharacter({ ...aged(18), talents: { football: 30 }, skills: { skills: { athleticism: { level: 40, xp: 0 } } } }, job)
+    const prepared = prepareFootballMatch(hired).state
+    expect(prepared.career.football?.pendingMatch?.situation).toBeDefined()
+    expect(prepared.career.football?.pendingMatch?.goalkeeperBias).toBeDefined()
+    const result = resolveFootballShot(prepared, 'top_right', 'chip', () => 0)
+    expect(result.success).toBe(true)
+    expect(result.state.timeline.at(-1)?.metadata?.style).toBe('chip')
+  })
+
   it('simulates matches when months are skipped', () => {
     const job = JOBS_SEED.find(item => item.id === 'football_player')!
     const hired = hireCharacter({ ...aged(18), talents: { football: 30 }, skills: { skills: { athleticism: { level: 40, xp: 0 } } } }, job)

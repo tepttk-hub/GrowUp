@@ -451,7 +451,9 @@ function buildEraEvents(profile: EraProfile): EventDefinition[] {
           minimumAge: scenario.minimumAge,
           maximumAge: scenario.maximumAge,
           tone,
-          weight: variation === 9 ? 5 : variation === 8 ? 10 : 22 + (variation % 4),
+          // Procedural combinations are a fallback. Hand-authored stories carry
+          // much more weight so consecutive lives do not read like templates.
+          weight: variation === 9 ? 1 : variation === 8 ? 1.5 : 2 + (variation % 2),
           repeatable: false,
           requirements: {},
           choices: makeChoices(scenario, profile, actor, resource, value, variation),
