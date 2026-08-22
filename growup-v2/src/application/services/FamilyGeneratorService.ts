@@ -3,6 +3,7 @@ import { FamilyOriginService } from "./FamilyOriginService";
 import { HistoricalNameEngine } from "./HistoricalNameEngine";
 import { getContextualNPCResponse, type DialogueContext } from "./DialogueService";
 import type { FriendAction } from "../../domain/relationships/RelationshipDefinition";
+import type { CharacterAppearance, HairColor, HairStyle } from "../../domain/GameState";
 
 /** Mulberry32 seeded PRNG — deterministic given the same seed */
 function createSeededRng(seed: number) {
@@ -30,6 +31,8 @@ export interface FamilyGenerationInput {
   characterGender: "male" | "female";
   characterBirthYear: number;
   countryId: string;
+  cityId?: string;
+  characterAppearance?: CharacterAppearance;
 }
 
 export function generateFamily(input: FamilyGenerationInput): NPC[] {
@@ -69,12 +72,53 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
     };
   }
 
+  const naturalHair: HairColor[] = ['black', 'dark_brown', 'brown', 'light_brown', 'blonde', 'platinum', 'red']
+  const eyeColors: NonNullable<CharacterAppearance['eyeColor']>[] = ['dark_brown', 'brown', 'hazel', 'green', 'blue', 'gray']
+  const faceShapes: NonNullable<CharacterAppearance['faceShape']>[] = ['oval', 'round', 'square', 'long', 'heart']
+  const eyeShapes: NonNullable<CharacterAppearance['eyeShape']>[] = ['soft', 'round', 'narrow', 'wide']
+  const browStyles: NonNullable<CharacterAppearance['browStyle']>[] = ['natural', 'straight', 'arched']
+  const noseStyles: NonNullable<CharacterAppearance['noseStyle']>[] = ['small', 'straight', 'wide', 'rounded']
+  const mouthStyles: NonNullable<CharacterAppearance['mouthStyle']>[] = ['soft', 'full', 'wide', 'smile']
+  const hairFor = (gender: 'male' | 'female'): HairStyle[] => gender === 'female'
+    ? ['long', 'curly', 'braids', 'bun', 'afro', 'bob', 'ponytail', 'waves', 'locs']
+    : ['short', 'curly', 'fade', 'sidepart', 'afro', 'waves', 'locs']
+  const pick = <T,>(items: readonly T[]) => items[Math.floor(rng() * items.length)]!
+  const relatedAppearance = (gender: 'male' | 'female', anchor?: CharacterAppearance): CharacterAppearance => ({
+    skinTone: anchor && rng() < .72 ? Math.max(0, Math.min(4, anchor.skinTone + (rng() < .2 ? (rng() < .5 ? -1 : 1) : 0))) : Math.floor(rng() * 5),
+    eyeColor: anchor?.eyeColor && rng() < .65 ? anchor.eyeColor : pick(eyeColors),
+    hairStyle: pick(hairFor(gender)),
+    hairColor: anchor && rng() < .62 ? anchor.hairColor : pick(naturalHair),
+    faceShape: anchor?.faceShape && rng() < .7 ? anchor.faceShape : pick(faceShapes),
+    eyeShape: anchor?.eyeShape && rng() < .65 ? anchor.eyeShape : pick(eyeShapes),
+    browStyle: anchor?.browStyle && rng() < .55 ? anchor.browStyle : pick(browStyles),
+    noseStyle: anchor?.noseStyle && rng() < .65 ? anchor.noseStyle : pick(noseStyles),
+    mouthStyle: anchor?.mouthStyle && rng() < .65 ? anchor.mouthStyle : pick(mouthStyles),
+    freckles: anchor?.freckles ? rng() < .58 : rng() < .12,
+  })
+  const initialMemories = () => [{
+    eventId: `family.birth.${input.lifeId}`,
+    sentiment: 'positive' as const,
+    occurredAt: { year: input.characterBirthYear, month: 1, day: 1 },
+  }]
+  const goalsFrom = (personality: import("../../domain/characters/NPC").NPCPersonality) => {
+    const ranked = [
+      { score: personality.openness, goal: 'Conhecer novos lugares e ideias' },
+      { score: personality.conscientiousness, goal: 'Construir uma vida estável' },
+      { score: personality.extraversion, goal: 'Manter uma grande rede de relações' },
+      { score: personality.agreeableness, goal: 'Cuidar da família' },
+      { score: 100 - personality.neuroticism, goal: 'Viver com tranquilidade' },
+    ].sort((a, b) => b.score - a.score)
+    return ranked.slice(0, 2).map(item => item.goal)
+  }
+
   const npcs: NPC[] = [];
 
   // Father
   const fatherBirthYear =
     input.characterBirthYear - 25 - Math.floor(rng() * 15);
   const fatherName = makeName("male", fatherBirthYear);
+  const fatherAppearance = relatedAppearance('male', input.characterAppearance)
+  const fatherPersonality = makePersonality()
   npcs.push({
     id: `${input.lifeId}-father`,
     name: fatherName,
@@ -82,10 +126,13 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
     gender: "male",
     birthYear: fatherBirthYear,
     countryId: input.countryId,
+    cityId: input.cityId,
+    appearance: fatherAppearance,
     relation: "parent",
     affinity: 60 + Math.floor(rng() * 40),
-    personality: makePersonality(),
-    memories: [],
+    personality: fatherPersonality,
+    memories: initialMemories(),
+    goals: goalsFrom(fatherPersonality),
     status: "alive",
     personalEvents: [],
   });
@@ -94,6 +141,8 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
   const motherBirthYear =
     input.characterBirthYear - 23 - Math.floor(rng() * 15);
   const motherName = makeName("female", motherBirthYear);
+  const motherAppearance = relatedAppearance('female', input.characterAppearance)
+  const motherPersonality = makePersonality()
   npcs.push({
     id: `${input.lifeId}-mother`,
     name: motherName,
@@ -101,10 +150,13 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
     gender: "female",
     birthYear: motherBirthYear,
     countryId: input.countryId,
+    cityId: input.cityId,
+    appearance: motherAppearance,
     relation: "parent",
     affinity: 65 + Math.floor(rng() * 35),
-    personality: makePersonality(),
-    memories: [],
+    personality: motherPersonality,
+    memories: initialMemories(),
+    goals: goalsFrom(motherPersonality),
     status: "alive",
     personalEvents: [],
   });
@@ -112,6 +164,7 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
   // Paternal grandparents
   const gfBirthYear = input.characterBirthYear - 55 - Math.floor(rng() * 20);
   const grandfatherPaternalName = makeName("male", gfBirthYear);
+  const grandfatherPersonality = makePersonality()
   npcs.push({
     id: `${input.lifeId}-gf-paternal`,
     name: grandfatherPaternalName,
@@ -119,16 +172,20 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
     gender: "male",
     birthYear: gfBirthYear,
     countryId: input.countryId,
+    cityId: input.cityId,
+    appearance: relatedAppearance('male', fatherAppearance),
     relation: "grandparent",
     affinity: 50 + Math.floor(rng() * 50),
-    personality: makePersonality(),
-    memories: [],
+    personality: grandfatherPersonality,
+    memories: initialMemories(),
+    goals: goalsFrom(grandfatherPersonality),
     status: rng() > 0.4 ? "alive" : "dead",
     personalEvents: [],
   });
 
   const gmBirthYear = input.characterBirthYear - 52 - Math.floor(rng() * 20);
   const grandmotherPaternalName = makeName("female", gmBirthYear);
+  const grandmotherPersonality = makePersonality()
   npcs.push({
     id: `${input.lifeId}-gm-paternal`,
     name: grandmotherPaternalName,
@@ -136,10 +193,13 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
     gender: "female",
     birthYear: gmBirthYear,
     countryId: input.countryId,
+    cityId: input.cityId,
+    appearance: relatedAppearance('female', fatherAppearance),
     relation: "grandparent",
     affinity: 55 + Math.floor(rng() * 45),
-    personality: makePersonality(),
-    memories: [],
+    personality: grandmotherPersonality,
+    memories: initialMemories(),
+    goals: goalsFrom(grandmotherPersonality),
     status: rng() > 0.35 ? "alive" : "dead",
     personalEvents: [],
   });
@@ -149,6 +209,7 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
     const sibGender: "male" | "female" = rng() > 0.5 ? "male" : "female";
     const sibBirthYear = input.characterBirthYear + Math.floor(rng() * 6) - 3;
     const sibName = makeName(sibGender, sibBirthYear);
+    const siblingPersonality = makePersonality()
     npcs.push({
       id: `${input.lifeId}-sibling-1`,
       name: sibName,
@@ -159,10 +220,13 @@ export function generateFamily(input: FamilyGenerationInput): NPC[] {
         (rng() > 0.5 ? -3 : 3) -
         Math.floor(rng() * 4),
       countryId: input.countryId,
+      cityId: input.cityId,
+      appearance: relatedAppearance(sibGender, rng() < .5 ? fatherAppearance : motherAppearance),
       relation: "sibling",
       affinity: 40 + Math.floor(rng() * 60),
-      personality: makePersonality(),
-      memories: [],
+      personality: siblingPersonality,
+      memories: initialMemories(),
+      goals: goalsFrom(siblingPersonality),
       status: "alive",
       personalEvents: [],
     });

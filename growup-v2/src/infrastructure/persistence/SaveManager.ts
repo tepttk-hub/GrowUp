@@ -74,11 +74,18 @@ export class SaveManager {
       schemaVersion: CURRENT_SCHEMA_VERSION,
       character: {
         ...state.character,
+        birthCityId: state.character.birthCityId ?? state.migration?.birthCityId,
         appearance: {
           skinTone: state.character.appearance?.skinTone ?? 1,
           eyeColor: state.character.appearance?.eyeColor ?? "dark_brown",
           hairStyle: state.character.appearance?.hairStyle ?? "short",
           hairColor: state.character.appearance?.hairColor ?? "brown",
+          faceShape: state.character.appearance?.faceShape ?? "oval",
+          eyeShape: state.character.appearance?.eyeShape ?? "soft",
+          browStyle: state.character.appearance?.browStyle ?? "natural",
+          noseStyle: state.character.appearance?.noseStyle ?? "straight",
+          mouthStyle: state.character.appearance?.mouthStyle ?? "soft",
+          freckles: state.character.appearance?.freckles ?? false,
         },
         attributes: {
           ...state.character.attributes,
@@ -134,6 +141,8 @@ export class SaveManager {
         MigrationService.createInitialState(
           state.character?.countryId ?? "brazil",
           state.simulation?.currentDate ?? { year: 1990, month: 1, day: 1 },
+          [],
+          state.character?.birthCityId,
         ),
       travel: state.travel ?? {
         history: [],

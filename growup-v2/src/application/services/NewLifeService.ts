@@ -19,6 +19,7 @@ import { NPCSchema } from "../../domain/characters/NPC";
 import { createInitialWellbeing } from "./WellbeingService";
 import { selectSignatureIdentity } from "./DefaultNameAchievementService";
 import { EYE_COLORS } from "../../domain/appearance/AppearanceCatalog";
+import { findCity, pickWeightedCity } from "../../domain/world/CityCatalog";
 
 export interface NewLifeConfig {
   modeId: GameModeId;
@@ -27,6 +28,7 @@ export interface NewLifeConfig {
   characterSurname?: string;
   gender?: "male" | "female";
   countryId?: string;
+  cityId?: string;
   socialClass?: CharacterState["socialClass"];
   familyType?: CharacterState["familyType"];
   birthYear?: number;
@@ -56,6 +58,10 @@ export function startNewLife(config: NewLifeConfig): GameState {
     mode.availableCountryIds?.[0] ??
     "brazil";
   const gender = generated?.gender ?? config.gender ?? "male";
+  const configuredCity = findCity(config.cityId);
+  const selectedCity = configuredCity && configuredCity.countryId === countryId && birthYear >= configuredCity.minimumYear && birthYear <= configuredCity.maximumYear
+    ? configuredCity.id
+    : pickWeightedCity(countryId, birthYear, random)?.id;
   const signatureIdentity =
     modeId === "normal" && eraId === "contemporary_age" && !config.characterName?.trim()
       ? selectSignatureIdentity(random)
@@ -87,6 +93,7 @@ export function startNewLife(config: NewLifeConfig): GameState {
     gender,
     birthDate,
     countryId,
+    birthCityId: selectedCity,
     socialClass: generated?.socialClass ?? config.socialClass ?? "middle",
     familyType: generated?.familyType ?? config.familyType ?? "small",
     appearance: config.appearance ?? {
@@ -129,6 +136,7 @@ export function startNewLife(config: NewLifeConfig): GameState {
     metadata: {
       name: fullName,
       country: character.countryId,
+      cityId: selectedCity,
     },
   };
 
@@ -138,10 +146,23 @@ export function startNewLife(config: NewLifeConfig): GameState {
     characterGender: character.gender,
     characterBirthYear: birthYear,
     countryId: character.countryId,
+    cityId: selectedCity,
+    characterAppearance: character.appearance,
   }).map((npc) => NPCSchema.parse(npc));
   const familyNpcs = generatedNpcs.filter((npc) =>
     ["parent", "grandparent", "sibling"].includes(npc.relation),
   );
+  const cityDefinition = findCity(selectedCity);
+  const worldState = createWorldState(startDate.year);
+  if (cityDefinition) {
+    worldState.economy.costOfLivingIndex = Math.round(70 + cityDefinition.costOfLiving * .6);
+    worldState.economy.wageIndex = Math.round(65 + cityDefinition.opportunity * .45);
+    worldState.history.push({
+      year: startDate.year,
+      type: 'city_origin',
+      description: `A vida começou em ${cityDefinition.name}, onde custo e oportunidades moldam o cotidiano.`,
+    });
+  }
 
   const state: GameState = {
     schemaVersion: CURRENT_SCHEMA_VERSION,
@@ -229,6 +250,8 @@ export function startNewLife(config: NewLifeConfig): GameState {
     migration: MigrationService.createInitialState(
       character.countryId,
       startDate,
+      [],
+      selectedCity,
     ),
     travel: {
       history: [],
@@ -266,7 +289,7 @@ export function startNewLife(config: NewLifeConfig): GameState {
     },
     wellbeing: createInitialWellbeing(),
     talents: {},
-    world: createWorldState(startDate.year),
+    world: worldState,
     news: { recentHeadlines: [] },
     timeline: [birthEntry],
     seenEventIds: [],

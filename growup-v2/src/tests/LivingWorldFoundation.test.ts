@@ -45,8 +45,9 @@ describe("Living world foundations", () => {
 
   it("stores NPC memories and affinity changes after interactions", () => {
     const state = addFriendFromSchool(startNewLife({ modeId: "normal" }), npc);
+    const initialMemoryCount = state.npcs[0]?.memories.length ?? 0;
     const result = performFriendAction(state, state.npcs[0]!, "talk").newState;
-    expect(result.npcs[0]?.memories).toHaveLength(1);
+    expect(result.npcs[0]?.memories).toHaveLength(initialMemoryCount + 1);
     expect(result.npcs[0]?.affinity).not.toBe(npc.affinity);
   });
 
@@ -102,12 +103,18 @@ describe("Living world foundations", () => {
     delete (legacy as unknown as Record<string, unknown>).narrative;
     delete (legacy.character as unknown as Record<string, unknown>).appearance;
     const migrated = SaveManager.migrate(legacy);
-    expect(migrated.schemaVersion).toBe(9);
+    expect(migrated.schemaVersion).toBe(10);
     expect(migrated.character.appearance).toEqual({
       skinTone: 1,
       eyeColor: "dark_brown",
       hairStyle: "short",
       hairColor: "brown",
+      faceShape: "oval",
+      eyeShape: "soft",
+      browStyle: "natural",
+      noseStyle: "straight",
+      mouthStyle: "soft",
+      freckles: false,
     });
     expect(migrated.education.completedCourseIds).toEqual([]);
     expect(migrated.relationships.datingPartnerId).toBeNull();

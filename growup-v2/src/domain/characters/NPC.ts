@@ -14,6 +14,19 @@ export const NPCMemorySchema = z.object({
   occurredAt: z.object({ year: z.number(), month: z.number(), day: z.number() }),
 })
 
+export const NPCAppearanceSchema = z.object({
+  skinTone: z.number().min(0).max(4),
+  eyeColor: z.enum(['dark_brown', 'brown', 'hazel', 'green', 'blue', 'gray']).default('dark_brown'),
+  hairStyle: z.enum(['short', 'long', 'curly', 'braids', 'bun', 'bald', 'fade', 'sidepart', 'afro', 'mohawk', 'bob', 'ponytail', 'waves', 'pigtails', 'locs']).default('short'),
+  hairColor: z.enum(['black', 'dark_brown', 'brown', 'light_brown', 'blonde', 'platinum', 'red', 'gray', 'blue', 'pink']).default('brown'),
+  faceShape: z.enum(['oval', 'round', 'square', 'long', 'heart']).default('oval'),
+  eyeShape: z.enum(['soft', 'round', 'narrow', 'wide']).default('soft'),
+  browStyle: z.enum(['natural', 'straight', 'arched']).default('natural'),
+  noseStyle: z.enum(['small', 'straight', 'wide', 'rounded']).default('straight'),
+  mouthStyle: z.enum(['soft', 'full', 'wide', 'smile']).default('soft'),
+  freckles: z.boolean().default(false),
+})
+
 export const NPCSchema = z.object({
   id: z.string(),
   name: z.string(),
@@ -22,6 +35,8 @@ export const NPCSchema = z.object({
   birthYear: z.number(),
   birthDate: z.object({ year: z.number(), month: z.number(), day: z.number() }).optional(),
   countryId: z.string(),
+  cityId: z.string().optional(),
+  appearance: NPCAppearanceSchema.optional(),
   relation: z.enum(['parent', 'grandparent', 'sibling', 'partner', 'child', 'friend', 'classmate', 'coworker', 'rival']),
   affinity: z.number().min(-100).max(100),
   personality: PersonalitySchema,

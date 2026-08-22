@@ -32,6 +32,7 @@ import {
   getCurrencyProfile,
 } from "../../../application/services/EconomyPresentationService";
 import { getLifeGuidance } from "../../../application/services/LifeGuidanceService";
+import { cityNameAt, findCity } from "../../../domain/world/CityCatalog";
 
 const STAT_CONFIG = [
   { key: "health", icon: "❤️", color: "health" as const },
@@ -179,6 +180,10 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
   const fullName = state.character.surname
     ? `${state.character.name} ${state.character.surname}`
     : state.character.name;
+  const currentCity = findCity(state.migration?.currentCityId ?? state.character.birthCityId);
+  const locationLabel = currentCity
+    ? `${cityNameAt(currentCity, state.simulation.currentDate.year)}, ${t(`country.${state.migration?.currentCountryId ?? state.character.countryId}`)}`
+    : t(`country.${state.migration?.currentCountryId ?? state.character.countryId}`);
   const examEligibility = canTakeAnnualExam(state);
   const recentRelationship =
     state.npcs.find(
@@ -308,7 +313,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
               <span>
                 📅 Ano {formatYearLabel(state.simulation.currentDate.year)}
               </span>
-              <span>📍 {t(`country.${state.character.countryId}`)}</span>
+              <span>📍 {locationLabel}</span>
             </div>
           </div>
         </div>

@@ -127,7 +127,7 @@ export function CharacterPortrait({
       title={outfit.label}
     >
       <div
-        className={`${styles.person} ${styles[appearance.hairStyle]} ${gender === "female" ? styles.female : ""} ${styles[outfit.accessory]} ${styles[lifeStage]} ${styles[hairGrowthClass]} ${yearClass ? styles[yearClass] : ""}`}
+        className={`${styles.person} ${styles[appearance.hairStyle]} ${gender === "female" ? styles.female : ""} ${styles[outfit.accessory]} ${styles[lifeStage]} ${styles[hairGrowthClass]} ${styles[`face_${appearance.faceShape ?? "oval"}`]} ${styles[`eyes_${appearance.eyeShape ?? "soft"}`]} ${appearance.freckles ? styles.freckles : ""} ${yearClass ? styles[yearClass] : ""}`}
       >
         <i className={styles.backHair} />
         <i className={styles.ear} />

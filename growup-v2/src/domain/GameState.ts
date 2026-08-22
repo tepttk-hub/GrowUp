@@ -6,7 +6,7 @@ import type { LifeMemory } from "./memories/LifeMemory";
 import type { WorldState } from "./world/WorldState";
 import type { MigrationState } from "./migration/MigrationDefinition";
 
-export const CURRENT_SCHEMA_VERSION = 9;
+export const CURRENT_SCHEMA_VERSION = 10;
 
 export type GameStatus = "active" | "dead" | "completed";
 
@@ -57,6 +57,12 @@ export interface CharacterAppearance {
   eyeColor?: EyeColor;
   hairStyle: HairStyle;
   hairColor: HairColor;
+  faceShape?: "oval" | "round" | "square" | "long" | "heart";
+  eyeShape?: "soft" | "round" | "narrow" | "wide";
+  browStyle?: "natural" | "straight" | "arched";
+  noseStyle?: "small" | "straight" | "wide" | "rounded";
+  mouthStyle?: "soft" | "full" | "wide" | "smile";
+  freckles?: boolean;
 }
 
 export interface CharacterState {
@@ -65,6 +71,7 @@ export interface CharacterState {
   readonly gender: Gender;
   readonly birthDate: SimulationDate;
   readonly countryId: string;
+  readonly birthCityId?: string;
   readonly socialClass: SocialClass;
   readonly familyType: FamilyType;
   appearance: CharacterAppearance;

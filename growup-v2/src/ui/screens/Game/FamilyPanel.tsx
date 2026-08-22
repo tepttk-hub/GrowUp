@@ -5,6 +5,7 @@ import { formatMoney } from "../../../application/services/EconomyPresentationSe
 import { CharacterPortrait } from "../../components/Character/CharacterPortrait";
 import type { CharacterAppearance, Gender } from "../../../domain/GameState";
 import type { NPC } from "../../../domain/characters/NPC";
+import { cityNameAt, findCity } from "../../../domain/world/CityCatalog";
 
 interface Props {
   state: GameState;
@@ -21,7 +22,7 @@ const relationLabel: Record<string, string> = {
   child: "Filhos",
 };
 
-const avatarFor = (person: Pick<NPC, 'id' | 'gender' | 'birthYear'>, currentYear: number): { appearance: CharacterAppearance; gender: Gender; age: number } => {
+const avatarFor = (person: Pick<NPC, 'id' | 'gender' | 'birthYear' | 'appearance'>, currentYear: number): { appearance: CharacterAppearance; gender: Gender; age: number } => {
   const seed = [...person.id].reduce((sum, letter) => sum + letter.charCodeAt(0), 0)
   const maleHair: CharacterAppearance['hairStyle'][] = ['short','curly','fade','sidepart','afro','waves','locs']
   const femaleHair: CharacterAppearance['hairStyle'][] = ['long','curly','braids','bun','afro','bob','ponytail','waves','locs']
@@ -29,7 +30,8 @@ const avatarFor = (person: Pick<NPC, 'id' | 'gender' | 'birthYear'>, currentYear
   const eyes: NonNullable<CharacterAppearance['eyeColor']>[] = ['dark_brown','brown','hazel','green','blue','gray']
   const gender: Gender = person.gender === 'female' ? 'female' : 'male'
   const age = Math.max(0, currentYear - person.birthYear)
-  return { gender, age, appearance: { skinTone: seed % 5, eyeColor: eyes[(seed * 3) % eyes.length], hairStyle: (gender === 'female' ? femaleHair : maleHair)[seed % (gender === 'female' ? femaleHair.length : maleHair.length)]!, hairColor: age > 58 ? 'gray' : colors[(seed * 5) % colors.length]! } }
+  const stored = person.appearance as CharacterAppearance | undefined
+  return { gender, age, appearance: stored ? { ...stored, hairColor: age > 58 ? 'gray' : stored.hairColor } : { skinTone: seed % 5, eyeColor: eyes[(seed * 3) % eyes.length], hairStyle: (gender === 'female' ? femaleHair : maleHair)[seed % (gender === 'female' ? femaleHair.length : maleHair.length)]!, hairColor: age > 58 ? 'gray' : colors[(seed * 5) % colors.length]! } }
 }
 
 function FamilyAvatar({ person, currentYear, eraId }: { person: NPC; currentYear: number; eraId?: string }) {
@@ -197,6 +199,7 @@ export function FamilyPanel({ state, onStartDating, onMarry, onHaveChild, disabl
                   person.countryId ||
                   "brazil";
                 const historyCount = person.migration?.history?.length || 0;
+                const city = findCity(person.cityId ?? person.migration?.currentCityId);
                 return (
                   <article
                     key={person.id}
@@ -209,9 +212,10 @@ export function FamilyPanel({ state, onStartDating, onMarry, onHaveChild, disabl
                       </strong>
                       <small>
                         Nascido em {person.birthYear} em{" "}
-                        {birthCountry.toUpperCase()} · Afinidade{" "}
+                        {city ? `${cityNameAt(city, person.birthYear)}, ` : ""}{birthCountry.toUpperCase()} · Afinidade{" "}
                         {Math.round(person.affinity)}
                       </small>
+                      {person.goals?.[0] && <small>Desejo pessoal: {person.goals[0]}</small>}
                       {historyCount > 0 && (
                         <small
                           style={{ color: "#f59e0b", fontSize: "0.75rem" }}

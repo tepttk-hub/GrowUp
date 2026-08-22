@@ -10,6 +10,7 @@ import { CharacterPortrait } from "../../components/Character/CharacterPortrait"
 import { EYE_COLORS, HAIR_COLORS, hairStylesForGender, SKIN_COLORS } from "../../../domain/appearance/AppearanceCatalog";
 import type { CharacterAppearance, Gender } from "../../../domain/GameState";
 import styles from "./NewLifeScreen.module.css";
+import { citiesFor, cityNameAt, findCity } from "../../../domain/world/CityCatalog";
 
 const WW2_COUNTRIES = MODE_DEFINITIONS.ww2.availableCountryIds ?? [];
 const MODE_INFO = {
@@ -211,8 +212,13 @@ export function NewLifeScreen({ onNavigate }: Props) {
       eyeColor: "dark_brown",
       hairStyle: "short",
       hairColor: "brown",
+      faceShape: "oval",
+      eyeShape: "soft",
+      freckles: false,
       eraId: requestedEra.id,
       countryId: requestedEra.availableCountryIds[0]!,
+      cityId: undefined,
+      randomCity: true,
       birthYear: requestedEra.birthYearRange.maximumBirthYear,
       socialClass: "middle",
       familyType: "small",
@@ -242,6 +248,11 @@ export function NewLifeScreen({ onNavigate }: Props) {
       : draft.selectedModeId === "famous"
         ? famous.country
         : draft.custom.countryId;
+  const availableCities = useMemo(
+    () => citiesFor(draft.custom.countryId, draft.custom.birthYear),
+    [draft.custom.birthYear, draft.custom.countryId],
+  );
+  const selectedCity = findCity(draft.custom.cityId);
 
   const updateCustom = (changes: Partial<NewLifeDraftState["custom"]>) =>
     setDraft((previous) => ({
@@ -262,15 +273,20 @@ export function NewLifeScreen({ onNavigate }: Props) {
       countryId: next.availableCountryIds.includes(draft.custom.countryId)
         ? draft.custom.countryId
         : next.availableCountryIds[0]!,
+      cityId: undefined,
+      randomCity: true,
     });
   };
-  const selectYear = (value: number) =>
-    updateCustom({
-      birthYear: Math.max(
+  const selectYear = (value: number) => {
+    const birthYear = Math.max(
         era.birthYearRange.minimumBirthYear,
         Math.min(era.birthYearRange.maximumBirthYear, value),
-      ),
-    });
+      );
+    const cityStillExists = draft.custom.cityId
+      ? citiesFor(draft.custom.countryId, birthYear).some(city => city.id === draft.custom.cityId)
+      : true;
+    updateCustom({ birthYear, ...(cityStillExists ? {} : { cityId: undefined, randomCity: true }) });
+  };
 
   const startLife = () => {
     loadEvents(GAME_EVENTS);
@@ -283,6 +299,7 @@ export function NewLifeScreen({ onNavigate }: Props) {
         characterName: draft.custom.name || undefined,
         gender: draft.custom.gender,
         countryId: draft.custom.countryId,
+        cityId: draft.custom.randomCity ? undefined : draft.custom.cityId,
         socialClass: draft.custom.socialClass,
         familyType: draft.custom.familyType,
         birthYear: draft.custom.birthYear,
@@ -291,6 +308,9 @@ export function NewLifeScreen({ onNavigate }: Props) {
           eyeColor: draft.custom.eyeColor,
           hairStyle: availableStyles[Math.floor(Math.random() * availableStyles.length)]!.id,
           hairColor: naturalColors[Math.floor(Math.random() * naturalColors.length)]!.id,
+          faceShape: draft.custom.faceShape,
+          eyeShape: draft.custom.eyeShape,
+          freckles: draft.custom.freckles,
         },
       });
     }
@@ -404,6 +424,9 @@ export function NewLifeScreen({ onNavigate }: Props) {
                 eyeColor: draft.custom.eyeColor,
                 hairStyle: draft.custom.hairStyle,
                 hairColor: draft.custom.hairColor,
+                faceShape: draft.custom.faceShape,
+                eyeShape: draft.custom.eyeShape,
+                freckles: draft.custom.freckles,
               }}
               gender={draft.selectedModeId === "famous" ? famous.gender : draft.custom.gender}
               eraId={
@@ -430,6 +453,9 @@ export function NewLifeScreen({ onNavigate }: Props) {
               <span>{formatHistoricalYear(previewYear)}</span>
               <i /> <span>{previewEra}</span>
             </p>
+            {draft.selectedModeId === "normal" && (
+              <p className={styles.cityPreview}>{draft.custom.randomCity ? "Cidade sorteada ao nascer" : selectedCity ? cityNameAt(selectedCity, draft.custom.birthYear) : "Escolha uma cidade"}</p>
+            )}
           </div>
           <div className={styles.originSummary}>
             <div>
@@ -550,6 +576,23 @@ export function NewLifeScreen({ onNavigate }: Props) {
                     </div>
                     <small>Essa característica não poderá ser alterada durante a vida.</small>
                   </div>
+                  <div className={styles.optionField}>
+                    <span>Formato do rosto</span>
+                    <div className={styles.traitChoices}>
+                      {([['oval','Oval'],['round','Redondo'],['square','Quadrado'],['long','Alongado'],['heart','Coração']] as const).map(([id, label]) => (
+                        <button key={id} className={draft.custom.faceShape === id ? styles.selectedTrait : ""} onClick={() => updateCustom({ faceShape: id })}>{label}</button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className={styles.optionField}>
+                    <span>Olhar</span>
+                    <div className={styles.traitChoices}>
+                      {([['soft','Suave'],['round','Redondo'],['narrow','Estreito'],['wide','Aberto']] as const).map(([id, label]) => (
+                        <button key={id} className={draft.custom.eyeShape === id ? styles.selectedTrait : ""} onClick={() => updateCustom({ eyeShape: id })}>{label}</button>
+                      ))}
+                      <button className={draft.custom.freckles ? styles.selectedTrait : ""} onClick={() => updateCustom({ freckles: !draft.custom.freckles })}>Sardas</button>
+                    </div>
+                  </div>
                 </div>
               </section>
 
@@ -657,7 +700,7 @@ export function NewLifeScreen({ onNavigate }: Props) {
                           ? styles.selectedCountry
                           : ""
                       }
-                      onClick={() => updateCustom({ countryId: country })}
+                      onClick={() => updateCustom({ countryId: country, cityId: undefined, randomCity: true })}
                     >
                       <CountryFlag
                         countryId={country}
@@ -669,6 +712,19 @@ export function NewLifeScreen({ onNavigate }: Props) {
                   ))}
                   {!filteredCountries.length && <p className={styles.noCountries}>Nenhum país encontrado nesta época.</p>}
                   </div>
+                </div>
+                <div className={styles.cityBrowser}>
+                  <div className={styles.cityHeader}>
+                    <div><small>CIDADE DE NASCIMENTO</small><strong>{availableCities.length ? `${availableCities.length} cidades compatíveis com o ano` : "Origem regional definida pelo período"}</strong></div>
+                    <button className={draft.custom.randomCity ? styles.randomCityActive : ""} onClick={() => updateCustom({ randomCity: true, cityId: undefined })}>⚄ Sortear cidade</button>
+                  </div>
+                  {availableCities.length > 0 && <div className={styles.cityGrid}>
+                    {availableCities.map(city => <button key={city.id} className={!draft.custom.randomCity && draft.custom.cityId === city.id ? styles.selectedCity : ""} onClick={() => updateCustom({ cityId: city.id, randomCity: false })}>
+                      <span><strong>{cityNameAt(city, draft.custom.birthYear)}</strong><small>{city.description}</small></span>
+                      <b>{!draft.custom.randomCity && draft.custom.cityId === city.id ? "✓" : "›"}</b>
+                    </button>)}
+                  </div>}
+                  <p className={styles.cityImpact}>A cidade influencia custo de vida, oportunidades e acontecimentos locais. No sorteio, cidades maiores têm mais chance sem excluir cidades menores.</p>
                 </div>
               </section>
 

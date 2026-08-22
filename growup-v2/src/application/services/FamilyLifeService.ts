@@ -1,5 +1,5 @@
 import { v4 as uuidv4 } from "uuid";
-import type { GameState } from "../../domain/GameState";
+import type { CharacterAppearance, GameState } from "../../domain/GameState";
 import { NPCSchema, type NPC } from "../../domain/characters/NPC";
 import {
   COUNTRY_NAME_POOLS,
@@ -14,6 +14,31 @@ const clamp = (value: number, min: number, max: number) =>
 const interactionCount = (npc: NPC) =>
   npc.memories.filter((memory) => memory.eventId.startsWith("friend.action."))
     .length;
+
+function inheritChildAppearance(
+  player: CharacterAppearance,
+  partner: CharacterAppearance | undefined,
+  gender: 'male' | 'female',
+  random: () => number,
+): CharacterAppearance {
+  const other = partner ?? player
+  const choose = <T,>(left: T, right: T) => random() < .5 ? left : right
+  const styles: CharacterAppearance['hairStyle'][] = gender === 'female'
+    ? ['long', 'curly', 'braids', 'bob', 'waves', 'locs']
+    : ['short', 'curly', 'fade', 'sidepart', 'waves', 'locs']
+  return {
+    skinTone: clamp(Math.round((player.skinTone + other.skinTone) / 2 + (random() < .16 ? (random() < .5 ? -1 : 1) : 0)), 0, 4),
+    eyeColor: choose(player.eyeColor ?? 'dark_brown', other.eyeColor ?? 'dark_brown'),
+    hairColor: choose(player.hairColor, other.hairColor),
+    hairStyle: styles[Math.floor(random() * styles.length)]!,
+    faceShape: choose(player.faceShape ?? 'oval', other.faceShape ?? 'oval'),
+    eyeShape: choose(player.eyeShape ?? 'soft', other.eyeShape ?? 'soft'),
+    browStyle: choose(player.browStyle ?? 'natural', other.browStyle ?? 'natural'),
+    noseStyle: choose(player.noseStyle ?? 'straight', other.noseStyle ?? 'straight'),
+    mouthStyle: choose(player.mouthStyle ?? 'soft', other.mouthStyle ?? 'soft'),
+    freckles: player.freckles || other.freckles ? random() < .55 : random() < .08,
+  }
+}
 
 export function startDating(
   state: GameState,
@@ -235,6 +260,7 @@ export function haveChild(
     };
   const surname = state.character.surname || partner.surname;
   const date = { ...state.simulation.currentDate };
+  const partnerAppearance = partner.appearance as CharacterAppearance | undefined;
   const child = NPCSchema.parse({
     id: uuidv4(),
     name,
@@ -243,6 +269,8 @@ export function haveChild(
     birthYear: date.year,
     birthDate: date,
     countryId: state.character.countryId,
+    cityId: state.migration?.currentCityId ?? state.character.birthCityId,
+    appearance: inheritChildAppearance(state.character.appearance, partnerAppearance, gender, random),
     relation: "child",
     affinity: 80,
     personality: {

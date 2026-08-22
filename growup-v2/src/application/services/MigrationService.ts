@@ -59,7 +59,8 @@ export class MigrationService {
   static createInitialState(
     birthCountryId: string,
     currentDate: SimulationDate,
-    heritageCountries: string[] = []
+    heritageCountries: string[] = [],
+    birthCityId?: string,
   ): MigrationState {
     const primaryCitizenship: CitizenshipRecord = {
       countryId: birthCountryId,
@@ -86,7 +87,9 @@ export class MigrationService {
 
     return {
       birthCountryId,
+      birthCityId,
       currentCountryId: birthCountryId,
+      currentCityId: birthCityId,
       residenceStatus: 'citizen',
       residenceSince: { ...currentDate },
       citizenships,

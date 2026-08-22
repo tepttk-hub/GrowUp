@@ -49,6 +49,11 @@
   background: var(--skin);
   box-shadow: inset -7px -3px #512f1b1a;
 }
+.face_round .head{left:27%;width:46%;height:41%;border-radius:50%}
+.face_square .head{border-radius:34% 34% 27% 27%}
+.face_long .head{left:31%;width:38%;height:47%;border-radius:43% 43% 38% 38%}
+.face_heart .head{left:28%;width:44%;border-radius:52% 52% 50% 50%;clip-path:polygon(6% 3%,94% 3%,100% 62%,50% 100%,0 62%)}
+.freckles .head:after{content:"";position:absolute;z-index:2;left:22%;right:22%;top:57%;height:7%;background:radial-gradient(circle,#8b563d 0 1px,transparent 1.3px) 0 0/7px 5px;opacity:.52}
 .ear {
   z-index: 3;
   left: 25%;
@@ -78,6 +83,9 @@
   border-radius: 50%;
   background: var(--eyes);
 }
+.eyes_round .face:before,.eyes_round .face:after{width:22%}
+.eyes_narrow .face:before,.eyes_narrow .face:after{height:35%;border-radius:70%}
+.eyes_wide .face:before{left:0}.eyes_wide .face:after{right:0}
 .face:before {
   left: 5%;
 }
