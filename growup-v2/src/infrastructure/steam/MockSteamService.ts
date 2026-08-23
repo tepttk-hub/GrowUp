@@ -7,6 +7,7 @@ export class MockSteamService implements SteamService {
     ['first_job', { id: 'first_job', unlocked: false }],
     ['millionaire', { id: 'millionaire', unlocked: false }],
     ['signature_name_threepeat', { id: 'signature_name_threepeat', unlocked: false }],
+    ['every_event_in_the_multiverse', { id: 'every_event_in_the_multiverse', unlocked: false }],
   ])
 
   isAvailable(): boolean {

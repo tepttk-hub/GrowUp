@@ -54,7 +54,7 @@ export function simulateWellbeing(state: GameState, days: number): GameState {
   const criticalCount = [next.physical, next.mental, next.belonging, next.security, next.purpose].filter(value => value < 25).length
   const healthDelta = (next.physical < 30 ? -1.6 : next.physical > 75 ? .2 : 0) * months
   const happinessDelta = ((average - 50) / 40 - criticalCount * .8) * months
-  const stressDelta = ((60 - next.mental) / 25 + (50 - next.security) / 35 + workLoad * .8 - routine.rest / 80) * months
+  const stressDelta = ((60 - next.mental) / 25 + (50 - next.security) / 35 + workLoad * 1.05 - routine.rest / 80) * months
 
   return {
     ...state,

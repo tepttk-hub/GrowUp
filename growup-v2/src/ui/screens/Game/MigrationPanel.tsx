@@ -8,6 +8,9 @@ import type {
 } from "../../../domain/migration/MigrationDefinition";
 import { CountryFlag } from "../../components/Flag/CountryFlag";
 import styles from "./MigrationPanel.module.css";
+import { citiesFor, cityNameAt } from '../../../domain/world/CityCatalog'
+import { ERA_DEFINITIONS } from '../../../domain/eras/EraDefinition'
+import { MODE_DEFINITIONS, type GameModeId } from '../../../domain/modes/ModeDefinition'
 
 interface Props {
   state: GameState;
@@ -17,6 +20,11 @@ interface Props {
 }
 
 const AVAILABLE_DESTINATIONS = [
+  { id: "egypt", label: "Egito 🇪🇬" },
+  { id: "rome", label: "Roma antiga 🏛️" },
+  { id: "greece", label: "Grécia 🇬🇷" },
+  { id: "persia", label: "Pérsia 🦁" },
+  { id: "england", label: "Inglaterra 🏴" },
   { id: "brazil", label: "Brasil 🇧🇷" },
   { id: "portugal", label: "Portugal 🇵🇹" },
   { id: "usa", label: "Estados Unidos 🇺🇸" },
@@ -27,6 +35,19 @@ const AVAILABLE_DESTINATIONS = [
   { id: "canada", label: "Canadá 🇨🇦" },
   { id: "argentina", label: "Argentina 🇦🇷" },
   { id: "uk", label: "Reino Unido 🇬🇧" },
+  { id: "spain", label: "Espanha 🇪🇸" },
+  { id: "netherlands", label: "Países Baixos 🇳🇱" },
+  { id: "mexico", label: "México 🇲🇽" },
+  { id: "india", label: "Índia 🇮🇳" },
+  { id: "south_africa", label: "África do Sul 🇿🇦" },
+  { id: "south_korea", label: "Coreia do Sul 🇰🇷" },
+  { id: "australia", label: "Austrália 🇦🇺" },
+  { id: "sweden", label: "Suécia 🇸🇪" },
+  { id: "norway", label: "Noruega 🇳🇴" },
+  { id: "poland", label: "Polônia 🇵🇱" },
+  { id: "turkey", label: "Turquia 🇹🇷" },
+  { id: "china", label: "China 🇨🇳" },
+  { id: "russia", label: "Rússia 🇷🇺" },
 ];
 
 const PREHISTORIC_CAMPS = [
@@ -44,8 +65,9 @@ const CITIZENSHIP_LABELS: Record<string, string> = { birth_right: 'Cidadania de 
 const MOTIVE_LABELS: Record<string, string> = { job: 'Trabalho', education: 'Estudos', marriage: 'Casamento', economy: 'Condições de vida', family_reunion: 'Reunião familiar', refugee: 'Refúgio', return: 'Retorno ao país de origem' }
 const MIGRATION_TYPE_LABELS: Record<string, string> = { voluntary: 'Mudança voluntária', forced: 'Deslocamento forçado', permanent: 'Mudança permanente', temporary: 'Mudança temporária', return: 'Retorno' }
 
-export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
+export function MigrationPanel({ state, translate, onUpdateState, disabled }: Props) {
   const [selectedTarget, setSelectedTarget] = useState<string>("");
+  const [selectedCity, setSelectedCity] = useState<string>('');
   const [selectedMotive, setSelectedMotive] = useState<MigrationMotive>("job");
   const [selectedType] = useState<MigrationType>("permanent");
   const [selectedStatus, setSelectedStatus] =
@@ -64,6 +86,13 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
     MigrationService.getNaturalizationEligibility(state);
   const hasWorkOffer = selectedTarget ? state.eventFlags.includes(`foreign_job_offer_${selectedTarget}`) : false;
   const hasStudentEligibility = state.education.isEnrolled && state.education.level === 'higher';
+  const targetCities = selectedTarget ? citiesFor(selectedTarget, state.simulation.currentDate.year) : [];
+  const allowedCountryIds = MODE_DEFINITIONS[state.modeId as GameModeId]?.availableCountryIds ?? ERA_DEFINITIONS.find(era => era.id === state.eraId)?.availableCountryIds ?? [];
+  const allowedDestinations = AVAILABLE_DESTINATIONS.filter(destination => allowedCountryIds.includes(destination.id));
+  const localizedCountry = (countryId: string) => {
+    const translated = translate(`country.${countryId}`)
+    return translated === `country.${countryId}` ? AVAILABLE_DESTINATIONS.find(item => item.id === countryId)?.label.replace(/\s[\u{1F1E6}-\u{1F1FF}]{2}$/u, '') ?? countryId.toUpperCase() : translated
+  }
 
   const currentCountryLabel =
     AVAILABLE_DESTINATIONS.find((d) => d.id === migrationState.currentCountryId)
@@ -76,6 +105,7 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
     if (!selectedTarget || disabled) return;
     const result = MigrationService.migrate(state, {
       targetCountryId: selectedTarget,
+      targetCityId: state.eraId === 'stone_age' ? undefined : selectedCity || targetCities[0]?.id,
       type: selectedType,
       motive: state.eraId === 'stone_age' ? 'economy' : selectedMotive,
       scope: "individual",
@@ -85,6 +115,7 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
     if (result.success && result.newState) {
       onUpdateState(result.newState);
       setSelectedTarget("");
+      setSelectedCity('');
     }
   };
 
@@ -246,17 +277,23 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
           </div>
         )}
         <div className={styles.destinationGrid}>
-          {AVAILABLE_DESTINATIONS.filter(d => d.id !== migrationState.currentCountryId).map(destination => (
-            <button type="button" key={destination.id} className={selectedTarget === destination.id ? styles.destinationActive : ''} disabled={disabled || !migrationEligibility.allowed} onClick={() => setSelectedTarget(destination.id)}>
+          {allowedDestinations.filter(d => d.id !== migrationState.currentCountryId).map(destination => (
+            <button type="button" key={destination.id} className={selectedTarget === destination.id ? styles.destinationActive : ''} disabled={disabled || !migrationEligibility.allowed} onClick={() => { const available = citiesFor(destination.id, state.simulation.currentDate.year); setSelectedTarget(destination.id); setSelectedCity(available[0]?.id ?? ''); }}>
               <CountryFlag countryId={destination.id} alt={`Bandeira: ${destination.label}`} />
-              <strong>{destination.label.replace(/\s[\u{1F1E6}-\u{1F1FF}]{2}$/u, '')}</strong>
+              <strong>{localizedCountry(destination.id)}</strong>
               <span>{selectedTarget === destination.id ? '✓ destino escolhido' : 'Selecionar'}</span>
             </button>
           ))}
         </div>
         <div className={styles.pathwayGrid}>
           <label>
-            <span>2 · Motivo da mudança</span>
+            <span>2 · Cidade de destino</span>
+            <select value={selectedCity} onChange={event => setSelectedCity(event.target.value)} disabled={disabled || !selectedTarget}>
+              {targetCities.map(city => <option key={city.id} value={city.id}>{cityNameAt(city, state.simulation.currentDate.year)}</option>)}
+            </select>
+          </label>
+          <label>
+            <span>3 · Motivo da mudança</span>
             <select
               value={selectedMotive}
               onChange={(e) =>
@@ -273,7 +310,7 @@ export function MigrationPanel({ state, onUpdateState, disabled }: Props) {
             </select>
           </label>
           <label>
-            <span>3 · Autorização necessária</span>
+            <span>4 · Autorização necessária</span>
             <select
               value={selectedStatus}
               onChange={(e) =>

@@ -4,6 +4,7 @@ import { en } from '../localization/en'
 import { es } from '../localization/es'
 import { STEAM_LANGUAGES } from '../localization/SteamLanguages'
 import { de, fr, it as itLocale, ja, ko, ru, zhCN } from '../localization/extendedLocales'
+import { translateOrFallback } from '../localization/TranslationFallback'
 
 describe('Localization', () => {
   it('pt has all required base keys', () => {
@@ -85,5 +86,18 @@ describe('Localization', () => {
       expect(locale['tab.career']).toBeTruthy()
       expect(locale['menu.new_life']).not.toBe(en['menu.new_life'])
     }
+  })
+
+  it('covers every English interface key in all ten launch locales', () => {
+    for (const locale of [pt, en, es, zhCN, de, fr, itLocale, ja, ko, ru]) {
+      const missing = Object.keys(en).filter(key => !locale[key] || locale[key] === key)
+      expect(missing).toEqual([])
+    }
+  })
+
+  it('never exposes a technical translation key to the player', () => {
+    const missing = (key: string) => key
+    expect(translateOrFallback('friend.action.study_together', missing)).toBe('Estudaram juntos')
+    expect(translateOrFallback('timeline.unknown_system.some_value', missing)).not.toContain('.')
   })
 })

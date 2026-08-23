@@ -95,10 +95,13 @@
 .languages b {
   color: #67b4ff;
 }
+.accessibility{display:grid;grid-template-columns:minmax(240px,1.35fr) repeat(3,minmax(170px,1fr));gap:12px;max-width:1120px;margin:0 auto 40px;padding:18px;border:1px solid #31557f;border-radius:14px;background:#0e1b2d}
+.accessibility>div small{color:#7fb7ed;font-weight:800;letter-spacing:.12em}.accessibility h2{margin:4px 0 6px}.accessibility p,.accessibility label small{color:#9fb2c8;line-height:1.4}.accessibility label{display:flex;flex-direction:column;gap:8px;padding:13px;border:1px solid #263b55;border-radius:10px;background:#101d2e}.accessibility select{width:100%;padding:10px;border:1px solid #38516f;border-radius:8px;background:#08111f;color:#fff}.accessibility .toggle{flex-direction:row;align-items:center;justify-content:space-between}.toggle span{display:flex;flex-direction:column;gap:4px}.toggle input{width:22px;height:22px;accent-color:#4d9be8}
 @media (max-width: 900px) {
   .languages {
     grid-template-columns: repeat(2, 1fr);
   }
+  .accessibility{grid-template-columns:1fr 1fr}.accessibility>div{grid-column:1/-1}
 }
 @media (max-width: 520px) {
   .screen {
@@ -110,4 +113,5 @@
   .languages {
     grid-template-columns: 1fr;
   }
+  .accessibility{grid-template-columns:1fr}.accessibility>div{grid-column:auto}
 }

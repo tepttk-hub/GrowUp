@@ -104,6 +104,10 @@ export interface FamilyState {
   inheritanceReceived: number;
   marriedAt?: SimulationDate;
   lastChildBornAt?: SimulationDate;
+  expectingChildAt?: SimulationDate;
+  plannedChildName?: string;
+  expectingMethod?: "biological" | "adoption";
+  custodyArrangement?: "shared" | "player" | "partner";
 }
 
 export interface SimulationState {
@@ -126,6 +130,12 @@ export interface EducationState {
   }>;
   currentCourseId?: string;
   completedCourseIds: string[];
+  clubIds: string[];
+  enrolledAt?: SimulationDate;
+  lastStudyDay?: number;
+  attendanceDays: number;
+  absenceDays: number;
+  failedYears: number;
 }
 
 export type LearningProfile =
@@ -293,6 +303,19 @@ export interface NewsState {
   recentHeadlines: string[];
 }
 
+export interface LegalState {
+  heat: number;
+  underInvestigation: boolean;
+  criminalRecord: boolean;
+  incarceratedUntilDay?: number;
+  convictions: Array<{
+    action: string;
+    occurredAt: SimulationDate;
+    fine: number;
+    sentenceDays: number;
+  }>;
+}
+
 export interface TimelineEntry {
   readonly id: string;
   readonly lifeId: string;
@@ -391,6 +414,7 @@ export interface GameState {
   talents: Record<string, number>;
   world: WorldState;
   news: NewsState;
+  legal: LegalState;
   timeline: TimelineEntry[];
   seenEventIds: string[];
   eventFlags: string[];

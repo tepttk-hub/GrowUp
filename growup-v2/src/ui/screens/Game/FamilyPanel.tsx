@@ -12,6 +12,7 @@ interface Props {
   onStartDating: (npcId: string) => void;
   onMarry: (npcId: string) => void;
   onHaveChild: (name: string) => void;
+  onSeparate: () => void;
   disabled: boolean;
 }
 const relationLabel: Record<string, string> = {
@@ -39,7 +40,7 @@ function FamilyAvatar({ person, currentYear, eraId }: { person: NPC; currentYear
   return <CharacterPortrait appearance={avatar.appearance} gender={avatar.gender} ageYears={avatar.age} eraId={eraId} className={styles.familyAvatar} />
 }
 
-export function FamilyPanel({ state, onStartDating, onMarry, onHaveChild, disabled }: Props) {
+export function FamilyPanel({ state, onStartDating, onMarry, onHaveChild, onSeparate, disabled }: Props) {
   const [childName, setChildName] = useState('');
   const family = state.npcs.filter((npc) =>
     ["parent", "grandparent", "sibling", "partner", "child"].includes(
@@ -50,6 +51,7 @@ export function FamilyPanel({ state, onStartDating, onMarry, onHaveChild, disabl
     (npc) => npc.id === state.relationships.romanticPartnerId,
   );
   const dating = state.npcs.find((npc) => npc.id === state.relationships.datingPartnerId);
+  const expecting = state.family.expectingChildAt;
   const candidates = state.npcs.filter(
     (npc) =>
       npc.status === "alive" &&
@@ -113,11 +115,11 @@ export function FamilyPanel({ state, onStartDating, onMarry, onHaveChild, disabl
             <div>
               <strong>Construir a próxima geração</strong>
               <p>
-                Ter um filho cria um novo personagem persistente e possível
-                herdeiro.
+                {expecting ? `A família está se preparando para ${state.family.plannedChildName}. Chegada prevista: ${expecting.day}/${expecting.month}/${expecting.year}.` : 'Planejar um filho inicia uma gravidez ou adoção coerente com a família. A chegada leva tempo e cria responsabilidades.'}
               </p>
             </div>
-            <div className={styles.candidates}><input value={childName} onChange={(event) => setChildName(event.target.value)} maxLength={30} placeholder="Escolha o nome do bebê" aria-label="Nome do bebê" /><button className="btn btn-primary" disabled={disabled || state.simulation.exactAge.years < 18 || childName.trim().length < 2} onClick={() => { onHaveChild(childName); setChildName(''); }}>Planejar um filho</button></div>
+            <div className={styles.candidates}><input value={childName} onChange={(event) => setChildName(event.target.value)} maxLength={30} placeholder="Escolha o nome do bebê" aria-label="Nome do bebê" disabled={Boolean(expecting)} /><button className="btn btn-primary" disabled={disabled || Boolean(expecting) || state.simulation.exactAge.years < 18 || childName.trim().length < 2} onClick={() => { onHaveChild(childName); setChildName(''); }}>{expecting ? 'Aguardando chegada' : 'Planejar um filho'}</button></div>
+            <button className="btn btn-secondary" disabled={disabled} onClick={onSeparate}>Conversar sobre separação</button>
           </>
         ) : dating ? (
           <><div><strong>Construir o relacionamento</strong><p>Vocês começaram a namorar. Continue interagindo na aba Relações; o pedido exige 18 anos, seis meses de namoro, afinidade 70 e cinco momentos compartilhados.</p></div><button className="btn btn-primary" disabled={disabled || state.simulation.exactAge.years < 18} onClick={() => onMarry(dating.id)}>Fazer pedido a {dating.name}</button></>

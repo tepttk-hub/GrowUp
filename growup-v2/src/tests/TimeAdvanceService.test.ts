@@ -84,10 +84,13 @@ describe('TimeAdvanceService', () => {
         },
       }
       const { result } = advanceTime(endState, 1)
+      const { newState } = advanceTime(endState, 1)
       expect(result.advanced).toBe(false)
       if (!result.advanced) {
         expect(result.reason).toBe('ww2_ended')
       }
+      expect(newState.status).toBe('completed')
+      expect(newState.achievements).toContainEqual(expect.objectContaining({ id: 'ww2_completed' }))
     })
 
     it('clamps the final advance to 1945 and unlocks completion only then', () => {

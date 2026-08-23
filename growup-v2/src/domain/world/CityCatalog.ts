@@ -94,11 +94,15 @@ export function cityNameAt(city: CityDefinition, year: number): string {
 }
 
 export function citiesFor(countryId: string, year: number): CityDefinition[] {
-  return CITY_CATALOG.filter(city => city.countryId === countryId && year >= city.minimumYear && year <= city.maximumYear)
+  const curated = CITY_CATALOG.filter(city => city.countryId === countryId && year >= city.minimumYear && year <= city.maximumYear)
+  return curated.length ? curated : [regionalBirthplace(countryId)]
 }
 
 export function findCity(cityId?: string): CityDefinition | undefined {
-  return cityId ? CITY_CATALOG.find(city => city.id === cityId) : undefined
+  if (!cityId) return undefined
+  const curated = CITY_CATALOG.find(city => city.id === cityId)
+  if (curated) return curated
+  return cityId.startsWith('regional_') ? regionalBirthplace(cityId.slice('regional_'.length)) : undefined
 }
 
 export function pickWeightedCity(countryId: string, year: number, random: () => number = Math.random): CityDefinition | undefined {
@@ -111,4 +115,23 @@ export function pickWeightedCity(countryId: string, year: number, random: () => 
     if (cursor <= 0) return city
   }
   return cities[cities.length - 1]
+}
+
+/**
+ * Some playable countries predate the founding of every curated city in the
+ * catalog. A regional birthplace keeps location data valid without inventing
+ * an anachronistic modern city. It is only offered when no curated city exists.
+ */
+function regionalBirthplace(countryId: string): CityDefinition {
+  return {
+    id: `regional_${countryId}`,
+    name: countryId === 'generic' ? 'Território do clã' : 'Região histórica',
+    countryId,
+    minimumYear: -100_000,
+    maximumYear: CURRENT_YEAR,
+    populationWeight: 1,
+    costOfLiving: 50,
+    opportunity: 50,
+    description: 'Origem regional compatível com o país e o período histórico.',
+  }
 }

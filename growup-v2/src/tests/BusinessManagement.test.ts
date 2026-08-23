@@ -8,7 +8,8 @@ const adult = () => {
     ...state,
     simulation: { ...state.simulation, currentDate: { year: 2020, month: 2, day: 3 }, exactAge: { years: 30, months: 0, days: 0 } },
     finances: { ...state.finances, balance: 300_000 },
-    career: { ...state.career, jobId: 'job-accounting', salary: 4_500, monthsInRole: 24 },
+    career: { ...state.career, jobId: 'job-accounting', salary: 4_500, monthsInRole: 48, experience: 48 },
+    skills: { skills: { programming: { level: 40, xp: 0 } } },
   }
 }
 
@@ -36,5 +37,12 @@ describe('Business management', () => {
     const result = startPlayerBusiness(unemployed, { name: 'Sem Atalho', starterId: 'services' })
     expect(result.success).toBe(false)
     expect(result.reason).toContain('emprego')
+  })
+
+  it('requires enough experience for the selected business model', () => {
+    const inexperienced = { ...adult(), career: { ...adult().career, experience: 3 } }
+    const result = startPlayerBusiness(inexperienced, { name: 'Com Pressa', starterId: 'services' })
+    expect(result.success).toBe(false)
+    expect(result.reason).toContain('12 meses')
   })
 })

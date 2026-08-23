@@ -2,6 +2,8 @@ import { v4 as uuidv4 } from 'uuid'
 import type { GameState, TravelComfort, TravelPurpose, TravelState } from '../../domain/GameState'
 import { COMFORT_MULTIPLIER, TRAVEL_DESTINATIONS } from '../../domain/travel/TravelDefinition'
 import { formatMoney } from './EconomyPresentationService'
+import { applyBalanceDelta } from '../../domain/finances/FinanceRules'
+import { advanceTime } from './TimeAdvanceService'
 
 const clamp = (value: number) => Math.max(0, Math.min(100, value))
 
@@ -57,6 +59,8 @@ export function getTripDistance(state: GameState, destinationId: string): number
 }
 
 export function getTravelEligibility(state: GameState, companionNpcId?: string): { allowed: boolean; reason?: string } {
+  if ((state.legal?.incarceratedUntilDay ?? 0) > state.simulation.dayOfSimulation) return { allowed: false, reason: 'Você não pode viajar enquanto cumpre uma sentença.' }
+  if (state.legal?.underInvestigation) return { allowed: false, reason: 'Uma investigação em andamento restringe viagens.' }
   const age = state.simulation.exactAge.years
   if (age < 5) return { allowed: false, reason: 'Bebês e crianças pequenas viajam apenas em eventos familiares, nunca por decisão independente.' }
   if (age >= 18) return { allowed: true }
@@ -129,16 +133,18 @@ export function takeTrip(state: GameState, input: PlanTripInput, random: () => n
   } as const
   const countriesVisited = travel.countriesVisited.includes(destination.countryId) ? travel.countriesVisited : [...travel.countriesVisited, destination.countryId]
   const npcs = companion ? state.npcs.map(npc => npc.id === companion.id ? { ...npc, affinity: clamp(npc.affinity + (outcome === 'difficult' ? -2 : 8)) } : npc) : state.npcs
-  return {
-    success: true,
-    state: {
+  const tripState: GameState = {
       ...state,
       character: { ...state.character, attributes: { ...state.character.attributes, happiness: clamp(state.character.attributes.happiness + happinessGain), stress: clamp(state.character.attributes.stress + stressDelta), energy: clamp(state.character.attributes.energy - Math.max(4, input.durationDays / 3)) } },
-      finances: { ...state.finances, balance: state.finances.balance - cost, annualExpenses: state.finances.annualExpenses + cost, transactions: [...state.finances.transactions, { date: { ...state.simulation.currentDate }, description: `travel.${destination.id}`, amount: -cost, type: 'expense' }] },
+      finances: { ...state.finances, balance: applyBalanceDelta(state.finances.balance, -cost, state.simulation.exactAge.years), annualExpenses: state.finances.annualExpenses + cost, transactions: [...state.finances.transactions, { date: { ...state.simulation.currentDate }, description: `Viagem para ${destination.name}`, amount: -cost, type: 'expense' }] },
       travel: { history: [...travel.history, record], countriesVisited, totalDistance: travel.totalDistance + estimate.distance, cooldownUntilDay: state.simulation.dayOfSimulation + 30 },
       npcs,
+      relationships: companion ? { ...state.relationships, records: state.relationships.records.map(relationship => relationship.npcId === companion.id ? { ...relationship, affinity: clamp(relationship.affinity + (outcome === 'difficult' ? -2 : 8)), lastInteraction: { ...state.simulation.currentDate } } : relationship) } : state.relationships,
       eventFlags: [...new Set([...state.eventFlags, 'recent_travel', `visited_${destination.countryId}`, `trip_outcome_${outcome}`])],
       timeline: [...state.timeline, { id: uuidv4(), lifeId: state.lifeId, occurredAt: { ...state.simulation.currentDate }, category: 'travel', titleKey: `${destination.icon} Viagem para ${destination.name}`, descriptionKey: outcome === 'great' ? 'Uma experiência inesquecível.' : outcome === 'difficult' ? 'A viagem trouxe imprevistos e histórias.' : 'A viagem correu bem e ampliou seus horizontes.', metadata: { destinationId: destination.id, purpose: input.purpose, comfort: input.comfort, cost, companionNpcId: companion?.id, outcome } }],
-    },
   }
+  // A trip consumes actual simulation time, so work, study, company results,
+  // wellbeing and family life continue instead of the character teleporting.
+  const elapsed = advanceTime(tripState, record.durationDays, true).newState
+  return { success: true, state: elapsed }
 }

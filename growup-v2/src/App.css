@@ -1,6 +1,5 @@
 @import './ui/styles/tokens.css';
 @import './ui/styles/components.css';
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&family=Cinzel+Decorative:wght@400;700;900&display=swap');
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -19,6 +18,12 @@ html, body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+html[data-text-scale='large'] { font-size: 18px; }
+html[data-text-scale='extra-large'] { font-size: 20px; }
+html[data-contrast='high'] { --color-text-primary: #ffffff; --color-text-secondary: #e6edf7; --color-bg-primary: #02060b; }
+html[data-contrast='high'] button, html[data-contrast='high'] input, html[data-contrast='high'] select { border-width: 2px !important; }
+html[data-motion='reduced'] *, html[data-motion='reduced'] *::before, html[data-motion='reduced'] *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.001ms !important; }
 
 #root {
   width: 100vw;

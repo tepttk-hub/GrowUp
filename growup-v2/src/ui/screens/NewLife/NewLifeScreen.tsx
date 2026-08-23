@@ -11,6 +11,7 @@ import { EYE_COLORS, HAIR_COLORS, hairStylesForGender, SKIN_COLORS } from "../..
 import type { CharacterAppearance, Gender } from "../../../domain/GameState";
 import styles from "./NewLifeScreen.module.css";
 import { citiesFor, cityNameAt, findCity } from "../../../domain/world/CityCatalog";
+import { formatYear } from "../../../domain/time/SimulationDate";
 
 const WW2_COUNTRIES = MODE_DEFINITIONS.ww2.availableCountryIds ?? [];
 const MODE_INFO = {
@@ -48,10 +49,10 @@ const ERA_ICONS: Record<string, string> = {
   contemporary_age: "◈",
 };
 const CLASS_INFO: Record<string, { icon: string; detail: string }> = {
-  poor: { icon: "🌾", detail: "Poucos recursos, grandes desafios" },
-  middle: { icon: "🏠", detail: "Estabilidade e oportunidades" },
-  wealthy: { icon: "💎", detail: "Conforto e muitas portas abertas" },
-  nobility: { icon: "♕", detail: "Prestígio, deveres e privilégios" },
+  poor: { icon: "🌾", detail: "Origem simples; carteira pessoal começa em zero" },
+  middle: { icon: "🏠", detail: "Família estável; carteira pessoal começa em zero" },
+  wealthy: { icon: "💎", detail: "Rede privilegiada; carteira pessoal começa em zero" },
+  nobility: { icon: "♕", detail: "Prestígio familiar; carteira pessoal começa em zero" },
 };
 const FAMILY_INFO: Record<string, { icon: string; detail: string }> = {
   small: { icon: "👪", detail: "Poucos parentes e laços próximos" },
@@ -147,11 +148,6 @@ const FAMOUS_CHARACTERS: Array<{
   },
 ];
 
-function formatHistoricalYear(year: number) {
-  return year < 0
-    ? `${Math.abs(year).toLocaleString("pt-BR")} a.C.`
-    : year.toLocaleString("pt-BR");
-}
 function getEraQuickChips(eraId: string) {
   const chips: Record<string, Array<{ label: string; year: number }>> = {
     stone_age: [
@@ -199,12 +195,14 @@ interface Props {
 }
 
 export function NewLifeScreen({ onNavigate }: Props) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const formatHistoricalYear = (year: number) => formatYear(year, i18n.language);
   const { newLife, loadEvents } = useGameStore();
   const requestedEraId = typeof sessionStorage !== "undefined" ? sessionStorage.getItem("growalife_newlife_era") : null;
+  const requestedModeId = typeof sessionStorage !== "undefined" ? sessionStorage.getItem("growalife_newlife_mode") : null;
   const requestedEra = ERA_DEFINITIONS.find((item) => item.id === requestedEraId) ?? ERA_DEFINITIONS.find((item) => item.id === "contemporary_age")!;
   const [draft, setDraft] = useState<NewLifeDraftState>({
-    selectedModeId: "normal",
+    selectedModeId: requestedModeId === 'random' ? 'random' : 'normal',
     custom: {
       name: "",
       gender: "male",
@@ -228,6 +226,7 @@ export function NewLifeScreen({ onNavigate }: Props) {
   });
   const [famousSearch, setFamousSearch] = useState("");
   const [countrySearch, setCountrySearch] = useState("");
+  const [creationStep, setCreationStep] = useState<0 | 1 | 2>(0);
   const era = useMemo(
     () =>
       ERA_DEFINITIONS.find((item) => item.id === draft.custom.eraId) ??
@@ -390,12 +389,13 @@ export function NewLifeScreen({ onNavigate }: Props) {
                 className={
                   draft.selectedModeId === mode ? styles.activeMode : ""
                 }
-                onClick={() =>
+                onClick={() => {
+                  setCreationStep(0);
                   setDraft((previous) => ({
                     ...previous,
                     selectedModeId: mode,
-                  }))
-                }
+                  }));
+                }}
               >
                 <i>{info.icon}</i>
                 <span>
@@ -437,7 +437,7 @@ export function NewLifeScreen({ onNavigate }: Props) {
                     : draft.custom.eraId
               }
               className={styles.avatarPortrait}
-              ageYears={draft.selectedModeId === "famous" ? famous.previewAge : 0}
+              ageYears={draft.selectedModeId === "famous" ? famous.previewAge : draft.selectedModeId === "ww2" ? 18 : 0}
             />
             <div className={styles.flagSeal}>
               <CountryFlag
@@ -453,6 +453,7 @@ export function NewLifeScreen({ onNavigate }: Props) {
               <span>{formatHistoricalYear(previewYear)}</span>
               <i /> <span>{previewEra}</span>
             </p>
+            {draft.selectedModeId === "ww2" && <p className={styles.cityPreview}>18 anos · 1º de janeiro de 1939</p>}
             {draft.selectedModeId === "normal" && (
               <p className={styles.cityPreview}>{draft.custom.randomCity ? "Cidade sorteada ao nascer" : selectedCity ? cityNameAt(selectedCity, draft.custom.birthYear) : "Escolha uma cidade"}</p>
             )}
@@ -496,7 +497,19 @@ export function NewLifeScreen({ onNavigate }: Props) {
         <section className={styles.builder}>
           {draft.selectedModeId === "normal" && (
             <>
-              <section className={styles.chapter}>
+              <nav className={styles.wizardNav} aria-label="Etapas da criação">
+                {[["01", "Identidade"], ["02", "Origem"], ["03", "Família"]].map(([number, label], index) => (
+                  <button
+                    key={number}
+                    className={creationStep === index ? styles.wizardActive : creationStep > index ? styles.wizardDone : ""}
+                    onClick={() => setCreationStep(index as 0 | 1 | 2)}
+                  >
+                    <b>{creationStep > index ? "✓" : number}</b>
+                    <span>{label}</span>
+                  </button>
+                ))}
+              </nav>
+              {creationStep === 0 && <section className={styles.chapter}>
                 <header>
                   <b>01</b>
                   <div>
@@ -594,9 +607,9 @@ export function NewLifeScreen({ onNavigate }: Props) {
                     </div>
                   </div>
                 </div>
-              </section>
+              </section>}
 
-              <section className={styles.chapter}>
+              {creationStep === 1 && <section className={styles.chapter}>
                 <header>
                   <b>02</b>
                   <div>
@@ -726,9 +739,9 @@ export function NewLifeScreen({ onNavigate }: Props) {
                   </div>}
                   <p className={styles.cityImpact}>A cidade influencia custo de vida, oportunidades e acontecimentos locais. No sorteio, cidades maiores têm mais chance sem excluir cidades menores.</p>
                 </div>
-              </section>
+              </section>}
 
-              <section className={styles.chapter}>
+              {creationStep === 2 && <section className={styles.chapter}>
                 <header>
                   <b>03</b>
                   <div>
@@ -776,7 +789,7 @@ export function NewLifeScreen({ onNavigate }: Props) {
                     </button>
                   ))}
                 </div>
-              </section>
+              </section>}
             </>
           )}
 
@@ -914,8 +927,8 @@ export function NewLifeScreen({ onNavigate }: Props) {
       </div>
 
       <footer className={styles.footer}>
-        <button className={styles.cancel} onClick={() => onNavigate("menu")}>
-          Cancelar
+        <button className={styles.cancel} onClick={() => draft.selectedModeId === "normal" && creationStep > 0 ? setCreationStep((creationStep - 1) as 0 | 1) : onNavigate("menu")}>
+          {draft.selectedModeId === "normal" && creationStep > 0 ? "← Etapa anterior" : "Cancelar"}
         </button>
         <div>
           <small>PRONTO PARA COMEÇAR?</small>
@@ -924,11 +937,11 @@ export function NewLifeScreen({ onNavigate }: Props) {
           </strong>
         </div>
         <button
-          id="btn-start-life"
+          id={draft.selectedModeId !== "normal" || creationStep === 2 ? "btn-start-life" : undefined}
           className={styles.start}
-          onClick={startLife}
+          onClick={() => draft.selectedModeId === "normal" && creationStep < 2 ? setCreationStep((creationStep + 1) as 1 | 2) : startLife()}
         >
-          <span>COMEÇAR ESTA VIDA</span>
+          <span>{draft.selectedModeId === "normal" && creationStep < 2 ? "PRÓXIMA ETAPA" : "COMEÇAR ESTA VIDA"}</span>
           <b>→</b>
         </button>
       </footer>

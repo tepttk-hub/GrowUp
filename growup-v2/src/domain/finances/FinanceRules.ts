@@ -18,6 +18,14 @@ export const STARTING_BALANCE_RANGES: Record<SocialClassId, StartingBalanceRange
   nobility: { minimum: 500_000, maximum: 3_000_000 },
 }
 
+/** Single configurable floor used by every system that can change money. */
+export const MINIMUM_ADULT_BALANCE = -500
+
+export function applyBalanceDelta(current: number, delta: number, ageYears: number): number {
+  const floor = ageYears < 18 ? 0 : MINIMUM_ADULT_BALANCE
+  return Math.max(floor, current + delta)
+}
+
 export function rollStartingBalance(
   socialClass: SocialClassId,
   random: () => number = Math.random,

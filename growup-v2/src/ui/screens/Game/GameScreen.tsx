@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useGameStore } from "../../../state/gameStore";
-import { formatDate } from "../../../domain/time/SimulationDate";
+import { formatDate, formatYear } from "../../../domain/time/SimulationDate";
 import { formatExactAge } from "../../../domain/time/ExactAge";
 import type { GameModeId } from "../../../domain/modes/ModeDefinition";
 import { EventModal } from "../../components/Modal/EventModal";
@@ -33,6 +33,7 @@ import {
 } from "../../../application/services/EconomyPresentationService";
 import { getLifeGuidance } from "../../../application/services/LifeGuidanceService";
 import { cityNameAt, findCity } from "../../../domain/world/CityCatalog";
+import { translateOrFallback } from "../../../localization/TranslationFallback";
 
 const STAT_CONFIG = [
   { key: "health", icon: "❤️", color: "health" as const },
@@ -106,7 +107,10 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
     enrollEducation,
     leaveEducation,
     studyEducation,
+    skipEducationDay,
     takeExamAction,
+    changeEducationCourseAction,
+    joinEducationClubAction,
     nextPlayableEventAction,
     footballShotAction,
     applyForVacancy,
@@ -120,9 +124,11 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
     retireAction,
     takeTripAction,
     interactWithNpc,
+    messageNpcAction,
     marryCharacter,
     startDatingCharacter,
     haveChildAction,
+    separateCharacter,
     performActivityAction,
     setRoutinePresetAction,
     startBusinessAction,
@@ -131,10 +137,12 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
     meetNewPersonAction,
     performCivicAction,
     changeAppearanceAction,
+    continueAsHeirAction,
     lastError,
   } = useGameStore();
   const [activeTab, setActiveTab] = useState<GameTab>("timeline");
   const [timelineFilter, setTimelineFilter] = useState<"all" | "story" | "people" | "progress">("all");
+  const [tutorialHidden, setTutorialHidden] = useState(() => typeof localStorage !== 'undefined' && localStorage.getItem('growalife_tutorial_hidden') === '1');
   const [isFullscreen, setIsFullscreen] = useState(
     FullscreenService.isFullscreen(),
   );
@@ -228,29 +236,8 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
         activity: "⚡",
       }) as Record<string, string>
     )[category] ?? "•";
-  const timelineText = (value: string) => {
-    const translated = t(value);
-    if (translated !== value) return translated;
-    const known: Record<string, string> = {
-      "timeline.citizenship.title": "Nova cidadania adquirida",
-      "timeline.citizenship.description":
-        "Você concluiu o processo e passou a ter uma nova cidadania.",
-      "friend.action.study_together": "Estudo em conjunto",
-      "friend.action.study": "Estudo em conjunto",
-      "friend.action.play": "Tempo de lazer juntos",
-      "friend.action.invite_club": "Convite para um grupo",
-    };
-    if (known[value]) return known[value];
-    if (/^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$/i.test(value)) {
-      const readable = value.split(".").at(-1)?.replaceAll("_", " ") ?? value;
-      return readable.charAt(0).toUpperCase() + readable.slice(1);
-    }
-    return value;
-  };
-  const formatYearLabel = (year: number) =>
-    year < 0
-      ? `${Math.abs(year).toLocaleString("pt-BR")} a.C.`
-      : year.toLocaleString("pt-BR");
+  const timelineText = (value: string) => translateOrFallback(value, t);
+  const formatYearLabel = (year: number) => formatYear(year, i18n.language);
   const tabGroups = isPrehistoric
     ? TAB_GROUPS.map((group) => ({
         ...group,
@@ -273,18 +260,18 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
     : TAB_GROUPS;
 
   return (
-    <div className={styles.container}>
+    <div className={styles.container} data-era={isWW2 ? "ww2" : state.eraId}>
       {/* HEADER PRINCIPAL REORGANIZADO */}
       <header className={styles.dashboardTopbar}>
         <div
           className={styles.brandGroup}
           onClick={() => onNavigate("menu")}
-          title="Voltar ao Menu Principal"
+          title={t("nav.back_to_menu")}
         >
           <div className={styles.brandBadge}>
-            G<span>L</span>
+            <b>G</b><i>◆</i>
           </div>
-          <span className={styles.brandTitle}>GROW A LIFE</span>
+          <span className={styles.brandCopy}><span className={styles.brandTitle}>GROW A LIFE</span><small>UMA VIDA · INFINITOS CAMINHOS</small></span>
         </div>
 
         <div className={styles.topbarIdentity}>
@@ -306,23 +293,22 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
               <span className={styles.topbarName}>{fullName}</span>
               <span className={styles.topbarAgeBadge}>
                 {state.simulation.exactAge.years}{" "}
-                {state.simulation.exactAge.years === 1 ? "ano" : "anos"}
+                {state.simulation.exactAge.years === 1 ? t("age.year") : t("age.years")}
               </span>
             </div>
             <div className={styles.topbarMeta}>
               <span>
-                📅 Ano {formatYearLabel(state.simulation.currentDate.year)}
+                📅 {t("game.year")} {formatYearLabel(state.simulation.currentDate.year)}
               </span>
               <span>📍 {locationLabel}</span>
             </div>
           </div>
         </div>
 
-        <div className={styles.topbarBadges}>
-          {state.eraId && (
-            <span className="badge badge-gold">{t(`era.${state.eraId}`)}</span>
-          )}
-          <span className="badge badge-blue">{t(`mode.${modeId}`)}</span>
+        <div className={styles.currentMoment}>
+          <small>{t("game.current_moment")}</small>
+          <strong>{formatDate(state.simulation.currentDate, i18n.language)}</strong>
+          <span>{formatExactAge(state.simulation.exactAge, i18n.language)}</span>
         </div>
 
         <div className={styles.topbarUtilities}>
@@ -332,7 +318,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
               FullscreenService.toggleFullscreen().then(setIsFullscreen)
             }
             title={
-              isFullscreen ? "Sair de Tela Cheia (F11)" : "Tela Cheia (F11)"
+              isFullscreen ? t("game.fullscreen.exit") : t("game.fullscreen.enter")
             }
           >
             {isFullscreen ? "🗗" : "⛶"}
@@ -340,14 +326,14 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
           <button
             className={styles.topbarBtn}
             onClick={() => onNavigate("settings")}
-            title="Configurações (⚙)"
+            title={t("menu.settings")}
           >
             ⚙️
           </button>
           <button
             className={styles.topbarBtn}
             onClick={() => onNavigate("menu")}
-            title="Menu Inicial"
+            title={t("nav.menu")}
           >
             🏠
           </button>
@@ -384,25 +370,21 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
               <section className={styles.lifeEnded}>
                 <span>🕯️</span>
                 <div>
-                  <small>FIM DA VIDA</small>
+                  <small>{t("game.life_end.eyebrow")}</small>
                   <h2>
-                    {fullName} faleceu aos{" "}
-                    {state.lifeEnd?.age ?? state.simulation.exactAge.years}{" "}
-                    {(state.lifeEnd?.age ?? state.simulation.exactAge.years) ===
-                    1
-                      ? "ano"
-                      : "anos"}
+                    {t("game.life_end.title", { name: fullName, age: state.lifeEnd?.age ?? state.simulation.exactAge.years })}
                   </h2>
                   <p>
-                    {state.lifeEnd?.description ?? "Esta vida chegou ao fim."}
+                    {state.lifeEnd?.description ?? t("game.life_end.description")}
                   </p>
                 </div>
                 <button
                   className="btn btn-primary"
                   onClick={() => onNavigate("menu")}
                 >
-                  Voltar ao menu
+                  {t("nav.back_to_menu")}
                 </button>
+                {state.family.heirId && state.npcs.some(npc => npc.id === state.family.heirId && npc.status === 'alive') && <button className="btn btn-secondary" onClick={continueAsHeirAction}>{t('game.legacy.continue')}</button>}
               </section>
             )}
 
@@ -414,12 +396,19 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                 translations={t}
               />
             )}
+            {!tutorialHidden && activeTab === 'timeline' && !state.pendingEvent && (
+              <aside className={styles.tutorialCard}>
+                <span>🌱</span>
+                <div><strong>{t('game.tutorial.title')}</strong><p>{t('game.tutorial.body')}</p></div>
+                <button onClick={() => { localStorage.setItem('growalife_tutorial_hidden', '1'); setTutorialHidden(true); }}>{t('game.tutorial.dismiss')}</button>
+              </aside>
+            )}
             <div className={styles.tabContent}>
               {activeTab === "timeline" && (
                 <div className={styles.timeline}>
                   <div className={styles.timelineHeader}>
-                    <div><span>MEMÓRIAS DE UMA VIDA</span><h3>Histórico & Linha do Tempo</h3></div>
-                    <span className={styles.timelineCount}>{timelineEntries.length} de {state.timeline.length} registros</span>
+                    <div><span>{t("game.timeline.eyebrow")}</span><h3>{t("game.timeline.title")}</h3></div>
+                    <span className={styles.timelineCount}>{t("game.timeline.count", { shown: timelineEntries.length, total: state.timeline.length })}</span>
                   </div>
                   <section className={styles.lifeObjective}>
                     <span>🧭</span>
@@ -440,11 +429,11 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                       ))}
                     </ol>
                   </section>
-                  <nav className={styles.timelineFilters} aria-label="Filtros da linha do tempo">
-                    <button className={timelineFilter === "all" ? styles.timelineFilterActive : ""} onClick={() => setTimelineFilter("all")}>Tudo</button>
-                    <button className={timelineFilter === "story" ? styles.timelineFilterActive : ""} onClick={() => setTimelineFilter("story")}>📖 História</button>
-                    <button className={timelineFilter === "people" ? styles.timelineFilterActive : ""} onClick={() => setTimelineFilter("people")}>💬 Pessoas</button>
-                    <button className={timelineFilter === "progress" ? styles.timelineFilterActive : ""} onClick={() => setTimelineFilter("progress")}>🏆 Progresso</button>
+                  <nav className={styles.timelineFilters} aria-label={t("game.timeline.filters")}>
+                    <button className={timelineFilter === "all" ? styles.timelineFilterActive : ""} onClick={() => setTimelineFilter("all")}>{t("game.timeline.filter.all")}</button>
+                    <button className={timelineFilter === "story" ? styles.timelineFilterActive : ""} onClick={() => setTimelineFilter("story")}>📖 {t("game.timeline.filter.story")}</button>
+                    <button className={timelineFilter === "people" ? styles.timelineFilterActive : ""} onClick={() => setTimelineFilter("people")}>💬 {t("game.timeline.filter.people")}</button>
+                    <button className={timelineFilter === "progress" ? styles.timelineFilterActive : ""} onClick={() => setTimelineFilter("progress")}>🏆 {t("game.timeline.filter.progress")}</button>
                   </nav>
                   {timelineEntries.length === 0 ? (
                     <p className={styles.empty}>{t("game.timeline.empty")}</p>
@@ -452,13 +441,11 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                     timelineGroups.map((group) => (
                       <section className={styles.yearChapter} key={group.year}>
                         <header>
-                          <span>ANO</span>
+                          <span>{t("game.year").toUpperCase()}</span>
                           <strong>
-                            {group.year < 0
-                              ? `${Math.abs(group.year)} a.C.`
-                              : group.year}
+                            {formatYearLabel(group.year)}
                           </strong>
-                          <small>{group.entries.length} marco(s)</small>
+                          <small>{t("game.timeline.milestones", { count: group.entries.length })}</small>
                         </header>
                         <div>
                           {group.entries.map((entry) => (
@@ -494,7 +481,10 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                   onEnroll={enrollEducation}
                   onLeave={leaveEducation}
                   onStudy={studyEducation}
+                  onSkip={skipEducationDay}
                   onExam={takeExamAction}
+                  onChangeCourse={changeEducationCourseAction}
+                  onJoinClub={joinEducationClubAction}
                   disabled={controlsDisabled}
                 />
               )}
@@ -590,6 +580,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                 <RelationshipsPanel
                   state={state}
                   onAction={interactWithNpc}
+                  onMessage={messageNpcAction}
                   disabled={controlsDisabled}
                 />
               )}
@@ -608,6 +599,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                   onStartDating={startDatingCharacter}
                   onMarry={marryCharacter}
                   onHaveChild={haveChildAction}
+                  onSeparate={separateCharacter}
                   disabled={controlsDisabled}
                 />
               )}
@@ -648,7 +640,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
               {activeTab === "news" && <NewsPanel state={state} t={t} />}
             </div>
 
-            {lastError && <div className={styles.error}>{lastError}</div>}
+            {lastError && <div className={styles.error}>{timelineText(lastError)}</div>}
           </main>
 
           {/* CONTROLE DE TEMPO NO RODAPÉ */}
@@ -680,8 +672,8 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                 >
                   ▶{" "}
                   {state.career.jobId === "football_player"
-                    ? "Próxima partida"
-                    : "Fazer prova anual"}
+                    ? t("game.next_match")
+                    : t("game.annual_exam")}
                 </button>
               )}
               {isWW2 ? (
@@ -737,8 +729,8 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
         <aside className={styles.rightRail}>
           <section>
             <header>
-              <span>STATUS</span>
-              <b>{state.status === "active" ? "● Vivo" : state.status}</b>
+              <span>{t("game.stats")}</span>
+              <b>{state.status === "active" ? `● ${t("game.status.alive")}` : t(`game.status.${state.status}`)}</b>
             </header>
             {STAT_CONFIG.map((stat) => (
               <div className={styles.railStat} key={stat.key}>
@@ -752,39 +744,42 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                     ],
                   )}
                 </strong>
+                <i className={styles.railStatTrack}>
+                  <u style={{ width: `${Math.round(state.character.attributes[stat.key as keyof typeof state.character.attributes])}%` }} />
+                </i>
               </div>
             ))}
             <button
               className={`${styles.railBalance} ${styles[getLifePressure(state)]}`}
               onClick={() => setActiveTab("activities")}
-              title="Média de corpo, mente, pertencimento, segurança e propósito"
+              title={t("game.balance.description")}
             >
-              <span><b>🧭 Equilíbrio da vida</b><small>Corpo · mente · vínculos · segurança · propósito</small></span>
+              <span><b>🧭 {t("game.balance.title")}</b><small>{t("game.balance.axes")}</small></span>
               <strong>{getWellbeingAverage(state.wellbeing).toFixed(0)}%</strong>
             </button>
           </section>
           <section>
             <header>
-              <span>FINANÇAS</span>
+              <span>{t("game.finances")}</span>
             </header>
             <strong className={styles.railMoney}>
               {formatMoney(state, state.finances.balance)}
             </strong>
-            <small>{getCurrencyProfile(state).label} · residência atual</small>
+            <small>{getCurrencyProfile(state).label} · {t("game.current_residence")}</small>
             <div className={styles.railSplit}>
               <span>
-                Entradas
+                {t("game.income")}
                 <b>{formatMoney(state, state.finances.annualIncome, true)}</b>
               </span>
               <span>
-                Saídas
+                {t("game.expenses")}
                 <b>{formatMoney(state, state.finances.annualExpenses, true)}</b>
               </span>
             </div>
           </section>
           <section>
             <header>
-              <span>RELAÇÕES</span>
+              <span>{t("game.relationships")}</span>
             </header>
             {recentRelationship ? (
               <div className={styles.railPerson}>
@@ -795,43 +790,17 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                 <span>
                   <b>{recentRelationship.name}</b>
                   <small>
-                    {recentRelationship.relation} · afinidade{" "}
+                    {recentRelationship.relation} · {t("game.affinity")} {" "}
                     {Math.round(recentRelationship.affinity)}
                   </small>
                 </span>
               </div>
             ) : (
-              <p>Ainda não há amizades. Elas surgem com idade e convivência.</p>
+              <p>{t("game.relationships.empty")}</p>
             )}
             <button onClick={() => setActiveTab("relationships")}>
-              Abrir relações
+              {t("game.relationships.open")}
             </button>
-          </section>
-          <section className={styles.railMilestone}>
-            <header>
-              <span>{guidance.chapter}</span>
-            </header>
-            <strong className={styles.guidanceHeadline}>
-              {guidance.headline}
-            </strong>
-            <div className={styles.guidanceGoals}>
-              {guidance.goals.map((goal) => (
-                <button
-                  key={goal.id}
-                  onClick={() => setActiveTab(goal.destination)}
-                >
-                  <span>{goal.icon}</span>
-                  <i>
-                    <b>{goal.title}</b>
-                    <small>{goal.detail}</small>
-                    <em>
-                      <u style={{ width: `${goal.progress}%` }} />
-                    </em>
-                  </i>
-                  <strong>{goal.progress}%</strong>
-                </button>
-              ))}
-            </div>
           </section>
         </aside>
       </div>

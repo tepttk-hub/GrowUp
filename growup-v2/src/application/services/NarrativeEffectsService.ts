@@ -36,5 +36,22 @@ export function applyNarrativeWorldEffects(state: GameState, choice: EventChoice
   let nextState: GameState = { ...state, npcs, contacts, narrative, reputations }
   if (effects.createVenture) nextState = createPlayerVenture(nextState, effects.createVenture.name, effects.createVenture.industry, effects.createVenture.capital)
   if (effects.companyChange) nextState = { ...nextState, world: { ...nextState.world, companies: nextState.world.companies.map(company => company.id === effects.companyChange!.companyId ? { ...company, cash: company.cash + (effects.companyChange!.cash ?? 0), reputation: clamp(company.reputation + (effects.companyChange!.reputation ?? 0)), health: Math.max(0, Math.min(100, company.health + (effects.companyChange!.health ?? 0))) } : company) } }
+  if (effects.relationshipTransition) {
+    const transition = effects.relationshipTransition
+    const dating = transition.status === 'dating'
+    const partnered = transition.status === 'partner'
+    nextState = {
+      ...nextState,
+      relationships: {
+        ...nextState.relationships,
+        datingPartnerId: dating ? transition.npcId : null,
+        datingStartedAt: dating ? { ...nextState.simulation.currentDate } : undefined,
+        romanticPartnerId: partnered ? transition.npcId : transition.status === 'separated' ? null : nextState.relationships.romanticPartnerId,
+        records: nextState.relationships.records.map(record => record.npcId === transition.npcId ? { ...record, type: partnered ? 'partner' : transition.status === 'separated' ? 'friend' : record.type, lastInteraction: { ...nextState.simulation.currentDate } } : record),
+      },
+      family: partnered ? { ...nextState.family, marriedAt: { ...nextState.simulation.currentDate }, custodyArrangement: undefined } : transition.status === 'separated' ? { ...nextState.family, marriedAt: undefined, expectingChildAt: undefined, plannedChildName: undefined, expectingMethod: undefined, custodyArrangement: nextState.npcs.some(npc => npc.relation === 'child' && npc.status === 'alive') ? 'shared' : undefined } : nextState.family,
+      npcs: nextState.npcs.map(npc => npc.id === transition.npcId ? { ...npc, relation: partnered ? 'partner' as const : transition.status === 'separated' ? 'friend' as const : npc.relation, partnerId: partnered ? nextState.lifeId : transition.status === 'separated' ? null : npc.partnerId } : npc),
+    }
+  }
   return nextState
 }

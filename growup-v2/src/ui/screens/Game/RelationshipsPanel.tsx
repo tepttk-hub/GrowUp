@@ -6,10 +6,12 @@ import {
 } from "../../../domain/relationships/RelationshipDefinition";
 import { friendshipStage } from "../../../application/services/RelationshipService";
 import styles from "./RelationshipsPanel.module.css";
+import { CharacterPortrait } from "../../components/Character/CharacterPortrait";
 
 interface Props {
   state: GameState;
   onAction: (npcId: string, action: FriendAction) => void;
+  onMessage: (npcId: string, message: string) => string;
   disabled: boolean;
 }
 const relationName: Record<string, string> = {
@@ -76,7 +78,14 @@ const memoryName: Record<string, string> = {
   end_friendship: "Você encerrou a amizade",
 };
 
-export function RelationshipsPanel({ state, onAction, disabled }: Props) {
+function sharedMemoryName(eventId: string) {
+  if (eventId.startsWith("family.birth.")) return "Você passou a fazer parte desta família";
+  if (eventId.startsWith("conversation.")) return "Vocês tiveram uma conversa importante";
+  return memoryName[eventId.replace("friend.action.", "")] ??
+    "Vocês viveram um momento importante juntos";
+}
+
+export function RelationshipsPanel({ state, onAction, onMessage, disabled }: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(
     state.npcs[0]?.id ?? null,
   );
@@ -88,6 +97,8 @@ export function RelationshipsPanel({ state, onAction, disabled }: Props) {
   const selectedRecord = selected
     ? state.relationships.records.find((record) => record.npcId === selected.id)
     : undefined;
+  const [message, setMessage] = useState("");
+  const [lastResponse, setLastResponse] = useState("");
   const stage = friendshipStage(selected?.affinity ?? 0);
   const interactedToday =
     selected?.memories.some(
@@ -151,9 +162,8 @@ export function RelationshipsPanel({ state, onAction, disabled }: Props) {
           </aside>
           <section className={styles.profile}>
             <div className={styles.identity}>
-              <div>
-                {selected.name[0]}
-                {selected.surname[0]}
+              <div className={styles.portraitWrap}>
+                {selected.appearance ? <CharacterPortrait appearance={{ ...selected.appearance, eyeColor: selected.appearance.eyeColor ?? "dark_brown", hairStyle: selected.appearance.hairStyle ?? "short", hairColor: selected.appearance.hairColor ?? "brown" }} gender={selected.gender} eraId={state.eraId} ageYears={Math.max(0, state.simulation.currentDate.year - selected.birthYear)} /> : <span>{selected.name[0]}{selected.surname[0]}</span>}
               </div>
               <span>
                 <small>
@@ -171,6 +181,23 @@ export function RelationshipsPanel({ state, onAction, disabled }: Props) {
                 </p>
               </span>
             </div>
+            <section className={styles.conversation}>
+              <header>
+                <div><small>CONVERSA DIRETA</small><strong>{selected.mood === "angry" ? "Irritado" : selected.mood === "sad" ? "Triste" : selected.mood === "worried" ? "Preocupado" : selected.mood === "happy" ? "Bem-humorado" : selected.mood === "guarded" ? "Reservado" : "Calmo"}</strong></div>
+                <span>{(selected.dialogueHistory ?? []).length} mensagens lembradas</span>
+              </header>
+              {state.simulation.exactAge.years < 7 ? <p className={styles.muted}>Conversas escritas serão liberadas aos 7 anos. Até lá, use ações simples.</p> : <>
+                <div className={styles.chatHistory}>
+                  {(selected.dialogueHistory ?? []).slice(-4).map((entry, index) => <div key={`${entry.occurredAt.year}-${index}`}><p><b>Você</b>{entry.playerText}</p><p><b>{selected.name}</b>{entry.npcText}</p></div>)}
+                  {lastResponse && !(selected.dialogueHistory ?? []).some(entry => entry.npcText === lastResponse) && <p className={styles.chatNotice}>{lastResponse}</p>}
+                </div>
+                <div className={styles.composer}>
+                  <textarea value={message} maxLength={240} placeholder={`Escreva para ${selected.name}...`} onChange={event => setMessage(event.target.value)} />
+                  <button disabled={disabled || !message.trim() || selected.status !== "alive"} onClick={() => { const response = onMessage(selected.id, message); setLastResponse(response); if (message.trim()) setMessage(""); }}>Enviar</button>
+                </div>
+                <small className={styles.counter}>{message.length}/240 · A pessoa pode concordar, recusar, lembrar ou se afastar.</small>
+              </>}
+            </section>
             <div className={styles.affinity}>
               <span>{stage.label}</span>
               <strong>{Math.round(selected.affinity)}</strong>
@@ -261,13 +288,11 @@ export function RelationshipsPanel({ state, onAction, disabled }: Props) {
                   .reverse()
                   .slice(0, 6)
                   .map((memory, index) => {
-                    const action = memory.eventId.replace("friend.action.", "");
                     return (
                       <div key={`${memory.eventId}-${index}`}>
                         <i className={styles[memory.sentiment]} />
                         <span>
-                          {memoryName[action] ??
-                            "Vocês viveram um momento importante juntos"}
+                          {sharedMemoryName(memory.eventId)}
                         </span>
                         <small>
                           {memory.occurredAt.day}/{memory.occurredAt.month}/

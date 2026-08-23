@@ -25,6 +25,15 @@ describe('Coherence update', () => {
     expect(formatMoney(stone, 8)).toContain('recursos')
   })
 
+  it('never presents modern dollars or euros as ancient and wartime local currency', () => {
+    const ancient = startNewLife({ modeId: 'normal', eraId: 'ancient_age', countryId: 'persia', birthYear: -500 })
+    expect(formatMoney(ancient, 100)).toContain('moedas e metais')
+    expect(formatMoney(ancient, 100)).not.toContain('$')
+    const wartime = startNewLife({ modeId: 'ww2', countryId: 'germany' })
+    expect(formatMoney(wartime, 100)).toContain('reichsmarks')
+    expect(formatMoney(wartime, 100)).not.toContain('€')
+  })
+
   it('only offers curated developmentally appropriate events to an infant', () => {
     const infant = startNewLife({ modeId: 'normal', eraId: 'contemporary_age', birthYear: 2020 })
     const { eligible } = getEligibleEvents([...EARLY_LIFE_EVENTS, ...CONTEMPORARY_EVENTS], infant)

@@ -14,6 +14,15 @@ export const NPCMemorySchema = z.object({
   occurredAt: z.object({ year: z.number(), month: z.number(), day: z.number() }),
 })
 
+export const NPCDialogueEntrySchema = z.object({
+  playerText: z.string(),
+  npcText: z.string(),
+  intent: z.string(),
+  tone: z.enum(['kind', 'neutral', 'hostile']),
+  occurredAt: z.object({ year: z.number(), month: z.number(), day: z.number() }),
+  affinityDelta: z.number(),
+})
+
 export const NPCAppearanceSchema = z.object({
   skinTone: z.number().min(0).max(4),
   eyeColor: z.enum(['dark_brown', 'brown', 'hazel', 'green', 'blue', 'gray']).default('dark_brown'),
@@ -43,6 +52,11 @@ export const NPCSchema = z.object({
   memories: z.array(NPCMemorySchema),
   status: z.enum(['alive', 'dead', 'unknown']),
   personalEvents: z.array(z.string()),
+  mood: z.enum(['happy', 'calm', 'worried', 'angry', 'sad', 'guarded']).default('calm'),
+  opinionOfPlayer: z.number().min(-100).max(100).default(0),
+  availability: z.enum(['available', 'busy', 'distant']).default('available'),
+  secrets: z.array(z.string()).default([]),
+  dialogueHistory: z.array(NPCDialogueEntrySchema).default([]),
   education: z.string().default('none'),
   jobId: z.string().nullable().default(null),
   companyId: z.string().nullable().default(null),
@@ -50,6 +64,7 @@ export const NPCSchema = z.object({
   locationId: z.string().default('unknown'),
   partnerId: z.string().nullable().default(null),
   childrenIds: z.array(z.string()).default([]),
+  siblingIds: z.array(z.string()).default([]),
   friendIds: z.array(z.string()).default([]),
   enemyIds: z.array(z.string()).default([]),
   reputation: z.number().min(-100).max(100).default(0),
@@ -75,3 +90,4 @@ export type NPC = z.input<typeof NPCSchema>
 export type PersistedNPC = z.output<typeof NPCSchema>
 export type NPCPersonality = z.infer<typeof PersonalitySchema>
 export type NPCMemory = z.infer<typeof NPCMemorySchema>
+export type NPCDialogueEntry = z.infer<typeof NPCDialogueEntrySchema>

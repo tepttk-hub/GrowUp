@@ -27,6 +27,7 @@ describe('Travel 1.0', () => {
     expect(getTravelState(result.state).countriesVisited).toContain('japan')
     expect(getTravelState(result.state).totalDistance).toBeGreaterThan(0)
     expect(result.state.finances.balance).toBeLessThan(state.finances.balance)
+    expect(result.state.simulation.dayOfSimulation).toBe(state.simulation.dayOfSimulation + 7)
     expect(result.state.timeline.some(item => item.category === 'travel')).toBe(true)
   })
 

@@ -24,7 +24,11 @@ interface Props {
 }
 
 const humanize = (value: string) =>
-  value.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+  value
+    .replaceAll("_", " ")
+    .split(/\s+/)
+    .map((word) => word ? word[0]!.toLocaleUpperCase() + word.slice(1) : word)
+    .join(" ");
 
 export function CareerPanel({
   state,
@@ -41,6 +45,8 @@ export function CareerPanel({
   onFootballShot,
   disabled,
 }: Props) {
+  const isMedicalCareer = ["clan_healer", "ancient_physician", "midwife", "ship_surgeon", "doctor", "nurse", "paramedic"].includes(state.career.jobId ?? "");
+  const isTeachingCareer = state.career.jobId === "teacher";
   const [vacancyFilter, setVacancyFilter] = useState<
     "recommended" | "eligible" | "all"
   >("recommended");
@@ -51,9 +57,10 @@ export function CareerPanel({
   const currentJob = JOBS_SEED.find((job) => job.id === state.career.jobId);
   const title = (key: string) => {
     const result = translate(key);
-    return result === key
+    if (result !== key) return result;
+    return key.startsWith("job.")
       ? humanize(key.replace(/^job\./, "").replace(/\.(title|desc)$/, ""))
-      : result;
+      : key;
   };
   const interview = state.career.pendingInterview;
   const question = interview?.questions[interview.currentQuestionIndex];
@@ -168,7 +175,7 @@ export function CareerPanel({
               {interview.questions.length}
             </span>
             <strong>{humanize(interview.jobId)}</strong>
-            <small>Pontuação atual: {interview.totalScore}</small>
+            <small>Responda com coerência; a avaliação permanece confidencial.</small>
           </div>
           <div className={styles.interviewProgress}>
             {interview.questions.map((_, index) => (
@@ -252,8 +259,8 @@ export function CareerPanel({
             </div>
             <div className={styles.actionGrid}>
               <button onClick={onWorkHarder} disabled={disabled}>
-                <b>⚡ Trabalhar mais</b>
-                <small>+desempenho, +estresse</small>
+                <b>{state.career.jobId === "programmer" || state.career.jobId === "game_developer" ? "💻 Concluir entrega técnica" : isMedicalCareer ? "🩺 Cumprir plantão de cuidado" : isTeachingCareer ? "📚 Preparar e ministrar aula" : "⚡ Trabalhar mais"}</b>
+                <small>{state.career.jobId === "programmer" || state.career.jobId === "game_developer" ? "Pratique programação, melhore desempenho e ganhe reputação" : isMedicalCareer ? "Ganhe experiência de cuidado, mas administre energia e estresse" : isTeachingCareer ? "Desenvolva comunicação, reputação acadêmica e desempenho" : "Exige energia e aumenta a pressão da rotina"}</small>
               </button>
               <button onClick={onRequestRaise} disabled={disabled}>
                 <b>💵 Pedir aumento</b>

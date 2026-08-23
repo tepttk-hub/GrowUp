@@ -3,6 +3,7 @@ import { CURRENT_SCHEMA_VERSION } from "../../domain/GameState";
 import { createWorldState } from "../../domain/world/WorldState";
 import { MigrationService } from "../../application/services/MigrationService";
 import { createInitialWellbeing } from "../../application/services/WellbeingService";
+import { NPCSchema } from '../../domain/characters/NPC'
 
 export interface SaveResult {
   success: boolean;
@@ -102,6 +103,12 @@ export class SaveManager {
         performance: state.education.performance ?? 50,
         examHistory: state.education.examHistory ?? [],
         completedCourseIds: state.education.completedCourseIds ?? [],
+        clubIds: state.education.clubIds ?? [],
+        attendanceDays: state.education.attendanceDays ?? 0,
+        absenceDays: state.education.absenceDays ?? 0,
+        failedYears: state.education.failedYears ?? 0,
+        enrolledAt: state.education.enrolledAt,
+        lastStudyDay: state.education.lastStudyDay,
       },
       development: state.development ?? {
         learningProfile: "balanced",
@@ -115,6 +122,10 @@ export class SaveManager {
         inheritanceReceived: state.family?.inheritanceReceived ?? 0,
         marriedAt: state.family?.marriedAt,
         lastChildBornAt: state.family?.lastChildBornAt,
+        expectingChildAt: state.family?.expectingChildAt,
+        plannedChildName: state.family?.plannedChildName,
+        expectingMethod: state.family?.expectingMethod,
+        custodyArrangement: state.family?.custodyArrangement,
       },
       career: {
         ...state.career,
@@ -150,7 +161,10 @@ export class SaveManager {
         totalDistance: 0,
         cooldownUntilDay: 0,
       },
-      npcs: state.npcs ?? [],
+      npcs: (state.npcs ?? []).map(npc => {
+        const normalized = NPCSchema.safeParse(npc)
+        return normalized.success ? normalized.data : npc
+      }),
       contacts: state.contacts ?? [],
       reputations: state.reputations ?? {
         professional: 0,
@@ -174,6 +188,7 @@ export class SaveManager {
         personalProjects: 0,
       },
       wellbeing: state.wellbeing ?? createInitialWellbeing(),
+      legal: state.legal ?? { heat: 0, underInvestigation: false, criminalRecord: state.eventFlags?.includes('caught_in_crime') ?? false, convictions: [] },
       talents: state.talents ?? {},
       world: state.world
         ? {

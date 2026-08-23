@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { startNewLife } from "../application/services/NewLifeService";
+import { findCity } from "../domain/world/CityCatalog";
 
 describe("NewLifeService", () => {
   it("creates a new life with unique ID", () => {
@@ -36,10 +37,12 @@ describe("NewLifeService", () => {
   it("WW2 mode sets start year to 1939", () => {
     const life = startNewLife({ modeId: "ww2", countryId: "brazil" });
     expect(life.simulation.currentDate.year).toBe(1939);
+    expect(life.character.birthDate.year).toBe(1921);
+    expect(life.simulation.exactAge).toEqual({ years: 18, months: 0, days: 0 });
     expect(life.modeId).toBe("ww2");
   });
 
-  it("starts every social class with zero money", () => {
+  it("starts the player's personal wallet at zero for every social class", () => {
     for (const socialClass of [
       "poor",
       "middle",
@@ -55,7 +58,7 @@ describe("NewLifeService", () => {
     }
   });
 
-  it("does not change starting money with the random roll", () => {
+  it("does not grant personal money through the random roll", () => {
     const lowRoll = startNewLife({
       modeId: "normal",
       socialClass: "middle",
@@ -100,5 +103,36 @@ describe("NewLifeService", () => {
     expect(
       life.npcs.some((npc) => ["friend", "classmate"].includes(npc.relation)),
     ).toBe(false);
+  });
+
+  it("preserves an explicitly selected valid city", () => {
+    const life = startNewLife({
+      modeId: "normal",
+      eraId: "contemporary_age",
+      countryId: "brazil",
+      cityId: "sao_paulo",
+      birthYear: 2026,
+      random: () => 0.99,
+    });
+    expect(life.character.birthCityId).toBe("sao_paulo");
+    expect(life.migration.currentCityId).toBe("sao_paulo");
+  });
+
+  it("always creates a valid birthplace, including historical catalog gaps", () => {
+    const life = startNewLife({
+      modeId: "normal",
+      eraId: "exploration_age",
+      countryId: "brazil",
+      birthYear: 1400,
+      random: () => 0,
+    });
+    const city = findCity(life.character.birthCityId);
+    expect(city).toBeDefined();
+    expect(city?.countryId).toBe("brazil");
+  });
+
+  it("rejects countries that are not available in the selected mode", () => {
+    const life = startNewLife({ modeId: "ww2", countryId: "australia" });
+    expect(life.character.countryId).toBe("japan");
   });
 });

@@ -8,7 +8,8 @@ describe('Living World update', () => {
   it('only offers cities that existed in the selected year', () => {
     const brazil1500 = citiesFor('brazil', 1500)
     const brazil2000 = citiesFor('brazil', 2000)
-    expect(brazil1500).toHaveLength(0)
+    expect(brazil1500).toHaveLength(1)
+    expect(brazil1500[0]?.id).toBe('regional_brazil')
     expect(brazil2000.some(city => city.id === 'brasilia')).toBe(true)
     expect(citiesFor('brazil', 1900).some(city => city.id === 'brasilia')).toBe(false)
   })

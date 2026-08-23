@@ -7,7 +7,7 @@ import type { NPC } from '../domain/characters/NPC'
 describe('FamilyOriginService', () => {
   it('calculates 1st generation when main character migrates directly', () => {
     let state = startNewLife({ modeId: 'normal', countryId: 'brazil', birthYear: 1990 })
-    state = { ...state, simulation: { ...state.simulation, currentDate: { year: 2010, month: 1, day: 1 }, exactAge: { years: 20, months: 0, days: 0 } } }
+    state = { ...state, finances: { ...state.finances, balance: 100_000 }, simulation: { ...state.simulation, currentDate: { year: 2010, month: 1, day: 1 }, exactAge: { years: 20, months: 0, days: 0 } } }
 
     state = MigrationService.migrate({ ...state, eventFlags: ['foreign_job_offer_france'] }, {
       targetCountryId: 'france',
@@ -49,6 +49,7 @@ describe('FamilyOriginService', () => {
       ...state,
       character: { ...state.character, countryId: 'italy' },
       migration: fatherNpc.migration!,
+      finances: { ...state.finances, balance: 100_000 },
       simulation: { ...state.simulation, currentDate: { year: 1990, month: 1, day: 1 }, exactAge: { years: 30, months: 0, days: 0 } },
     }, {
       targetCountryId: 'brazil',

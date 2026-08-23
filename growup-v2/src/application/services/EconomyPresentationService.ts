@@ -35,19 +35,35 @@ const COUNTRY_CURRENCIES: Record<string, CurrencyProfile> = {
   turkey: { code: 'TRY', locale: 'tr-TR', label: 'lira turca', icon: '₺' },
 }
 
-export function getCurrencyProfile(state: Pick<GameState, 'eraId' | 'character' | 'migration'>): CurrencyProfile {
+type EconomyContext = Pick<GameState, 'eraId' | 'character' | 'migration'> & Partial<Pick<GameState, 'modeId' | 'simulation'>>
+
+export function getCurrencyProfile(state: EconomyContext): CurrencyProfile {
   if (state.eraId === 'stone_age') {
     return { locale: 'pt-BR', label: 'recursos de troca', icon: '◈' }
   }
   const residence = state.migration?.currentCountryId || state.character.countryId
+  if (state.modeId === 'ww2' || (state.eraId === 'contemporary_age' && (state.simulation?.currentDate.year ?? 2026) <= 1945)) {
+    const wartime: Record<string, CurrencyProfile> = {
+      brazil: { locale: 'pt-BR', label: 'mil-réis/cruzeiros', icon: '₢' }, germany: { locale: 'de-DE', label: 'reichsmarks', icon: 'ℛℳ' },
+      italy: { locale: 'it-IT', label: 'liras', icon: '₤' }, france: { locale: 'fr-FR', label: 'francos', icon: '₣' },
+      ussr: { locale: 'ru-RU', label: 'rublos', icon: '₽' }, russia: { locale: 'ru-RU', label: 'rublos', icon: '₽' },
+      china: { locale: 'zh-CN', label: 'yuans', icon: '¥' }, japan: { locale: 'ja-JP', label: 'ienes', icon: '¥' },
+      usa: COUNTRY_CURRENCIES.usa!, uk: COUNTRY_CURRENCIES.uk!,
+    }
+    return wartime[residence] ?? { locale: 'en-US', label: 'moeda de guerra', icon: '¤' }
+  }
+  if (state.eraId === 'ancient_age') return { locale: 'pt-BR', label: 'moedas e metais', icon: '◉' }
+  if (state.eraId === 'middle_ages') return { locale: 'pt-BR', label: 'prata e moedas locais', icon: '✦' }
+  if (state.eraId === 'exploration_age') return { locale: 'pt-BR', label: 'moedas da época', icon: '⚜' }
+  if (state.eraId === 'modern_age') return { locale: 'pt-BR', label: 'moeda nacional da época', icon: '¤' }
   return COUNTRY_CURRENCIES[residence] ?? { code: 'USD', locale: 'en-US', label: 'moeda local', icon: '$' }
 }
 
-export function formatMoney(state: Pick<GameState, 'eraId' | 'character' | 'migration'>, value: number, compact = false): string {
+export function formatMoney(state: EconomyContext, value: number, compact = false): string {
   const profile = getCurrencyProfile(state)
   const rounded = Math.round(value)
   if (!profile.code) {
-    return `${profile.icon} ${new Intl.NumberFormat(profile.locale, { notation: compact ? 'compact' : 'standard', maximumFractionDigits: 0 }).format(rounded)} recursos`
+    return `${profile.icon} ${new Intl.NumberFormat(profile.locale, { notation: compact ? 'compact' : 'standard', maximumFractionDigits: 0 }).format(rounded)} ${profile.label}`
   }
   return new Intl.NumberFormat(profile.locale, {
     style: 'currency',
