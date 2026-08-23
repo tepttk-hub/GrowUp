@@ -1,14 +1,14 @@
 {
-  "batchIndex": 6,
+  "batchIndex": 8,
   "totalBatches": 100,
-  "livesExecuted": 6000,
+  "livesExecuted": 8000,
   "livesTarget": 100000,
-  "completedLives": 6000,
+  "completedLives": 8000,
   "failedLives": 0,
-  "totalEventsTriggered": 244184,
-  "uniqueEventsTriggered": 5054,
+  "totalEventsTriggered": 325351,
+  "uniqueEventsTriggered": 5210,
   "coherenceViolationsCount": 0,
-  "elapsedTimeSeconds": 120,
-  "estimatedRemainingSeconds": 1886,
-  "updatedAt": "2026-08-23T21:04:02.020Z"
+  "elapsedTimeSeconds": 170,
+  "estimatedRemainingSeconds": 1951,
+  "updatedAt": "2026-08-23T21:04:51.277Z"
 }
