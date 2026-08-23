@@ -99,7 +99,7 @@ export class FamilyOriginService {
     if (npc.migration) return npc
 
     const startDate = { year: birthYear, month: 1, day: 1 }
-    const migration = MigrationService.createInitialState(countryId, startDate)
+    const migration = MigrationService.createInitialState(countryId, startDate, [], npc.cityId)
 
     return {
       ...npc,

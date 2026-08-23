@@ -10,6 +10,10 @@ import type {
   MigrationType,
   ResidenceStatus,
 } from '../../domain/migration/MigrationDefinition'
+import { citiesFor, findCity } from '../../domain/world/CityCatalog'
+import { applyBalanceDelta } from '../../domain/finances/FinanceRules'
+import { ERA_DEFINITIONS } from '../../domain/eras/EraDefinition'
+import { MODE_DEFINITIONS, type GameModeId } from '../../domain/modes/ModeDefinition'
 
 export interface MigrateParams {
   targetCountryId: string
@@ -30,6 +34,14 @@ export interface MigrationResult {
 }
 
 export class MigrationService {
+  static estimateRelocationCost(state: GameState, params: Pick<MigrateParams, 'targetCountryId' | 'scope' | 'status'>): number {
+    if (state.eraId === 'stone_age' || params.status === 'refugee') return 0
+    const destination = citiesFor(params.targetCountryId, state.simulation.currentDate.year)[0]
+    const scopeMultiplier = params.scope === 'individual' ? 1 : params.scope === 'family_partial' ? 1.8 : 2.5
+    const documentCost = params.status === 'student_visa' ? 350 : params.status === 'work_visa' ? 500 : 700
+    return Math.round((documentCost + (destination?.costOfLiving ?? 50) * 8) * scopeMultiplier)
+  }
+
   static getMigrationEligibility(state: GameState, params: Pick<MigrateParams, 'scope' | 'familyMemberIds'>): { allowed: boolean; reason?: string } {
     const age = state.simulation.exactAge.years
     if (age >= 18) return { allowed: true }
@@ -59,7 +71,8 @@ export class MigrationService {
   static createInitialState(
     birthCountryId: string,
     currentDate: SimulationDate,
-    heritageCountries: string[] = []
+    heritageCountries: string[] = [],
+    birthCityId?: string,
   ): MigrationState {
     const primaryCitizenship: CitizenshipRecord = {
       countryId: birthCountryId,
@@ -86,7 +99,9 @@ export class MigrationService {
 
     return {
       birthCountryId,
+      birthCityId,
       currentCountryId: birthCountryId,
+      currentCityId: birthCityId,
       residenceStatus: 'citizen',
       residenceSince: { ...currentDate },
       citizenships,
@@ -102,9 +117,23 @@ export class MigrationService {
     if (state.status !== 'active') {
       return { success: false, error: 'Character is not alive' }
     }
+    if ((state.legal?.incarceratedUntilDay ?? 0) > state.simulation.dayOfSimulation) return { success: false, error: 'Você não pode se mudar enquanto cumpre uma sentença.' }
+    if (state.legal?.underInvestigation && params.status !== 'refugee') return { success: false, error: 'Uma investigação em andamento impede a emissão de novos documentos migratórios.' }
 
     const eligibility = this.getMigrationEligibility(state, params)
     if (!eligibility.allowed) return { success: false, error: eligibility.reason }
+
+    const historicalCountries = MODE_DEFINITIONS[state.modeId as GameModeId]?.availableCountryIds ?? ERA_DEFINITIONS.find(era => era.id === state.eraId)?.availableCountryIds ?? []
+    if (state.eraId !== 'stone_age' && !historicalCountries.includes(params.targetCountryId)) return { success: false, error: 'Este país não está disponível no período histórico atual.' }
+
+    const targetCities = state.eraId === 'stone_age' ? [] : citiesFor(params.targetCountryId, state.simulation.currentDate.year)
+    if (state.eraId !== 'stone_age' && !targetCities.length) return { success: false, error: 'O destino não está disponível neste período histórico.' }
+    if (params.targetCityId) {
+      const requestedCity = findCity(params.targetCityId)
+      if (!requestedCity || requestedCity.countryId !== params.targetCountryId || !targetCities.some(city => city.id === requestedCity.id)) {
+        return { success: false, error: 'A cidade escolhida não pertence ao destino ou não existe neste período.' }
+      }
+    }
 
     const isAlreadyCitizen = state.migration?.citizenships.some(citizenship => citizenship.countryId === params.targetCountryId) ?? false
     if (params.status === 'work_visa' && !isAlreadyCitizen && !state.eventFlags.includes(`foreign_job_offer_${params.targetCountryId}`)) {
@@ -116,6 +145,19 @@ export class MigrationService {
     if (params.status === 'permanent_resident' && !isAlreadyCitizen) {
       return { success: false, error: 'Residência permanente não é concedida na primeira mudança. Comece com um visto temporário.' }
     }
+    if (params.motive === 'marriage' && !isAlreadyCitizen) {
+      const partner = state.npcs.find(npc => npc.id === state.relationships.romanticPartnerId && npc.status === 'alive')
+      if (!partner || partner.countryId !== params.targetCountryId) return { success: false, error: 'A rota por casamento exige um cônjuge ativo ligado ao país de destino.' }
+    }
+    if (params.motive === 'family_reunion' && !isAlreadyCitizen && !state.npcs.some(npc => npc.status === 'alive' && ['parent', 'grandparent', 'sibling', 'child'].includes(npc.relation) && npc.countryId === params.targetCountryId)) {
+      return { success: false, error: 'A reunião familiar exige um parente próximo vivendo no destino.' }
+    }
+    if ((params.motive === 'refugee' || params.status === 'refugee') && state.modeId !== 'ww2' && !state.eventFlags.some(flag => flag.includes('war') || flag.includes('persecution') || flag.includes('refugee'))) {
+      return { success: false, error: 'Proteção humanitária depende de guerra, perseguição ou outro risco registrado na história.' }
+    }
+
+    const relocationCost = this.estimateRelocationCost(state, params)
+    if (state.finances.balance < relocationCost) return { success: false, error: `Recursos insuficientes para documentação e instalação. Reserve pelo menos ${relocationCost}.` }
 
     const prevMigration = state.migration || this.createInitialState(state.character.countryId, state.simulation.currentDate)
     const prevCountry = prevMigration.currentCountryId
@@ -126,6 +168,7 @@ export class MigrationService {
 
     const currentDate = { ...state.simulation.currentDate }
     const age = state.simulation.exactAge.years
+    const targetCityId = params.targetCityId ?? targetCities[0]?.id
 
     const record: MigrationRecord = {
       id: `mig_${currentDate.year}_${currentDate.month}_${Date.now()}`,
@@ -134,7 +177,7 @@ export class MigrationService {
       fromCountryId: prevCountry,
       fromCityId: prevMigration.currentCityId,
       toCountryId: params.targetCountryId,
-      toCityId: params.targetCityId,
+      toCityId: targetCityId,
       type: params.type,
       motive: params.motive,
       scope: params.scope,
@@ -150,7 +193,7 @@ export class MigrationService {
     const newMigrationState: MigrationState = {
       ...prevMigration,
       currentCountryId: params.targetCountryId,
-      currentCityId: params.targetCityId,
+      currentCityId: targetCityId,
       residenceStatus: finalStatus,
       residenceSince: currentDate,
       history: [...prevMigration.history, record],
@@ -161,8 +204,8 @@ export class MigrationService {
       lifeId: state.lifeId,
       occurredAt: currentDate,
       category: 'migration',
-      titleKey: 'timeline.migration.title',
-      descriptionKey: 'timeline.migration.description',
+      titleKey: `Mudança para ${params.targetCountryId}`,
+      descriptionKey: `Você deixou ${prevCountry} e iniciou uma nova etapa em ${params.targetCountryId}, seguindo a rota de ${params.motive}.`,
       metadata: {
         fromCountryId: prevCountry,
         toCountryId: params.targetCountryId,
@@ -192,6 +235,12 @@ export class MigrationService {
       migration: newMigrationState,
       world: updatedWorld,
       timeline: [...state.timeline, timelineEntry],
+      finances: relocationCost > 0 ? {
+        ...state.finances,
+        balance: applyBalanceDelta(state.finances.balance, -relocationCost, age),
+        annualExpenses: state.finances.annualExpenses + relocationCost,
+        transactions: [...state.finances.transactions, { date: currentDate, description: 'Documentação e instalação no exterior', amount: -relocationCost, type: 'expense' }],
+      } : state.finances,
       eventFlags: state.eventFlags.filter(flag => flag !== `foreign_job_offer_${params.targetCountryId}`),
     }
 
@@ -238,8 +287,8 @@ export class MigrationService {
       lifeId: state.lifeId,
       occurredAt: currentDate,
       category: 'citizenship',
-      titleKey: 'timeline.citizenship.title',
-      descriptionKey: 'timeline.citizenship.description',
+      titleKey: `Nova cidadania: ${countryId}`,
+      descriptionKey: `O processo de ${type} foi concluído e uma nova cidadania passou a fazer parte da sua história.`,
       metadata: {
         countryId,
         type,

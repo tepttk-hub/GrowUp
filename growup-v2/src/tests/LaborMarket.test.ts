@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { startNewLife } from '../application/services/NewLifeService'
-import { applyToVacancy, quitCurrentJob, refreshJobMarket } from '../application/services/LaborMarketService'
+import { answerJobInterview, applyToVacancy, beginJobApplication, quitCurrentJob, refreshJobMarket } from '../application/services/LaborMarketService'
 
 const adultState = () => {
   const state = startNewLife({ modeId: 'normal', birthYear: 1990, random: () => .5 })
@@ -31,5 +31,17 @@ describe('Labor market', () => {
   it('clears employment when the character quits', () => {
     const state = { ...adultState(), career: { jobId: 'programmer', jobTitle: 'Programador', salary: 500, performance: 60, cooldownDays: 0, experience: 5 } }
     expect(quitCurrentJob(state).career.jobId).toBeNull()
+  })
+
+  it('does not guarantee hiring even after three strong interview answers', () => {
+    const market = refreshJobMarket(adultState(), () => .5)
+    const vacancy = market.world.jobMarket.vacancies.find(item => item.jobId === 'programmer')!
+    let state = beginJobApplication(market, vacancy.id).state
+    for (let index = 0; index < 3; index += 1) {
+      const option = state.career.pendingInterview!.questions[index]!.options.find(item => item.score === 40)!
+      state = answerJobInterview(state, option.id, () => .99).state
+    }
+    expect(state.career.jobId).toBeNull()
+    expect(state.career.cooldownDays).toBeGreaterThan(0)
   })
 })

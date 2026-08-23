@@ -7,6 +7,7 @@ import {
 import { educationActivityLabel } from "../../../domain/education/EducationActivityLabels";
 import {
   canTakeAnnualExam,
+  EDUCATION_CLUBS,
   type ExamStrategy,
 } from "../../../application/services/EducationService";
 import { LEARNING_PROFILE_INFO } from "../../../application/services/DevelopmentService";
@@ -23,7 +24,10 @@ interface Props {
   onEnroll: (courseId?: string) => void;
   onLeave: () => void;
   onStudy: () => void;
+  onSkip: () => void;
   onExam: (strategy: ExamStrategy) => void;
+  onChangeCourse: (courseId: string) => void;
+  onJoinClub: (clubId: string) => void;
   disabled: boolean;
 }
 
@@ -55,7 +59,10 @@ export function EducationPanel({
   onEnroll,
   onLeave,
   onStudy,
+  onSkip,
   onExam,
+  onChangeCourse,
+  onJoinClub,
   disabled,
 }: Props) {
   const age = state.simulation.exactAge.years;
@@ -176,6 +183,13 @@ export function EducationPanel({
             </div>
           </section>
 
+          {!prehistoric && state.education.isEnrolled && currentCourse && (
+            <section className={styles.courseSection}>
+              <div className={styles.title}><div><span>FORMAÇÃO ATUAL</span><h4>Mudar de curso</h4></div><small>Parte do progresso anterior será aproveitada</small></div>
+              <div className={styles.courseGrid}>{courses.filter(course => course.id !== currentCourse.id).map(course => <button type="button" key={course.id} onClick={() => onChangeCourse(course.id)} disabled={disabled}><span>{course.icon}</span><div><strong>{course.name}</strong><small>{course.description}</small></div><b>Mudar</b></button>)}</div>
+            </section>
+          )}
+
           <section className={styles.dashboard}>
             <div>
               <span>Progresso da etapa</span>
@@ -200,6 +214,11 @@ export function EducationPanel({
                 Energia disponível:{" "}
                 {Math.round(state.character.attributes.energy)}
               </small>
+            </div>
+            <div>
+              <span>Presença</span>
+              <strong>{state.education.attendanceDays} dias</strong>
+              <small>{state.education.absenceDays} falta(s) · {state.education.failedYears} reprovação(ões)</small>
             </div>
           </section>
 
@@ -289,6 +308,7 @@ export function EducationPanel({
                       Interrompe a trilha sem apagar o que foi aprendido
                     </small>
                   </button>
+                  {!prehistoric && <button onClick={onSkip} disabled={disabled || state.education.lastStudyDay === state.simulation.dayOfSimulation}><b>🌤️ Faltar hoje</b><small>Reduz estresse, mas prejudica desempenho e disciplina</small></button>}
                 </>
               ) : (
                 <button
@@ -361,6 +381,13 @@ export function EducationPanel({
           </div>
         )}
       </section>
+
+      {!prehistoric && state.education.isEnrolled && (
+        <section className={styles.curriculumSection}>
+          <div className={styles.title}><div><span>VIDA ESCOLAR</span><h4>Clubes e convivência</h4></div><small>{state.education.clubIds.length}/2 clubes ativos</small></div>
+          <div className={styles.practiceGrid}>{EDUCATION_CLUBS.filter(club => state.simulation.exactAge.years >= club.minimumAge && (club.eras as readonly string[]).includes(state.eraId ?? 'contemporary_age')).map(club => <article key={club.id}><span>{club.icon}</span><div><strong>{club.name}</strong><small>Prática, novas amizades e desenvolvimento fora das aulas</small></div><button className="btn btn-secondary" disabled={disabled || state.education.clubIds.includes(club.id) || state.education.clubIds.length >= 2} onClick={() => onJoinClub(club.id)}>{state.education.clubIds.includes(club.id) ? 'Participando' : 'Entrar'}</button></article>)}</div>
+        </section>
+      )}
 
       {state.development.learningProfileRevealed && (
         <section className={styles.profile}>

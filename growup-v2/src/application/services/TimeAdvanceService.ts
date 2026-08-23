@@ -16,6 +16,9 @@ import { simulateCareer } from './CareerService'
 import { simulateWellbeing } from './WellbeingService'
 import { simulateSocialDevelopment } from './SocialDevelopmentService'
 import { simulateDevelopment } from './DevelopmentService'
+import { simulateRelationshipInitiative } from './RelationshipInitiativeService'
+import { simulateEducationProgress } from './EducationService'
+import { simulateLegalConsequences } from './CivicActionService'
 
 export type TimeAdvanceResult =
   | { advanced: true; daysProcessed: number }
@@ -65,7 +68,30 @@ export function advanceTime(
   if (mode?.fixedEndYear) {
     const endDate = { year: mode.fixedEndYear, month: 12, day: 31 }
     if (compareDates(state.simulation.currentDate, endDate) >= 0) {
-      return { newState: state, result: { advanced: false, reason: 'ww2_ended' } }
+      const alreadyCompleted = state.achievements.some(achievement => achievement.id === 'ww2_completed')
+      const completedState: GameState = {
+        ...state,
+        status: 'completed',
+        simulation: {
+          ...state.simulation,
+          currentDate: endDate,
+          exactAge: calculateExactAge(state.character.birthDate, endDate),
+        },
+        achievements: alreadyCompleted
+          ? state.achievements
+          : [...state.achievements, { id: 'ww2_completed', unlockedAt: { ...endDate } }],
+        timeline: alreadyCompleted
+          ? state.timeline
+          : [...state.timeline, {
+              id: `ww2-completed-${state.lifeId}`,
+              lifeId: state.lifeId,
+              occurredAt: { ...endDate },
+              category: 'achievement',
+              titleKey: 'timeline.ww2.completed.title',
+              descriptionKey: 'timeline.ww2.completed.description',
+            }],
+      }
+      return { newState: completedState, result: { advanced: false, reason: 'ww2_ended' } }
     }
   }
 
@@ -113,7 +139,9 @@ export function advanceTime(
     timeline,
     status: reachedModeEnd ? 'completed' : state.status,
   }, processedDays), processedDays), processedDays), processedDays)), processedDays), processedDays), processedDays), state.simulation.exactAge.years), state.simulation.exactAge.years)
-  const newState = reachedModeEnd ? simulatedState : evaluateMortality(simulatedState, processedDays)
+  const educatedState = simulateEducationProgress(simulateLegalConsequences(simulatedState, processedDays), processedDays)
+  const initiativeState = reachedModeEnd ? educatedState : simulateRelationshipInitiative(educatedState, processedDays)
+  const newState = reachedModeEnd ? initiativeState : evaluateMortality(initiativeState, processedDays)
 
   return { newState, result: { advanced: true, daysProcessed: processedDays } }
 }

@@ -4,7 +4,7 @@ import { MigrationService } from '../application/services/MigrationService'
 
 const adultLife = (countryId = 'brazil') => {
   const state = startNewLife({ modeId: 'normal', countryId, birthYear: 1990 })
-  return { ...state, simulation: { ...state.simulation, currentDate: { year: 2010, month: 1, day: 1 }, exactAge: { years: 20, months: 0, days: 0 } } }
+  return { ...state, finances: { ...state.finances, balance: 100_000 }, simulation: { ...state.simulation, currentDate: { year: 2010, month: 1, day: 1 }, exactAge: { years: 20, months: 0, days: 0 } } }
 }
 
 describe('MigrationService', () => {
@@ -39,6 +39,8 @@ describe('MigrationService', () => {
     expect(state.migration.currentCountryId).toBe('portugal')
     expect(state.migration.residenceStatus).toBe('work_visa')
     expect(state.migration.history).toHaveLength(1)
+    expect(state.migration.currentCityId).toBeTruthy()
+    expect(state.finances.balance).toBeLessThan(initialState.finances.balance)
 
     const record = state.migration.history[0]
     expect(record.fromCountryId).toBe('brazil')

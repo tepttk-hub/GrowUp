@@ -4,6 +4,9 @@ import { v4 as uuidv4 } from 'uuid'
 import { addMonths, compareDates } from '../../domain/time/SimulationDate'
 import type { ReputationContext } from '../../domain/GameState'
 import { applyNarrativeWorldEffects } from './NarrativeEffectsService'
+import { applyBalanceDelta } from '../../domain/finances/FinanceRules'
+import { presentEvent } from './EventNarrationService'
+import { applyEventMasteryAchievement } from './EventMasteryService'
 
 export interface EventEngineResult {
   triggered: boolean
@@ -35,6 +38,13 @@ export function getEligibleEvents(
   const currentAge = state.simulation.exactAge.years
   const eraId = state.eraId ?? ''
   const modeId = state.modeId
+  const repeatCooldownMonths = {
+    muito_comum: 1,
+    comum: 3,
+    incomum: 6,
+    raro: 12,
+    muito_raro: 24,
+  } as const
 
   const eligible = events.filter(evt => {
     // The bulk contemporary database is written for autonomous adolescents/adults.
@@ -74,6 +84,9 @@ export function getEligibleEvents(
     const classRank = { poor: 0, middle: 1, wealthy: 2, nobility: 3 } as const
     const failsRequirements =
       (requirements.jobIds?.length && (!state.career.jobId || !requirements.jobIds.includes(state.career.jobId))) ||
+      (requirements.cityIds?.length && !requirements.cityIds.includes(state.migration?.currentCityId ?? state.character.birthCityId ?? '')) ||
+      (requirements.currentCourseIds?.length && !requirements.currentCourseIds.includes(state.education.currentCourseId ?? '')) ||
+      (requirements.minNpcAffinity && !state.npcs.some(npc => npc.id === requirements.minNpcAffinity!.npcId && npc.status === 'alive' && npc.affinity >= requirements.minNpcAffinity!.value)) ||
       (requirements.eraIds?.length && !requirements.eraIds.includes(eraId)) ||
       (requirements.minSocialClass && classRank[state.character.socialClass] < classRank[requirements.minSocialClass]) ||
       requirements.requiredEventIds?.some(id => !state.seenEventIds.includes(id)) ||
@@ -105,6 +118,17 @@ export function getEligibleEvents(
     if (!evt.repeatable && state.seenEventIds.includes(evt.id)) {
       rejectedSeen++
       return false
+    }
+    if (evt.repeatable) {
+      const lastOccurrence = [...state.timeline].reverse().find(entry => entry.metadata?.eventId === evt.id)
+      if (lastOccurrence) {
+        const elapsedMonths = (state.simulation.currentDate.year - lastOccurrence.occurredAt.year) * 12
+          + state.simulation.currentDate.month - lastOccurrence.occurredAt.month
+        if (elapsedMonths < repeatCooldownMonths[evt.frequency]) {
+          rejectedSeen++
+          return false
+        }
+      }
     }
 
     return true
@@ -183,15 +207,16 @@ export function pickAndTriggerEvent(
     }
   }
 
+  const presentation = presentEvent(chosen, state)
   const pendingEvent: PendingEvent = {
     eventId: chosen.id,
-    titleKey: chosen.titleKey,
-    descriptionKey: chosen.descriptionKey,
+    titleKey: presentation.titleKey,
+    descriptionKey: presentation.descriptionKey,
     tone: chosen.tone,
     category: chosen.category,
     importance: chosen.importance,
     frequency: chosen.frequency,
-    choices: chosen.choices.map(c => ({
+    choices: presentation.choices.map(c => ({
       id: c.id,
       textKey: c.textKey,
       consequences: c.consequences,
@@ -251,7 +276,9 @@ export function resolveEventChoice(
   }
 
   let balance = state.finances.balance
-  if (consequences.money !== undefined) balance += consequences.money
+  if (consequences.money !== undefined) {
+    balance = applyBalanceDelta(balance, consequences.money, state.simulation.exactAge.years)
+  }
 
   const career = { ...state.career }
   if (consequences.career !== undefined) career.performance = Math.max(0, Math.min(100, career.performance + consequences.career))
@@ -340,14 +367,25 @@ export function resolveEventChoice(
     status,
     lifeEnd: died ? { date: { ...evt.triggeredAt }, age: state.simulation.exactAge.years, cause: 'event', description: deathDescription } : state.lifeEnd,
   }
-  return applyNarrativeWorldEffects(resolvedState, choice, evt.eventId, evt.category ?? 'event', evt.importance ?? 'media')
+  return applyEventMasteryAchievement(
+    applyNarrativeWorldEffects(resolvedState, choice, evt.eventId, evt.category ?? 'event', evt.importance ?? 'media'),
+  )
 }
 
 export function triggerScheduledEvent(events: EventDefinition[], state: GameState): EventEngineResult | undefined {
   const due = state.scheduledEvents.find(item => compareDates(item.dueAt, state.simulation.currentDate) <= 0)
   if (!due || state.pendingEvent) return undefined
   const event = events.find(item => item.id === due.eventId)
-  if (!event) return undefined
   const cleanState = { ...state, scheduledEvents: state.scheduledEvents.filter(item => item !== due) }
+  if (!event) {
+    return { triggered: false, newState: cleanState, diagnostics: { totalLoaded: events.length, eligible: 0, rejectedAge: 0, rejectedEra: 0, rejectedMode: 0, rejectedCountry: 0, rejectedRequirements: 1, rejectedSeen: 0 } }
+  }
+  if (state.simulation.exactAge.years < event.minimumAge) {
+    const waitingState = {
+      ...cleanState,
+      scheduledEvents: [...cleanState.scheduledEvents, { ...due, dueAt: addMonths(state.simulation.currentDate, 1) }],
+    }
+    return { triggered: false, newState: waitingState, diagnostics: { totalLoaded: events.length, eligible: 0, rejectedAge: 1, rejectedEra: 0, rejectedMode: 0, rejectedCountry: 0, rejectedRequirements: 0, rejectedSeen: 0 } }
+  }
   return pickAndTriggerEvent([event], cleanState)
 }

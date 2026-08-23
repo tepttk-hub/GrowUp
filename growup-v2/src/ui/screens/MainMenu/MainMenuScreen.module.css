@@ -628,6 +628,10 @@
   box-shadow: 0 15px 40px #0008;
   backdrop-filter: blur(14px);
 }
+
+.hero {
+  height: calc(100vh - 248px);
+}
 .eraHeading {
   display: flex;
   align-items: center;
@@ -784,6 +788,10 @@
   }
 }
 @media (max-height: 760px) {
+  .hero {
+    height: calc(100vh - 220px);
+  }
+
   .container {
     min-height: 620px;
   }
@@ -812,5 +820,118 @@
   }
   .footer {
     height: 76px;
+  }
+}
+
+.eraJourney {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  align-items: center;
+  gap: 18px;
+  height: 112px;
+  padding: 13px 20px;
+  border-color: #d9bd7040;
+  background: #06131cf5;
+}
+
+.eraHeading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0;
+  padding-right: 18px;
+  border-right: 1px solid #ffffff14;
+}
+
+.eraHeading span {
+  font-size: 10px;
+}
+
+.eraHeading small {
+  line-height: 1.35;
+}
+
+.eraTrack {
+  gap: 8px;
+}
+
+.eraTrack button {
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #ffffff10;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #ffffff08, #ffffff03);
+  transition: transform .2s, border-color .2s, background .2s;
+}
+
+.eraTrack button:hover {
+  z-index: 2;
+  border-color: #e3c56d80;
+  background: linear-gradient(145deg, #274034, #152b2d);
+  transform: translateY(-4px);
+}
+
+.eraTrack i {
+  width: 37px;
+  height: 37px;
+  border: 0;
+  background: #dfbc5f17;
+}
+
+.eraTrack button:hover i {
+  transform: none;
+  background: #e2bf6052;
+}
+
+@media (max-height: 760px) {
+  .eraJourney {
+    height: 102px;
+  }
+}
+
+/* Refined lower navigation: crisp, compact and free of decorative dividers. */
+.storyPitch,
+.eraJourney {
+  backdrop-filter: none;
+}
+
+.eyebrow i,
+.eraTrack::before,
+.eraTrack button > b {
+  display: none;
+}
+
+.eraJourney {
+  height: 104px;
+  padding: 12px 20px;
+  background: linear-gradient(90deg, #07131bf7, #0d2028f7, #07131bf7);
+  box-shadow: 0 12px 32px #0009, inset 0 1px #ffffff0d;
+}
+
+.eraTrack button {
+  grid-template-columns: auto 1fr;
+}
+
+.footer {
+  height: 58px;
+}
+
+.achievement > span {
+  width: 31px;
+  height: 31px;
+}
+
+.clock strong {
+  font-size: 17px;
+}
+
+@media (max-height: 760px) {
+  .eraJourney {
+    height: 96px;
+  }
+
+  .footer {
+    height: 54px;
   }
 }

@@ -19,6 +19,7 @@ import { NPCSchema } from "../../domain/characters/NPC";
 import { createInitialWellbeing } from "./WellbeingService";
 import { selectSignatureIdentity } from "./DefaultNameAchievementService";
 import { EYE_COLORS } from "../../domain/appearance/AppearanceCatalog";
+import { findCity, pickWeightedCity } from "../../domain/world/CityCatalog";
 
 export interface NewLifeConfig {
   modeId: GameModeId;
@@ -27,6 +28,7 @@ export interface NewLifeConfig {
   characterSurname?: string;
   gender?: "male" | "female";
   countryId?: string;
+  cityId?: string;
   socialClass?: CharacterState["socialClass"];
   familyType?: CharacterState["familyType"];
   birthYear?: number;
@@ -44,18 +46,32 @@ export function startNewLife(config: NewLifeConfig): GameState {
     config.modeId === "random" ? generateAnonymousCharacter(random) : undefined;
   const lifeId = uuidv4();
   const modeId = config.modeId;
-  const eraId = mode.fixedEraId ?? generated?.eraId ?? config.eraId;
+  const requestedEraId = mode.fixedEraId ?? generated?.eraId ?? config.eraId ?? "contemporary_age";
+  const era = ERA_DEFINITIONS.find((item) => item.id === requestedEraId) ?? ERA_DEFINITIONS.find((item) => item.id === "contemporary_age")!;
+  const eraId = era.id;
 
-  const birthYear =
-    mode.fixedStartYear ?? generated?.birthYear ?? config.birthYear ?? 1990;
+  const requestedBirthYear = config.modeId === "ww2"
+    ? mode.fixedStartYear! - 18
+    : mode.fixedStartYear ?? generated?.birthYear ?? config.birthYear ?? era.birthYearRange.maximumBirthYear;
+  const birthYear = config.modeId === "famous" || config.modeId === "ww2" || mode.fixedStartYear !== undefined
+    ? requestedBirthYear
+    : Math.max(era.birthYearRange.minimumBirthYear, Math.min(era.birthYearRange.maximumBirthYear, requestedBirthYear));
   const birthDate: SimulationDate = { year: birthYear, month: 1, day: 1 };
-  const startDate: SimulationDate = { year: birthYear, month: 1, day: 1 };
-  const countryId =
-    generated?.countryId ??
-    config.countryId ??
-    mode.availableCountryIds?.[0] ??
-    "brazil";
+  const startDate: SimulationDate = config.modeId === "ww2"
+    ? { year: mode.fixedStartYear!, month: 1, day: 1 }
+    : { year: birthYear, month: 1, day: 1 };
+  const requestedCountryId = generated?.countryId ?? config.countryId;
+  const allowedCountries = mode.availableCountryIds ?? era.availableCountryIds;
+  const countryId = config.modeId === "famous"
+    ? requestedCountryId ?? allowedCountries[0] ?? "brazil"
+    : requestedCountryId && allowedCountries.includes(requestedCountryId)
+      ? requestedCountryId
+      : allowedCountries[0] ?? "brazil";
   const gender = generated?.gender ?? config.gender ?? "male";
+  const configuredCity = findCity(config.cityId);
+  const selectedCity = configuredCity && configuredCity.countryId === countryId && birthYear >= configuredCity.minimumYear && birthYear <= configuredCity.maximumYear
+    ? configuredCity.id
+    : pickWeightedCity(countryId, birthYear, random)!.id;
   const signatureIdentity =
     modeId === "normal" && eraId === "contemporary_age" && !config.characterName?.trim()
       ? selectSignatureIdentity(random)
@@ -81,13 +97,15 @@ export function startNewLife(config: NewLifeConfig): GameState {
         ? ""
         : generated?.surname || signatureIdentity?.surname || historicalName.surname;
 
+  const socialClass = generated?.socialClass ?? config.socialClass ?? "middle";
   const character: CharacterState = {
     name: charName,
     surname: charSurname,
     gender,
     birthDate,
     countryId,
-    socialClass: generated?.socialClass ?? config.socialClass ?? "middle",
+    birthCityId: selectedCity,
+    socialClass,
     familyType: generated?.familyType ?? config.familyType ?? "small",
     appearance: config.appearance ?? {
       skinTone: Math.floor(random() * 5),
@@ -122,15 +140,25 @@ export function startNewLife(config: NewLifeConfig): GameState {
   const birthEntry = {
     id: uuidv4(),
     lifeId,
-    occurredAt: { ...startDate },
+    occurredAt: { ...birthDate },
     category: "birth",
     titleKey: "timeline.birth.title",
     descriptionKey: "timeline.birth.description",
     metadata: {
       name: fullName,
       country: character.countryId,
+      cityId: selectedCity,
     },
   };
+  const modeStartEntry = config.modeId === "ww2" ? {
+    id: uuidv4(),
+    lifeId,
+    occurredAt: { ...startDate },
+    category: "event",
+    titleKey: "A guerra alcança sua vida adulta",
+    descriptionKey: "Aos 18 anos, em 1º de janeiro de 1939, sua história jogável começa diante de um mundo prestes a entrar em guerra.",
+    metadata: { modeId: "ww2", age: 18 },
+  } : undefined;
 
   const generatedNpcs = generateFamily({
     lifeId,
@@ -138,10 +166,23 @@ export function startNewLife(config: NewLifeConfig): GameState {
     characterGender: character.gender,
     characterBirthYear: birthYear,
     countryId: character.countryId,
+    cityId: selectedCity,
+    characterAppearance: character.appearance,
   }).map((npc) => NPCSchema.parse(npc));
   const familyNpcs = generatedNpcs.filter((npc) =>
     ["parent", "grandparent", "sibling"].includes(npc.relation),
   );
+  const cityDefinition = findCity(selectedCity);
+  const worldState = createWorldState(startDate.year);
+  if (cityDefinition) {
+    worldState.economy.costOfLivingIndex = Math.round(70 + cityDefinition.costOfLiving * .6);
+    worldState.economy.wageIndex = Math.round(65 + cityDefinition.opportunity * .45);
+    worldState.history.push({
+      year: startDate.year,
+      type: 'city_origin',
+      description: `A vida começou em ${cityDefinition.name}, onde custo e oportunidades moldam o cotidiano.`,
+    });
+  }
 
   const state: GameState = {
     schemaVersion: CURRENT_SCHEMA_VERSION,
@@ -172,6 +213,10 @@ export function startNewLife(config: NewLifeConfig): GameState {
       performance: 50,
       examHistory: [],
       completedCourseIds: [],
+      clubIds: [],
+      attendanceDays: 0,
+      absenceDays: 0,
+      failedYears: 0,
     },
     development: {
       learningProfile:
@@ -203,6 +248,8 @@ export function startNewLife(config: NewLifeConfig): GameState {
       retired: false,
     },
     finances: {
+      // Social class shapes family, opportunities and cost of living, but the
+      // player's own wallet always begins empty. Every coin must be earned.
       balance: 0,
       annualIncome: 0,
       annualExpenses: 0,
@@ -229,6 +276,8 @@ export function startNewLife(config: NewLifeConfig): GameState {
     migration: MigrationService.createInitialState(
       character.countryId,
       startDate,
+      [],
+      selectedCity,
     ),
     travel: {
       history: [],
@@ -266,9 +315,10 @@ export function startNewLife(config: NewLifeConfig): GameState {
     },
     wellbeing: createInitialWellbeing(),
     talents: {},
-    world: createWorldState(startDate.year),
+    world: worldState,
     news: { recentHeadlines: [] },
-    timeline: [birthEntry],
+    legal: { heat: 0, underInvestigation: false, criminalRecord: false, convictions: [] },
+    timeline: modeStartEntry ? [birthEntry, modeStartEntry] : [birthEntry],
     seenEventIds: [],
     eventFlags: [],
     scheduledEvents: [],

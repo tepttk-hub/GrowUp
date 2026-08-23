@@ -40,6 +40,26 @@ describe('Persistent companies and economy', () => {
     expect(result.finances.transactions.at(-1)?.description).toBe('economy.periodic_cycle')
   })
 
+  it('simulates only one day of company activity during fine time controls', () => {
+    const state = startNewLife({ modeId: 'normal' })
+    const company = { ...createCompany({ name: 'Diária', industry: 'services', foundedYear: 2000, initialCapital: 1000 }), monthlyRevenue: 300, monthlyExpenses: 0 }
+    const result = simulateCompanies({ ...state, world: { ...state.world, economy: { ...state.world.economy, growthRate: 0, inflationIndex: 0, unemploymentRate: 0 }, companies: [company] } }, 1, () => .48)
+    expect(result.world.companies[0]!.cash - company.cash).toBeCloseTo(10, 5)
+  })
+
+  it('applies monthly tax proportionally across a six-month advance', () => {
+    const initial = startNewLife({ modeId: 'normal', eraId: 'contemporary_age' })
+    const adult = {
+      ...initial,
+      simulation: { ...initial.simulation, exactAge: { years: 30, months: 0, days: 0 } },
+      career: { ...initial.career, jobId: 'programmer', salary: 600 },
+      world: { ...initial.world, economy: { ...initial.world.economy, wageIndex: 100, costOfLivingIndex: 100 } },
+    }
+    const result = processEconomicCycle(adult, 180)
+    const tax = result.finances.transactions.find(item => item.description === 'finance.tax')
+    expect(tax?.amount).toBe(-720)
+  })
+
   it('migrates persisted companies from the previous schema shape', () => {
     const state = startNewLife({ modeId:'normal' })
     const company = createCompany({name:'Legacy',industry:'services',foundedYear:2000})

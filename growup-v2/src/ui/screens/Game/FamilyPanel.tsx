@@ -5,12 +5,14 @@ import { formatMoney } from "../../../application/services/EconomyPresentationSe
 import { CharacterPortrait } from "../../components/Character/CharacterPortrait";
 import type { CharacterAppearance, Gender } from "../../../domain/GameState";
 import type { NPC } from "../../../domain/characters/NPC";
+import { cityNameAt, findCity } from "../../../domain/world/CityCatalog";
 
 interface Props {
   state: GameState;
   onStartDating: (npcId: string) => void;
   onMarry: (npcId: string) => void;
   onHaveChild: (name: string) => void;
+  onSeparate: () => void;
   disabled: boolean;
 }
 const relationLabel: Record<string, string> = {
@@ -21,7 +23,7 @@ const relationLabel: Record<string, string> = {
   child: "Filhos",
 };
 
-const avatarFor = (person: Pick<NPC, 'id' | 'gender' | 'birthYear'>, currentYear: number): { appearance: CharacterAppearance; gender: Gender; age: number } => {
+const avatarFor = (person: Pick<NPC, 'id' | 'gender' | 'birthYear' | 'appearance'>, currentYear: number): { appearance: CharacterAppearance; gender: Gender; age: number } => {
   const seed = [...person.id].reduce((sum, letter) => sum + letter.charCodeAt(0), 0)
   const maleHair: CharacterAppearance['hairStyle'][] = ['short','curly','fade','sidepart','afro','waves','locs']
   const femaleHair: CharacterAppearance['hairStyle'][] = ['long','curly','braids','bun','afro','bob','ponytail','waves','locs']
@@ -29,7 +31,8 @@ const avatarFor = (person: Pick<NPC, 'id' | 'gender' | 'birthYear'>, currentYear
   const eyes: NonNullable<CharacterAppearance['eyeColor']>[] = ['dark_brown','brown','hazel','green','blue','gray']
   const gender: Gender = person.gender === 'female' ? 'female' : 'male'
   const age = Math.max(0, currentYear - person.birthYear)
-  return { gender, age, appearance: { skinTone: seed % 5, eyeColor: eyes[(seed * 3) % eyes.length], hairStyle: (gender === 'female' ? femaleHair : maleHair)[seed % (gender === 'female' ? femaleHair.length : maleHair.length)]!, hairColor: age > 58 ? 'gray' : colors[(seed * 5) % colors.length]! } }
+  const stored = person.appearance as CharacterAppearance | undefined
+  return { gender, age, appearance: stored ? { ...stored, hairColor: age > 58 ? 'gray' : stored.hairColor } : { skinTone: seed % 5, eyeColor: eyes[(seed * 3) % eyes.length], hairStyle: (gender === 'female' ? femaleHair : maleHair)[seed % (gender === 'female' ? femaleHair.length : maleHair.length)]!, hairColor: age > 58 ? 'gray' : colors[(seed * 5) % colors.length]! } }
 }
 
 function FamilyAvatar({ person, currentYear, eraId }: { person: NPC; currentYear: number; eraId?: string }) {
@@ -37,7 +40,7 @@ function FamilyAvatar({ person, currentYear, eraId }: { person: NPC; currentYear
   return <CharacterPortrait appearance={avatar.appearance} gender={avatar.gender} ageYears={avatar.age} eraId={eraId} className={styles.familyAvatar} />
 }
 
-export function FamilyPanel({ state, onStartDating, onMarry, onHaveChild, disabled }: Props) {
+export function FamilyPanel({ state, onStartDating, onMarry, onHaveChild, onSeparate, disabled }: Props) {
   const [childName, setChildName] = useState('');
   const family = state.npcs.filter((npc) =>
     ["parent", "grandparent", "sibling", "partner", "child"].includes(
@@ -48,6 +51,7 @@ export function FamilyPanel({ state, onStartDating, onMarry, onHaveChild, disabl
     (npc) => npc.id === state.relationships.romanticPartnerId,
   );
   const dating = state.npcs.find((npc) => npc.id === state.relationships.datingPartnerId);
+  const expecting = state.family.expectingChildAt;
   const candidates = state.npcs.filter(
     (npc) =>
       npc.status === "alive" &&
@@ -111,11 +115,11 @@ export function FamilyPanel({ state, onStartDating, onMarry, onHaveChild, disabl
             <div>
               <strong>Construir a próxima geração</strong>
               <p>
-                Ter um filho cria um novo personagem persistente e possível
-                herdeiro.
+                {expecting ? `A família está se preparando para ${state.family.plannedChildName}. Chegada prevista: ${expecting.day}/${expecting.month}/${expecting.year}.` : 'Planejar um filho inicia uma gravidez ou adoção coerente com a família. A chegada leva tempo e cria responsabilidades.'}
               </p>
             </div>
-            <div className={styles.candidates}><input value={childName} onChange={(event) => setChildName(event.target.value)} maxLength={30} placeholder="Escolha o nome do bebê" aria-label="Nome do bebê" /><button className="btn btn-primary" disabled={disabled || state.simulation.exactAge.years < 18 || childName.trim().length < 2} onClick={() => { onHaveChild(childName); setChildName(''); }}>Planejar um filho</button></div>
+            <div className={styles.candidates}><input value={childName} onChange={(event) => setChildName(event.target.value)} maxLength={30} placeholder="Escolha o nome do bebê" aria-label="Nome do bebê" disabled={Boolean(expecting)} /><button className="btn btn-primary" disabled={disabled || Boolean(expecting) || state.simulation.exactAge.years < 18 || childName.trim().length < 2} onClick={() => { onHaveChild(childName); setChildName(''); }}>{expecting ? 'Aguardando chegada' : 'Planejar um filho'}</button></div>
+            <button className="btn btn-secondary" disabled={disabled} onClick={onSeparate}>Conversar sobre separação</button>
           </>
         ) : dating ? (
           <><div><strong>Construir o relacionamento</strong><p>Vocês começaram a namorar. Continue interagindo na aba Relações; o pedido exige 18 anos, seis meses de namoro, afinidade 70 e cinco momentos compartilhados.</p></div><button className="btn btn-primary" disabled={disabled || state.simulation.exactAge.years < 18} onClick={() => onMarry(dating.id)}>Fazer pedido a {dating.name}</button></>
@@ -197,6 +201,7 @@ export function FamilyPanel({ state, onStartDating, onMarry, onHaveChild, disabl
                   person.countryId ||
                   "brazil";
                 const historyCount = person.migration?.history?.length || 0;
+                const city = findCity(person.cityId ?? person.migration?.currentCityId);
                 return (
                   <article
                     key={person.id}
@@ -209,9 +214,10 @@ export function FamilyPanel({ state, onStartDating, onMarry, onHaveChild, disabl
                       </strong>
                       <small>
                         Nascido em {person.birthYear} em{" "}
-                        {birthCountry.toUpperCase()} · Afinidade{" "}
+                        {city ? `${cityNameAt(city, person.birthYear)}, ` : ""}{birthCountry.toUpperCase()} · Afinidade{" "}
                         {Math.round(person.affinity)}
                       </small>
+                      {person.goals?.[0] && <small>Desejo pessoal: {person.goals[0]}</small>}
                       {historyCount > 0 && (
                         <small
                           style={{ color: "#f59e0b", fontSize: "0.75rem" }}

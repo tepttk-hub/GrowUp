@@ -1,5 +1,6 @@
 import type { PendingEvent } from "../../../domain/GameState";
 import styles from "./EventModal.module.css";
+import { translateOrFallback } from "../../../localization/TranslationFallback";
 
 interface EventModalProps {
   event: PendingEvent;
@@ -12,6 +13,7 @@ export function EventModal({
   onChoice,
   translations: t,
 }: EventModalProps) {
+  const text = (value: string) => translateOrFallback(value, t);
   const toneIcon: Record<string, string> = {
     serious: "⚠️",
     humorous: "😄",
@@ -19,16 +21,16 @@ export function EventModal({
     historical: "📜",
   };
   const toneLabel: Record<string, string> = {
-    serious: "DECISÃO",
-    humorous: "MOMENTO INESPERADO",
-    absurd: "SITUAÇÃO IMPROVÁVEL",
-    historical: "MOMENTO HISTÓRICO",
+    serious: t("event.modal.tone.serious"),
+    humorous: t("event.modal.tone.humorous"),
+    absurd: t("event.modal.tone.absurd"),
+    historical: t("event.modal.tone.historical"),
   };
   const importanceLabel: Record<string, string> = {
-    baixa: "cotidiano",
-    media: "marcante",
-    alta: "importante",
-    critica: "decisivo",
+    baixa: t("event.modal.importance.low"),
+    media: t("event.modal.importance.medium"),
+    alta: t("event.modal.importance.high"),
+    critica: t("event.modal.importance.critical"),
   };
 
   return (
@@ -43,7 +45,7 @@ export function EventModal({
           <div className={styles.tone}>
             <span>{toneIcon[event.tone] ?? "📜"}</span>
             <span className={styles.toneLabel}>
-              {toneLabel[event.tone] ?? "NOVO EVENTO"}
+              {toneLabel[event.tone] ?? t("event.modal.new")}
             </span>
           </div>
           <span className={styles.importance}>
@@ -51,15 +53,12 @@ export function EventModal({
           </span>
         </div>
         <h2 id="event-title" className={styles.title}>
-          {t(event.titleKey)}
+          {text(event.titleKey)}
         </h2>
-        <p className={styles.description}>{t(event.descriptionKey)}</p>
+        <p className={styles.description}>{text(event.descriptionKey)}</p>
         <div className={styles.decisionPrompt}>
-          <span>O que você faz?</span>
-          <small>
-            Escolha pelo que faz sentido para esta pessoa. As consequências
-            serão descobertas ao longo da história.
-          </small>
+          <span>{t("event.modal.question")}</span>
+          <small>{t("event.modal.hint")}</small>
         </div>
         <div className={styles.choices}>
           {event.choices.map((choice, index) => (
@@ -74,7 +73,7 @@ export function EventModal({
                 {["①", "②", "③", "④", "⑤", "⑥"][index]}
               </span>
               <span className={styles.choiceBody}>
-                <strong>{t(choice.textKey)}</strong>
+                <strong>{text(choice.textKey)}</strong>
               </span>
               <span className={styles.choiceArrow}>→</span>
             </button>

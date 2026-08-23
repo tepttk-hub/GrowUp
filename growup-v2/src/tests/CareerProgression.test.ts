@@ -17,7 +17,7 @@ describe('Career Progression 2.0', () => {
     expect(state.career.pendingInterview).toBeDefined()
     state = answerJobInterview(state, 'a').state
     state = answerJobInterview(state, 'a').state
-    const final = answerJobInterview(state, 'a')
+    const final = answerJobInterview(state, 'a', () => 0)
     expect(final.hired).toBe(true)
     expect(final.state.career.jobId).toBe('atendente')
   })
@@ -38,6 +38,17 @@ describe('Career Progression 2.0', () => {
     expect(harder.career.performance).toBeGreaterThan(hired.career.performance)
     expect(harder.character.attributes.energy).toBeLessThan(hired.character.attributes.energy)
     expect(setWorkHours(harder, 60).career.weeklyHours).toBe(60)
+  })
+
+  it('turns a programmer work action into visible technical progression', () => {
+    const job = JOBS_SEED.find(item => item.id === 'programmer')!
+    const prepared = { ...adultLife(), skills: { skills: { programming: { level: 30, xp: 0 } } } }
+    const hired = hireCharacter(prepared, job)
+    const result = workHarder(hired)
+    expect(result.skills.skills.programming?.level).toBe(31)
+    expect(result.skills.skills.programming?.xp).toBe(12)
+    expect(result.reputations.professional).toBeGreaterThan(hired.reputations.professional)
+    expect(result.timeline.at(-1)?.metadata?.action).toBe('technical_delivery')
   })
 
   it('promotes qualified workers and raises salary', () => {

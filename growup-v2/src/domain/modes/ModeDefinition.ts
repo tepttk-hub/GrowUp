@@ -20,8 +20,13 @@ export interface CustomLifeDraft {
   eyeColor?: import("../GameState").EyeColor;
   hairStyle: import("../GameState").HairStyle;
   hairColor: import("../GameState").HairColor;
+  faceShape?: NonNullable<import("../GameState").CharacterAppearance["faceShape"]>;
+  eyeShape?: NonNullable<import("../GameState").CharacterAppearance["eyeShape"]>;
+  freckles?: boolean;
   eraId: string;
   countryId: string;
+  cityId?: string;
+  randomCity?: boolean;
   birthYear: number;
   socialClass: "poor" | "middle" | "wealthy" | "nobility";
   familyType: "small" | "large";

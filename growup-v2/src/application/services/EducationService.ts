@@ -17,6 +17,105 @@ export interface EducationEnrollResult {
 
 export type ExamStrategy = "prepared" | "creative" | "quick";
 
+export const EDUCATION_CLUBS = [
+  { id: 'arts', name: 'Clube de artes', icon: '🎨', minimumAge: 6, eras: ['ancient_age','middle_ages','exploration_age','modern_age','contemporary_age'], talent: 'creativity' },
+  { id: 'sports', name: 'Equipe esportiva', icon: '🏃', minimumAge: 8, eras: ['modern_age','contemporary_age'], talent: 'athleticism' },
+  { id: 'science', name: 'Clube de ciências', icon: '🔬', minimumAge: 10, eras: ['modern_age','contemporary_age'], talent: 'science' },
+  { id: 'debate', name: 'Debate e representação estudantil', icon: '🎙️', minimumAge: 13, eras: ['ancient_age','modern_age','contemporary_age'], talent: 'communication' },
+  { id: 'navigation', name: 'Círculo de mapas e navegação', icon: '🧭', minimumAge: 14, eras: ['exploration_age'], talent: 'navigation' },
+] as const;
+
+export function joinEducationClub(state: GameState, clubId: string): EducationEnrollResult {
+  const club = EDUCATION_CLUBS.find(item => item.id === clubId);
+  if (!club) return { success: false, reason: 'Atividade extracurricular desconhecida.' };
+  if (!state.education.isEnrolled) return { success: false, reason: 'É preciso estar matriculado para participar de um clube escolar.' };
+  if (state.education.clubIds.includes(club.id)) return { success: false, reason: 'Você já participa deste clube.' };
+  if (state.education.clubIds.length >= 2) return { success: false, reason: 'Sua rotina comporta no máximo dois clubes ao mesmo tempo.' };
+  if (state.simulation.exactAge.years < club.minimumAge || !(club.eras as readonly string[]).includes(state.eraId ?? 'contemporary_age')) return { success: false, reason: 'Este clube não está disponível para sua idade ou época.' };
+  if (state.character.attributes.energy < 8) return { success: false, reason: 'Descanse antes de assumir uma nova atividade.' };
+  const currentSkill = state.skills.skills[club.talent] ?? { level: 0, xp: 0 };
+  return {
+    success: true,
+    newState: {
+      ...state,
+      education: { ...state.education, clubIds: [...state.education.clubIds, club.id], performance: Math.min(100, state.education.performance + 2) },
+      character: { ...state.character, attributes: { ...state.character.attributes, energy: Math.max(0, state.character.attributes.energy - 8) } },
+      skills: { skills: { ...state.skills.skills, [club.talent]: { ...currentSkill, level: Math.min(100, currentSkill.level + 4) } } },
+      timeline: [...state.timeline, { id: uuidv4(), lifeId: state.lifeId, occurredAt: { ...state.simulation.currentDate }, category: 'education', titleKey: `Entrada no ${club.name}`, descriptionKey: 'Uma nova atividade extracurricular trouxe convivência, prática e responsabilidade para a rotina.', metadata: { clubId } }],
+    },
+  };
+}
+
+export function changeEducationCourse(state: GameState, courseId: string): EducationEnrollResult {
+  if (!state.education.isEnrolled || !state.education.currentCourseId) return { success: false, reason: 'Você não está em uma formação que possa ser alterada.' };
+  if (courseId === state.education.currentCourseId) return { success: false, reason: 'Este já é o seu curso atual.' };
+  if (!getAvailableCourses(state).some(course => course.id === courseId)) return { success: false, reason: 'O novo curso não está disponível nesta idade ou época.' };
+  const previous = getCourse(state.education.currentCourseId)?.name ?? state.education.currentCourseId;
+  const next = getCourse(courseId)?.name ?? courseId;
+  return {
+    success: true,
+    newState: {
+      ...state,
+      education: { ...state.education, currentCourseId: courseId, progress: Math.min(20, state.education.progress * .25), performance: Math.max(40, state.education.performance - 5) },
+      timeline: [...state.timeline, { id: uuidv4(), lifeId: state.lifeId, occurredAt: { ...state.simulation.currentDate }, category: 'education', titleKey: `Mudança de curso para ${next}`, descriptionKey: `Você deixou ${previous}. Parte do progresso foi aproveitada, mas a nova formação exige adaptação.`, metadata: { previousCourseId: state.education.currentCourseId, courseId } }],
+    },
+  };
+}
+
+const COURSE_DURATION_YEARS: Record<string, number> = {
+  medicine: 6, engineering: 5, law: 5, psychology: 5,
+  computer_science: 4, education: 4, business: 4, arts: 4,
+  nursing: 4, sports_science: 4, vocational_trade: 2, navigation: 2,
+};
+
+const COURSE_SKILLS: Record<string, string[]> = {
+  medicine: ["science", "healing", "literacy"], engineering: ["science", "crafting"], law: ["literacy", "writing"],
+  psychology: ["science", "communication"], computer_science: ["programming", "science"], education: ["literacy", "communication"],
+  business: ["business", "communication"], arts: ["creativity"], nursing: ["healing", "science"], sports_science: ["athleticism"],
+  vocational_trade: ["crafting"], navigation: ["navigation", "literacy"],
+};
+
+const COURSE_GRADUATION_LEVELS: Record<string, Record<string, number>> = {
+  medicine: { science: 70, healing: 50, literacy: 30 },
+  engineering: { science: 50, crafting: 35 },
+  law: { literacy: 55, writing: 40 },
+  psychology: { science: 45, communication: 45 },
+  computer_science: { programming: 35, science: 25 },
+  education: { literacy: 60, communication: 45 },
+  business: { business: 40, communication: 35 },
+  arts: { creativity: 45 },
+  nursing: { healing: 40, science: 30 },
+  sports_science: { athleticism: 45 },
+  vocational_trade: { crafting: 35 },
+  navigation: { navigation: 45, literacy: 30 },
+};
+
+export function simulateEducationProgress(state: GameState, days: number): GameState {
+  if (!state.education.isEnrolled || days <= 0) return state;
+  const courseId = state.education.currentCourseId;
+  const durationYears = courseId ? COURSE_DURATION_YEARS[courseId] ?? 4 : 2;
+  const routineFactor = 0.65 + Math.min(0.7, state.routine.study / 40);
+  const performanceFactor = 0.75 + state.education.performance / 200;
+  const gain = (days / (durationYears * 365)) * 100 * routineFactor * performanceFactor;
+  const progress = Math.min(100, state.education.progress + gain);
+  if (progress < 100) return { ...state, education: { ...state.education, progress } };
+
+  const completionId = courseId ?? `school_${state.education.level}_${state.simulation.currentDate.year}`;
+  const skills = { ...state.skills.skills };
+  for (const skillId of COURSE_SKILLS[courseId ?? ""] ?? ["literacy"]) {
+    const current = skills[skillId] ?? { level: 0, xp: 0 };
+    const graduationFloor = COURSE_GRADUATION_LEVELS[courseId ?? ""]?.[skillId] ?? 0;
+    skills[skillId] = { ...current, level: Math.min(100, Math.max(graduationFloor, current.level + (courseId ? 18 : 8))) };
+  }
+  return {
+    ...state,
+    education: { ...state.education, progress: 100, isEnrolled: false, currentCourseId: undefined, completedCourseIds: state.education.completedCourseIds.includes(completionId) ? state.education.completedCourseIds : [...state.education.completedCourseIds, completionId] },
+    skills: { skills },
+    reputations: { ...state.reputations, academic: Math.min(100, state.reputations.academic + Math.round(state.education.performance / 12)) },
+    timeline: [...state.timeline, { id: uuidv4(), lifeId: state.lifeId, occurredAt: { ...state.simulation.currentDate }, category: "education", titleKey: courseId ? `Formatura em ${getCourse(courseId)?.name ?? courseId}` : "Etapa escolar concluída", descriptionKey: courseId ? "O diploma agora pode abrir caminhos profissionais relacionados à formação." : "Você concluiu esta etapa e pode avançar para novos aprendizados.", metadata: { courseId, completionId } }],
+  };
+}
+
 export function canTakeAnnualExam(state: GameState): {
   allowed: boolean;
   reason?: string;
@@ -76,6 +175,7 @@ export function takeAnnualExam(
     ),
   );
   const knowledgeGain = Math.max(1, Math.round(score / 18));
+  const failed = score < 50;
   const energyCost =
     strategy === "prepared" ? 14 : strategy === "creative" ? 10 : 5;
   const entry = {
@@ -97,10 +197,9 @@ export function takeAnnualExam(
       education: {
         ...state.education,
         lastExamYear: state.simulation.currentDate.year,
-        performance: Math.min(
-          100,
-          state.education.performance + (score >= 70 ? 4 : 1),
-        ),
+        performance: Math.max(0, Math.min(100, state.education.performance + (score >= 70 ? 4 : failed ? -7 : 1))),
+        progress: failed && state.education.failedYears > 0 ? Math.max(0, state.education.progress - 12) : state.education.progress,
+        failedYears: failed ? state.education.failedYears + 1 : 0,
         examHistory: [
           ...state.education.examHistory,
           {
@@ -198,6 +297,10 @@ export function enrollInEducation(
         progress: 0,
         performance: Math.max(50, state.education.performance),
         currentCourseId: courseId,
+        enrolledAt: { ...state.simulation.currentDate },
+        attendanceDays: 0,
+        absenceDays: 0,
+        failedYears: 0,
       },
       timeline: [...state.timeline, entry],
     },
@@ -225,6 +328,8 @@ export function studyAtSchool(state: GameState): EducationEnrollResult {
     return { success: false, reason: "edu.not_enrolled" };
   if (state.character.attributes.energy < 10)
     return { success: false, reason: "edu.not_enough_energy" };
+  if (state.education.lastStudyDay === state.simulation.dayOfSimulation)
+    return { success: false, reason: "Você já concluiu uma sessão de estudo hoje. Avance o tempo para estudar novamente." };
   const performanceGain = Math.max(
     2,
     Math.round(
@@ -233,7 +338,8 @@ export function studyAtSchool(state: GameState): EducationEnrollResult {
         20,
     ),
   );
-  const progress = Math.min(100, state.education.progress + 8);
+  const sessionGain = state.education.level === "higher" ? 3 : state.education.level === "secondary" ? 5 : 8;
+  const progress = Math.min(100, state.education.progress + sessionGain);
   const graduated = progress >= 100;
   const entry = {
     id: uuidv4(),
@@ -284,8 +390,24 @@ export function studyAtSchool(state: GameState): EducationEnrollResult {
                 state.education.currentCourseId,
               ]
             : state.education.completedCourseIds,
+        lastStudyDay: state.simulation.dayOfSimulation,
+        attendanceDays: state.education.attendanceDays + 1,
       },
       timeline: [...state.timeline, entry],
+    },
+  };
+}
+
+export function skipSchoolDay(state: GameState): EducationEnrollResult {
+  if (!state.education.isEnrolled) return { success: false, reason: "Você não está matriculado." };
+  if (state.education.lastStudyDay === state.simulation.dayOfSimulation) return { success: false, reason: "A rotina escolar de hoje já foi definida." };
+  return {
+    success: true,
+    newState: {
+      ...state,
+      education: { ...state.education, lastStudyDay: state.simulation.dayOfSimulation, absenceDays: state.education.absenceDays + 1, performance: Math.max(0, state.education.performance - 3) },
+      character: { ...state.character, attributes: { ...state.character.attributes, stress: Math.max(0, state.character.attributes.stress - 2), discipline: Math.max(0, state.character.attributes.discipline - 1) } },
+      timeline: [...state.timeline, { id: uuidv4(), lifeId: state.lifeId, occurredAt: { ...state.simulation.currentDate }, category: "education", titleKey: "Um dia longe dos estudos", descriptionKey: "Você faltou. O descanso reduziu a pressão, mas a ausência afetou seu desempenho.", metadata: { absence: true } }],
     },
   };
 }

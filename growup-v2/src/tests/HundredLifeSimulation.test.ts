@@ -24,11 +24,11 @@ const seededRandom = (seed: number) => {
   }
 }
 
-describe('200 automated life simulations', () => {
-  it('plays 200 event-driven lives across every era without corrupting state', () => {
+describe('1,000 automated life simulations', () => {
+  it('plays 1,000 event-driven lives across every era without corrupting state', () => {
     const triggeredIds = new Set<string>()
     let resolvedEvents = 0
-    for (let index = 0; index < 200; index++) {
+    for (let index = 0; index < 1_000; index++) {
       const era = ERA_DEFINITIONS[index % ERA_DEFINITIONS.length]!
       const random = seededRandom(index + 101)
       let state = startNewLife({
@@ -60,7 +60,7 @@ describe('200 automated life simulations', () => {
       }
       expect(state.simulation.dayOfSimulation).toBeGreaterThan(0)
     }
-    expect(resolvedEvents).toBeGreaterThan(5000)
+    expect(resolvedEvents).toBeGreaterThan(25_000)
     expect(triggeredIds.size).toBeGreaterThan(1000)
-  }, 60_000)
+  }, 120_000)
 })

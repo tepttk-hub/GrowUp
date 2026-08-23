@@ -6,6 +6,7 @@ import { HistoricalNameEngine } from './HistoricalNameEngine'
 const MILESTONES = [
   { age: 6, flag: 'social_circle_started', relation: 'classmate' as const, title: '🎒 Primeira amizade da escola', description: 'A convivência escolar abriu espaço para uma amizade verdadeira.' },
   { age: 13, flag: 'teen_friendship_started', relation: 'friend' as const, title: '🤝 Novo laço na adolescência', description: 'Interesses em comum aproximaram vocês durante a adolescência.' },
+  { age: 16, flag: 'romantic_circle_started', relation: 'friend' as const, title: '✨ Uma pessoa diferente entrou na sua rotina', description: 'Uma nova convivência pode se transformar em amizade, romance ou apenas uma lembrança desta fase.' },
 ]
 
 export function simulateSocialDevelopment(state: GameState, previousAge: number, random: () => number = Math.random): GameState {

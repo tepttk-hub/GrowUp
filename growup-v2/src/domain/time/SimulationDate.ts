@@ -93,22 +93,50 @@ export function isSameDate(a: SimulationDate, b: SimulationDate): boolean {
 }
 
 export function formatDate(date: SimulationDate, lang: string = 'pt'): string {
-  const isEn = lang.startsWith('en')
-  const monthsPt = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
-  const monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-  
-  const monthName = isEn ? (monthsEn[date.month - 1] ?? 'Jan') : (monthsPt[date.month - 1] ?? 'Jan')
+  const locale = lang === 'pt' ? 'pt-BR' : lang
+  const isEn = locale.startsWith('en')
+  const isEastAsian = /^(zh|ja|ko)/.test(locale)
+  const languageCode = locale.split('-')[0] ?? 'en'
+  const portugueseMonths = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
+  const monthName = languageCode === 'pt'
+    ? (portugueseMonths[date.month - 1] ?? 'Jan')
+    : new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' })
+      .format(new Date(Date.UTC(2000, Math.max(0, date.month - 1), 1)))
   const absYear = Math.abs(date.year)
-  const formattedYear = absYear.toLocaleString(isEn ? 'en-US' : 'pt-BR')
+  const formattedYear = new Intl.NumberFormat(locale).format(absYear)
+  const eraLabels: Record<string, string> = {
+    en: 'BCE', pt: 'a.C.', es: 'a. C.', de: 'v. Chr.', fr: 'av. J.-C.',
+    it: 'a.C.', ru: 'до н. э.', zh: '公元前', ja: '紀元前', ko: '기원전',
+  }
+  const suffix = eraLabels[languageCode] ?? 'BCE'
 
   if (date.year < 0) {
-    const suffix = isEn ? 'BCE' : 'a.C.'
-    return isEn 
+    if (isEastAsian) return `${suffix}${formattedYear}年 ${monthName} ${date.day}`
+    if (languageCode === 'pt') return `${date.day} de ${monthName} de ${formattedYear} ${suffix}`
+    return isEn
       ? `${monthName} ${date.day}, ${formattedYear} ${suffix}`
-      : `${date.day} de ${monthName} de ${formattedYear} ${suffix}`
+      : `${date.day} ${monthName} ${formattedYear} ${suffix}`
   }
-  
+
+  if (isEastAsian) return `${formattedYear}年 ${monthName} ${date.day}`
+  if (languageCode === 'pt') return `${date.day} de ${monthName} de ${formattedYear}`
   return isEn
     ? `${monthName} ${date.day}, ${formattedYear}`
-    : `${date.day} de ${monthName} de ${formattedYear}`
+    : `${date.day} ${monthName} ${formattedYear}`
+}
+
+export function formatYear(year: number, lang: string = 'pt'): string {
+  const locale = lang === 'pt' ? 'pt-BR' : lang
+  const languageCode = locale.split('-')[0] ?? 'en'
+  const formattedYear = new Intl.NumberFormat(locale).format(Math.abs(year))
+  if (year >= 0) return formattedYear
+
+  const eraLabels: Record<string, string> = {
+    en: 'BCE', pt: 'a.C.', es: 'a. C.', de: 'v. Chr.', fr: 'av. J.-C.',
+    it: 'a.C.', ru: 'до н. э.', zh: '公元前', ja: '紀元前', ko: '기원전',
+  }
+  const era = eraLabels[languageCode] ?? 'BCE'
+  return /^(zh|ja|ko)$/.test(languageCode)
+    ? `${era}${formattedYear}年`
+    : `${formattedYear} ${era}`
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { resolveEventChoice, getEligibleEvents, pickAndTriggerEvent } from '../application/services/EventEngine'
+import { resolveEventChoice, getEligibleEvents, pickAndTriggerEvent, triggerScheduledEvent } from '../application/services/EventEngine'
 import type { EventDefinition } from '../domain/events/EventDefinition'
 import { startNewLife } from '../application/services/NewLifeService'
 import { SAMPLE_EVENTS } from '../data/events/sample-events'
@@ -55,6 +55,24 @@ describe('EventEngine', () => {
       const { eligible } = getEligibleEvents(nonRepeatableEvents, seenState)
       const seenFound = eligible.some(e => e.id === 'evt_childhood_friend')
       expect(seenFound).toBe(false)
+    })
+
+    it('applies a cooldown before a repeatable event can occur again', () => {
+      const state = stateWithAge(20)
+      const event: EventDefinition = {
+        id: 'repeatable_scene', titleKey: 'Scene', descriptionKey: 'Scene', category: 'social',
+        importance: 'media', frequency: 'comum', modeIds: [], eraIds: [], countryIds: [],
+        minimumAge: 0, maximumAge: 100, tone: 'serious', weight: 1, repeatable: true,
+        requirements: {}, choices: [{ id: 'ok', textKey: 'Ok', consequences: {} }],
+      }
+      const recent: GameState = {
+        ...state,
+        timeline: [...state.timeline, {
+          id: 'recent', lifeId: state.lifeId, occurredAt: { ...state.simulation.currentDate },
+          category: 'event', titleKey: 'Scene', descriptionKey: 'Ok', metadata: { eventId: event.id },
+        }],
+      }
+      expect(getEligibleEvents([event], recent).eligible).toHaveLength(0)
     })
   })
 
@@ -129,6 +147,17 @@ describe('EventEngine', () => {
       const resolved = resolveEventChoice(stateWithEvent, 'die')
       expect(resolved.status).toBe('dead')
     })
+
+    it('does not let financial consequences push a minor into debt', () => {
+      const state = stateWithAge(10)
+      const pending: PendingEvent = {
+        eventId: 'expense', titleKey: 'Expense', descriptionKey: 'Expense', tone: 'serious',
+        choices: [{ id: 'pay', textKey: 'Pay', consequences: { money: -1_000_000 } }],
+        triggeredAt: state.simulation.currentDate,
+      }
+      const resolved = resolveEventChoice({ ...state, finances: { ...state.finances, balance: 25 }, pendingEvent: pending }, 'pay')
+      expect(resolved.finances.balance).toBe(0)
+    })
   })
 
   it('chooses a curated story before procedural fallback content', () => {
@@ -143,5 +172,13 @@ describe('EventEngine', () => {
       base('story_specific_scene', 1),
     ], state, () => 0)
     expect(result.diagnostics.chosen).toBe('story_specific_scene')
+  })
+
+  it('removes a broken scheduled continuation instead of blocking every future event', () => {
+    const state = stateWithAge(20)
+    const scheduled = { ...state, scheduledEvents: [{ eventId: 'missing_arc_chapter', dueAt: { ...state.simulation.currentDate } }] }
+    const result = triggerScheduledEvent([], scheduled)
+    expect(result?.triggered).toBe(false)
+    expect(result?.newState.scheduledEvents).toHaveLength(0)
   })
 })

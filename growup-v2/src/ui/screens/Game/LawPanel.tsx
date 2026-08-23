@@ -6,7 +6,9 @@ export function LawPanel({ state, disabled, onAction }: { state: GameState; disa
   const age = state.simulation.exactAge.years
   const caught = state.eventFlags.includes('caught_in_crime')
   const records = state.timeline.filter(entry => entry.category === 'law')
-  const heat = Math.max(0, Math.min(100, records.reduce((total, entry) => total + (entry.metadata?.caught ? 28 : entry.metadata?.action === 'report_problem' ? -8 : 9), 0)))
+  const legal = state.legal ?? { heat: 0, underInvestigation: false, criminalRecord: caught, convictions: [] }
+  const heat = Math.round(legal.heat)
+  const sentenceDays = Math.max(0, (legal.incarceratedUntilDay ?? 0) - state.simulation.dayOfSimulation)
   const options: Array<{ id: CivicAction; icon: string; title: string; detail: string; locked: boolean; unlock: string; danger: number }> = [
     { id: 'report_problem', icon: '🛡️', title: 'Cooperar com a lei', detail: 'Comunique um problema e construa reputação cívica.', locked: age < 6, unlock: 'Libera aos 6 anos', danger: 0 },
     { id: 'vandalism', icon: '🧱', title: 'Vandalismo', detail: 'Cause dano sem ganho financeiro e arrisque chamar atenção.', locked: age < 10, unlock: 'Libera aos 10 anos', danger: 1 },
@@ -17,8 +19,8 @@ export function LawPanel({ state, disabled, onAction }: { state: GameState; disa
   ]
   return <div className={styles.lawPanel}>
     <header className={styles.lawHero}><div><span>ARQUIVO CONFIDENCIAL</span><h3>Submundo & leis</h3><p>Cada passo ilegal aumenta atenção, fecha portas e pode transformar um segredo em antecedente.</p></div><b>⚖</b></header>
-    <section className={styles.caseFile}><div><small>NÍVEL DE ATENÇÃO</small><strong>{heat < 20 ? 'Desconhecido' : heat < 50 ? 'Sob observação' : heat < 80 ? 'Investigado' : 'Procurado'}</strong><i><b style={{ width: `${heat}%` }} /></i></div><div><small>REGISTRO PÚBLICO</small><strong>{caught ? 'Ocorrência registrada' : 'Sem condenação conhecida'}</strong><span>{records.length} decisão(ões) neste histórico</span></div><div><small>REPUTAÇÃO</small><strong>{Math.round(state.reputations.public)}</strong><span>Moralidade {Math.round(state.character.attributes.morality)}</span></div></section>
+    <section className={styles.caseFile}><div><small>NÍVEL DE ATENÇÃO</small><strong>{heat < 20 ? 'Desconhecido' : heat < 50 ? 'Sob observação' : heat < 80 ? 'Investigado' : 'Procurado'}</strong><i><b style={{ width: `${heat}%` }} /></i></div><div><small>REGISTRO PÚBLICO</small><strong>{legal.criminalRecord ? `${legal.convictions.length} condenação(ões)` : 'Sem condenação conhecida'}</strong><span>{sentenceDays ? `${sentenceDays} dias restantes da sentença` : legal.underInvestigation ? 'Investigação em andamento' : `${records.length} decisão(ões) neste histórico`}</span></div><div><small>REPUTAÇÃO</small><strong>{Math.round(state.reputations.public)}</strong><span>Moralidade {Math.round(state.character.attributes.morality)}</span></div></section>
     <div className={styles.crimeHeading}><div><small>ESCOLHA UM CAMINHO</small><h4>A rua sempre cobra alguma coisa</h4></div><span>Risco cresce com a gravidade</span></div>
-    <section className={styles.crimeGrid}>{options.map(option => <button className={`${styles.crimeAction} ${styles[`danger${option.danger}`]}`} key={option.id} disabled={disabled || option.locked} onClick={() => onAction(option.id)}><i>{option.icon}</i><span><small>{option.danger === 0 ? 'LEGAL' : `RISCO ${option.danger}/5`}</small><strong>{option.title}</strong><p>{option.locked ? `🔒 ${option.unlock}` : option.detail}</p></span><b>›</b></button>)}</section>
+    <section className={styles.crimeGrid}>{options.map(option => <button className={`${styles.crimeAction} ${styles[`danger${option.danger}`]}`} key={option.id} disabled={disabled || option.locked || sentenceDays > 0} onClick={() => onAction(option.id)}><i>{option.icon}</i><span><small>{option.danger === 0 ? 'LEGAL' : `RISCO ${option.danger}/5`}</small><strong>{option.title}</strong><p>{sentenceDays ? '🔒 Indisponível durante a sentença' : option.locked ? `🔒 ${option.unlock}` : option.detail}</p></span><b>›</b></button>)}</section>
   </div>
 }

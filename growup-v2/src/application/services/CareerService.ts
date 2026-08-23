@@ -21,11 +21,16 @@ export function canApplyForJob(
     return { canApply: false, reason: 'career.locked.under_16' }
   }
 
+  if (state.career.cooldownDays > 0) {
+    return { canApply: false, reason: `Aguarde ${Math.ceil(state.career.cooldownDays)} dias antes de uma nova candidatura.` }
+  }
+
   if (age < job.minimumAge) {
     return { canApply: false, reason: `career.locked.min_age_${job.minimumAge}` }
   }
 
-  if (job.countryIds.length > 0 && !job.countryIds.includes(state.character.countryId)) {
+  const currentCountryId = state.migration?.currentCountryId ?? state.character.countryId
+  if (job.countryIds.length > 0 && !job.countryIds.includes(currentCountryId)) {
     return { canApply: false, reason: 'career.locked.wrong_country' }
   }
 
@@ -40,6 +45,10 @@ export function canApplyForJob(
         return { canApply: false, reason: `career.locked.skill_${skillId}` }
       }
     }
+  }
+
+  if (job.educationRequired && !state.education.completedCourseIds.includes(job.educationRequired)) {
+    return { canApply: false, reason: `Esta profissão exige formação em ${job.educationRequired.replaceAll('_', ' ')}.` }
   }
   if (job.talentsRequired) {
     for (const [talentId, required] of Object.entries(job.talentsRequired)) {
@@ -178,11 +187,45 @@ function careerActionAllowed(state: GameState): boolean {
 }
 
 export function workHarder(state: GameState): GameState {
-  if (!careerActionAllowed(state) || state.character.attributes.energy < 8) return state
+  const medicalJobs = ['clan_healer', 'ancient_physician', 'midwife', 'ship_surgeon', 'doctor', 'nurse', 'paramedic']
+  const isMedical = medicalJobs.includes(state.career.jobId ?? '')
+  const isTeacher = state.career.jobId === 'teacher'
+  if (!careerActionAllowed(state) || state.character.attributes.energy < (isMedical ? 12 : isTeacher ? 10 : 8)) return state
+  const isProgrammer = state.career.jobId === 'programmer' || state.career.jobId === 'game_developer'
+  const programming = state.skills.skills.programming ?? { level: 0, xp: 0 }
+  const healing = state.skills.skills.healing ?? { level: 0, xp: 0 }
+  const communication = state.skills.skills.communication ?? { level: 0, xp: 0 }
+  const energyCost = isMedical ? 12 : isTeacher ? 10 : 8
+  const stressGain = isMedical ? 7 : isTeacher ? 6 : 5
+  const specializedEntry: GameState['timeline'][number] | undefined = isProgrammer ? {
+    id: uuidv4(), lifeId: state.lifeId, occurredAt: { ...state.simulation.currentDate }, category: 'career',
+    titleKey: 'Entrega técnica concluída',
+    descriptionKey: 'Você investigou um problema, revisou o código e entregou uma solução. A prática aumentou sua experiência real em programação.',
+    metadata: { jobId: state.career.jobId, action: 'technical_delivery', programmingGain: 1 },
+  } : isMedical ? {
+    id: uuidv4(), lifeId: state.lifeId, occurredAt: { ...state.simulation.currentDate }, category: 'career',
+    titleKey: 'Plantão clínico concluído',
+    descriptionKey: 'Você avaliou pacientes, tomou decisões sob pressão e acompanhou a resposta ao tratamento. O plantão trouxe experiência clínica e desgaste emocional.',
+    metadata: { jobId: state.career.jobId, action: 'clinical_shift', healingGain: 1 },
+  } : isTeacher ? {
+    id: uuidv4(), lifeId: state.lifeId, occurredAt: { ...state.simulation.currentDate }, category: 'career',
+    titleKey: 'Aula preparada e ministrada',
+    descriptionKey: 'Você adaptou a explicação às dúvidas da turma, acompanhou quem estava com dificuldade e revisou o plano da próxima aula.',
+    metadata: { jobId: state.career.jobId, action: 'teaching_session', communicationGain: 1 },
+  } : undefined
   return {
     ...state,
-    character: { ...state.character, attributes: { ...state.character.attributes, energy: clamp(state.character.attributes.energy - 8), stress: clamp(state.character.attributes.stress + 5), discipline: clamp(state.character.attributes.discipline + 2) } },
+    character: { ...state.character, attributes: { ...state.character.attributes, energy: clamp(state.character.attributes.energy - energyCost), stress: clamp(state.character.attributes.stress + stressGain), discipline: clamp(state.character.attributes.discipline + 2) } },
     career: { ...state.career, performance: clamp(state.career.performance + 7), experience: state.career.experience + 1, lastActionAtDay: state.simulation.dayOfSimulation },
+    skills: isProgrammer
+      ? { ...state.skills, skills: { ...state.skills.skills, programming: { level: clamp(programming.level + 1), xp: programming.xp + 12 } } }
+      : isMedical
+        ? { ...state.skills, skills: { ...state.skills.skills, healing: { level: clamp(healing.level + 1), xp: healing.xp + 12 } } }
+        : isTeacher
+          ? { ...state.skills, skills: { ...state.skills.skills, communication: { level: clamp(communication.level + 1), xp: communication.xp + 12 } } }
+        : state.skills,
+    reputations: isProgrammer || isMedical || isTeacher ? { ...state.reputations, professional: clamp(state.reputations.professional + 1), academic: isTeacher ? clamp(state.reputations.academic + 1) : state.reputations.academic } : state.reputations,
+    timeline: specializedEntry ? [...state.timeline, specializedEntry] : state.timeline,
   }
 }
 

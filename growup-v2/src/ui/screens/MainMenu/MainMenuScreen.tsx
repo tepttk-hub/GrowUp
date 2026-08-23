@@ -84,8 +84,10 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
   const fullName = state
     ? `${state.character.name}${state.character.surname ? ` ${state.character.surname}` : ""}`
     : "";
-  const beginAtEra = (eraId: string) => {
-    sessionStorage.setItem("growalife_newlife_era", eraId);
+  const openCreation = (mode: 'normal' | 'random' = 'normal', eraId?: string) => {
+    sessionStorage.setItem('growalife_newlife_mode', mode);
+    if (eraId) sessionStorage.setItem("growalife_newlife_era", eraId);
+    else sessionStorage.removeItem("growalife_newlife_era");
     onNavigate("newlife");
   };
 
@@ -145,7 +147,7 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
       <section className={styles.hero}>
         <div className={styles.storyPitch}>
           <span className={styles.eyebrow}>
-            <i /> {t('menu.hero.eyebrow')}
+            {t('menu.hero.eyebrow')}
           </span>
           <h1>
             {t('menu.hero.title')}
@@ -153,20 +155,6 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
             <em>{t('menu.hero.destinations')}</em>
           </h1>
           <p>{t('menu.hero.description')}</p>
-          <div className={styles.promiseRow}>
-            <span>
-              <b>6</b>
-              <small>{t('menu.hero.eras')}</small>
-            </span>
-            <span>
-              <b>6000+</b>
-              <small>{t('menu.hero.events')}</small>
-            </span>
-            <span>
-              <b>∞</b>
-              <small>{t('menu.hero.stories')}</small>
-            </span>
-          </div>
         </div>
 
         <aside className={styles.commandCard}>
@@ -176,7 +164,7 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
           <button
             id="btn-new-life"
             className={styles.newLife}
-            onClick={() => onNavigate("newlife")}
+            onClick={() => openCreation('normal')}
           >
             <span className={styles.actionIcon}>✦</span>
             <span>
@@ -222,7 +210,7 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
               <span>⚙</span>
               <small>{t('menu.options')}</small>
             </button>
-            <button onClick={() => onNavigate("newlife")}>
+            <button onClick={() => openCreation('random')}>
               <span>⚄</span>
               <small>{t('menu.random.short')}</small>
             </button>
@@ -239,14 +227,13 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
           <small>{t('menu.choose_start')}</small>
         </div>
         <div className={styles.eraTrack}>
-          {ERAS.map((era, index) => (
-            <button key={era.era} onClick={() => beginAtEra(era.era)}>
+          {ERAS.map((era) => (
+            <button key={era.era} onClick={() => openCreation('normal', era.era)}>
               <i>{era.icon}</i>
               <span>
                 <strong>{t(era.label)}</strong>
                 <small>{era.period}</small>
               </span>
-              {index < ERAS.length - 1 && <b>›</b>}
             </button>
           ))}
         </div>

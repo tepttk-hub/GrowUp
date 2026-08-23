@@ -1,5 +1,5 @@
 import { v4 as uuidv4 } from "uuid";
-import type { GameState } from "../../domain/GameState";
+import type { CharacterAppearance, GameState } from "../../domain/GameState";
 import { NPCSchema, type NPC } from "../../domain/characters/NPC";
 import {
   COUNTRY_NAME_POOLS,
@@ -12,8 +12,33 @@ const clamp = (value: number, min: number, max: number) =>
   Math.max(min, Math.min(max, value));
 
 const interactionCount = (npc: NPC) =>
-  npc.memories.filter((memory) => memory.eventId.startsWith("friend.action."))
-    .length;
+  npc.memories.filter((memory) => memory.eventId.startsWith("friend.action.") || memory.eventId.startsWith("conversation."))
+    .length + (npc.dialogueHistory?.length ?? 0);
+
+function inheritChildAppearance(
+  player: CharacterAppearance,
+  partner: CharacterAppearance | undefined,
+  gender: 'male' | 'female',
+  random: () => number,
+): CharacterAppearance {
+  const other = partner ?? player
+  const choose = <T,>(left: T, right: T) => random() < .5 ? left : right
+  const styles: CharacterAppearance['hairStyle'][] = gender === 'female'
+    ? ['long', 'curly', 'braids', 'bob', 'waves', 'locs']
+    : ['short', 'curly', 'fade', 'sidepart', 'waves', 'locs']
+  return {
+    skinTone: clamp(Math.round((player.skinTone + other.skinTone) / 2 + (random() < .16 ? (random() < .5 ? -1 : 1) : 0)), 0, 4),
+    eyeColor: choose(player.eyeColor ?? 'dark_brown', other.eyeColor ?? 'dark_brown'),
+    hairColor: choose(player.hairColor, other.hairColor),
+    hairStyle: styles[Math.floor(random() * styles.length)]!,
+    faceShape: choose(player.faceShape ?? 'oval', other.faceShape ?? 'oval'),
+    eyeShape: choose(player.eyeShape ?? 'soft', other.eyeShape ?? 'soft'),
+    browStyle: choose(player.browStyle ?? 'natural', other.browStyle ?? 'natural'),
+    noseStyle: choose(player.noseStyle ?? 'straight', other.noseStyle ?? 'straight'),
+    mouthStyle: choose(player.mouthStyle ?? 'soft', other.mouthStyle ?? 'soft'),
+    freckles: player.freckles || other.freckles ? random() < .55 : random() < .08,
+  }
+}
 
 export function startDating(
   state: GameState,
@@ -28,6 +53,11 @@ export function startDating(
       success: false,
       reason: "Namoros ficam disponíveis a partir dos 16 anos.",
     };
+  if (["parent", "grandparent", "sibling", "child"].includes(npc.relation))
+    return { state, success: false, reason: "Relações familiares não podem se tornar romances." };
+  const npcAge = state.simulation.currentDate.year - npc.birthYear;
+  if (state.simulation.exactAge.years < 18 && Math.abs(npcAge - state.simulation.exactAge.years) > 3)
+    return { state, success: false, reason: "A diferença de idade torna este namoro inadequado nesta fase." };
   if (
     state.relationships.romanticPartnerId ||
     state.relationships.datingPartnerId
@@ -170,6 +200,77 @@ export function marryNpc(
   };
 }
 
+export function separateFromPartner(
+  state: GameState,
+): { state: GameState; success: boolean; reason?: string } {
+  const partnerId = state.relationships.romanticPartnerId;
+  const partner = state.npcs.find((item) => item.id === partnerId && item.status === "alive");
+  if (!partner)
+    return { state, success: false, reason: "Não existe um casamento ativo para encerrar." };
+
+  const date = { ...state.simulation.currentDate };
+  const hasChildren = state.npcs.some((item) => item.relation === "child" && item.status === "alive");
+  const settlement = Math.min(
+    Math.max(0, state.finances.balance),
+    Math.round(Math.max(0, state.finances.balance) * (hasChildren ? 0.18 : 0.1)),
+  );
+  return {
+    success: true,
+    state: {
+      ...state,
+      character: {
+        ...state.character,
+        attributes: {
+          ...state.character.attributes,
+          happiness: clamp(state.character.attributes.happiness - 8, 0, 100),
+          stress: clamp(state.character.attributes.stress + 10, 0, 100),
+        },
+      },
+      family: {
+        ...state.family,
+        marriedAt: undefined,
+        expectingChildAt: undefined,
+        plannedChildName: undefined,
+        expectingMethod: undefined,
+        custodyArrangement: hasChildren ? "shared" : undefined,
+      },
+      relationships: {
+        ...state.relationships,
+        romanticPartnerId: null,
+        datingPartnerId: null,
+        datingStartedAt: undefined,
+        romanticAffinity: 0,
+        records: state.relationships.records.map((record) =>
+          record.npcId === partner.id
+            ? { ...record, type: "friend", affinity: Math.min(record.affinity, 25), lastInteraction: date }
+            : record,
+        ),
+      },
+      npcs: state.npcs.map((item) =>
+        item.id === partner.id
+          ? { ...item, relation: "friend" as const, partnerId: null, affinity: Math.min(item.affinity, 25) }
+          : item,
+      ),
+      finances: {
+        ...state.finances,
+        balance: state.finances.balance - settlement,
+        annualExpenses: state.finances.annualExpenses + settlement,
+        transactions: settlement
+          ? [...state.finances.transactions, { date, description: "Acordo de separação", amount: -settlement, type: "expense" as const }]
+          : state.finances.transactions,
+      },
+      timeline: [...state.timeline, {
+        id: uuidv4(), lifeId: state.lifeId, occurredAt: date, category: "relationship",
+        titleKey: `Fim do casamento com ${partner.name}`,
+        descriptionKey: hasChildren
+          ? `Vocês encerraram a união e organizaram guarda compartilhada. O acordo custou recursos e abalou a rotina familiar.`
+          : `Vocês encerraram a união depois de reconhecer que a convivência não deveria continuar.`,
+        metadata: { npcId: partner.id, settlement, custody: hasChildren ? "shared" : undefined },
+      }],
+    },
+  };
+}
+
 export function haveChild(
   state: GameState,
   chosenName?: string,
@@ -235,6 +336,8 @@ export function haveChild(
     };
   const surname = state.character.surname || partner.surname;
   const date = { ...state.simulation.currentDate };
+  const partnerAppearance = partner.appearance as CharacterAppearance | undefined;
+  const siblingIds = state.npcs.filter((item) => item.relation === "child" && item.status === "alive").map((item) => item.id);
   const child = NPCSchema.parse({
     id: uuidv4(),
     name,
@@ -243,6 +346,8 @@ export function haveChild(
     birthYear: date.year,
     birthDate: date,
     countryId: state.character.countryId,
+    cityId: state.migration?.currentCityId ?? state.character.birthCityId,
+    appearance: inheritChildAppearance(state.character.appearance, partnerAppearance, gender, random),
     relation: "child",
     affinity: 80,
     personality: {
@@ -256,6 +361,7 @@ export function haveChild(
     status: "alive",
     personalEvents: [],
     partnerId: null,
+    siblingIds,
     simulationTier: "close",
   });
   return {
@@ -294,6 +400,8 @@ export function haveChild(
         ...state.npcs.map((npc) =>
           npc.id === partner.id
             ? { ...npc, childrenIds: [...(npc.childrenIds ?? []), child.id] }
+            : siblingIds.includes(npc.id)
+              ? { ...npc, siblingIds: [...new Set([...(npc.siblingIds ?? []), child.id])] }
             : npc,
         ),
         child,
@@ -313,15 +421,91 @@ export function haveChild(
   };
 }
 
+export function planChild(
+  state: GameState,
+  chosenName: string,
+): { state: GameState; success: boolean; reason?: string } {
+  const partner = state.npcs.find(item => item.id === state.relationships.romanticPartnerId && item.status === 'alive');
+  if (!partner) return { state, success: false, reason: 'É necessário construir uma união estável antes de planejar um filho.' };
+  if (state.simulation.exactAge.years < 18) return { state, success: false, reason: 'É preciso ser maior de idade.' };
+  if (state.family.expectingChildAt) return { state, success: false, reason: 'A família já está aguardando a chegada de uma criança.' };
+  const normalizedName = chosenName.trim().replace(/\s+/g, ' ');
+  if (!/^[\p{L}][\p{L}' -]{1,29}$/u.test(normalizedName)) return { state, success: false, reason: 'Escolha um nome com 2 a 30 letras.' };
+  if (state.npcs.some(item => item.relation === 'child' && item.name.toLocaleLowerCase() === normalizedName.toLocaleLowerCase())) return { state, success: false, reason: 'Já existe um filho com esse nome.' };
+  if (state.family.lastChildBornAt && compareDates(state.simulation.currentDate, addMonths(state.family.lastChildBornAt, 18)) < 0) return { state, success: false, reason: 'A família ainda está no intervalo de cuidado e recuperação de 18 meses.' };
+  const partnerAge = state.simulation.currentDate.year - partner.birthYear;
+  const biologicalPossible = (state.character.gender === 'female' && state.simulation.exactAge.years <= 45) || (partner.gender === 'female' && partnerAge <= 45);
+  const method = biologicalPossible ? 'biological' : 'adoption';
+  const months = method === 'biological' ? 9 : 6;
+  const preparationReserve = ['modern_age', 'contemporary_age'].includes(state.eraId ?? 'contemporary_age') ? 2_000 : 0;
+  if (state.finances.balance < preparationReserve) return { state, success: false, reason: 'A família precisa montar uma reserva mínima para cuidados, moradia e alimentação antes desta decisão.' };
+  const dueAt = addMonths(state.simulation.currentDate, months);
+  return {
+    success: true,
+    state: {
+      ...state,
+      family: { ...state.family, expectingChildAt: dueAt, plannedChildName: normalizedName, expectingMethod: method },
+      timeline: [...state.timeline, {
+        id: uuidv4(), lifeId: state.lifeId, occurredAt: { ...state.simulation.currentDate }, category: 'family',
+        titleKey: method === 'biological' ? 'Um filho foi planejado' : 'Processo de adoção iniciado',
+        descriptionKey: method === 'biological' ? `A família começou a se preparar para a chegada de ${normalizedName}.` : `A família iniciou um processo responsável para acolher ${normalizedName}.`,
+        metadata: { dueAt, method },
+      }],
+    },
+  };
+}
+
 export function simulateFamilyLife(
   state: GameState,
   days: number,
   random: () => number = Math.random,
 ): GameState {
-  if (days < 180) return state;
+  let workingState = state;
+  if (state.family.expectingChildAt && compareDates(state.simulation.currentDate, state.family.expectingChildAt) >= 0) {
+    const cleared = { ...state, family: { ...state.family, expectingChildAt: undefined, expectingMethod: undefined } };
+    const arrival = haveChild(cleared, state.family.plannedChildName, random);
+    workingState = arrival.success
+      ? { ...arrival.state, family: { ...arrival.state.family, plannedChildName: undefined } }
+      : { ...cleared, family: { ...cleared.family, plannedChildName: undefined } };
+  }
+  const dependentChildren = workingState.npcs.filter((npc) =>
+    npc.relation === "child" && npc.status === "alive" && yearAge(npc.birthYear, workingState.simulation.currentDate.year) < 18,
+  );
+  if (dependentChildren.length && ["modern_age", "contemporary_age"].includes(workingState.eraId ?? "contemporary_age")) {
+    const months = days / 30;
+    const monthlyCost = dependentChildren.reduce((total, child) => {
+      const age = yearAge(child.birthYear, workingState.simulation.currentDate.year);
+      return total + (age < 3 ? 520 : age < 13 ? 410 : 560);
+    }, 0);
+    const cost = Math.round(monthlyCost * months);
+    const care = workingState.routine.family;
+    const affinityDelta = care >= 15 ? Math.max(1, Math.round(months * 0.6)) : -Math.max(1, Math.round(months * 0.8));
+    workingState = {
+      ...workingState,
+      character: {
+        ...workingState.character,
+        attributes: {
+          ...workingState.character.attributes,
+          stress: clamp(workingState.character.attributes.stress + (care < 10 ? 4 : 1), 0, 100),
+        },
+      },
+      finances: {
+        ...workingState.finances,
+        balance: workingState.finances.balance - cost,
+        annualExpenses: workingState.finances.annualExpenses + cost,
+        transactions: cost ? [...workingState.finances.transactions, {
+          date: { ...workingState.simulation.currentDate }, description: `Cuidados de ${dependentChildren.length} filho${dependentChildren.length === 1 ? "" : "s"}`, amount: -cost, type: "expense" as const,
+        }] : workingState.finances.transactions,
+      },
+      npcs: workingState.npcs.map((npc) => dependentChildren.some((child) => child.id === npc.id)
+        ? { ...npc, affinity: clamp(npc.affinity + affinityDelta, -100, 100) }
+        : npc),
+    };
+  }
+  if (days < 180) return workingState;
   let inheritance = 0;
-  const year = state.simulation.currentDate.year;
-  const npcs = state.npcs.map((npc: NPC) => {
+  const year = workingState.simulation.currentDate.year;
+  const npcs = workingState.npcs.map((npc: NPC) => {
     if (
       npc.status !== "alive" ||
       !["parent", "grandparent"].includes(npc.relation)
@@ -340,19 +524,19 @@ export function simulateFamilyLife(
       personalEvents: [...npc.personalEvents, `death_${year}`],
     };
   });
-  if (!inheritance) return { ...state, npcs };
+  if (!inheritance) return { ...workingState, npcs };
   return {
-    ...state,
+    ...workingState,
     npcs,
     family: {
-      ...state.family,
-      inheritanceReceived: state.family.inheritanceReceived + inheritance,
+      ...workingState.family,
+      inheritanceReceived: workingState.family.inheritanceReceived + inheritance,
     },
     finances: {
-      ...state.finances,
-      balance: state.finances.balance + inheritance,
+      ...workingState.finances,
+      balance: workingState.finances.balance + inheritance,
       transactions: [
-        ...state.finances.transactions,
+        ...workingState.finances.transactions,
         {
           date: { ...state.simulation.currentDate },
           description: "Herança familiar",
@@ -363,3 +547,5 @@ export function simulateFamilyLife(
     },
   };
 }
+
+const yearAge = (birthYear: number, currentYear: number) => Math.max(0, currentYear - birthYear);

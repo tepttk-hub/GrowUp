@@ -3,6 +3,7 @@ import { CURRENT_SCHEMA_VERSION } from "../../domain/GameState";
 import { createWorldState } from "../../domain/world/WorldState";
 import { MigrationService } from "../../application/services/MigrationService";
 import { createInitialWellbeing } from "../../application/services/WellbeingService";
+import { NPCSchema } from '../../domain/characters/NPC'
 
 export interface SaveResult {
   success: boolean;
@@ -74,11 +75,18 @@ export class SaveManager {
       schemaVersion: CURRENT_SCHEMA_VERSION,
       character: {
         ...state.character,
+        birthCityId: state.character.birthCityId ?? state.migration?.birthCityId,
         appearance: {
           skinTone: state.character.appearance?.skinTone ?? 1,
           eyeColor: state.character.appearance?.eyeColor ?? "dark_brown",
           hairStyle: state.character.appearance?.hairStyle ?? "short",
           hairColor: state.character.appearance?.hairColor ?? "brown",
+          faceShape: state.character.appearance?.faceShape ?? "oval",
+          eyeShape: state.character.appearance?.eyeShape ?? "soft",
+          browStyle: state.character.appearance?.browStyle ?? "natural",
+          noseStyle: state.character.appearance?.noseStyle ?? "straight",
+          mouthStyle: state.character.appearance?.mouthStyle ?? "soft",
+          freckles: state.character.appearance?.freckles ?? false,
         },
         attributes: {
           ...state.character.attributes,
@@ -95,6 +103,12 @@ export class SaveManager {
         performance: state.education.performance ?? 50,
         examHistory: state.education.examHistory ?? [],
         completedCourseIds: state.education.completedCourseIds ?? [],
+        clubIds: state.education.clubIds ?? [],
+        attendanceDays: state.education.attendanceDays ?? 0,
+        absenceDays: state.education.absenceDays ?? 0,
+        failedYears: state.education.failedYears ?? 0,
+        enrolledAt: state.education.enrolledAt,
+        lastStudyDay: state.education.lastStudyDay,
       },
       development: state.development ?? {
         learningProfile: "balanced",
@@ -108,6 +122,10 @@ export class SaveManager {
         inheritanceReceived: state.family?.inheritanceReceived ?? 0,
         marriedAt: state.family?.marriedAt,
         lastChildBornAt: state.family?.lastChildBornAt,
+        expectingChildAt: state.family?.expectingChildAt,
+        plannedChildName: state.family?.plannedChildName,
+        expectingMethod: state.family?.expectingMethod,
+        custodyArrangement: state.family?.custodyArrangement,
       },
       career: {
         ...state.career,
@@ -134,6 +152,8 @@ export class SaveManager {
         MigrationService.createInitialState(
           state.character?.countryId ?? "brazil",
           state.simulation?.currentDate ?? { year: 1990, month: 1, day: 1 },
+          [],
+          state.character?.birthCityId,
         ),
       travel: state.travel ?? {
         history: [],
@@ -141,7 +161,10 @@ export class SaveManager {
         totalDistance: 0,
         cooldownUntilDay: 0,
       },
-      npcs: state.npcs ?? [],
+      npcs: (state.npcs ?? []).map(npc => {
+        const normalized = NPCSchema.safeParse(npc)
+        return normalized.success ? normalized.data : npc
+      }),
       contacts: state.contacts ?? [],
       reputations: state.reputations ?? {
         professional: 0,
@@ -165,6 +188,7 @@ export class SaveManager {
         personalProjects: 0,
       },
       wellbeing: state.wellbeing ?? createInitialWellbeing(),
+      legal: state.legal ?? { heat: 0, underInvestigation: false, criminalRecord: state.eventFlags?.includes('caught_in_crime') ?? false, convictions: [] },
       talents: state.talents ?? {},
       world: state.world
         ? {

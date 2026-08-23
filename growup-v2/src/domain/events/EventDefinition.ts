@@ -52,11 +52,15 @@ export const EventChoiceSchema = z.object({
     reputations: z.record(z.enum(['professional','academic','family','social','public','online','sports']), z.number()).optional(),
     createVenture: z.object({ name: z.string(), industry: z.string(), capital: z.number().positive() }).optional(),
     companyChange: z.object({ companyId: z.string(), cash: z.number().optional(), reputation: z.number().optional(), health: z.number().optional() }).optional(),
+    relationshipTransition: z.object({ npcId: z.string(), status: z.enum(['dating', 'partner', 'separated']) }).optional(),
   }).optional(),
 })
 
 export const EventRequirementsSchema = z.object({
   jobIds: z.array(z.string()).optional(),
+  cityIds: z.array(z.string()).optional(),
+  currentCourseIds: z.array(z.string()).optional(),
+  minNpcAffinity: z.object({ npcId: z.string(), value: z.number().min(-100).max(100) }).optional(),
   blockedJobIds: z.array(z.string()).optional(),
   eraIds: z.array(z.string()).optional(),
   minSocialClass: z.enum(['poor', 'middle', 'wealthy', 'nobility']).optional(),

@@ -15,8 +15,11 @@ import type { EventDefinition } from "../domain/events/EventDefinition";
 import { SaveManager } from "../infrastructure/persistence/SaveManager";
 import {
   canTakeAnnualExam,
+  changeEducationCourse,
   enrollInEducation,
+  joinEducationClub,
   leaveEducation,
+  skipSchoolDay,
   studyAtSchool,
   takeAnnualExam,
   type ExamStrategy,
@@ -41,7 +44,8 @@ import {
 import { performFriendAction } from "../application/services/RelationshipService";
 import type { FriendAction } from "../domain/relationships/RelationshipDefinition";
 import {
-  haveChild,
+  planChild,
+  separateFromPartner,
   marryNpc,
   startDating,
 } from "../application/services/FamilyLifeService";
@@ -72,6 +76,9 @@ import {
 } from "../application/services/CivicActionService";
 import { isSignatureIdentity, recordSignatureName } from "../application/services/DefaultNameAchievementService";
 import { changeCharacterAppearance, type AppearanceChangeInput } from "../application/services/AppearanceService";
+import { sendFreeformMessage } from "../application/services/FreeformDialogueService";
+import { continueAsHeir } from "../application/services/LegacyService";
+import { getContextualVirtualEvents } from "../application/services/VirtualEventCatalog";
 
 interface GameStore {
   state: GameState | null;
@@ -91,7 +98,10 @@ interface GameStore {
   enrollEducation: (courseId?: string) => void;
   leaveEducation: () => void;
   studyEducation: () => void;
+  skipEducationDay: () => void;
   takeExamAction: (strategy: ExamStrategy) => void;
+  changeEducationCourseAction: (courseId: string) => void;
+  joinEducationClubAction: (clubId: string) => void;
   nextPlayableEventAction: () => void;
   footballShotAction: (zone: GoalZone, style: ShotStyle) => void;
   applyForVacancy: (vacancyId: string) => void;
@@ -105,9 +115,11 @@ interface GameStore {
   retireAction: () => void;
   takeTripAction: (input: PlanTripInput) => void;
   interactWithNpc: (npcId: string, action: FriendAction) => void;
+  messageNpcAction: (npcId: string, message: string) => string;
   marryCharacter: (npcId: string) => void;
   startDatingCharacter: (npcId: string) => void;
   haveChildAction: (name: string) => void;
+  separateCharacter: () => void;
   performActivityAction: (activityId: string) => void;
   setRoutinePresetAction: (presetId: RoutinePresetId) => void;
   startBusinessAction: (name: string, starterId: string) => void;
@@ -116,6 +128,7 @@ interface GameStore {
   meetNewPersonAction: () => void;
   performCivicAction: (action: CivicAction) => void;
   changeAppearanceAction: (input: AppearanceChangeInput) => void;
+  continueAsHeirAction: () => void;
 }
 
 export const useGameStore = create<GameStore>((set, get) => ({
@@ -191,11 +204,12 @@ export const useGameStore = create<GameStore>((set, get) => ({
       remaining -= advanced.result.daysProcessed;
 
       const scheduled = triggerScheduledEvent(get().events, current);
-      const rolled =
-        scheduled ??
-        (Math.random() < 0.22
-          ? pickAndTriggerEvent(get().events, current)
-          : undefined);
+      if (scheduled && !scheduled.triggered) current = scheduled.newState;
+      const rolled = scheduled?.triggered
+        ? scheduled
+        : !isResume && (current.seenEventIds.length === 0 || Math.random() < (current.modeId === 'ww2' ? 0.38 : 0.22))
+          ? pickAndTriggerEvent([...get().events, ...getContextualVirtualEvents(current)], current)
+          : undefined;
       if (rolled?.triggered) {
         current = { ...rolled.newState, remainingAdvanceDays: remaining };
         set({
@@ -237,7 +251,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
       state.seenEventIds.length === 0 || Math.random() < 0.25;
     if (!shouldTrigger) return;
 
-    const result = pickAndTriggerEvent(events, state);
+    const result = pickAndTriggerEvent([...events, ...getContextualVirtualEvents(state)], state);
     if (result.triggered) {
       set({ state: result.newState, diagnostics: result.diagnostics });
     }
@@ -271,6 +285,30 @@ export const useGameStore = create<GameStore>((set, get) => ({
       return set({ lastError: result.reason ?? "Could not study" });
     set({ state: result.newState, lastError: null });
     SaveManager.saveGame(0, result.newState).catch(console.error);
+  },
+
+  skipEducationDay: () => {
+    const { state } = get();
+    if (!state) return;
+    const result = skipSchoolDay(state);
+    set({ state: result.newState ?? state, lastError: result.success ? null : (result.reason ?? "Não foi possível faltar.") });
+    if (result.newState) SaveManager.saveGame(0, result.newState).catch(console.error);
+  },
+
+  changeEducationCourseAction: (courseId) => {
+    const { state } = get();
+    if (!state) return;
+    const result = changeEducationCourse(state, courseId);
+    set({ state: result.newState ?? state, lastError: result.success ? null : (result.reason ?? 'Não foi possível mudar de curso.') });
+    if (result.newState) SaveManager.saveGame(0, result.newState).catch(console.error);
+  },
+
+  joinEducationClubAction: (clubId) => {
+    const { state } = get();
+    if (!state) return;
+    const result = joinEducationClub(state, clubId);
+    set({ state: result.newState ?? state, lastError: result.success ? null : (result.reason ?? 'Não foi possível entrar no clube.') });
+    if (result.newState) SaveManager.saveGame(0, result.newState).catch(console.error);
   },
 
   applyForVacancy: (vacancyId) => {
@@ -399,6 +437,15 @@ export const useGameStore = create<GameStore>((set, get) => ({
       SaveManager.saveGame(0, result.newState).catch(console.error);
   },
 
+  messageNpcAction: (npcId, message) => {
+    const { state } = get();
+    if (!state) return "Nenhuma vida ativa.";
+    const result = sendFreeformMessage(state, npcId, message);
+    set({ state: result.state, lastError: result.success ? null : result.response });
+    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
+    return result.response;
+  },
+
   marryCharacter: (npcId) => {
     const { state } = get();
     if (!state) return;
@@ -430,7 +477,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   haveChildAction: (name) => {
     const { state } = get();
     if (!state) return;
-    const result = haveChild(state, name);
+    const result = planChild(state, name);
     set({
       state: result.state,
       lastError: result.success
@@ -439,6 +486,14 @@ export const useGameStore = create<GameStore>((set, get) => ({
     });
     if (result.success)
       SaveManager.saveGame(0, result.state).catch(console.error);
+  },
+
+  separateCharacter: () => {
+    const { state } = get();
+    if (!state) return;
+    const result = separateFromPartner(state);
+    set({ state: result.state, lastError: result.success ? null : (result.reason ?? "Separação indisponível.") });
+    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
   },
 
   takeExamAction: (strategy) => {
@@ -593,6 +648,14 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!state) return;
     const result = changeCharacterAppearance(state, input);
     set({ state: result.state, lastError: result.reason });
+    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
+  },
+
+  continueAsHeirAction: () => {
+    const { state } = get();
+    if (!state) return;
+    const result = continueAsHeir(state);
+    set({ state: result.state, lastError: result.success ? null : (result.reason ?? "Não foi possível continuar o legado.") });
     if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
   },
 
