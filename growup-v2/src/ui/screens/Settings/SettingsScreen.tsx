@@ -60,7 +60,9 @@ export function SettingsScreen({ onNavigate }: Props) {
               <small>
                 {language.translationStatus === "complete"
                   ? t('settings.language.available')
-                  : t('settings.language.fallback')}
+                  : language.translationStatus === "core"
+                    ? t('settings.language.core')
+                    : t('settings.language.fallback')}
               </small>
             </div>
             <b>{isActive(language.code) ? "✓" : ""}</b>

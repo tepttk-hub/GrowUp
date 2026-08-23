@@ -6,7 +6,7 @@
 
 ## Altos
 
-- Idiomas além de português, inglês e espanhol não possuem cobertura integral comprovada.
+- Idiomas além de português, inglês e espanhol possuem somente o núcleo da interface traduzido; conteúdo integral continua pendente.
 - Muitas carreiras usam a mesma estrutura de ações e eventos.
 - Caminhos completos da Segunda Guerra ainda não foram testados para todos os países.
 
@@ -40,3 +40,12 @@
 - A licenciatura concluída entregava alfabetização abaixo do requisito da carreira de professor.
 - O trabalho docente usava a ação genérica de emprego, sem prática de sala de aula.
 - A trajetória formação → docência → direção escolar não possuía teste integrado.
+
+## Corrigidos nas rodadas 5 a 7
+
+- Sete traduções parciais eram apresentadas incorretamente como completas.
+- Fallbacks apareciam em português mesmo quando inglês ou espanhol estavam ativos.
+- O teste de localização confundia texto herdado do inglês com tradução real.
+- O motor de eventos não limitava acontecimentos a um ano histórico específico.
+- Os nove países da Segunda Guerra não possuíam uma decisão nacional própria e testada.
+- O futebol possuía partidas, mas não treino específico ou recuperação orientada.

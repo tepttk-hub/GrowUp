@@ -18,6 +18,7 @@ import {
   changeEducationCourse,
   enrollInEducation,
   joinEducationClub,
+  practiceEducationClub,
   leaveEducation,
   skipSchoolDay,
   studyAtSchool,
@@ -60,6 +61,8 @@ import {
   resolveFootballShot,
   type GoalZone,
   type ShotStyle,
+  trainFootball,
+  type FootballTrainingFocus,
 } from "../application/services/FootballCareerService";
 import {
   managePlayerBusiness,
@@ -102,8 +105,10 @@ interface GameStore {
   takeExamAction: (strategy: ExamStrategy) => void;
   changeEducationCourseAction: (courseId: string) => void;
   joinEducationClubAction: (clubId: string) => void;
+  practiceEducationClubAction: (clubId: string) => void;
   nextPlayableEventAction: () => void;
   footballShotAction: (zone: GoalZone, style: ShotStyle) => void;
+  footballTrainingAction: (focus: FootballTrainingFocus) => void;
   applyForVacancy: (vacancyId: string) => void;
   quitJob: () => void;
   refreshVacancies: () => void;
@@ -308,6 +313,14 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!state) return;
     const result = joinEducationClub(state, clubId);
     set({ state: result.newState ?? state, lastError: result.success ? null : (result.reason ?? 'Não foi possível entrar no clube.') });
+    if (result.newState) SaveManager.saveGame(0, result.newState).catch(console.error);
+  },
+
+  practiceEducationClubAction: (clubId) => {
+    const { state } = get();
+    if (!state) return;
+    const result = practiceEducationClub(state, clubId);
+    set({ state: result.newState ?? state, lastError: result.success ? 'Treino concluído. Você avançou na trilha do clube.' : (result.reason ?? 'Não foi possível treinar.') });
     if (result.newState) SaveManager.saveGame(0, result.newState).catch(console.error);
   },
 
@@ -573,6 +586,14 @@ export const useGameStore = create<GameStore>((set, get) => ({
     set({ state: result.state, lastError: result.reason });
     if (result.success)
       SaveManager.saveGame(0, result.state).catch(console.error);
+  },
+
+  footballTrainingAction: (focus) => {
+    const { state } = get();
+    if (!state) return;
+    const result = trainFootball(state, focus);
+    set({ state: result.state, lastError: result.reason });
+    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
   },
 
   performActivityAction: (activityId) => {

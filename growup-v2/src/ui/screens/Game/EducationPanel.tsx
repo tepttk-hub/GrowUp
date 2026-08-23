@@ -28,6 +28,7 @@ interface Props {
   onExam: (strategy: ExamStrategy) => void;
   onChangeCourse: (courseId: string) => void;
   onJoinClub: (clubId: string) => void;
+  onPracticeClub: (clubId: string) => void;
   disabled: boolean;
 }
 
@@ -63,6 +64,7 @@ export function EducationPanel({
   onExam,
   onChangeCourse,
   onJoinClub,
+  onPracticeClub,
   disabled,
 }: Props) {
   const age = state.simulation.exactAge.years;
@@ -385,7 +387,11 @@ export function EducationPanel({
       {!prehistoric && state.education.isEnrolled && (
         <section className={styles.curriculumSection}>
           <div className={styles.title}><div><span>VIDA ESCOLAR</span><h4>Clubes e convivência</h4></div><small>{state.education.clubIds.length}/2 clubes ativos</small></div>
-          <div className={styles.practiceGrid}>{EDUCATION_CLUBS.filter(club => state.simulation.exactAge.years >= club.minimumAge && (club.eras as readonly string[]).includes(state.eraId ?? 'contemporary_age')).map(club => <article key={club.id}><span>{club.icon}</span><div><strong>{club.name}</strong><small>Prática, novas amizades e desenvolvimento fora das aulas</small></div><button className="btn btn-secondary" disabled={disabled || state.education.clubIds.includes(club.id) || state.education.clubIds.length >= 2} onClick={() => onJoinClub(club.id)}>{state.education.clubIds.includes(club.id) ? 'Participando' : 'Entrar'}</button></article>)}</div>
+          <div className={styles.practiceGrid}>{EDUCATION_CLUBS.filter(club => state.simulation.exactAge.years >= club.minimumAge && (club.eras as readonly string[]).includes(state.eraId ?? 'contemporary_age')).map(club => {
+            const joined = state.education.clubIds.includes(club.id);
+            return <article key={club.id}><span>{club.icon}</span><div><strong>{club.name}</strong><small>{club.id === 'sports' ? 'Treine, dispute uma peneira e abra o caminho para o futebol profissional' : 'Prática, novas amizades e desenvolvimento fora das aulas'}</small></div><button className="btn btn-secondary" disabled={disabled || (!joined && state.education.clubIds.length >= 2) || (joined && state.education.lastClubPracticeDay === state.simulation.dayOfSimulation)} onClick={() => joined ? onPracticeClub(club.id) : onJoinClub(club.id)}>{joined ? (state.education.lastClubPracticeDay === state.simulation.dayOfSimulation ? 'Treino concluído' : 'Treinar') : 'Entrar'}</button></article>
+          })}</div>
+          {state.education.clubIds.includes('sports') && <div className={styles.sportsPath}><strong>⚽ Seu caminho no futebol</strong><span>1. Equipe escolar</span><span>2. Treinar até preparo 6 e potencial 6</span><span>3. Aos 16, abra Carreira e participe da peneira</span><span>4. Receba contrato e jogue as partidas</span></div>}
         </section>
       )}
 

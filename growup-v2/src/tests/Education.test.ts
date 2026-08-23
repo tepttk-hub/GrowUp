@@ -9,6 +9,7 @@ import {
   getAvailableActivitiesForAge,
   changeEducationCourse,
   joinEducationClub,
+  practiceEducationClub,
   isActivityAllowedByAge,
   leaveEducation,
   simulateEducationProgress,
@@ -17,6 +18,8 @@ import {
   takeAnnualExam,
 } from "../application/services/EducationService";
 import { startNewLife } from "../application/services/NewLifeService";
+import { canApplyForJob } from "../application/services/CareerService";
+import { JOBS_SEED } from "../data/careers/jobs-seed";
 
 function stateWithAge(age: number, eraId = "contemporary_age") {
   const state = startNewLife({ modeId: "normal", eraId, birthYear: 1990 });
@@ -31,6 +34,20 @@ function stateWithAge(age: number, eraId = "contemporary_age") {
 }
 
 describe("Education System", () => {
+  it("creates a short, playable school route into professional football", () => {
+    const base = stateWithAge(10);
+    const enrolled = enrollInEducation(base).newState!;
+    let player = joinEducationClub(enrolled, "sports").newState!;
+    for (let day = 1; day <= 3; day++) {
+      player = { ...player, simulation: { ...player.simulation, dayOfSimulation: day } };
+      player = practiceEducationClub(player, "sports").newState!;
+    }
+    player = { ...player, simulation: { ...player.simulation, exactAge: { years: 16, months: 0, days: 0 } } };
+    const football = JOBS_SEED.find(job => job.id === "football_player")!;
+    expect(player.skills.skills.athleticism?.level).toBeGreaterThanOrEqual(6);
+    expect(player.talents.football).toBeGreaterThanOrEqual(6);
+    expect(canApplyForJob(football, player).canApply).toBe(true);
+  });
   it("returns modern model for contemporary_age", () => {
     const model = getEducationModel("contemporary_age");
     expect(model.id).toBe("modern");

@@ -35,3 +35,13 @@
 - A interface da carreira explica claramente a ação docente.
 - Um teste integrado cobre falta de qualificação, graduação, elegibilidade, trabalho em sala e promoção a direção escolar.
 - Nota limitada elevada de 5,2 para 5,3.
+# Rodadas 5 a 7 — localização, Segunda Guerra e futebol
+
+- A tela de idiomas diferencia tradução completa, núcleo traduzido e fallback.
+- A mudança imediata e persistente de idioma recebeu teste de regressão.
+- Fallbacks narrativos respeitam português, inglês e espanhol.
+- Eventos passaram a aceitar intervalo de anos.
+- Os nove países da guerra receberam decisões nacionais concretas e datadas.
+- Decisões nacionais registram flags e memórias persistentes.
+- Futebol recebeu treino de finalização, condicionamento e recuperação.
+- Nota limitada elevada de 5,3 para 5,5.

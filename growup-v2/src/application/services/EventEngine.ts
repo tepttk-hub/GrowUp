@@ -83,6 +83,8 @@ export function getEligibleEvents(
     const requirements = evt.requirements
     const classRank = { poor: 0, middle: 1, wealthy: 2, nobility: 3 } as const
     const failsRequirements =
+      (requirements.minYear !== undefined && state.simulation.currentDate.year < requirements.minYear) ||
+      (requirements.maxYear !== undefined && state.simulation.currentDate.year > requirements.maxYear) ||
       (requirements.jobIds?.length && (!state.career.jobId || !requirements.jobIds.includes(state.career.jobId))) ||
       (requirements.cityIds?.length && !requirements.cityIds.includes(state.migration?.currentCityId ?? state.character.birthCityId ?? '')) ||
       (requirements.currentCourseIds?.length && !requirements.currentCourseIds.includes(state.education.currentCourseId ?? '')) ||

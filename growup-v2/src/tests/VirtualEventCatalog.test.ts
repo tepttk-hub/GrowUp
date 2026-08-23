@@ -32,4 +32,11 @@ describe('VirtualEventCatalog', () => {
     expect(getContextualVirtualEvents(base, 4).map(event => event.id)).not.toEqual(getContextualVirtualEvents(female, 4).map(event => event.id))
     expect(getContextualVirtualEvents(base, 4).map(event => event.id)).not.toEqual(getContextualVirtualEvents(employed, 4).map(event => event.id))
   })
+
+  it('never gives babies work scenarios or adult career language', () => {
+    const state = startNewLife({ modeId: 'normal', eraId: 'contemporary_age', birthYear: 2026 })
+    const events = getContextualVirtualEvents(state, 64)
+    expect(events.every(event => event.category !== 'trabalho')).toBe(true)
+    expect(events.every(event => !event.descriptionKey.includes('carreira definida'))).toBe(true)
+  })
 })

@@ -44,8 +44,9 @@ export function ActivitiesPanel({ state, translate, onActivity, onRoutinePreset,
     (!activity.modeIds.length || activity.modeIds.includes(state.modeId)))
   const rows = activities.map(activity => {
     const cooldown = isActivityOnCooldown(activity, state)
-    const locked = age < activity.minAge || age > activity.maxAge || state.finances.balance < activity.moneyCost || state.character.attributes.energy < activity.energyCost || cooldown
-    const reason = age < activity.minAge ? `Libera aos ${activity.minAge} anos` : age > activity.maxAge ? 'Não combina mais com esta fase da vida' : cooldown ? 'Em recuperação' : state.character.attributes.energy < activity.energyCost ? 'Energia insuficiente' : state.finances.balance < activity.moneyCost ? 'Recursos insuficientes' : ''
+    const lacksMoney = activity.moneyCost > 0 && state.finances.balance < activity.moneyCost
+    const locked = age < activity.minAge || age > activity.maxAge || lacksMoney || state.character.attributes.energy < activity.energyCost || cooldown
+    const reason = age < activity.minAge ? `Libera aos ${activity.minAge} anos` : age > activity.maxAge ? 'Não combina mais com esta fase da vida' : cooldown ? 'Em recuperação' : state.character.attributes.energy < activity.energyCost ? 'Energia insuficiente' : lacksMoney ? 'Recursos insuficientes' : ''
     return { activity, cooldown, locked, reason }
   })
   const visibleRows = (view === 'recommended'

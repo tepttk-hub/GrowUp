@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { canApplyForJob, processMonthlyIncome, hireCharacter } from '../application/services/CareerService'
+import { canApplyForJob, getJobRequirementProgress, processMonthlyIncome, hireCharacter } from '../application/services/CareerService'
 import { answerQuestion, createInterviewState, PASS_THRESHOLD, STRONG_SCORE, ACCEPTABLE_SCORE, SAMPLE_INTERVIEW_QUESTIONS } from '../domain/careers/InterviewSystem'
 import { isEmploymentUnlocked, getFinanceTier } from '../domain/finances/FinanceRules'
 import { startNewLife } from '../application/services/NewLifeService'
@@ -71,6 +71,13 @@ describe('CareerService', () => {
     const result = canApplyForJob(programmerJob, state)
     expect(result.canApply).toBe(false)
     expect(result.reason).toContain('programming')
+  })
+
+  it('explains every missing football requirement and how to improve it', () => {
+    const football = JOBS_SEED.find(j => j.id === 'football_player')!
+    const requirements = getJobRequirementProgress(football, stateWithAge(16))
+    expect(requirements.some(item => item.id === 'skill-athleticism' && !item.met && item.route.includes('Equipe esportiva'))).toBe(true)
+    expect(requirements.some(item => item.id === 'talent-football' && !item.met && item.route.includes('escola'))).toBe(true)
   })
 
   it('processes monthly income correctly', () => {

@@ -3,12 +3,41 @@ import type { GameState } from '../../domain/GameState'
 
 export type GoalZone = 'top_left' | 'top_center' | 'top_right' | 'low_left' | 'center' | 'low_right'
 export type ShotStyle = 'placed' | 'power' | 'chip'
+export type FootballTrainingFocus = 'finishing' | 'fitness' | 'recovery'
 
 type MatchSituation = NonNullable<NonNullable<GameState['career']['football']>['pendingMatch']>['situation']
 type GoalkeeperBias = NonNullable<NonNullable<GameState['career']['football']>['pendingMatch']>['goalkeeperBias']
 
 const OPPONENTS = ['União Atlética', 'Estrela Azul', 'Real do Bairro', 'Ferroviário', 'Nacional', 'Porto Esporte']
 const clamp = (value: number) => Math.max(0, Math.min(100, value))
+
+export function trainFootball(state: GameState, focus: FootballTrainingFocus): { success: boolean; state: GameState; reason: string } {
+  const football = state.career.football
+  if (state.career.jobId !== 'football_player' || !football) return { success: false, state, reason: 'O treino profissional exige uma carreira ativa no futebol.' }
+  if (football.pendingMatch) return { success: false, state, reason: 'Conclua a partida atual antes de iniciar outro treino.' }
+  if (state.career.lastActionAtDay === state.simulation.dayOfSimulation) return { success: false, state, reason: 'O treino de hoje já foi concluído.' }
+  if (focus !== 'recovery' && football.injuryDaysRemaining > 0) return { success: false, state, reason: 'Durante a lesão, apenas recuperação orientada está disponível.' }
+  const energyCost = focus === 'recovery' ? 4 : focus === 'fitness' ? 14 : 11
+  if (state.character.attributes.energy < energyCost) return { success: false, state, reason: 'Energia insuficiente para este treino.' }
+  const athleticism = state.skills.skills.athleticism ?? { level: 0, xp: 0 }
+  const talent = state.talents.football ?? 0
+  const conditionDelta = focus === 'recovery' ? 12 : focus === 'fitness' ? 5 : -2
+  const recoveryDelta = focus === 'recovery' ? 4 : 0
+  const labels = { finishing: 'Treino de finalização', fitness: 'Treino de condicionamento', recovery: 'Sessão de recuperação' } as const
+  const descriptions = {
+    finishing: 'Você repetiu movimentos de domínio, leitura do goleiro e finalização sob pressão.',
+    fitness: 'Você trabalhou resistência, aceleração e prevenção de lesões com carga controlada.',
+    recovery: 'A equipe médica reduziu a carga e conduziu mobilidade, tratamento e retorno gradual.',
+  } as const
+  return { success: true, reason: `${labels[focus]} concluído.`, state: {
+    ...state,
+    character: { ...state.character, attributes: { ...state.character.attributes, energy: clamp(state.character.attributes.energy - energyCost), stress: clamp(state.character.attributes.stress + (focus === 'recovery' ? -3 : 3)) } },
+    career: { ...state.career, performance: clamp(state.career.performance + (focus === 'recovery' ? 1 : 3)), lastActionAtDay: state.simulation.dayOfSimulation, football: { ...football, condition: clamp(football.condition + conditionDelta), injuryDaysRemaining: Math.max(0, football.injuryDaysRemaining - recoveryDelta) } },
+    skills: focus === 'fitness' ? { ...state.skills, skills: { ...state.skills.skills, athleticism: { level: clamp(athleticism.level + 1), xp: athleticism.xp + 12 } } } : state.skills,
+    talents: focus === 'finishing' ? { ...state.talents, football: clamp(talent + 2) } : state.talents,
+    timeline: [...state.timeline, { id: uuidv4(), lifeId: state.lifeId, occurredAt: { ...state.simulation.currentDate }, category: 'career', titleKey: labels[focus], descriptionKey: descriptions[focus], metadata: { action: 'football_training', focus } }],
+  } }
+}
 
 export function prepareFootballMatch(state: GameState): { success: boolean; state: GameState; reason?: string } {
   if (state.career.jobId !== 'football_player') return { success: false, state, reason: 'Sua carreira atual não possui uma partida.' }

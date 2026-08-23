@@ -46,6 +46,27 @@ export function joinEducationClub(state: GameState, clubId: string): EducationEn
   };
 }
 
+export function practiceEducationClub(state: GameState, clubId: string): EducationEnrollResult {
+  const club = EDUCATION_CLUBS.find(item => item.id === clubId);
+  if (!club || !state.education.clubIds.includes(clubId)) return { success: false, reason: 'Entre neste clube antes de treinar.' };
+  if (state.education.lastClubPracticeDay === state.simulation.dayOfSimulation) return { success: false, reason: 'Você já treinou um clube hoje. Avance o tempo para praticar novamente.' };
+  if (state.character.attributes.energy < 10) return { success: false, reason: 'Você precisa de pelo menos 10 de energia para treinar.' };
+  const current = state.skills.skills[club.talent] ?? { level: 0, xp: 0 };
+  const footballTalent = state.talents.football ?? 0;
+  const isSports = club.id === 'sports';
+  return {
+    success: true,
+    newState: {
+      ...state,
+      education: { ...state.education, lastClubPracticeDay: state.simulation.dayOfSimulation, performance: Math.min(100, state.education.performance + 1) },
+      character: { ...state.character, attributes: { ...state.character.attributes, energy: Math.max(0, state.character.attributes.energy - 10), confidence: Math.min(100, state.character.attributes.confidence + 1) } },
+      skills: { skills: { ...state.skills.skills, [club.talent]: { level: Math.min(100, current.level + (isSports ? 2 : 1)), xp: current.xp } } },
+      talents: isSports ? { ...state.talents, football: Math.min(100, footballTalent + 2) } : state.talents,
+      timeline: [...state.timeline, { id: uuidv4(), lifeId: state.lifeId, occurredAt: { ...state.simulation.currentDate }, category: 'education', titleKey: isSports ? '⚽ Treino com a equipe escolar' : `Prática no ${club.name}`, descriptionKey: isSports ? 'Você participou do treino, ganhou ritmo de jogo e chamou atenção dentro da escola.' : 'A prática desenvolveu sua habilidade e fortaleceu os vínculos do clube.', metadata: { clubId, practice: true } }],
+    },
+  };
+}
+
 export function changeEducationCourse(state: GameState, courseId: string): EducationEnrollResult {
   if (!state.education.isEnrolled || !state.education.currentCourseId) return { success: false, reason: 'Você não está em uma formação que possa ser alterada.' };
   if (courseId === state.education.currentCourseId) return { success: false, reason: 'Este já é o seu curso atual.' };

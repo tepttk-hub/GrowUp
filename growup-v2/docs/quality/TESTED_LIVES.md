@@ -48,3 +48,10 @@
 - **Caminho:** candidatura sem formação recusada → licenciatura → contratação → aula preparada e ministrada → um ano de experiência → promoção.
 - **Resultado:** alfabetização atingiu o requisito, a aula desenvolveu comunicação e reputação acadêmica e a promoção para direção foi aprovada.
 - **Correções relacionadas:** competência mínima da licenciatura e rotina docente especializada.
+# Rodadas 5 a 7 — localização, guerra e futebol
+
+- **Localização:** troca para espanhol executada; o menu mudou imediatamente para “NUEVA VIDA” e a preferência foi persistida.
+- **Segunda Guerra:** nove vidas nacionais iniciadas aos 18 anos; cada país recebeu seu acontecimento exclusivo no ano correto. Eventos futuros foram recusados e todos foram bloqueados no modo normal.
+- **Decisão persistente:** personagem alemão ajudou uma rede clandestina; a escolha gerou a flag `ww2_de_resistance` e memória permanente.
+- **Futebol:** atleta treinou finalização, foi impedido de repetir treino no mesmo dia e, lesionado, só conseguiu recuperação orientada.
+- **Pendente:** vidas manuais longas de 1939 a 1945 para cada país.

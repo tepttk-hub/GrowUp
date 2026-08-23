@@ -1,6 +1,7 @@
 import type { PendingEvent } from "../../../domain/GameState";
 import styles from "./EventModal.module.css";
 import { translateOrFallback } from "../../../localization/TranslationFallback";
+import { useTranslation } from "react-i18next";
 
 interface EventModalProps {
   event: PendingEvent;
@@ -13,7 +14,8 @@ export function EventModal({
   onChoice,
   translations: t,
 }: EventModalProps) {
-  const text = (value: string) => translateOrFallback(value, t);
+  const { i18n } = useTranslation();
+  const text = (value: string) => translateOrFallback(value, t, i18n.language);
   const toneIcon: Record<string, string> = {
     serious: "⚠️",
     humorous: "😄",

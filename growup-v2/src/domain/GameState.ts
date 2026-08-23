@@ -131,6 +131,7 @@ export interface EducationState {
   currentCourseId?: string;
   completedCourseIds: string[];
   clubIds: string[];
+  lastClubPracticeDay?: number;
   enrolledAt?: SimulationDate;
   lastStudyDay?: number;
   attendanceDays: number;

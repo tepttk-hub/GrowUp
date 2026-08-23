@@ -57,6 +57,8 @@ export const EventChoiceSchema = z.object({
 })
 
 export const EventRequirementsSchema = z.object({
+  minYear: z.number().int().optional(),
+  maxYear: z.number().int().optional(),
   jobIds: z.array(z.string()).optional(),
   cityIds: z.array(z.string()).optional(),
   currentCourseIds: z.array(z.string()).optional(),
@@ -81,7 +83,7 @@ export const EventRequirementsSchema = z.object({
   minTalents: z.record(z.string(), z.number()).optional(),
   availableTechnologies: z.array(z.string()).optional(),
   dreamIds: z.array(z.string()).optional(),
-})
+}).refine(value => value.minYear === undefined || value.maxYear === undefined || value.maxYear >= value.minYear, 'invalid year range')
 
 export const EventDefinitionSchema = z.object({
   id: z.string().min(1),

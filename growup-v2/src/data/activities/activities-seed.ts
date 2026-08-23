@@ -45,7 +45,7 @@ export const ACTIVITIES_SEED: ActivityDefinition[] = [
     eraIds: ['contemporary_age', 'modern_age'], modeIds: [],
     timeCostDays: 1, energyCost: 40, moneyCost: 0, cooldownDays: 2,
     requirements: {},
-    skillEffects: { athleticism: 4, teamwork: 2 },
+    skillEffects: { athleticism: 35, teamwork: 20 },
     habitEffects: { exercise: 2 },
     lockReason: 'activity.lock.min_age_9',
   },

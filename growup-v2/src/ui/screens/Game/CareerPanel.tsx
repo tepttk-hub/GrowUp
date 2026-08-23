@@ -1,11 +1,11 @@
 import type { GameState } from "../../../domain/GameState";
 import { JOBS_SEED } from "../../../data/careers/jobs-seed";
-import { canApplyForJob } from "../../../application/services/CareerService";
+import { canApplyForJob, getJobRequirementProgress } from "../../../application/services/CareerService";
 import styles from "./CareerPanel.module.css";
 import { formatMoney } from "../../../application/services/EconomyPresentationService";
 import { useMemo, useState } from "react";
 import { getCareerDirections } from "../../../application/services/CareerPotentialService";
-import type { GoalZone, ShotStyle } from "../../../application/services/FootballCareerService";
+import type { FootballTrainingFocus, GoalZone, ShotStyle } from "../../../application/services/FootballCareerService";
 
 interface Props {
   state: GameState;
@@ -20,6 +20,7 @@ interface Props {
   onSetHours: (hours: number) => void;
   onRetire: () => void;
   onFootballShot: (zone: GoalZone, style: ShotStyle) => void;
+  onFootballTraining: (focus: FootballTrainingFocus) => void;
   disabled: boolean;
 }
 
@@ -43,6 +44,7 @@ export function CareerPanel({
   onSetHours,
   onRetire,
   onFootballShot,
+  onFootballTraining,
   disabled,
 }: Props) {
   const isMedicalCareer = ["clan_healer", "ancient_physician", "midwife", "ship_surgeon", "doctor", "nurse", "paramedic"].includes(state.career.jobId ?? "");
@@ -51,6 +53,7 @@ export function CareerPanel({
     "recommended" | "eligible" | "all"
   >("recommended");
   const [shotStyle, setShotStyle] = useState<ShotStyle>("placed");
+  const [expandedJobId, setExpandedJobId] = useState<string | null>(null);
   const companyById = new Map(
     state.world.companies.map((company) => [company.id, company]),
   );
@@ -171,7 +174,7 @@ export function CareerPanel({
         <section className={styles.interview}>
           <div className={styles.interviewHeader}>
             <span>
-              ENTREVISTA • ETAPA {interview.currentQuestionIndex + 1}/
+              {interview.jobId === 'football_player' ? 'PENEIRA' : 'ENTREVISTA'} • ETAPA {interview.currentQuestionIndex + 1}/
               {interview.questions.length}
             </span>
             <strong>{humanize(interview.jobId)}</strong>
@@ -225,6 +228,7 @@ export function CareerPanel({
           {state.career.jobId === "football_player" && state.career.football && <section className={styles.footballHub}>
             <div className={styles.footballStats}><div><small>PARTIDAS</small><strong>{state.career.football.matchesPlayed}</strong></div><div><small>GOLS</small><strong>{state.career.football.goals}</strong></div><div><small>ASSISTÊNCIAS</small><strong>{state.career.football.assists}</strong></div><div><small>CONDIÇÃO</small><strong>{state.career.football.condition.toFixed(0)}%</strong></div></div>
             {state.career.football.injuryDaysRemaining > 0 && <div className={styles.injuryNotice}>🩹 Em recuperação por {state.career.football.injuryDaysRemaining} dias. Condição, energia, saúde, estresse e carga influenciam novas lesões.</div>}
+            {!state.career.football.pendingMatch && <div className={styles.shotStyles}>{([['finishing','🎯 Finalização'],['fitness','🏃 Condicionamento'],['recovery','🩹 Recuperação']] as Array<[FootballTrainingFocus,string]>).map(([focus,label]) => <button type="button" key={focus} disabled={disabled || (state.career.football!.injuryDaysRemaining > 0 && focus !== 'recovery')} onClick={() => onFootballTraining(focus)}>{label}</button>)}</div>}
             {state.career.football.pendingMatch && <div className={styles.matchMoment}><div className={styles.matchBrief}><small>{state.career.football.pendingMatch.minute}' · CONTRA {state.career.football.pendingMatch.opponent.toUpperCase()}</small><h4>{state.career.football.pendingMatch.situation === 'penalty' ? 'Pênalti decisivo' : state.career.football.pendingMatch.situation === 'free_kick' ? 'Falta na entrada da área' : 'Cara a cara com o goleiro'}</h4><p>O goleiro parece inclinado para {state.career.football.pendingMatch.goalkeeperBias === 'left' ? 'a esquerda' : state.career.football.pendingMatch.goalkeeperBias === 'right' ? 'a direita' : 'o centro'}. Escolha a finalização e depois o alvo.</p><div className={styles.shotStyles}>{([['placed','🎯 Colocada'],['power','💥 Forte'],['chip','🪶 Cobertura']] as Array<[ShotStyle,string]>).map(([style,label]) => <button type="button" key={style} className={shotStyle === style ? styles.shotStyleActive : ''} onClick={() => setShotStyle(style)}>{label}</button>)}</div></div><div className={styles.goal} aria-label="Escolha onde finalizar">{([['top_left','↖'],['top_center','↑'],['top_right','↗'],['low_left','↙'],['center','●'],['low_right','↘']] as Array<[GoalZone,string]>).map(([zone,label]) => <button key={zone} disabled={disabled} onClick={() => onFootballShot(zone, shotStyle)} aria-label={`Chutar em ${humanize(zone)}`}>{label}</button>)}</div></div>}
           </section>}
           <section className={styles.dashboard}>
@@ -395,24 +399,28 @@ export function CareerPanel({
                       {job.careerProgression.length + 1} níveis de carreira
                     </span>
                   </div>
-                  <button
-                    className="btn btn-primary"
-                    title={eligibility.reason}
-                    disabled={
-                      disabled ||
-                      !!interview ||
-                      !eligibility.canApply ||
-                      state.career.jobId === job.id
-                    }
-                    onClick={() => onApply(vacancy.id)}
-                  >
-                    {state.career.jobId === job.id
-                      ? "Emprego atual"
-                      : eligibility.canApply
-                        ? "Iniciar candidatura"
-                        : "Ver requisitos"}
-                  </button>
+                  <div className={styles.jobActions}>
+                    <button className="btn btn-secondary" onClick={() => setExpandedJobId(expandedJobId === job.id ? null : job.id)}>
+                      {expandedJobId === job.id ? "Ocultar caminho" : "Ver caminho"}
+                    </button>
+                    <button
+                      className="btn btn-primary"
+                      title={eligibility.reason}
+                      disabled={disabled || !!interview || !eligibility.canApply || state.career.jobId === job.id}
+                      onClick={() => onApply(vacancy.id)}
+                    >
+                      {state.career.jobId === job.id ? "Emprego atual" : eligibility.canApply ? "Iniciar candidatura" : "Ainda não disponível"}
+                    </button>
+                  </div>
                 </div>
+                {expandedJobId === job.id && <div className={styles.requirements}>
+                  <div><strong>Como chegar a esta carreira</strong><small>Você pode se preparar no seu ritmo. Os números são metas do jogo, não exigências da vida real.</small></div>
+                  {getJobRequirementProgress(job, state).map(requirement => <article key={requirement.id} className={requirement.met ? styles.requirementMet : ''}>
+                    <span>{requirement.met ? '✓' : '○'}</span>
+                    <div><strong>{requirement.label}: {requirement.current} / {requirement.required}</strong><small>{requirement.met ? 'Concluído' : requirement.route}</small></div>
+                  </article>)}
+                  {job.id === 'football_player' && <p className={styles.routeHint}>⚽ Rota rápida: Equipe escolar → treinos → peneira aos 16. Também é possível chegar praticando esportes fora da escola.</p>}
+                </div>}
               </article>
             );
           })}

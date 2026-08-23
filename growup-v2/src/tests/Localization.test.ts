@@ -5,6 +5,7 @@ import { es } from '../localization/es'
 import { STEAM_LANGUAGES } from '../localization/SteamLanguages'
 import { de, fr, it as itLocale, ja, ko, ru, zhCN } from '../localization/extendedLocales'
 import { translateOrFallback } from '../localization/TranslationFallback'
+import i18n, { changeLanguage } from '../localization/i18n'
 
 describe('Localization', () => {
   it('pt has all required base keys', () => {
@@ -76,6 +77,8 @@ describe('Localization', () => {
     expect(STEAM_LANGUAGES).toHaveLength(10)
     expect(new Set(STEAM_LANGUAGES.map(language => language.code)).size).toBe(STEAM_LANGUAGES.length)
     expect(STEAM_LANGUAGES.every(language => language.flag && language.nativeName && language.steamCode)).toBe(true)
+    expect(STEAM_LANGUAGES.filter(language => language.translationStatus === 'complete').map(language => language.code)).toEqual(['pt-BR', 'en', 'es'])
+    expect(STEAM_LANGUAGES.filter(language => language.translationStatus === 'core')).toHaveLength(7)
   })
 
   it('ships localized core navigation for all seven expanded languages', () => {
@@ -88,16 +91,34 @@ describe('Localization', () => {
     }
   })
 
-  it('covers every English interface key in all ten launch locales', () => {
+  it('has a safe English fallback for every interface key in all ten launch locales', () => {
     for (const locale of [pt, en, es, zhCN, de, fr, itLocale, ja, ko, ru]) {
       const missing = Object.keys(en).filter(key => !locale[key] || locale[key] === key)
       expect(missing).toEqual([])
     }
   })
 
+  it('does not misrepresent core-only locales as fully translated', () => {
+    for (const locale of [zhCN, de, fr, itLocale, ja, ko, ru]) {
+      const translatedKeys = Object.keys(en).filter(key => locale[key] !== en[key])
+      expect(translatedKeys.length).toBeGreaterThan(40)
+      expect(translatedKeys.length).toBeLessThan(Object.keys(en).length)
+    }
+  })
+
+  it('changes the active language immediately and persists the selection', async () => {
+    await changeLanguage('es')
+    expect(i18n.language).toBe('es')
+    expect(i18n.t('menu.new_life')).toBe('NUEVA VIDA')
+    expect(localStorage.getItem('growalife_language')).toBe('es')
+    await changeLanguage('pt-BR')
+  })
+
   it('never exposes a technical translation key to the player', () => {
     const missing = (key: string) => key
     expect(translateOrFallback('friend.action.study_together', missing)).toBe('Estudaram juntos')
     expect(translateOrFallback('timeline.unknown_system.some_value', missing)).not.toContain('.')
+    expect(translateOrFallback('friend.action.study_together', missing, 'en')).toBe('Studied together')
+    expect(translateOrFallback('friend.action.study_together', missing, 'es')).toBe('Estudiaron juntos')
   })
 })

@@ -85,6 +85,14 @@ describe('ActivityService', () => {
     expect(result.newState!.finances.balance).toBe(before - music.moneyCost)
   })
 
+  it('keeps a free activity available while the player is in debt', () => {
+    const base = stateWithAge(10)
+    const state = { ...base, finances: { ...base.finances, balance: -500 } }
+    const sports = ACTIVITIES_SEED.find(a => a.id === 'team_sports')!
+    expect(sports.moneyCost).toBe(0)
+    expect(performActivity(sports, state).success).toBe(true)
+  })
+
   it('spends energy and improves wellbeing', () => {
     const state = stateWithAge(10)
     const result = performActivity(readingActivity, state)

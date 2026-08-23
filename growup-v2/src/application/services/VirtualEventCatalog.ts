@@ -35,6 +35,20 @@ const SCENARIOS = [
   { title: 'O risco não estava no acordo', category: 'sobrevivencia', lead: 'uma tarefa aparentemente simples revela um perigo inesperado' },
 ] as const
 
+const INFANT_SCENARIOS = [
+  { title: 'Um som diferente chamou sua atenção', category: 'cotidiano', lead: 'um som novo desperta curiosidade e você procura uma pessoa conhecida' },
+  { title: 'Um rosto conhecido se afastou', category: 'familia', lead: 'a pessoa que cuidava de você saiu por alguns instantes e o ambiente parece diferente' },
+  { title: 'Uma brincadeira virou descoberta', category: 'educacao', lead: 'um objeto simples reage de um jeito inesperado ao seu toque' },
+  { title: 'Você tentou alcançar algo novo', category: 'cotidiano', lead: 'um pequeno desafio de movimento surge perto de você' },
+] as const
+
+const CHILD_SCENARIOS = [
+  { title: 'Uma brincadeira precisa de uma regra', category: 'social', lead: 'outras crianças discordam sobre como continuar a brincadeira' },
+  { title: 'Alguém ficou sozinho no recreio', category: 'relacionamentos', lead: 'uma criança observa o grupo de longe e parece querer participar' },
+  { title: 'Um trabalho da escola deu errado', category: 'educacao', lead: 'uma atividade simples não saiu como esperado e ainda há tempo para tentar novamente' },
+  { title: 'Uma bola apareceu no caminho', category: 'cotidiano', lead: 'uma bola escapou de outra brincadeira e veio na sua direção' },
+] as const
+
 const COMPLICATIONS = [
   'Há pouco tempo para decidir.', 'Uma pessoa influente observa sua reação.',
   'Sua família pode ser afetada.', 'O custo pode comprometer seus próximos meses.',
@@ -95,16 +109,17 @@ function ageAgency(age: number) {
 function buildVirtualEvent(state: GameState, slot: number): EventDefinition {
   const age = Math.max(MIN_EVENT_AGE, Math.min(MAX_EVENT_AGE, state.simulation.exactAge.years))
   const era = eraFor(state)
-  const scenario = SCENARIOS[Math.floor(slot / 100) % 10]!
+  const scenarioPool = age <= 3 ? INFANT_SCENARIOS : age <= 11 ? CHILD_SCENARIOS : SCENARIOS
+  const scenario = scenarioPool[Math.floor(slot / 100) % scenarioPool.length]!
   const complication = COMPLICATIONS[Math.floor(slot / 10) % 10]!
   const stakes = STAKES[slot % 10]!
   const setting = ERA_SETTINGS[era][(slot + age) % 10]!
   const jobId = state.career.jobId ?? 'sem_carreira'
   const job = JOBS_SEED.find(item => item.id === jobId)
-  const careerContext = job
+  const careerContext = age < 12 ? '' : job
     ? `Sua experiência como ${humanize(job.titleKey).toLocaleLowerCase()} muda o que as pessoas esperam de você.`
     : age >= 16 ? 'Você ainda não possui uma carreira definida, então esta escolha pode abrir ou fechar caminhos.' : ''
-  const genderContext = era === 'contemporary_age'
+  const genderContext = age <= 3 ? '' : era === 'contemporary_age'
     ? `As expectativas sociais ligadas ao seu gênero também influenciam como sua atitude será interpretada.`
     : `As regras e expectativas impostas a ${state.character.gender === 'female' ? 'mulheres' : 'homens'} nesta época limitam algumas respostas possíveis.`
   const agency = ageAgency(age)

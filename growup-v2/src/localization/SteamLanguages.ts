@@ -3,7 +3,7 @@ export interface SteamLanguage {
   steamCode: string;
   nativeName: string;
   flag: string;
-  translationStatus: "complete" | "fallback";
+  translationStatus: "complete" | "core" | "fallback";
 }
 
 /** Languages currently listed by Steamworks as platform-supported. */
@@ -231,5 +231,8 @@ const ALL_STEAM_LANGUAGES: SteamLanguage[] = [
 const LAUNCH_LANGUAGE_CODES = ["pt-BR", "en", "es", "zh-CN", "de", "fr", "it", "ja", "ko", "ru"] as const;
 
 export const STEAM_LANGUAGES = LAUNCH_LANGUAGE_CODES.map(
-  (code) => ({ ...ALL_STEAM_LANGUAGES.find((language) => language.code === code)!, translationStatus: 'complete' as const }),
+  (code) => ({
+    ...ALL_STEAM_LANGUAGES.find((language) => language.code === code)!,
+    translationStatus: (["pt-BR", "en", "es"] as string[]).includes(code) ? 'complete' as const : 'core' as const,
+  }),
 );

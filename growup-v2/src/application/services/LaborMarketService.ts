@@ -17,7 +17,7 @@ export function refreshJobMarket(state: GameState, random: () => number = Math.r
   const activeCompanies = state.world.companies.filter(company => company.active)
   const jobs = marketJobs(state)
   const vacancyRate = Math.max(.25, Math.min(.9, 1 - economy.unemploymentRate / 20 + economy.growthRate / 20))
-  const vacancies: JobVacancy[] = jobs.filter(() => random() <= vacancyRate).map((job, index) => {
+  const vacancies: JobVacancy[] = jobs.filter(job => job.id === 'football_player' || random() <= vacancyRate).map((job, index) => {
     const company = activeCompanies.length ? activeCompanies[index % activeCompanies.length] : undefined
     const pressure = 1 + economy.growthRate / 100 - economy.unemploymentRate / 250
     const variation = .9 + random() * .25
@@ -46,7 +46,8 @@ export function beginJobApplication(state: GameState, vacancyId: string): { stat
   if (!job) return { state, success: false, reason: 'Profissão desconhecida.' }
   const eligibility = canApplyForJob(job, state)
   if (!eligibility.canApply) return { state, success: false, reason: eligibility.reason }
-  return { success: true, state: { ...state, career: { ...state.career, pendingVacancyId: vacancyId, pendingInterview: createInterviewState(job.id, SAMPLE_INTERVIEW_QUESTIONS) } } }
+  const questions = job.id === 'football_player' ? FOOTBALL_TRIAL_QUESTIONS : SAMPLE_INTERVIEW_QUESTIONS
+  return { success: true, state: { ...state, career: { ...state.career, pendingVacancyId: vacancyId, pendingInterview: createInterviewState(job.id, questions) } } }
 }
 
 export function answerJobInterview(state: GameState, optionId: string, random: () => number = Math.random): { state: GameState; success: boolean; completed: boolean; hired?: boolean; reason?: string } {
@@ -63,11 +64,30 @@ export function answerJobInterview(state: GameState, optionId: string, random: (
   const answerBonus = Math.max(0, Math.min(.28, (updated.totalScore - 90) / 110))
   const competitionPenalty = vacancy?.demand === 'low' ? .12 : vacancy?.demand === 'high' ? -.04 : .04
   const criminalPenalty = state.legal?.criminalRecord || state.eventFlags.includes('caught_in_crime') ? .22 : 0
-  const chance = Math.max(.15, Math.min(.92, .42 + answerBonus + educationBonus + experienceBonus + reputationBonus - competitionPenalty - criminalPenalty))
+  const careerBase = interview.jobId === 'football_player' ? .67 : .42
+  const chance = Math.max(.15, Math.min(.95, careerBase + answerBonus + educationBonus + experienceBonus + reputationBonus - competitionPenalty - criminalPenalty))
   if (random() >= chance) return { state: { ...state, career: { ...state.career, pendingInterview: undefined, pendingVacancyId: undefined, cooldownDays: 21 } }, success: true, completed: true, hired: false, reason: 'Suas respostas foram boas, mas a concorrência e o perfil da vaga pesaram na decisão final.' }
   const result = applyToVacancy({ ...state, career: { ...state.career, pendingInterview: undefined, pendingVacancyId: undefined } }, vacancyId)
   return { state: result.state, success: result.success, completed: true, hired: result.success, reason: result.success ? 'A empresa escolheu você depois de avaliar respostas, experiência, formação e concorrência.' : result.reason }
 }
+
+const FOOTBALL_TRIAL_QUESTIONS = [
+  { id: 'trial_control', textKey: 'A bola chega rápida no seu pé durante a peneira. O que você faz?', options: [
+    { id: 'a', textKey: 'Domino orientando a bola para o espaço livre e levanto a cabeça.', score: 40 },
+    { id: 'b', textKey: 'Protejo a bola e procuro um passe simples.', score: 25 },
+    { id: 'c', textKey: 'Chuto de qualquer jeito antes de observar o campo.', score: 10 },
+  ]},
+  { id: 'trial_team', textKey: 'Um companheiro está melhor posicionado perto da área. Qual é sua decisão?', options: [
+    { id: 'a', textKey: 'Faço o passe no tempo certo e continuo a jogada.', score: 40 },
+    { id: 'b', textKey: 'Seguro a bola por um instante e tento encontrar outra opção.', score: 25 },
+    { id: 'c', textKey: 'Ignoro o companheiro para tentar aparecer sozinho.', score: 10 },
+  ]},
+  { id: 'trial_resilience', textKey: 'Você erra uma jogada e o treinador continua observando. Como reage?', options: [
+    { id: 'a', textKey: 'Me recomponho, volto para marcar e mantenho a concentração.', score: 40 },
+    { id: 'b', textKey: 'Jogo com mais cautela até recuperar confiança.', score: 25 },
+    { id: 'c', textKey: 'Culpo outra pessoa e abandono minha posição.', score: 10 },
+  ]},
+]
 
 export function quitCurrentJob(state: GameState): GameState {
   if (!state.career.jobId) return state

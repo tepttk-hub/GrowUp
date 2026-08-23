@@ -181,6 +181,16 @@
 .jobBottom strong small {
   font-size: 10px;
 }
+.jobActions { display:flex; gap:8px; align-items:center; }
+.requirements { margin-top:14px; padding:13px; border-radius:10px; background:#eef4fb; border:1px solid #c9d8e9; }
+.requirements > div:first-child { display:flex; flex-direction:column; gap:3px; margin-bottom:9px; }
+.requirements > div:first-child small { color:#657991; }
+.requirements article { display:grid; grid-template-columns:24px 1fr; gap:8px; align-items:center; padding:8px 0; border-top:1px solid #d8e2ee; background:transparent; }
+.requirements article > span { display:grid; place-items:center; width:22px; height:22px; border-radius:50%; color:#8a6400; background:#fff3cf; font-weight:900; }
+.requirements article > div { display:flex; flex-direction:column; }
+.requirements article small { color:#657991; }
+.requirements .requirementMet > span { color:#16803a; background:#dff2e5; }
+.routeHint { min-height:0 !important; margin:8px 0 0 !important; padding:9px; border-radius:8px; background:#fff; color:#24496f !important; }
 .empty {
   padding: 25px;
   text-align: center;

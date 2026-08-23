@@ -3,7 +3,7 @@ import { startNewLife } from '../application/services/NewLifeService'
 import { resolveEventChoice } from '../application/services/EventEngine'
 import { BUTTERFLY_EVENTS } from '../data/events/butterfly-events'
 import { canTakeAnnualExam, takeAnnualExam } from '../application/services/EducationService'
-import { prepareFootballMatch, resolveFootballShot } from '../application/services/FootballCareerService'
+import { prepareFootballMatch, resolveFootballShot, trainFootball } from '../application/services/FootballCareerService'
 import { hireCharacter, simulateCareer } from '../application/services/CareerService'
 import { JOBS_SEED } from '../data/careers/jobs-seed'
 import { simulateDevelopment } from '../application/services/DevelopmentService'
@@ -68,5 +68,22 @@ describe('Butterfly careers and playable work', () => {
     const simulated = simulateCareer(hired, 180)
     expect(simulated.career.football?.matchesPlayed).toBeGreaterThan(20)
     expect(simulated.career.football?.goals).toBeGreaterThan(0)
+  })
+
+  it('gives football a daily training loop with distinct preparation and recovery', () => {
+    const job = JOBS_SEED.find(item => item.id === 'football_player')!
+    const hired = hireCharacter({ ...aged(18), talents: { football: 30 }, skills: { skills: { athleticism: { level: 40, xp: 0 } } } }, job)
+    const finishing = trainFootball(hired, 'finishing')
+    expect(finishing.success).toBe(true)
+    expect(finishing.state.talents.football).toBeGreaterThan(hired.talents.football!)
+    expect(finishing.state.timeline.at(-1)?.metadata?.focus).toBe('finishing')
+    expect(trainFootball(finishing.state, 'fitness').success).toBe(false)
+
+    const injured = { ...hired, simulation: { ...hired.simulation, dayOfSimulation: 2 }, career: { ...hired.career, lastActionAtDay: 1, football: { ...hired.career.football!, injuryDaysRemaining: 12, condition: 55 } } }
+    expect(trainFootball(injured, 'fitness').success).toBe(false)
+    const recovery = trainFootball(injured, 'recovery')
+    expect(recovery.success).toBe(true)
+    expect(recovery.state.career.football?.injuryDaysRemaining).toBe(8)
+    expect(recovery.state.career.football?.condition).toBeGreaterThan(55)
   })
 })

@@ -12,6 +12,7 @@ interface Props {
   state: GameState;
   onAction: (npcId: string, action: FriendAction) => void;
   onMessage: (npcId: string, message: string) => string;
+  onStartDating: (npcId: string) => void;
   disabled: boolean;
 }
 const relationName: Record<string, string> = {
@@ -85,7 +86,7 @@ function sharedMemoryName(eventId: string) {
     "Vocês viveram um momento importante juntos";
 }
 
-export function RelationshipsPanel({ state, onAction, onMessage, disabled }: Props) {
+export function RelationshipsPanel({ state, onAction, onMessage, onStartDating, disabled }: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(
     state.npcs[0]?.id ?? null,
   );
@@ -279,6 +280,7 @@ export function RelationshipsPanel({ state, onAction, onMessage, disabled }: Pro
                     </button>
                   ))}
                 </div>
+                {!familyRelations.has(selected.relation) && selected.relation !== 'partner' && !state.relationships.datingPartnerId && !state.relationships.romanticPartnerId && state.simulation.exactAge.years >= 16 && <button className="btn btn-primary" disabled={disabled || selected.affinity < 55 || selected.memories.filter(memory => memory.eventId.startsWith('friend.action.')).length < 3} onClick={() => onStartDating(selected.id)}>{selected.affinity >= 55 ? `Convidar ${selected.name} para um encontro` : `Construa mais afinidade com ${selected.name}`}</button>}
               </>
             )}
             <h5>História compartilhada</h5>

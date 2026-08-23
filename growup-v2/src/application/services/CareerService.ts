@@ -182,6 +182,50 @@ export function simulateCareer(state: GameState, days: number): GameState {
   }
 }
 
+export interface JobRequirementProgress {
+  id: string
+  label: string
+  current: number | string
+  required: number | string
+  met: boolean
+  route: string
+}
+
+export function getJobRequirementProgress(job: JobDefinition, state: GameState): JobRequirementProgress[] {
+  const age = state.simulation.exactAge.years
+  const rows: JobRequirementProgress[] = [{ id: 'age', label: 'Idade', current: age, required: `${job.minimumAge}+`, met: age >= job.minimumAge && isEmploymentUnlocked(age), route: `Avance a vida até os ${Math.max(16, job.minimumAge)} anos.` }]
+  for (const [skillId, required] of Object.entries(job.skillsRequired ?? {})) {
+    const current = state.skills.skills[skillId]?.level ?? 0
+    rows.push({ id: `skill-${skillId}`, label: humanRequirement(skillId), current, required, met: current >= required, route: skillRoute(skillId) })
+  }
+  for (const [talentId, required] of Object.entries(job.talentsRequired ?? {})) {
+    const current = state.talents[talentId] ?? 0
+    rows.push({ id: `talent-${talentId}`, label: `Potencial em ${humanRequirement(talentId).toLocaleLowerCase()}`, current, required, met: current >= required, route: talentId === 'football' ? 'Entre na Equipe esportiva da escola ou pratique Esportes em equipe.' : 'Pratique atividades relacionadas e aproveite oportunidades da sua história.' })
+  }
+  if (job.educationRequired) {
+    const met = state.education.completedCourseIds.includes(job.educationRequired)
+    rows.push({ id: 'education', label: 'Formação', current: met ? 'Concluída' : 'Pendente', required: humanRequirement(job.educationRequired), met, route: `Escolha ${humanRequirement(job.educationRequired)} na área Escola.` })
+  }
+  return rows
+}
+
+function humanRequirement(value: string): string {
+  const labels: Record<string, string> = { athleticism: 'Preparo físico', football: 'Futebol', programming: 'Programação', literacy: 'Leitura', communication: 'Comunicação', science: 'Ciências', creativity: 'Criatividade', discipline: 'Disciplina' }
+  return labels[value] ?? value.replaceAll('_', ' ').replace(/^./, char => char.toLocaleUpperCase())
+}
+
+function skillRoute(skillId: string): string {
+  const routes: Record<string, string> = {
+    athleticism: 'Pratique Esportes em equipe em Atividades ou treine na Equipe esportiva da escola.',
+    programming: 'Use Programação em Atividades ou escolha Ciência da Computação.',
+    literacy: 'Leia, estude e mantenha frequência escolar.',
+    communication: 'Participe de clubes, converse e pratique atividades sociais.',
+    science: 'Estude ciências e escolha uma formação relacionada.',
+    creativity: 'Escreva, desenhe ou participe de um clube artístico.',
+  }
+  return routes[skillId] ?? `Pratique atividades que desenvolvam ${humanRequirement(skillId).toLocaleLowerCase()}.`
+}
+
 function careerActionAllowed(state: GameState): boolean {
   return !!state.career.jobId && state.career.lastActionAtDay !== state.simulation.dayOfSimulation
 }

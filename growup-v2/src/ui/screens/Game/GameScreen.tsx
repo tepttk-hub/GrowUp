@@ -111,8 +111,10 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
     takeExamAction,
     changeEducationCourseAction,
     joinEducationClubAction,
+    practiceEducationClubAction,
     nextPlayableEventAction,
     footballShotAction,
+    footballTrainingAction,
     applyForVacancy,
     answerInterview,
     quitJob,
@@ -236,7 +238,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
         activity: "⚡",
       }) as Record<string, string>
     )[category] ?? "•";
-  const timelineText = (value: string) => translateOrFallback(value, t);
+  const timelineText = (value: string) => translateOrFallback(value, t, i18n.language);
   const formatYearLabel = (year: number) => formatYear(year, i18n.language);
   const tabGroups = isPrehistoric
     ? TAB_GROUPS.map((group) => ({
@@ -485,6 +487,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                   onExam={takeExamAction}
                   onChangeCourse={changeEducationCourseAction}
                   onJoinClub={joinEducationClubAction}
+                  onPracticeClub={practiceEducationClubAction}
                   disabled={controlsDisabled}
                 />
               )}
@@ -535,6 +538,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                     onSetHours={setWorkHoursAction}
                     onRetire={retireAction}
                     onFootballShot={footballShotAction}
+                    onFootballTraining={footballTrainingAction}
                     disabled={controlsDisabled}
                   />
                 ))}
@@ -581,6 +585,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                   state={state}
                   onAction={interactWithNpc}
                   onMessage={messageNpcAction}
+                  onStartDating={startDatingCharacter}
                   disabled={controlsDisabled}
                 />
               )}
@@ -596,7 +601,6 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
               {activeTab === "family" && (
                 <FamilyPanel
                   state={state}
-                  onStartDating={startDatingCharacter}
                   onMarry={marryCharacter}
                   onHaveChild={haveChildAction}
                   onSeparate={separateCharacter}

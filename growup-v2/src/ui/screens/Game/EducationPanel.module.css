@@ -5,6 +5,9 @@
   padding: 2px;
   color: #17365d;
 }
+.sportsPath { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px; padding:12px; border:1px solid #c9dfcf; border-radius:10px; background:#f0f8f2; }
+.sportsPath strong { width:100%; color:#176c35; }
+.sportsPath span { padding:6px 9px; border-radius:999px; background:#fff; color:#365b45; font-size:12px; }
 .header {
   display: flex;
   align-items: center;

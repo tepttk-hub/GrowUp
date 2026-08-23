@@ -55,7 +55,8 @@ export function performActivity(
   }
 
   // Money check
-  if (state.finances.balance < activity.moneyCost) {
+  // A negative balance must never lock activities that are genuinely free.
+  if (activity.moneyCost > 0 && state.finances.balance < activity.moneyCost) {
     return { success: false, reason: 'activity.lock.insufficient_funds' }
   }
 

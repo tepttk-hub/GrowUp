@@ -9,7 +9,6 @@ import { cityNameAt, findCity } from "../../../domain/world/CityCatalog";
 
 interface Props {
   state: GameState;
-  onStartDating: (npcId: string) => void;
   onMarry: (npcId: string) => void;
   onHaveChild: (name: string) => void;
   onSeparate: () => void;
@@ -40,7 +39,7 @@ function FamilyAvatar({ person, currentYear, eraId }: { person: NPC; currentYear
   return <CharacterPortrait appearance={avatar.appearance} gender={avatar.gender} ageYears={avatar.age} eraId={eraId} className={styles.familyAvatar} />
 }
 
-export function FamilyPanel({ state, onStartDating, onMarry, onHaveChild, onSeparate, disabled }: Props) {
+export function FamilyPanel({ state, onMarry, onHaveChild, onSeparate, disabled }: Props) {
   const [childName, setChildName] = useState('');
   const family = state.npcs.filter((npc) =>
     ["parent", "grandparent", "sibling", "partner", "child"].includes(
@@ -52,12 +51,6 @@ export function FamilyPanel({ state, onStartDating, onMarry, onHaveChild, onSepa
   );
   const dating = state.npcs.find((npc) => npc.id === state.relationships.datingPartnerId);
   const expecting = state.family.expectingChildAt;
-  const candidates = state.npcs.filter(
-    (npc) =>
-      npc.status === "alive" &&
-      ["friend", "classmate", "coworker"].includes(npc.relation) &&
-      npc.affinity >= 40,
-  );
   const grouped = ["grandparent", "parent", "sibling", "partner", "child"]
     .map((relation) => ({
       relation,
@@ -131,24 +124,7 @@ export function FamilyPanel({ state, onStartDating, onMarry, onHaveChild, onSepa
                 Primeiro conversem e compartilhem ao menos três momentos. O namoro pode começar aos 16 anos com afinidade 55.
               </p>
             </div>
-            {candidates.length ? (
-              <div className={styles.candidates}>
-                {candidates.map((candidate) => (
-                  <button
-                    key={candidate.id}
-                    className="btn btn-primary"
-                    disabled={disabled || state.simulation.exactAge.years < 16 || candidate.affinity < 55 || candidate.memories.filter(memory => memory.eventId.startsWith('friend.action.')).length < 3}
-                    onClick={() => onStartDating(candidate.id)}
-                  >
-                    Conhecer melhor / namorar {candidate.name}
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <span className={styles.hint}>
-                Nenhum relacionamento está pronto para casamento.
-              </span>
-            )}
+            <span className={styles.hint}>Conheça pessoas, converse e construa afinidade na aba Relações. Quando houver confiança suficiente, o convite para um encontro aparecerá no perfil da pessoa.</span>
           </>
         )}
       </div>
