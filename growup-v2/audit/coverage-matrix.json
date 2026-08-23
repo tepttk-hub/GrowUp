@@ -1,0 +1,473 @@
+{
+  "updatedAt": "2026-08-23T21:04:02.021Z",
+  "totalLivesTarget": 100000,
+  "totalLivesExecuted": 6000,
+  "ageBrackets": {
+    "newborn": 1865,
+    "age_1_3": 16009,
+    "age_4_5": 9060,
+    "age_6_11": 26939,
+    "age_12_15": 15737,
+    "age_16_17": 7680,
+    "age_18_25": 39549,
+    "age_26_39": 43797,
+    "age_40_59": 45500,
+    "age_60_79": 37009,
+    "age_80_plus": 1039
+  },
+  "modes": {
+    "normal": 1500,
+    "random": 1500,
+    "famous": 1500,
+    "ww2": 1500
+  },
+  "eras": {
+    "stone_age": 1000,
+    "ancient_age": 1000,
+    "middle_ages": 1000,
+    "exploration_age": 1000,
+    "modern_age": 1000,
+    "contemporary_age": 1000
+  },
+  "countries": {
+    "generic": 1000,
+    "rome": 200,
+    "germany": 393,
+    "france": 1143,
+    "italy": 44,
+    "greece": 200,
+    "england": 250,
+    "portugal": 143,
+    "canada": 44,
+    "persia": 200,
+    "japan": 394,
+    "sweden": 144,
+    "south_africa": 44,
+    "china": 244,
+    "spain": 293,
+    "brazil": 144,
+    "egypt": 200,
+    "russia": 143,
+    "india": 143,
+    "australia": 44,
+    "south_korea": 44,
+    "usa": 44,
+    "mexico": 143,
+    "poland": 143,
+    "netherlands": 44,
+    "uk": 43,
+    "norway": 43,
+    "argentina": 43,
+    "turkey": 43
+  },
+  "careers": {
+    "hunter": {
+      "attempts": 305,
+      "approvals": 305,
+      "maxRankReached": 0
+    },
+    "gatherer": {
+      "attempts": 26,
+      "approvals": 26,
+      "maxRankReached": 0
+    },
+    "craftsman_stone": {
+      "attempts": 25,
+      "approvals": 25,
+      "maxRankReached": 0
+    },
+    "shaman": {
+      "attempts": 1553,
+      "approvals": 310,
+      "maxRankReached": 0
+    },
+    "tribe_warrior": {
+      "attempts": 24,
+      "approvals": 24,
+      "maxRankReached": 0
+    },
+    "fire_keeper": {
+      "attempts": 1093,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "clan_healer": {
+      "attempts": 15254,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "oral_storyteller": {
+      "attempts": 1022,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "soldier_rome": {
+      "attempts": 907,
+      "approvals": 15,
+      "maxRankReached": 0
+    },
+    "scribe": {
+      "attempts": 1176,
+      "approvals": 6,
+      "maxRankReached": 0
+    },
+    "merchant_ancient": {
+      "attempts": 21,
+      "approvals": 21,
+      "maxRankReached": 0
+    },
+    "farmer_ancient": {
+      "attempts": 24,
+      "approvals": 24,
+      "maxRankReached": 0
+    },
+    "philosopher": {
+      "attempts": 1402,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "ancient_architect": {
+      "attempts": 1508,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "ancient_physician": {
+      "attempts": 1880,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "potter": {
+      "attempts": 2141,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "blacksmith": {
+      "attempts": 160,
+      "approvals": 160,
+      "maxRankReached": 0
+    },
+    "knight": {
+      "attempts": 1840,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "monk": {
+      "attempts": 160,
+      "approvals": 160,
+      "maxRankReached": 0
+    },
+    "baker": {
+      "attempts": 35,
+      "approvals": 35,
+      "maxRankReached": 0
+    },
+    "court_jester": {
+      "attempts": 9648,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "herbalist_medieval": {
+      "attempts": 2361,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "midwife": {
+      "attempts": 15823,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "manuscript_illuminator": {
+      "attempts": 2200,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "sailor": {
+      "attempts": 1616,
+      "approvals": 52,
+      "maxRankReached": 0
+    },
+    "cartographer": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "tradesman": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "missionary": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "ship_carpenter": {
+      "attempts": 70,
+      "approvals": 70,
+      "maxRankReached": 0
+    },
+    "port_interpreter": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "ship_surgeon": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "printer": {
+      "attempts": 2284,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "factory_worker": {
+      "attempts": 80,
+      "approvals": 80,
+      "maxRankReached": 0
+    },
+    "teacher": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "journalist": {
+      "attempts": 5890,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "doctor": {
+      "attempts": 2854,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "soldier_modern": {
+      "attempts": 402,
+      "approvals": 178,
+      "maxRankReached": 0
+    },
+    "railway_engineer": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "telegraph_operator": {
+      "attempts": 4258,
+      "approvals": 31,
+      "maxRankReached": 0
+    },
+    "photographer_modern": {
+      "attempts": 3449,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "programmer": {
+      "attempts": 886,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "artist": {
+      "attempts": 22633,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "athlete": {
+      "attempts": 1118,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "atendente": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "caixa": {
+      "attempts": 75,
+      "approvals": 75,
+      "maxRankReached": 0
+    },
+    "garçom": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "cozinheiro": {
+      "attempts": 81,
+      "approvals": 71,
+      "maxRankReached": 0
+    },
+    "motorista_app": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "motoboy": {
+      "attempts": 92,
+      "approvals": 74,
+      "maxRankReached": 0
+    },
+    "nurse": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "designer": {
+      "attempts": 105,
+      "approvals": 79,
+      "maxRankReached": 0
+    },
+    "lawyer": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "police_officer": {
+      "attempts": 95,
+      "approvals": 75,
+      "maxRankReached": 0
+    },
+    "firefighter": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "salesperson": {
+      "attempts": 79,
+      "approvals": 79,
+      "maxRankReached": 0
+    },
+    "entrepreneur": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "football_player": {
+      "attempts": 563,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "musician": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "actor": {
+      "attempts": 78,
+      "approvals": 78,
+      "maxRankReached": 0
+    },
+    "influencer": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "electrician": {
+      "attempts": 1104,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "mechanic": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "psychologist": {
+      "attempts": 1025,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "veterinarian": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "data_analyst": {
+      "attempts": 1054,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "game_developer": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "filmmaker": {
+      "attempts": 1297,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "esports_player": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "renewable_technician": {
+      "attempts": 890,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "civil_engineer": {
+      "attempts": 4745,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "architect": {
+      "attempts": 3203,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "accountant": {
+      "attempts": 4875,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "marketing_analyst": {
+      "attempts": 1059,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "paramedic": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "researcher": {
+      "attempts": 634,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "translator": {
+      "attempts": 5010,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "librarian": {
+      "attempts": 7086,
+      "approvals": 1,
+      "maxRankReached": 0
+    },
+    "airline_pilot": {
+      "attempts": 0,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "social_worker": {
+      "attempts": 966,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "archaeologist": {
+      "attempts": 4946,
+      "approvals": 0,
+      "maxRankReached": 0
+    },
+    "logistics_coordinator": {
+      "attempts": 1073,
+      "approvals": 0,
+      "maxRankReached": 0
+    }
+  },
+  "eventsTriggered": 244184,
+  "uniqueEventsSeen": 5054,
+  "coherenceViolationsCount": 0
+}
