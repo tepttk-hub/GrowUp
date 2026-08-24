@@ -1328,6 +1328,104 @@
   );
   color: #eef8f1;
 }
+
+.worldOverview {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  min-height: 480px;
+  padding: clamp(18px, 3vw, 40px);
+  border-radius: 24px 24px 24px 8px;
+  background:
+    radial-gradient(
+      circle at 85% 10%,
+      rgba(73, 144, 174, 0.18),
+      transparent 36%
+    ),
+    linear-gradient(145deg, #102a2d, #0d1e21);
+}
+
+.worldOverview > header {
+  max-width: 760px;
+}
+
+.worldOverview > header small {
+  color: #79c4d4;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.worldOverview > header h3 {
+  margin: 7px 0;
+  color: #f2ead7;
+  font: 750 clamp(28px, 3vw, 42px) var(--font-heading);
+}
+
+.worldOverview > header p {
+  margin: 0;
+  color: #9eb3b3;
+  line-height: 1.6;
+}
+
+.worldStory {
+  display: flex;
+  flex-direction: column;
+}
+
+.worldStory article {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--hud-line);
+}
+
+.worldStory article > span {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 15px 15px 15px 5px;
+  background: rgba(121, 196, 212, 0.09);
+  font-size: 21px;
+}
+
+.worldStory article > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.worldStory small {
+  color: #79c4d4;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.worldStory strong {
+  color: #dce8e3;
+  font-size: 13px;
+}
+
+.worldStory button {
+  padding: 9px 13px;
+  border: 1px solid rgba(121, 196, 212, 0.25);
+  border-radius: 10px;
+  background: transparent;
+  color: #a9d9e2;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.worldStory button:hover,
+.worldStory button:focus-visible {
+  outline: none;
+  border-color: rgba(121, 196, 212, 0.6);
+  background: rgba(121, 196, 212, 0.08);
+}
 .tutorialCard > span {
   font-size: 28px;
 }

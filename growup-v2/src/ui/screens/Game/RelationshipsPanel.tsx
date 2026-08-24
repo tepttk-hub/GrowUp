@@ -39,6 +39,16 @@ const actionName: Record<FriendAction, string> = {
   end_friendship: "Encerrar vínculo",
 };
 const familyRelations = new Set(["parent", "grandparent", "sibling", "child"]);
+const affinityDescription = (affinity: number) =>
+  affinity >= 80
+    ? "Vínculo muito próximo"
+    : affinity >= 55
+      ? "Relação de confiança"
+      : affinity >= 25
+        ? "Boa convivência"
+        : affinity >= 0
+          ? "Ainda se conhecendo"
+          : "Relação difícil";
 
 function contextualActionName(action: FriendAction, relation: string) {
   if (familyRelations.has(relation)) {
@@ -80,21 +90,28 @@ const memoryName: Record<string, string> = {
 };
 
 function sharedMemoryName(eventId: string) {
-  if (eventId.startsWith("family.birth.")) return "Você passou a fazer parte desta família";
-  if (eventId.startsWith("conversation.")) return "Vocês tiveram uma conversa importante";
-  return memoryName[eventId.replace("friend.action.", "")] ??
-    "Vocês viveram um momento importante juntos";
+  if (eventId.startsWith("family.birth."))
+    return "Você passou a fazer parte desta família";
+  if (eventId.startsWith("conversation."))
+    return "Vocês tiveram uma conversa importante";
+  return (
+    memoryName[eventId.replace("friend.action.", "")] ??
+    "Vocês viveram um momento importante juntos"
+  );
 }
 
-export function RelationshipsPanel({ state, onAction, onMessage, onStartDating, disabled }: Props) {
+export function RelationshipsPanel({
+  state,
+  onAction,
+  onMessage,
+  onStartDating,
+  disabled,
+}: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(
     state.npcs[0]?.id ?? null,
   );
   const selected =
     state.npcs.find((npc) => npc.id === selectedId) ?? state.npcs[0];
-  const activeRecords = state.relationships.records.filter(
-    (record) => record.isActive,
-  );
   const selectedRecord = selected
     ? state.relationships.records.find((record) => record.npcId === selected.id)
     : undefined;
@@ -117,17 +134,10 @@ export function RelationshipsPanel({ state, onAction, onMessage, onStartDating, 
           <h3>Pessoas da sua vida</h3>
           <p>Relações guardam lembranças e continuam evoluindo com o tempo.</p>
         </div>
-        <div className={styles.summary}>
-          <span>
-            <strong>{activeRecords.length}</strong> vínculos
-          </span>
-          <span>
-            <strong>{state.contacts.length}</strong> contatos
-          </span>
-          <span>
-            <strong>{state.relationships.friends.length}</strong> amigos
-          </span>
-        </div>
+        <p className={styles.headerMessage}>
+          Pessoas importantes aparecem primeiro. Abra um perfil para conversar e
+          recordar a história de vocês.
+        </p>
       </header>
       {!selected ? (
         <div className={styles.empty}>
@@ -157,14 +167,34 @@ export function RelationshipsPanel({ state, onAction, onMessage, onStartDating, 
                   </strong>
                   <small>{relationName[npc.relation] ?? npc.relation}</small>
                 </div>
-                <b>{Math.round(npc.affinity)}</b>
+                <b>{affinityDescription(npc.affinity)}</b>
               </button>
             ))}
           </aside>
           <section className={styles.profile}>
             <div className={styles.identity}>
               <div className={styles.portraitWrap}>
-                {selected.appearance ? <CharacterPortrait appearance={{ ...selected.appearance, eyeColor: selected.appearance.eyeColor ?? "dark_brown", hairStyle: selected.appearance.hairStyle ?? "short", hairColor: selected.appearance.hairColor ?? "brown" }} gender={selected.gender} eraId={state.eraId} ageYears={Math.max(0, state.simulation.currentDate.year - selected.birthYear)} /> : <span>{selected.name[0]}{selected.surname[0]}</span>}
+                {selected.appearance ? (
+                  <CharacterPortrait
+                    appearance={{
+                      ...selected.appearance,
+                      eyeColor: selected.appearance.eyeColor ?? "dark_brown",
+                      hairStyle: selected.appearance.hairStyle ?? "short",
+                      hairColor: selected.appearance.hairColor ?? "brown",
+                    }}
+                    gender={selected.gender}
+                    eraId={state.eraId}
+                    ageYears={Math.max(
+                      0,
+                      state.simulation.currentDate.year - selected.birthYear,
+                    )}
+                  />
+                ) : (
+                  <span>
+                    {selected.name[0]}
+                    {selected.surname[0]}
+                  </span>
+                )}
               </div>
               <span>
                 <small>
@@ -184,59 +214,92 @@ export function RelationshipsPanel({ state, onAction, onMessage, onStartDating, 
             </div>
             <section className={styles.conversation}>
               <header>
-                <div><small>CONVERSA DIRETA</small><strong>{selected.mood === "angry" ? "Irritado" : selected.mood === "sad" ? "Triste" : selected.mood === "worried" ? "Preocupado" : selected.mood === "happy" ? "Bem-humorado" : selected.mood === "guarded" ? "Reservado" : "Calmo"}</strong></div>
-                <span>{(selected.dialogueHistory ?? []).length} mensagens lembradas</span>
+                <div>
+                  <small>CONVERSA DIRETA</small>
+                  <strong>
+                    {selected.mood === "angry"
+                      ? "Irritado"
+                      : selected.mood === "sad"
+                        ? "Triste"
+                        : selected.mood === "worried"
+                          ? "Preocupado"
+                          : selected.mood === "happy"
+                            ? "Bem-humorado"
+                            : selected.mood === "guarded"
+                              ? "Reservado"
+                              : "Calmo"}
+                  </strong>
+                </div>
+                <span>
+                  {(selected.dialogueHistory ?? []).length
+                    ? "Esta pessoa se lembra das conversas"
+                    : "Nenhuma conversa lembrada ainda"}
+                </span>
               </header>
-              {state.simulation.exactAge.years < 7 ? <p className={styles.muted}>Conversas escritas serão liberadas aos 7 anos. Até lá, use ações simples.</p> : <>
-                <div className={styles.chatHistory}>
-                  {(selected.dialogueHistory ?? []).slice(-4).map((entry, index) => <div key={`${entry.occurredAt.year}-${index}`}><p><b>Você</b>{entry.playerText}</p><p><b>{selected.name}</b>{entry.npcText}</p></div>)}
-                  {lastResponse && !(selected.dialogueHistory ?? []).some(entry => entry.npcText === lastResponse) && <p className={styles.chatNotice}>{lastResponse}</p>}
-                </div>
-                <div className={styles.composer}>
-                  <textarea value={message} maxLength={240} placeholder={`Escreva para ${selected.name}...`} onChange={event => setMessage(event.target.value)} />
-                  <button disabled={disabled || !message.trim() || selected.status !== "alive"} onClick={() => { const response = onMessage(selected.id, message); setLastResponse(response); if (message.trim()) setMessage(""); }}>Enviar</button>
-                </div>
-                <small className={styles.counter}>{message.length}/240 · A pessoa pode concordar, recusar, lembrar ou se afastar.</small>
-              </>}
+              {state.simulation.exactAge.years < 7 ? (
+                <p className={styles.muted}>
+                  Conversas escritas serão liberadas aos 7 anos. Até lá, use
+                  ações simples.
+                </p>
+              ) : (
+                <>
+                  <div className={styles.chatHistory}>
+                    {(selected.dialogueHistory ?? [])
+                      .slice(-4)
+                      .map((entry, index) => (
+                        <div key={`${entry.occurredAt.year}-${index}`}>
+                          <p>
+                            <b>Você</b>
+                            {entry.playerText}
+                          </p>
+                          <p>
+                            <b>{selected.name}</b>
+                            {entry.npcText}
+                          </p>
+                        </div>
+                      ))}
+                    {lastResponse &&
+                      !(selected.dialogueHistory ?? []).some(
+                        (entry) => entry.npcText === lastResponse,
+                      ) && <p className={styles.chatNotice}>{lastResponse}</p>}
+                  </div>
+                  <div className={styles.composer}>
+                    <textarea
+                      value={message}
+                      maxLength={240}
+                      placeholder={`Escreva para ${selected.name}...`}
+                      onChange={(event) => setMessage(event.target.value)}
+                    />
+                    <button
+                      disabled={
+                        disabled ||
+                        !message.trim() ||
+                        selected.status !== "alive"
+                      }
+                      onClick={() => {
+                        const response = onMessage(selected.id, message);
+                        setLastResponse(response);
+                        if (message.trim()) setMessage("");
+                      }}
+                    >
+                      Enviar
+                    </button>
+                  </div>
+                  <small className={styles.counter}>
+                    {message.length}/240 · A pessoa pode concordar, recusar,
+                    lembrar ou se afastar.
+                  </small>
+                </>
+              )}
             </section>
             <div className={styles.affinity}>
-              <span>{stage.label}</span>
-              <strong>{Math.round(selected.affinity)}</strong>
-              <div>
-                <i
-                  style={{
-                    width: `${Math.max(0, (selected.affinity + 100) / 2)}%`,
-                  }}
-                />
-              </div>
-              {stage.nextAt && (
-                <small>
-                  Faltam {Math.max(0, stage.nextAt - selected.affinity)} pontos
-                  para o próximo nível de vínculo.
-                </small>
-              )}
-            </div>
-            <div className={styles.details}>
-              <span>
-                <small>Trabalho</small>
-                <strong>
-                  {selected.jobId?.replaceAll("_", " ") ?? "Sem emprego"}
-                </strong>
-              </span>
-              <span>
-                <small>Situação financeira</small>
-                <strong>
-                  {Math.round(selected.financialSituation ?? 50)}/100
-                </strong>
-              </span>
-              <span>
-                <small>Reputação</small>
-                <strong>{selected.reputation ?? 0}</strong>
-              </span>
-              <span>
-                <small>Objetivos</small>
-                <strong>{selected.goals?.length ?? 0}</strong>
-              </span>
+              <span>COMO ESTÁ A RELAÇÃO</span>
+              <strong>{affinityDescription(selected.affinity)}</strong>
+              <small>
+                {stage.nextAt
+                  ? "Continue convivendo para aprofundar este vínculo."
+                  : "Vocês construíram uma história muito próxima."}
+              </small>
             </div>
             <h5>
               {familyRelations.has(selected.relation)
@@ -280,7 +343,27 @@ export function RelationshipsPanel({ state, onAction, onMessage, onStartDating, 
                     </button>
                   ))}
                 </div>
-                {!familyRelations.has(selected.relation) && selected.relation !== 'partner' && !state.relationships.datingPartnerId && !state.relationships.romanticPartnerId && state.simulation.exactAge.years >= 16 && <button className="btn btn-primary" disabled={disabled || selected.affinity < 55 || selected.memories.filter(memory => memory.eventId.startsWith('friend.action.')).length < 3} onClick={() => onStartDating(selected.id)}>{selected.affinity >= 55 ? `Convidar ${selected.name} para um encontro` : `Construa mais afinidade com ${selected.name}`}</button>}
+                {!familyRelations.has(selected.relation) &&
+                  selected.relation !== "partner" &&
+                  !state.relationships.datingPartnerId &&
+                  !state.relationships.romanticPartnerId &&
+                  state.simulation.exactAge.years >= 16 && (
+                    <button
+                      className="btn btn-primary"
+                      disabled={
+                        disabled ||
+                        selected.affinity < 55 ||
+                        selected.memories.filter((memory) =>
+                          memory.eventId.startsWith("friend.action."),
+                        ).length < 3
+                      }
+                      onClick={() => onStartDating(selected.id)}
+                    >
+                      {selected.affinity >= 55
+                        ? `Convidar ${selected.name} para um encontro`
+                        : `Construa mais afinidade com ${selected.name}`}
+                    </button>
+                  )}
               </>
             )}
             <h5>História compartilhada</h5>
@@ -293,9 +376,7 @@ export function RelationshipsPanel({ state, onAction, onMessage, onStartDating, 
                     return (
                       <div key={`${memory.eventId}-${index}`}>
                         <i className={styles[memory.sentiment]} />
-                        <span>
-                          {sharedMemoryName(memory.eventId)}
-                        </span>
+                        <span>{sharedMemoryName(memory.eventId)}</span>
                         <small>
                           {memory.occurredAt.day}/{memory.occurredAt.month}/
                           {memory.occurredAt.year}

@@ -35,6 +35,7 @@ type GameTab =
   | "business"
   | "relationships"
   | "family"
+  | "world"
   | "travel"
   | "migration"
   | "crime"
@@ -64,8 +65,8 @@ const TAB_GROUPS: TabGroup[] = [
     title: "group.relationships",
     icon: "🤝",
     tabs: [
-      { id: "family", icon: "🌳", label: "tab.family" },
       { id: "relationships", icon: "👥", label: "tab.relationships" },
+      { id: "family", icon: "🌳", label: "tab.family" },
       { id: "social", icon: "💬", label: "tab.social" },
     ],
   },
@@ -81,6 +82,7 @@ const TAB_GROUPS: TabGroup[] = [
     title: "group.world",
     icon: "🌍",
     tabs: [
+      { id: "world", icon: "◎", label: "group.world" },
       { id: "travel", icon: "🧳", label: "tab.travel" },
       { id: "migration", icon: "✈️", label: "tab.migration" },
       { id: "news", icon: "📰", label: "tab.news" },
@@ -863,6 +865,81 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                   onSeparate={separateCharacter}
                   disabled={controlsDisabled}
                 />
+              )}
+
+              {activeTab === "world" && (
+                <section className={styles.worldOverview}>
+                  <header>
+                    <small>
+                      {t("game.world.eyebrow", {
+                        defaultValue: "SEU LUGAR NO MUNDO",
+                      })}
+                    </small>
+                    <h3>{locationLabel}</h3>
+                    <p>
+                      {t("game.world.description", {
+                        defaultValue:
+                          "A vida ao seu redor muda com o tempo. Viaje, acompanhe acontecimentos ou construa um caminho para outro país.",
+                      })}
+                    </p>
+                  </header>
+                  <div className={styles.worldStory}>
+                    <article>
+                      <span>📰</span>
+                      <div>
+                        <small>{t("tab.news")}</small>
+                        <strong>
+                          {state.news.recentHeadlines.at(-1) ??
+                            t("game.world.quiet", {
+                              defaultValue: "O mundo segue seu curso",
+                            })}
+                        </strong>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab("news")}
+                      >
+                        {t("game.open", { defaultValue: "Abrir" })}
+                      </button>
+                    </article>
+                    <article>
+                      <span>🧳</span>
+                      <div>
+                        <small>{t("tab.travel")}</small>
+                        <strong>
+                          {t("game.world.travel_prompt", {
+                            defaultValue:
+                              "Descubra lugares possíveis para esta fase da vida",
+                          })}
+                        </strong>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab("travel")}
+                      >
+                        {t("game.explore", { defaultValue: "Explorar" })}
+                      </button>
+                    </article>
+                    <article>
+                      <span>🧭</span>
+                      <div>
+                        <small>{t("tab.migration")}</small>
+                        <strong>
+                          {t("game.world.migration_prompt", {
+                            defaultValue:
+                              "Entenda residência, documentos e caminhos legais",
+                          })}
+                        </strong>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab("migration")}
+                      >
+                        {t("game.plan", { defaultValue: "Planejar" })}
+                      </button>
+                    </article>
+                  </div>
+                </section>
               )}
 
               {activeTab === "travel" && (
