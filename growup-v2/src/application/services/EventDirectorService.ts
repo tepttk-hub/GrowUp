@@ -61,3 +61,40 @@ export function getNarrativeWeight(
   if (event.importance === "critica") multiplier *= 1.35;
   return Math.max(0.1, event.weight * multiplier);
 }
+
+export function getEventTriggerProbability(
+  state: GameState,
+  advanceDays: number,
+): number {
+  if (state.pendingEvent || state.status !== "active") return 0;
+  if (state.seenEventIds.length === 0) return 1;
+
+  const age = state.simulation.exactAge.years;
+  const spanFactor = Math.min(0.3, Math.max(1, advanceDays) / 365);
+  let probability = 0.07 + spanFactor;
+  if (age < 4) probability *= 0.45;
+  else if (age < 13) probability *= 0.75;
+
+  const lastEvent = [...state.timeline]
+    .reverse()
+    .find((entry) => entry.metadata?.eventId);
+  if (lastEvent) {
+    const elapsedMonths =
+      (state.simulation.currentDate.year - lastEvent.occurredAt.year) * 12 +
+      state.simulation.currentDate.month -
+      lastEvent.occurredAt.month;
+    if (elapsedMonths <= 0) probability *= 0.25;
+    else if (elapsedMonths >= 12) probability *= 1.35;
+  }
+
+  if (state.modeId === "ww2") probability *= 1.35;
+  return Math.max(0.02, Math.min(0.72, probability));
+}
+
+export function shouldTriggerNarrativeEvent(
+  state: GameState,
+  advanceDays: number,
+  randomSource: () => number = Math.random,
+): boolean {
+  return randomSource() < getEventTriggerProbability(state, advanceDays);
+}

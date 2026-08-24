@@ -11,6 +11,7 @@ import {
   pickAndTriggerEvent,
   triggerScheduledEvent,
 } from "../application/services/EventEngine";
+import { shouldTriggerNarrativeEvent } from "../application/services/EventDirectorService";
 import type { EventDefinition } from "../domain/events/EventDefinition";
 import { SaveManager } from "../infrastructure/persistence/SaveManager";
 import {
@@ -77,8 +78,14 @@ import {
   performCivicAction,
   type CivicAction,
 } from "../application/services/CivicActionService";
-import { isSignatureIdentity, recordSignatureName } from "../application/services/DefaultNameAchievementService";
-import { changeCharacterAppearance, type AppearanceChangeInput } from "../application/services/AppearanceService";
+import {
+  isSignatureIdentity,
+  recordSignatureName,
+} from "../application/services/DefaultNameAchievementService";
+import {
+  changeCharacterAppearance,
+  type AppearanceChangeInput,
+} from "../application/services/AppearanceService";
 import { sendFreeformMessage } from "../application/services/FreeformDialogueService";
 import { continueAsHeir } from "../application/services/LegacyService";
 import { getContextualVirtualEvents } from "../application/services/VirtualEventCatalog";
@@ -145,7 +152,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   newLife: (config) => {
     let newState = startNewLife(config);
-    const fullName = `${newState.character.name} ${newState.character.surname}`.trim();
+    const fullName =
+      `${newState.character.name} ${newState.character.surname}`.trim();
     const usedSignatureName =
       config.modeId === "normal" &&
       !config.characterName?.trim() &&
@@ -212,8 +220,11 @@ export const useGameStore = create<GameStore>((set, get) => ({
       if (scheduled && !scheduled.triggered) current = scheduled.newState;
       const rolled = scheduled?.triggered
         ? scheduled
-        : !isResume && (current.seenEventIds.length === 0 || Math.random() < (current.modeId === 'ww2' ? 0.38 : 0.22))
-          ? pickAndTriggerEvent([...get().events, ...getContextualVirtualEvents(current)], current)
+        : !isResume && shouldTriggerNarrativeEvent(current, slice)
+          ? pickAndTriggerEvent(
+              [...get().events, ...getContextualVirtualEvents(current)],
+              current,
+            )
           : undefined;
       if (rolled?.triggered) {
         current = { ...rolled.newState, remainingAdvanceDays: remaining };
@@ -252,11 +263,13 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!state || state.pendingEvent) return;
 
     // 25% chance per advance or 100% if no events have been seen yet.
-    const shouldTrigger =
-      state.seenEventIds.length === 0 || Math.random() < 0.25;
+    const shouldTrigger = shouldTriggerNarrativeEvent(state, 30);
     if (!shouldTrigger) return;
 
-    const result = pickAndTriggerEvent([...events, ...getContextualVirtualEvents(state)], state);
+    const result = pickAndTriggerEvent(
+      [...events, ...getContextualVirtualEvents(state)],
+      state,
+    );
     if (result.triggered) {
       set({ state: result.newState, diagnostics: result.diagnostics });
     }
@@ -296,32 +309,56 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const { state } = get();
     if (!state) return;
     const result = skipSchoolDay(state);
-    set({ state: result.newState ?? state, lastError: result.success ? null : (result.reason ?? "Não foi possível faltar.") });
-    if (result.newState) SaveManager.saveGame(0, result.newState).catch(console.error);
+    set({
+      state: result.newState ?? state,
+      lastError: result.success
+        ? null
+        : (result.reason ?? "Não foi possível faltar."),
+    });
+    if (result.newState)
+      SaveManager.saveGame(0, result.newState).catch(console.error);
   },
 
   changeEducationCourseAction: (courseId) => {
     const { state } = get();
     if (!state) return;
     const result = changeEducationCourse(state, courseId);
-    set({ state: result.newState ?? state, lastError: result.success ? null : (result.reason ?? 'Não foi possível mudar de curso.') });
-    if (result.newState) SaveManager.saveGame(0, result.newState).catch(console.error);
+    set({
+      state: result.newState ?? state,
+      lastError: result.success
+        ? null
+        : (result.reason ?? "Não foi possível mudar de curso."),
+    });
+    if (result.newState)
+      SaveManager.saveGame(0, result.newState).catch(console.error);
   },
 
   joinEducationClubAction: (clubId) => {
     const { state } = get();
     if (!state) return;
     const result = joinEducationClub(state, clubId);
-    set({ state: result.newState ?? state, lastError: result.success ? null : (result.reason ?? 'Não foi possível entrar no clube.') });
-    if (result.newState) SaveManager.saveGame(0, result.newState).catch(console.error);
+    set({
+      state: result.newState ?? state,
+      lastError: result.success
+        ? null
+        : (result.reason ?? "Não foi possível entrar no clube."),
+    });
+    if (result.newState)
+      SaveManager.saveGame(0, result.newState).catch(console.error);
   },
 
   practiceEducationClubAction: (clubId) => {
     const { state } = get();
     if (!state) return;
     const result = practiceEducationClub(state, clubId);
-    set({ state: result.newState ?? state, lastError: result.success ? 'Treino concluído. Você avançou na trilha do clube.' : (result.reason ?? 'Não foi possível treinar.') });
-    if (result.newState) SaveManager.saveGame(0, result.newState).catch(console.error);
+    set({
+      state: result.newState ?? state,
+      lastError: result.success
+        ? "Treino concluído. Você avançou na trilha do clube."
+        : (result.reason ?? "Não foi possível treinar."),
+    });
+    if (result.newState)
+      SaveManager.saveGame(0, result.newState).catch(console.error);
   },
 
   applyForVacancy: (vacancyId) => {
@@ -454,8 +491,12 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const { state } = get();
     if (!state) return "Nenhuma vida ativa.";
     const result = sendFreeformMessage(state, npcId, message);
-    set({ state: result.state, lastError: result.success ? null : result.response });
-    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
+    set({
+      state: result.state,
+      lastError: result.success ? null : result.response,
+    });
+    if (result.success)
+      SaveManager.saveGame(0, result.state).catch(console.error);
     return result.response;
   },
 
@@ -505,8 +546,14 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const { state } = get();
     if (!state) return;
     const result = separateFromPartner(state);
-    set({ state: result.state, lastError: result.success ? null : (result.reason ?? "Separação indisponível.") });
-    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
+    set({
+      state: result.state,
+      lastError: result.success
+        ? null
+        : (result.reason ?? "Separação indisponível."),
+    });
+    if (result.success)
+      SaveManager.saveGame(0, result.state).catch(console.error);
   },
 
   takeExamAction: (strategy) => {
@@ -593,7 +640,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!state) return;
     const result = trainFootball(state, focus);
     set({ state: result.state, lastError: result.reason });
-    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
+    if (result.success)
+      SaveManager.saveGame(0, result.state).catch(console.error);
   },
 
   performActivityAction: (activityId) => {
@@ -629,7 +677,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!state) return;
     const result = startPlayerBusiness(state, { name, starterId });
     set({ state: result.state, lastError: result.reason });
-    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
+    if (result.success)
+      SaveManager.saveGame(0, result.state).catch(console.error);
   },
 
   manageBusinessAction: (action) => {
@@ -637,7 +686,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!state) return;
     const result = managePlayerBusiness(state, action);
     set({ state: result.state, lastError: result.reason });
-    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
+    if (result.success)
+      SaveManager.saveGame(0, result.state).catch(console.error);
   },
 
   applyForForeignJobAction: (countryId) => {
@@ -653,7 +703,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!state) return;
     const result = meetNewPerson(state);
     set({ state: result.state, lastError: result.reason });
-    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
+    if (result.success)
+      SaveManager.saveGame(0, result.state).catch(console.error);
   },
 
   performCivicAction: (action) => {
@@ -661,7 +712,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!state) return;
     const result = performCivicAction(state, action);
     set({ state: result.state, lastError: result.reason });
-    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
+    if (result.success)
+      SaveManager.saveGame(0, result.state).catch(console.error);
   },
 
   changeAppearanceAction: (input) => {
@@ -669,15 +721,22 @@ export const useGameStore = create<GameStore>((set, get) => ({
     if (!state) return;
     const result = changeCharacterAppearance(state, input);
     set({ state: result.state, lastError: result.reason });
-    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
+    if (result.success)
+      SaveManager.saveGame(0, result.state).catch(console.error);
   },
 
   continueAsHeirAction: () => {
     const { state } = get();
     if (!state) return;
     const result = continueAsHeir(state);
-    set({ state: result.state, lastError: result.success ? null : (result.reason ?? "Não foi possível continuar o legado.") });
-    if (result.success) SaveManager.saveGame(0, result.state).catch(console.error);
+    set({
+      state: result.state,
+      lastError: result.success
+        ? null
+        : (result.reason ?? "Não foi possível continuar o legado."),
+    });
+    if (result.success)
+      SaveManager.saveGame(0, result.state).catch(console.error);
   },
 
   saveToSlot: async (slot) => {

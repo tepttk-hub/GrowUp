@@ -4,7 +4,11 @@ import {
   createLifeMemory,
   hasMemoryTag,
 } from "../application/services/LifeMemoryService";
-import { getNarrativeWeight } from "../application/services/EventDirectorService";
+import {
+  getEventTriggerProbability,
+  getNarrativeWeight,
+  shouldTriggerNarrativeEvent,
+} from "../application/services/EventDirectorService";
 import { getEligibleEvents } from "../application/services/EventEngine";
 import type { EventDefinition } from "../domain/events/EventDefinition";
 import { SaveManager } from "../infrastructure/persistence/SaveManager";
@@ -88,5 +92,39 @@ describe("contemporary 1.0 restructuring", () => {
     expect(migrated.schemaVersion).toBe(11);
     expect(migrated.lifeId).toBe(state.lifeId);
     expect(migrated.character.personality.discipline).toBe(50);
+  });
+
+  it("guarantees the first narrative event and respects deterministic rolls", () => {
+    const state = startNewLife({ modeId: "normal", eraId: "contemporary_age" });
+    expect(getEventTriggerProbability(state, 30)).toBe(1);
+    expect(shouldTriggerNarrativeEvent(state, 30, () => 0.99)).toBe(true);
+
+    const experienced = { ...state, seenEventIds: ["first_event"] };
+    const probability = getEventTriggerProbability(experienced, 30);
+    expect(probability).toBeGreaterThan(0);
+    expect(probability).toBeLessThan(1);
+    expect(
+      shouldTriggerNarrativeEvent(experienced, 30, () => probability - 0.001),
+    ).toBe(true);
+    expect(
+      shouldTriggerNarrativeEvent(experienced, 30, () => probability + 0.001),
+    ).toBe(false);
+  });
+
+  it("does not schedule another event while one is pending", () => {
+    const state = startNewLife({ modeId: "normal", eraId: "contemporary_age" });
+    const blocked: GameState = {
+      ...state,
+      pendingEvent: {
+        eventId: "pending",
+        titleKey: "pending",
+        descriptionKey: "pending",
+        tone: "serious",
+        choices: baseEvent("pending").choices,
+        triggeredAt: state.simulation.currentDate,
+      },
+    };
+    expect(getEventTriggerProbability(blocked, 365)).toBe(0);
+    expect(shouldTriggerNarrativeEvent(blocked, 365, () => 0)).toBe(false);
   });
 });
