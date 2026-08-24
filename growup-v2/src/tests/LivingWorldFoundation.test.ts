@@ -103,7 +103,7 @@ describe("Living world foundations", () => {
     delete (legacy as unknown as Record<string, unknown>).narrative;
     delete (legacy.character as unknown as Record<string, unknown>).appearance;
     const migrated = SaveManager.migrate(legacy);
-    expect(migrated.schemaVersion).toBe(10);
+    expect(migrated.schemaVersion).toBe(11);
     expect(migrated.character.appearance).toEqual({
       skinTone: 1,
       eyeColor: "dark_brown",
