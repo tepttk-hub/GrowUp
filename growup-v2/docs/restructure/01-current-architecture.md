@@ -15,18 +15,18 @@ O Grow a Life usa React/Electron na apresentação, Zustand no estado da sessão
 
 ## Sistemas e dependências
 
-| Sistema | Fonte principal | Dependências relevantes |
-|---|---|---|
-| Personagem/atributos | `domain/GameState.ts` | eventos, saúde, atividades, carreira |
-| Eras | `domain/eras/EraDefinition.ts` | criação, eventos, empregos, economia, notícias, UI |
-| Eventos | `EventEngine.ts`, `data/events/` | idade, era, modo, país, flags, NPCs, carreira |
-| Memória narrativa | `domain/memories/LifeMemory.ts` | escolhas e `NarrativeEffectsService` |
-| Educação | `EducationService.ts` | idade, era, cursos, carreira |
-| Carreira | `CareerService.ts`, `jobs-seed.ts` | idade, educação, habilidades, mercado |
-| Relações | `NPC.ts`, `RelationshipService.ts` | família, escola, trabalho, eventos |
-| Economia/empresas | `FinanceRules.ts`, `CompanySimulationService.ts` | era, país, carreira, tempo |
-| Mundo | viagem, migração, notícias e leis | idade, país, tecnologia e era |
-| UI | `GameScreen.tsx` e painéis | praticamente todo o estado |
+| Sistema              | Fonte principal                                  | Dependências relevantes                            |
+| -------------------- | ------------------------------------------------ | -------------------------------------------------- |
+| Personagem/atributos | `domain/GameState.ts`                            | eventos, saúde, atividades, carreira               |
+| Eras                 | `domain/eras/EraDefinition.ts`                   | criação, eventos, empregos, economia, notícias, UI |
+| Eventos              | `EventEngine.ts`, `data/events/`                 | idade, era, modo, país, flags, NPCs, carreira      |
+| Memória narrativa    | `domain/memories/LifeMemory.ts`                  | escolhas e `NarrativeEffectsService`               |
+| Educação             | `EducationService.ts`                            | idade, era, cursos, carreira                       |
+| Carreira             | `CareerService.ts`, `jobs-seed.ts`               | idade, educação, habilidades, mercado              |
+| Relações             | `NPC.ts`, `RelationshipService.ts`               | família, escola, trabalho, eventos                 |
+| Economia/empresas    | `FinanceRules.ts`, `CompanySimulationService.ts` | era, país, carreira, tempo                         |
+| Mundo                | viagem, migração, notícias e leis                | idade, país, tecnologia e era                      |
+| UI                   | `GameScreen.tsx` e painéis                       | praticamente todo o estado                         |
 
 ## Riscos constatados
 
@@ -36,4 +36,3 @@ O Grow a Life usa React/Electron na apresentação, Zustand no estado da sessão
 4. Memórias já existem, mas são pouco estruturadas e ainda influenciam pouco a seleção futura.
 5. Personalidade detalhada existe para NPCs, mas não para o personagem jogável.
 6. A consulta de caminho profissional existe, porém o rótulo e a ação primária bloqueada ainda deixam os requisitos pouco claros.
-

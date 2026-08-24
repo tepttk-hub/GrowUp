@@ -43,4 +43,3 @@ Esses conteúdos continuam registrados como pacotes preservados e podem retornar
 5. Diretor narrativo e cadeias demonstrativas.
 6. Classificação/clareza de carreiras.
 7. Testes, simulações e relatório.
-

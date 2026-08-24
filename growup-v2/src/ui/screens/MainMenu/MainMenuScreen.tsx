@@ -7,35 +7,7 @@ import styles from "./MainMenuScreen.module.css";
 import packageInfo from "../../../../package.json";
 import logoArt from "../../../assets/branding/grow-a-life-logo-v2.png";
 import backgroundArt from "../../../assets/branding/main-menu-background-v2.png";
-
-const ERAS = [
-  {
-    icon: "🪨",
-    label: "menu.era.stone",
-    era: "stone_age",
-    period: "10.000 a.C.",
-  },
-  {
-    icon: "🏛",
-    label: "menu.era.ancient",
-    era: "ancient_age",
-    period: "3.000 a.C.",
-  },
-  { icon: "♜", label: "menu.era.medieval", era: "middle_ages", period: "476" },
-  {
-    icon: "⚓",
-    label: "menu.era.exploration",
-    era: "exploration_age",
-    period: "1400",
-  },
-  { icon: "⚙", label: "menu.era.modern", era: "modern_age", period: "1800" },
-  {
-    icon: "◈",
-    label: "menu.era.contemporary",
-    era: "contemporary_age",
-    period: "Hoje",
-  },
-];
+import { getLaunchEra } from "../../../domain/eras/EraRegistry";
 
 const ERA_LABELS: Record<string, string> = {
   stone_age: "Pré-História",
@@ -63,6 +35,7 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
   const { state, loadEvents } = useGameStore();
   const [time, setTime] = useState("");
   const [tipIndex] = useState(() => Math.floor(Math.random() * TIPS.length));
+  const launchEra = getLaunchEra();
 
   useEffect(() => {
     loadEvents(GAME_EVENTS);
@@ -84,8 +57,11 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
   const fullName = state
     ? `${state.character.name}${state.character.surname ? ` ${state.character.surname}` : ""}`
     : "";
-  const openCreation = (mode: 'normal' | 'random' = 'normal', eraId?: string) => {
-    sessionStorage.setItem('growalife_newlife_mode', mode);
+  const openCreation = (
+    mode: "normal" | "random" = "normal",
+    eraId?: string,
+  ) => {
+    sessionStorage.setItem("growalife_newlife_mode", mode);
     if (eraId) sessionStorage.setItem("growalife_newlife_era", eraId);
     else sessionStorage.removeItem("growalife_newlife_era");
     onNavigate("newlife");
@@ -130,15 +106,20 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
         <div className={styles.brand}>
           <img className={styles.brandLogo} src={logoArt} alt="Grow a Life" />
           <div>
-            <small>{t('menu.simulator')}</small>
+            <small>{t("menu.simulator")}</small>
           </div>
         </div>
         <div className={styles.topActions}>
-          <span className={styles.version}>v{packageInfo.version} · {t('menu.version')}</span>
-          <button onClick={() => onNavigate("settings")} title={t('menu.settings')}>
+          <span className={styles.version}>
+            v{packageInfo.version} · {t("menu.version")}
+          </span>
+          <button
+            onClick={() => onNavigate("settings")}
+            title={t("menu.settings")}
+          >
             ⚙
           </button>
-          <button onClick={() => window.close()} title={t('menu.exit')}>
+          <button onClick={() => window.close()} title={t("menu.exit")}>
             ↗
           </button>
         </div>
@@ -146,30 +127,28 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
 
       <section className={styles.hero}>
         <div className={styles.storyPitch}>
-          <span className={styles.eyebrow}>
-            {t('menu.hero.eyebrow')}
-          </span>
+          <span className={styles.eyebrow}>{t("menu.hero.eyebrow")}</span>
           <h1>
-            {t('menu.hero.title')}
+            {t("menu.hero.title")}
             <br />
-            <em>{t('menu.hero.destinations')}</em>
+            <em>{t("menu.hero.destinations")}</em>
           </h1>
-          <p>{t('menu.hero.description')}</p>
+          <p>{t("menu.hero.description")}</p>
         </div>
 
         <aside className={styles.commandCard}>
           <div className={styles.cardGlow} />
-          <span className={styles.cardLabel}>{t('menu.journey.start')}</span>
-          <h2>{t('menu.journey.question')}</h2>
+          <span className={styles.cardLabel}>{t("menu.journey.start")}</span>
+          <h2>{t("menu.journey.question")}</h2>
           <button
             id="btn-new-life"
             className={styles.newLife}
-            onClick={() => openCreation('normal')}
+            onClick={() => openCreation("normal")}
           >
             <span className={styles.actionIcon}>✦</span>
             <span>
               <strong>{t("menu.new_life")}</strong>
-              <small>{t('menu.new_life.hint')}</small>
+              <small>{t("menu.new_life.hint")}</small>
             </span>
             <b>→</b>
           </button>
@@ -185,7 +164,7 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
                 className={styles.saveFlag}
               />
               <span>
-                <small>{t('menu.continue_story')}</small>
+                <small>{t("menu.continue_story")}</small>
                 <strong>{fullName}</strong>
                 <em>
                   {state.simulation.exactAge.years} anos ·{" "}
@@ -197,45 +176,41 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
           ) : (
             <div className={styles.noSave}>
               <span>◌</span>
-              <p>{t('menu.first_life')}</p>
+              <p>{t("menu.first_life")}</p>
             </div>
           )}
 
           <div className={styles.secondaryActions}>
             <button id="btn-load" onClick={() => onNavigate("load")}>
               <span>▣</span>
-              <small>{t('menu.load.short')}</small>
+              <small>{t("menu.load.short")}</small>
             </button>
             <button id="btn-settings" onClick={() => onNavigate("settings")}>
               <span>⚙</span>
-              <small>{t('menu.options')}</small>
+              <small>{t("menu.options")}</small>
             </button>
-            <button onClick={() => openCreation('random')}>
+            <button onClick={() => openCreation("random")}>
               <span>⚄</span>
-              <small>{t('menu.random.short')}</small>
+              <small>{t("menu.random.short")}</small>
             </button>
           </div>
-          <p className={styles.cardFootnote}>
-            {t('menu.footnote')}
-          </p>
+          <p className={styles.cardFootnote}>{t("menu.footnote")}</p>
         </aside>
       </section>
 
       <section className={styles.eraJourney}>
         <div className={styles.eraHeading}>
-          <span>{t('menu.travel_time')}</span>
-          <small>{t('menu.choose_start')}</small>
+          <span>EDIÇÃO DE LANÇAMENTO</span>
+          <small>Uma vida completa no mundo contemporâneo</small>
         </div>
         <div className={styles.eraTrack}>
-          {ERAS.map((era) => (
-            <button key={era.era} onClick={() => openCreation('normal', era.era)}>
-              <i>{era.icon}</i>
-              <span>
-                <strong>{t(era.label)}</strong>
-                <small>{era.period}</small>
-              </span>
-            </button>
-          ))}
+          <button onClick={() => openCreation("normal", launchEra.id)}>
+            <i>◈</i>
+            <span>
+              <strong>{t(launchEra.localizationKey)}</strong>
+              <small>Infância, relações, estudos, trabalho e legado</small>
+            </span>
+          </button>
         </div>
       </section>
 
@@ -244,18 +219,18 @@ export function MainMenuScreen({ onNavigate }: MainMenuScreenProps) {
           <span>♛</span>
           <p>
             <small>{t("menu.achievements")}</small>
-            <strong>{t('menu.unlocked')}</strong>
+            <strong>{t("menu.unlocked")}</strong>
           </p>
         </div>
         <div className={styles.dailyThought}>
           <span>“</span>
           <p>
-            <small>{t('menu.remember')}</small>
+            <small>{t("menu.remember")}</small>
             <strong>{t(TIPS[tipIndex]!)}</strong>
           </p>
         </div>
         <div className={styles.clock}>
-          <small>{t('menu.your_moment')}</small>
+          <small>{t("menu.your_moment")}</small>
           <strong>{time}</strong>
         </div>
       </footer>

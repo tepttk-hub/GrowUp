@@ -46,34 +46,55 @@ export function startNewLife(config: NewLifeConfig): GameState {
     config.modeId === "random" ? generateAnonymousCharacter(random) : undefined;
   const lifeId = uuidv4();
   const modeId = config.modeId;
-  const requestedEraId = mode.fixedEraId ?? generated?.eraId ?? config.eraId ?? "contemporary_age";
-  const era = ERA_DEFINITIONS.find((item) => item.id === requestedEraId) ?? ERA_DEFINITIONS.find((item) => item.id === "contemporary_age")!;
+  const requestedEraId =
+    mode.fixedEraId ?? config.eraId ?? generated?.eraId ?? "contemporary_age";
+  const era =
+    ERA_DEFINITIONS.find((item) => item.id === requestedEraId) ??
+    ERA_DEFINITIONS.find((item) => item.id === "contemporary_age")!;
   const eraId = era.id;
 
-  const requestedBirthYear = config.modeId === "ww2"
-    ? mode.fixedStartYear! - 18
-    : mode.fixedStartYear ?? generated?.birthYear ?? config.birthYear ?? era.birthYearRange.maximumBirthYear;
-  const birthYear = config.modeId === "famous" || config.modeId === "ww2" || mode.fixedStartYear !== undefined
-    ? requestedBirthYear
-    : Math.max(era.birthYearRange.minimumBirthYear, Math.min(era.birthYearRange.maximumBirthYear, requestedBirthYear));
+  const requestedBirthYear =
+    config.modeId === "ww2"
+      ? mode.fixedStartYear! - 18
+      : (mode.fixedStartYear ??
+        generated?.birthYear ??
+        config.birthYear ??
+        era.birthYearRange.maximumBirthYear);
+  const birthYear =
+    config.modeId === "famous" ||
+    config.modeId === "ww2" ||
+    mode.fixedStartYear !== undefined
+      ? requestedBirthYear
+      : Math.max(
+          era.birthYearRange.minimumBirthYear,
+          Math.min(era.birthYearRange.maximumBirthYear, requestedBirthYear),
+        );
   const birthDate: SimulationDate = { year: birthYear, month: 1, day: 1 };
-  const startDate: SimulationDate = config.modeId === "ww2"
-    ? { year: mode.fixedStartYear!, month: 1, day: 1 }
-    : { year: birthYear, month: 1, day: 1 };
+  const startDate: SimulationDate =
+    config.modeId === "ww2"
+      ? { year: mode.fixedStartYear!, month: 1, day: 1 }
+      : { year: birthYear, month: 1, day: 1 };
   const requestedCountryId = generated?.countryId ?? config.countryId;
   const allowedCountries = mode.availableCountryIds ?? era.availableCountryIds;
-  const countryId = config.modeId === "famous"
-    ? requestedCountryId ?? allowedCountries[0] ?? "brazil"
-    : requestedCountryId && allowedCountries.includes(requestedCountryId)
-      ? requestedCountryId
-      : allowedCountries[0] ?? "brazil";
+  const countryId =
+    config.modeId === "famous"
+      ? (requestedCountryId ?? allowedCountries[0] ?? "brazil")
+      : requestedCountryId && allowedCountries.includes(requestedCountryId)
+        ? requestedCountryId
+        : (allowedCountries[0] ?? "brazil");
   const gender = generated?.gender ?? config.gender ?? "male";
   const configuredCity = findCity(config.cityId);
-  const selectedCity = configuredCity && configuredCity.countryId === countryId && birthYear >= configuredCity.minimumYear && birthYear <= configuredCity.maximumYear
-    ? configuredCity.id
-    : pickWeightedCity(countryId, birthYear, random)!.id;
+  const selectedCity =
+    configuredCity &&
+    configuredCity.countryId === countryId &&
+    birthYear >= configuredCity.minimumYear &&
+    birthYear <= configuredCity.maximumYear
+      ? configuredCity.id
+      : pickWeightedCity(countryId, birthYear, random)!.id;
   const signatureIdentity =
-    modeId === "normal" && eraId === "contemporary_age" && !config.characterName?.trim()
+    modeId === "normal" &&
+    eraId === "contemporary_age" &&
+    !config.characterName?.trim()
       ? selectSignatureIdentity(random)
       : undefined;
 
@@ -95,7 +116,9 @@ export function startNewLife(config: NewLifeConfig): GameState {
       ? config.characterSurname.trim()
       : config.characterName
         ? ""
-        : generated?.surname || signatureIdentity?.surname || historicalName.surname;
+        : generated?.surname ||
+          signatureIdentity?.surname ||
+          historicalName.surname;
 
   const socialClass = generated?.socialClass ?? config.socialClass ?? "middle";
   const character: CharacterState = {
@@ -111,12 +134,39 @@ export function startNewLife(config: NewLifeConfig): GameState {
       skinTone: Math.floor(random() * 5),
       eyeColor: EYE_COLORS[Math.floor(random() * EYE_COLORS.length)]!.id,
       hairStyle: (gender === "female"
-        ? (["long", "curly", "braids", "bun", "bob", "ponytail", "waves", "pigtails", "locs"] as const)
-        : (["short", "curly", "bald", "fade", "sidepart", "afro", "mohawk", "locs"] as const)
-      )[Math.floor(random() * (gender === "female" ? 9 : 8))]!,
-      hairColor: (["black", "dark_brown", "brown", "light_brown", "blonde", "platinum", "red", "gray"] as const)[
-        Math.floor(random() * 8)
-      ]!,
+        ? ([
+            "long",
+            "curly",
+            "braids",
+            "bun",
+            "bob",
+            "ponytail",
+            "waves",
+            "pigtails",
+            "locs",
+          ] as const)
+        : ([
+            "short",
+            "curly",
+            "bald",
+            "fade",
+            "sidepart",
+            "afro",
+            "mohawk",
+            "locs",
+          ] as const))[Math.floor(random() * (gender === "female" ? 9 : 8))]!,
+      hairColor: (
+        [
+          "black",
+          "dark_brown",
+          "brown",
+          "light_brown",
+          "blonde",
+          "platinum",
+          "red",
+          "gray",
+        ] as const
+      )[Math.floor(random() * 8)]!,
     },
     attributes: {
       health: 100,
@@ -150,15 +200,19 @@ export function startNewLife(config: NewLifeConfig): GameState {
       cityId: selectedCity,
     },
   };
-  const modeStartEntry = config.modeId === "ww2" ? {
-    id: uuidv4(),
-    lifeId,
-    occurredAt: { ...startDate },
-    category: "event",
-    titleKey: "A guerra alcança sua vida adulta",
-    descriptionKey: "Aos 18 anos, em 1º de janeiro de 1939, sua história jogável começa diante de um mundo prestes a entrar em guerra.",
-    metadata: { modeId: "ww2", age: 18 },
-  } : undefined;
+  const modeStartEntry =
+    config.modeId === "ww2"
+      ? {
+          id: uuidv4(),
+          lifeId,
+          occurredAt: { ...startDate },
+          category: "event",
+          titleKey: "A guerra alcança sua vida adulta",
+          descriptionKey:
+            "Aos 18 anos, em 1º de janeiro de 1939, sua história jogável começa diante de um mundo prestes a entrar em guerra.",
+          metadata: { modeId: "ww2", age: 18 },
+        }
+      : undefined;
 
   const generatedNpcs = generateFamily({
     lifeId,
@@ -175,11 +229,15 @@ export function startNewLife(config: NewLifeConfig): GameState {
   const cityDefinition = findCity(selectedCity);
   const worldState = createWorldState(startDate.year);
   if (cityDefinition) {
-    worldState.economy.costOfLivingIndex = Math.round(70 + cityDefinition.costOfLiving * .6);
-    worldState.economy.wageIndex = Math.round(65 + cityDefinition.opportunity * .45);
+    worldState.economy.costOfLivingIndex = Math.round(
+      70 + cityDefinition.costOfLiving * 0.6,
+    );
+    worldState.economy.wageIndex = Math.round(
+      65 + cityDefinition.opportunity * 0.45,
+    );
     worldState.history.push({
       year: startDate.year,
-      type: 'city_origin',
+      type: "city_origin",
       description: `A vida começou em ${cityDefinition.name}, onde custo e oportunidades moldam o cotidiano.`,
     });
   }
@@ -317,7 +375,12 @@ export function startNewLife(config: NewLifeConfig): GameState {
     talents: {},
     world: worldState,
     news: { recentHeadlines: [] },
-    legal: { heat: 0, underInvestigation: false, criminalRecord: false, convictions: [] },
+    legal: {
+      heat: 0,
+      underInvestigation: false,
+      criminalRecord: false,
+      convictions: [],
+    },
     timeline: modeStartEntry ? [birthEntry, modeStartEntry] : [birthEntry],
     seenEventIds: [],
     eventFlags: [],
