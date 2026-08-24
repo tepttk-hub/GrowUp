@@ -35,6 +35,16 @@
   animation: slideUp var(--transition-normal);
 }
 
+.container::before {
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin: -12px auto 22px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #8ecb75, #e4bd57);
+  content: "";
+}
+
 .contextRow,
 .tone,
 .decisionPrompt,
@@ -115,13 +125,90 @@
   min-height: 68px;
   padding: 12px 14px;
   border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 11px;
+  border-radius: 14px 14px 14px 5px;
   background: rgba(255, 255, 255, 0.035);
   color: #e8eeec;
   font-family: var(--font-body);
   text-align: left;
   cursor: pointer;
   transition: 150ms ease;
+}
+
+.landmarkDecision {
+  display: flex;
+  min-height: 350px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.landmarkIcon {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  place-items: center;
+  margin-bottom: 16px;
+  border: 1px solid rgba(232, 191, 82, 0.55);
+  border-radius: 50% 50% 50% 18px;
+  background: rgba(232, 191, 82, 0.1);
+  color: #f0c75c;
+  font-size: 28px;
+}
+
+.landmarkDecision > small {
+  color: #e4bd57;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+}
+
+.landmarkDecision h2 {
+  max-width: 520px;
+  margin: 10px 0 12px;
+  color: #f5edd8;
+  font: 750 clamp(24px, 3vw, 34px) var(--font-heading);
+  line-height: 1.17;
+}
+
+.landmarkDecision p {
+  max-width: 480px;
+  margin: 0;
+  color: #b9c8c3;
+  line-height: 1.55;
+}
+
+.landmarkDecision > div {
+  display: flex;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.backButton,
+.confirmButton {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 13px;
+  font: 800 11px var(--font-body);
+  cursor: pointer;
+}
+
+.backButton {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: #b6c2be;
+}
+
+.confirmButton {
+  border: 1px solid rgba(244, 210, 112, 0.75);
+  background: linear-gradient(145deg, #efca66, #cf9f35);
+  color: #1c2117;
+}
+
+.backButton:focus-visible,
+.confirmButton:focus-visible {
+  outline: 2px solid #9acb87;
+  outline-offset: 3px;
 }
 
 .choiceBtn:hover,

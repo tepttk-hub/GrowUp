@@ -22,26 +22,11 @@ import { SocialStatusPanel } from "./SocialStatusPanel";
 import { LawPanel } from "./LawPanel";
 import { PhonePanel } from "./PhonePanel";
 import { AppearancePanel } from "./AppearancePanel";
-import {
-  getLifePressure,
-  getWellbeingAverage,
-} from "../../../application/services/WellbeingService";
 import { canTakeAnnualExam } from "../../../application/services/EducationService";
-import {
-  formatMoney,
-  getCurrencyProfile,
-} from "../../../application/services/EconomyPresentationService";
+import { formatMoney } from "../../../application/services/EconomyPresentationService";
 import { getLifeGuidance } from "../../../application/services/LifeGuidanceService";
 import { cityNameAt, findCity } from "../../../domain/world/CityCatalog";
 import { translateOrFallback } from "../../../localization/TranslationFallback";
-
-const STAT_CONFIG = [
-  { key: "health", icon: "❤️", color: "health" as const },
-  { key: "happiness", icon: "😊", color: "happiness" as const },
-  { key: "intelligence", icon: "🧠", color: "intelligence" as const },
-  { key: "looks", icon: "✨", color: "looks" as const },
-  { key: "fame", icon: "⭐", color: "fame" as const },
-];
 
 type GameTab =
   | "timeline"
@@ -60,12 +45,14 @@ type GameTab =
 
 interface TabGroup {
   title: string;
+  icon: string;
   tabs: { id: GameTab; icon: string; label: string }[];
 }
 
 const TAB_GROUPS: TabGroup[] = [
   {
     title: "group.life",
+    icon: "🌱",
     tabs: [
       { id: "timeline", icon: "📜", label: "tab.timeline" },
       { id: "appearance", icon: "✂️", label: "tab.appearance" },
@@ -75,6 +62,7 @@ const TAB_GROUPS: TabGroup[] = [
   },
   {
     title: "group.relationships",
+    icon: "🤝",
     tabs: [
       { id: "family", icon: "🌳", label: "tab.family" },
       { id: "relationships", icon: "👥", label: "tab.relationships" },
@@ -83,6 +71,7 @@ const TAB_GROUPS: TabGroup[] = [
   },
   {
     title: "group.work",
+    icon: "💼",
     tabs: [
       { id: "career", icon: "💼", label: "tab.career" },
       { id: "business", icon: "🏢", label: "tab.business" },
@@ -90,6 +79,7 @@ const TAB_GROUPS: TabGroup[] = [
   },
   {
     title: "group.world",
+    icon: "🌍",
     tabs: [
       { id: "travel", icon: "🧳", label: "tab.travel" },
       { id: "migration", icon: "✈️", label: "tab.migration" },
@@ -98,51 +88,6 @@ const TAB_GROUPS: TabGroup[] = [
     ],
   },
 ];
-
-const ERA_HUD_THEMES = {
-  stone_age: {
-    seal: "I",
-    chapter: "CRÔNICAS DO CLÃ",
-    material: "PEDRA · TERRA · FOGO",
-    motto: "Cada marca preserva uma história.",
-  },
-  ancient_age: {
-    seal: "II",
-    chapter: "ANAIS DA CIVILIZAÇÃO",
-    material: "MARFIM · BRONZE · PAPIRO",
-    motto: "Seu nome pode atravessar impérios.",
-  },
-  middle_ages: {
-    seal: "III",
-    chapter: "CRÔNICAS DO REINO",
-    material: "FERRO · TINTA · PERGAMINHO",
-    motto: "Toda escolha ecoa além das muralhas.",
-  },
-  exploration_age: {
-    seal: "IV",
-    chapter: "DIÁRIO DE BORDO",
-    material: "MADEIRA · TINTA · CARTA NÁUTICA",
-    motto: "O horizonte pertence a quem ousa navegar.",
-  },
-  modern_age: {
-    seal: "V",
-    chapter: "ERA DAS MÁQUINAS",
-    material: "CARVÃO · COBRE · LATÃO",
-    motto: "O mundo acelera — escolha onde ficar.",
-  },
-  contemporary_age: {
-    seal: "VI",
-    chapter: "VIDA EM MOVIMENTO",
-    material: "VIDRO · LUZ · CONEXÃO",
-    motto: "Mil caminhos cabem numa única vida.",
-  },
-  ww2: {
-    seal: "39",
-    chapter: "ARQUIVO DE GUERRA",
-    material: "PAPEL · AÇO · RÁDIO",
-    motto: "Sobreviver também é preservar a humanidade.",
-  },
-} as const;
 
 interface GameScreenProps {
   onNavigate: (screen: string) => void;
@@ -195,7 +140,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
   const [activeTab, setActiveTab] = useState<GameTab>("timeline");
   const [timelineFilter, setTimelineFilter] = useState<
     "all" | "story" | "people" | "progress"
-  >("all");
+  >("story");
   const [tutorialHidden, setTutorialHidden] = useState(
     () =>
       typeof localStorage !== "undefined" &&
@@ -204,6 +149,8 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
   const [isFullscreen, setIsFullscreen] = useState(
     FullscreenService.isFullscreen(),
   );
+  const [statusOpen, setStatusOpen] = useState(false);
+  const [advanceDays, setAdvanceDays] = useState(365);
 
   useEffect(() => {
     const handleFullscreenChange = () => {
@@ -242,8 +189,6 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
   const isLifeOver = state.status === "dead";
   const controlsDisabled = isPending || isLifeOver;
   const guidance = getLifeGuidance(state);
-  const hudEra = (isWW2 ? "ww2" : state.eraId) as keyof typeof ERA_HUD_THEMES;
-  const hudTheme = ERA_HUD_THEMES[hudEra] ?? ERA_HUD_THEMES.contemporary_age;
 
   const fullName = state.character.surname
     ? `${state.character.name} ${state.character.surname}`
@@ -257,16 +202,6 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
         `country.${state.migration?.currentCountryId ?? state.character.countryId}`,
       );
   const examEligibility = canTakeAnnualExam(state);
-  const recentRelationship =
-    state.npcs.find(
-      (npc) =>
-        npc.id ===
-        (state.relationships.romanticPartnerId ??
-          state.relationships.datingPartnerId),
-    ) ??
-    state.npcs.find((npc) =>
-      ["friend", "classmate", "coworker"].includes(npc.relation),
-    );
   const timelineEntries = [...state.timeline].filter((entry) => {
     if (timelineFilter === "all") return true;
     if (timelineFilter === "people")
@@ -329,12 +264,58 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
         })),
       }))
     : TAB_GROUPS;
+  const activeGroup =
+    tabGroups.find((group) => group.tabs.some((tab) => tab.id === activeTab)) ??
+    tabGroups[0];
+  const currentSituation = state.career.jobTitle
+    ? timelineText(state.career.jobTitle)
+    : state.education.isEnrolled
+      ? t("game.situation.student", { defaultValue: "Estudante" })
+      : state.simulation.exactAge.years < 16
+        ? t("game.situation.growing", { defaultValue: "Crescendo" })
+        : t("game.situation.unemployed", { defaultValue: "Desempregado" });
+  const personalityTraits = [
+    ["openness", "Curioso", "Tradicional"],
+    ["discipline", "Disciplinado", "Espontâneo"],
+    ["empathy", "Empático", "Reservado"],
+    ["ambition", "Ambicioso", "Desapegado"],
+    ["impulsivity", "Impulsivo", "Cauteloso"],
+    ["creativity", "Criativo", "Prático"],
+    ["courage", "Corajoso", "Prudente"],
+  ]
+    .map(([key, high, low]) => {
+      const value =
+        state.character.personality[
+          key as keyof typeof state.character.personality
+        ];
+      return {
+        label: value >= 50 ? high : low,
+        distance: Math.abs(value - 50),
+      };
+    })
+    .sort((left, right) => right.distance - left.distance)
+    .slice(0, 4);
+  const timeOptions = isWW2
+    ? [
+        { days: 1, label: `1 ${t("time.day")}` },
+        { days: 7, label: `1 ${t("time.week")}` },
+        { days: 30, label: `1 ${t("time.month")}` },
+      ]
+    : [
+        { days: 180, label: `6 ${t("time.months")}` },
+        { days: 365, label: `1 ${t("time.year")}` },
+      ];
+  const selectedAdvanceDays = timeOptions.some(
+    (option) => option.days === advanceDays,
+  )
+    ? advanceDays
+    : timeOptions.at(-1)!.days;
 
   return (
     <div className={styles.container} data-era={isWW2 ? "ww2" : state.eraId}>
-      {/* HEADER PRINCIPAL REORGANIZADO */}
       <header className={styles.dashboardTopbar}>
-        <div
+        <button
+          type="button"
           className={styles.brandGroup}
           onClick={() => onNavigate("menu")}
           title={t("nav.back_to_menu")}
@@ -345,17 +326,13 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
           </div>
           <span className={styles.brandCopy}>
             <span className={styles.brandTitle}>GROW A LIFE</span>
-            <small>{hudTheme.chapter}</small>
+            <small>
+              {t("game.life_in_progress", {
+                defaultValue: "Vida em andamento",
+              })}
+            </small>
           </span>
-        </div>
-
-        <div className={styles.eraIdentity} aria-label={hudTheme.chapter}>
-          <span>{hudTheme.seal}</span>
-          <div>
-            <small>INTERFACE DA ÉPOCA</small>
-            <strong>{hudTheme.material}</strong>
-          </div>
-        </div>
+        </button>
 
         <div className={styles.topbarIdentity}>
           <div className={styles.topbarAvatar}>
@@ -382,10 +359,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
               </span>
             </div>
             <div className={styles.topbarMeta}>
-              <span>
-                📅 {t("game.year")}{" "}
-                {formatYearLabel(state.simulation.currentDate.year)}
-              </span>
+              <strong>{currentSituation}</strong>
               <span>📍 {locationLabel}</span>
             </div>
           </div>
@@ -402,6 +376,15 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
         </div>
 
         <div className={styles.topbarUtilities}>
+          <button
+            className={styles.statusButton}
+            type="button"
+            aria-expanded={statusOpen}
+            onClick={() => setStatusOpen((open) => !open)}
+          >
+            <span aria-hidden="true">♥</span>
+            {t("game.status.summary", { defaultValue: "Meu estado" })}
+          </button>
           <button
             className={styles.topbarBtn}
             onClick={() =>
@@ -430,39 +413,141 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
             🏠
           </button>
         </div>
+        {statusOpen && (
+          <aside className={styles.statusPopover} aria-label={t("game.stats")}>
+            <header>
+              <div>
+                <small>
+                  {t("game.status.summary", { defaultValue: "COMO VOCÊ ESTÁ" })}
+                </small>
+                <strong>{currentSituation}</strong>
+              </div>
+              <button
+                type="button"
+                onClick={() => setStatusOpen(false)}
+                aria-label={t("common.close", { defaultValue: "Fechar" })}
+              >
+                ×
+              </button>
+            </header>
+            <div className={styles.statusQualities}>
+              <span>
+                ❤️{" "}
+                {state.character.attributes.health >= 70
+                  ? t("game.feeling.healthy", { defaultValue: "Saudável" })
+                  : t("game.feeling.needs_care", {
+                      defaultValue: "Precisa de cuidado",
+                    })}
+              </span>
+              <span>
+                😊{" "}
+                {state.character.attributes.happiness >= 70
+                  ? t("game.feeling.happy", { defaultValue: "De bom humor" })
+                  : t("game.feeling.low", { defaultValue: "Pensativo" })}
+              </span>
+              <span>
+                ⚡{" "}
+                {state.character.attributes.energy >= 55
+                  ? t("game.feeling.energized", { defaultValue: "Com energia" })
+                  : t("game.feeling.tired", { defaultValue: "Cansado" })}
+              </span>
+            </div>
+            <dl>
+              <div>
+                <dt>{t("game.finances")}</dt>
+                <dd>{formatMoney(state, state.finances.balance)}</dd>
+              </div>
+              <div>
+                <dt>{t("game.relationships")}</dt>
+                <dd>
+                  {state.npcs.length}{" "}
+                  {t("game.people", { defaultValue: "pessoas" })}
+                </dd>
+              </div>
+            </dl>
+            <details className={styles.personalityDetails}>
+              <summary>
+                {t("game.personality", { defaultValue: "Personalidade" })}
+              </summary>
+              <div>
+                {personalityTraits.map((trait) => (
+                  <span key={trait.label}>{trait.label}</span>
+                ))}
+              </div>
+            </details>
+            <button
+              className={styles.statusDetails}
+              type="button"
+              onClick={() => {
+                setActiveTab("activities");
+                setStatusOpen(false);
+              }}
+            >
+              {t("game.status.open_details", {
+                defaultValue: "Ver bem-estar e atividades",
+              })}{" "}
+              →
+            </button>
+          </aside>
+        )}
       </header>
 
       <div className={styles.mainLayout}>
-        {/* NAVEGAÇÃO LATERAL CATEGORIZADA */}
         <aside className={styles.sidebar}>
-          <nav className={styles.sidebarNav}>
+          <nav
+            className={styles.sidebarNav}
+            aria-label={t("game.main_sections", {
+              defaultValue: "Áreas da vida",
+            })}
+          >
             {tabGroups.map((group) => (
-              <div key={group.title} className={styles.navGroup}>
-                <div className={styles.navGroupTitle}>{t(group.title)}</div>
-                {group.tabs.map((tab) => (
-                  <button
-                    key={tab.id}
-                    className={`${styles.navBtn} ${activeTab === tab.id ? styles.navBtnActive : ""}`}
-                    onClick={() => setActiveTab(tab.id)}
-                  >
-                    <span className={styles.navIcon}>{tab.icon}</span>
-                    <span className={styles.navLabel}>{t(tab.label)}</span>
-                  </button>
-                ))}
-              </div>
+              <button
+                key={group.title}
+                type="button"
+                aria-current={
+                  activeGroup.title === group.title ? "page" : undefined
+                }
+                className={`${styles.pillarButton} ${activeGroup.title === group.title ? styles.pillarButtonActive : ""}`}
+                onClick={() => setActiveTab(group.tabs[0].id)}
+              >
+                <span>{group.icon}</span>
+                <strong>{t(group.title)}</strong>
+              </button>
             ))}
           </nav>
-          <div className={styles.eraRelic}>
-            <i aria-hidden="true" />
-            <small>{hudTheme.chapter}</small>
-            <p>{hudTheme.motto}</p>
-          </div>
         </aside>
 
         {/* ÁREA CENTRAL E CONTEÚDO */}
         <section className={styles.workspace}>
           {/* FOCAL CORE FEED */}
           <main className={styles.feed}>
+            <header className={styles.sectionHeader}>
+              <div>
+                <span>{activeGroup.icon}</span>
+                <div>
+                  <small>
+                    {t("game.current_area", { defaultValue: "ÁREA ATUAL" })}
+                  </small>
+                  <strong>{t(activeGroup.title)}</strong>
+                </div>
+              </div>
+              <nav aria-label={t(activeGroup.title)}>
+                {activeGroup.tabs.map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    aria-current={activeTab === tab.id ? "page" : undefined}
+                    className={
+                      activeTab === tab.id ? styles.sectionTabActive : ""
+                    }
+                    onClick={() => setActiveTab(tab.id)}
+                  >
+                    <span aria-hidden="true">{tab.icon}</span>
+                    {t(tab.label)}
+                  </button>
+                ))}
+              </nav>
+            </header>
             {isLifeOver && (
               <section className={styles.lifeEnded}>
                 <span>🕯️</span>
@@ -827,14 +912,15 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
             )}
           </main>
 
-          {/* CONTROLE DE TEMPO NO RODAPÉ */}
           <footer className={styles.timeControlBar}>
             <div className={styles.timeMeta}>
+              <small>
+                {t("game.advance.life", {
+                  defaultValue: "AVANCE SUA HISTÓRIA",
+                })}
+              </small>
               <span className={styles.timeDateText}>
                 {formatDate(state.simulation.currentDate, i18n.language)}
-              </span>
-              <span className={styles.timeExactAgeText}>
-                {formatExactAge(state.simulation.exactAge, i18n.language)}
               </span>
             </div>
 
@@ -860,148 +946,37 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                     : t("game.annual_exam")}
                 </button>
               )}
-              {isWW2 ? (
-                <>
-                  <button
-                    disabled={controlsDisabled}
-                    id="btn-advance-day"
-                    className="btn btn-secondary"
-                    onClick={() => advanceTimeAction(1)}
-                  >
-                    +1 {t("time.day")}
-                  </button>
-                  <button
-                    disabled={controlsDisabled}
-                    id="btn-advance-week"
-                    className="btn btn-secondary"
-                    onClick={() => advanceTimeAction(7)}
-                  >
-                    +1 {t("time.week")}
-                  </button>
-                  <button
-                    disabled={controlsDisabled}
-                    id="btn-advance-month"
-                    className="btn btn-primary"
-                    onClick={() => advanceTimeAction(30)}
-                  >
-                    +1 {t("time.month")}
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button
-                    disabled={controlsDisabled}
-                    id="btn-advance-6months"
-                    className="btn btn-secondary"
-                    onClick={() => advanceTimeAction(180)}
-                  >
-                    +6 {t("time.months")}
-                  </button>
-                  <button
-                    disabled={controlsDisabled}
-                    id="btn-advance-year"
-                    className="btn btn-primary"
-                    onClick={() => advanceTimeAction(365)}
-                  >
-                    +1 {t("time.year")}
-                  </button>
-                </>
-              )}
+              <label className={styles.advanceSelector}>
+                <span>
+                  {t("game.advance.by", { defaultValue: "Avançar por" })}
+                </span>
+                <select
+                  value={selectedAdvanceDays}
+                  onChange={(event) =>
+                    setAdvanceDays(Number(event.target.value))
+                  }
+                >
+                  {timeOptions.map((option) => (
+                    <option key={option.days} value={option.days}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button
+                disabled={controlsDisabled}
+                id="btn-advance-time"
+                className={styles.advanceButton}
+                onClick={() => advanceTimeAction(selectedAdvanceDays)}
+              >
+                <span>{controlsDisabled ? "⏸" : "▶"}</span>
+                <strong>
+                  {t("game.advance", { defaultValue: "AVANÇAR" })}
+                </strong>
+              </button>
             </div>
           </footer>
         </section>
-        <aside className={styles.rightRail}>
-          <section>
-            <header>
-              <span>{t("game.stats")}</span>
-              <b>
-                {state.status === "active"
-                  ? `● ${t("game.status.alive")}`
-                  : t(`game.status.${state.status}`)}
-              </b>
-            </header>
-            {STAT_CONFIG.map((stat) => (
-              <div className={styles.railStat} key={stat.key}>
-                <span>
-                  {stat.icon} {t(`stat.${stat.key}`)}
-                </span>
-                <strong>
-                  {Math.round(
-                    state.character.attributes[
-                      stat.key as keyof typeof state.character.attributes
-                    ],
-                  )}
-                </strong>
-                <i className={styles.railStatTrack}>
-                  <u
-                    style={{
-                      width: `${Math.round(state.character.attributes[stat.key as keyof typeof state.character.attributes])}%`,
-                    }}
-                  />
-                </i>
-              </div>
-            ))}
-            <button
-              className={`${styles.railBalance} ${styles[getLifePressure(state)]}`}
-              onClick={() => setActiveTab("activities")}
-              title={t("game.balance.description")}
-            >
-              <span>
-                <b>🧭 {t("game.balance.title")}</b>
-                <small>{t("game.balance.axes")}</small>
-              </span>
-              <strong>
-                {getWellbeingAverage(state.wellbeing).toFixed(0)}%
-              </strong>
-            </button>
-          </section>
-          <section>
-            <header>
-              <span>{t("game.finances")}</span>
-            </header>
-            <strong className={styles.railMoney}>
-              {formatMoney(state, state.finances.balance)}
-            </strong>
-            <small>
-              {getCurrencyProfile(state).label} · {t("game.current_residence")}
-            </small>
-            <div className={styles.railSplit}>
-              <span>
-                {t("game.income")}
-                <b>{formatMoney(state, state.finances.annualIncome, true)}</b>
-              </span>
-              <span>
-                {t("game.expenses")}
-                <b>{formatMoney(state, state.finances.annualExpenses, true)}</b>
-              </span>
-            </div>
-          </section>
-          <section>
-            <header>
-              <span>{t("game.relationships")}</span>
-            </header>
-            {recentRelationship ? (
-              <div className={styles.railPerson}>
-                <i>
-                  {recentRelationship.name[0]}
-                  {recentRelationship.surname[0]}
-                </i>
-                <span>
-                  <b>{recentRelationship.name}</b>
-                  <small>
-                    {recentRelationship.relation} · {t("game.affinity")}{" "}
-                    {Math.round(recentRelationship.affinity)}
-                  </small>
-                </span>
-              </div>
-            ) : (
-              <p>{t("game.relationships.empty")}</p>
-            )}
-            <button onClick={() => setActiveTab("relationships")}>
-              {t("game.relationships.open")}
-            </button>
-          </section>
-        </aside>
       </div>
       <PhonePanel
         state={state}
