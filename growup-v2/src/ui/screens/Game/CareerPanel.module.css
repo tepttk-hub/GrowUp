@@ -501,3 +501,29 @@
   border-radius: 18px 18px 18px 5px;
 }
 .directionGrid article { grid-template-columns: auto 1fr; }
+
+/* Trabalho simples por fora, simulação profunda por baixo. */
+.careerLanding { max-width: 980px; margin: 0 auto; padding-top: 18px; }
+.careerLanding > header { max-width: 760px; padding: 20px 0 30px; border-bottom: 1px solid #355a4b; }
+.careerLanding > header > span { color: #76d7a9; font-size: 8px; font-weight: 900; letter-spacing: .16em; }
+.careerLanding > header h2 { margin: 6px 0 9px; color: #f2eee0; font: 760 clamp(30px, 4vw, 46px) var(--font-heading); }
+.careerLanding > header p { margin: 0; color: #98b3a7; font-size: 14px; line-height: 1.55; }
+.careerLandingActions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; margin: 24px 0 34px; }
+.careerLandingActions button { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; min-height: 105px; padding: 18px 20px; border: 1px solid #38604f; border-radius: 17px 17px 17px 5px; background: #13231d; color: #e6f7ef; text-align: left; cursor: pointer; }
+.careerLandingActions button:hover { border-color: #6ed39f; background: #193127; transform: translateY(-2px); }
+.careerLandingActions .findWork { border-color: #6bc997; background: linear-gradient(145deg, #285b43, #183125); }
+.careerLandingActions button > span { font-size: 30px; color: #8ee0b1; }.careerLandingActions button > div { display: flex; flex-direction: column; gap: 5px; }.careerLandingActions strong { font: 710 20px var(--font-heading); }.careerLandingActions small { color: #9eb4aa; }.careerLandingActions b { color: #89dbaa; }
+.careerHistory { padding-top: 19px; border-top: 1px solid #355a4b; }.careerHistory > small { color: #76d7a9; font-size: 8px; font-weight: 900; letter-spacing: .15em; }.careerHistory > p { color: #91a79e; }.careerHistory > div { display: grid; grid-template-columns: 230px 1fr; gap: 16px; padding: 13px 0; border-bottom: 1px solid #ffffff0b; }.careerHistory > div span { color: #94a79f; }
+.backToCareer { align-self: flex-start; padding: 9px 13px; border: 1px solid #38604f; border-radius: 9px; background: transparent; color: #9fc5b2; cursor: pointer; }
+.panel > .title { margin-top: 8px; padding: 16px 0 6px; border-top: 1px solid #355a4b; }
+.jobs { display: flex; flex-direction: column; gap: 0; border-top: 1px solid #355a4b; }
+.jobs article { min-height: 128px; padding: 18px 8px; border: 0; border-bottom: 1px solid #355a4b; border-radius: 0; background: transparent; box-shadow: none; }
+.jobs article:hover { padding-left: 15px; background: linear-gradient(90deg, #6ed39f0a, transparent); }
+.jobs article.recommendedJob { border-color: #355a4b; box-shadow: none; }
+.fit { position: static; width: max-content; margin-bottom: 8px; padding: 4px 8px; background: #203a31; }
+.fit strong { color: #87d9ae; font-size: 9px; }
+.jobTop { padding-right: 0; }.jobTop > div strong { font: 710 18px var(--font-heading); }.jobTop > div small { margin-top: 4px; }
+.jobBottom { margin-top: 12px; padding-top: 11px; }.jobBottom > div:first-child > span { display: none; }
+.requirements { margin: 14px 0 0; border-radius: 12px; background: #101d18; }
+.requirements > article { min-height: 0; padding: 9px 5px; border-bottom-color: #2d4d40; }
+@media(max-width: 760px) { .careerLandingActions { grid-template-columns: 1fr; }.careerHistory > div { grid-template-columns: 1fr; }.jobs article { padding-inline: 2px; } }

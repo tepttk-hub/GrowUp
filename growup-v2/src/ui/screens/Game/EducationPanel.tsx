@@ -77,6 +77,7 @@ export function EducationPanel({
   const courses = getAvailableCourses(state);
   const currentCourse = getCourse(state.education.currentCourseId);
   const [selectedCourseId, setSelectedCourseId] = useState("");
+  const [showCourseOptions, setShowCourseOptions] = useState(false);
   const levelLabel = prehistoric
     ? "Tradição oral"
     : translate(`edu.level.${state.education.level}`);
@@ -111,36 +112,27 @@ export function EducationPanel({
       <header className={styles.header}>
         <div>
           <span>
-            {prehistoric ? "CENTRAL DE APRENDIZADO" : "CENTRAL DE ESTUDOS"}
+            {prehistoric ? "APRENDIZADO" : "ESTUDOS"}
           </span>
           <h3>
             {prehistoric
               ? "Aprenda vivendo com o clã"
-              : "Construa conhecimento, não apenas notas"}
+              : state.education.isEnrolled
+                ? "Sua vida de estudante"
+                : "O que você quer aprender?"}
           </h3>
           <p>
             {prehistoric
               ? "Observe, pratique e receba orientação de familiares e pessoas experientes — sem escola, escrita ou provas."
-              : "Acompanhe sua etapa, estude com propósito, faça provas opcionais e entenda claramente o próximo marco."}
+              : "Veja sua formação, acompanhe como está indo e escolha o que fazer agora."}
           </p>
-        </div>
-        <div className={styles.statusCard}>
-          <small>STATUS ATUAL</small>
-          <strong>
-            {age < 4
-              ? "Primeiros anos"
-              : state.education.isEnrolled
-                ? "Em aprendizado"
-                : "Fora de uma trilha"}
-          </strong>
-          <span>{stageLabel}</span>
         </div>
       </header>
 
       <section className={styles.nextStep}>
-        <span>🧭</span>
+        <span>✦</span>
         <div>
-          <small>PRÓXIMO PASSO RECOMENDADO</small>
+          <small>O QUE VOCÊ PODE FAZER AGORA</small>
           <strong>{nextStep}</strong>
         </div>
       </section>
@@ -186,9 +178,11 @@ export function EducationPanel({
           </section>
 
           {!prehistoric && state.education.isEnrolled && currentCourse && (
-            <section className={styles.courseSection}>
-              <div className={styles.title}><div><span>FORMAÇÃO ATUAL</span><h4>Mudar de curso</h4></div><small>Parte do progresso anterior será aproveitada</small></div>
-              <div className={styles.courseGrid}>{courses.filter(course => course.id !== currentCourse.id).map(course => <button type="button" key={course.id} onClick={() => onChangeCourse(course.id)} disabled={disabled}><span>{course.icon}</span><div><strong>{course.name}</strong><small>{course.description}</small></div><b>Mudar</b></button>)}</div>
+            <section className={`${styles.courseSection} ${styles.changeCourse}`}>
+              <button type="button" className={styles.secondaryDisclosure} aria-expanded={showCourseOptions} onClick={() => setShowCourseOptions(value => !value)}>
+                <span>Mudar de curso</span><small>Uma decisão secundária; parte do progresso será aproveitada.</small><b>{showCourseOptions ? "−" : "+"}</b>
+              </button>
+              {showCourseOptions && <div className={styles.courseGrid}>{courses.filter(course => course.id !== currentCourse.id).map(course => <button type="button" key={course.id} onClick={() => onChangeCourse(course.id)} disabled={disabled}><span>{course.icon}</span><div><strong>{course.name}</strong><small>{course.description}</small></div><b>Mudar</b></button>)}</div>}
             </section>
           )}
 
@@ -202,27 +196,22 @@ export function EducationPanel({
             </div>
             <div>
               <span>Desempenho</span>
-              <strong>{Math.round(state.education.performance)}%</strong>
+              <strong>{state.education.performance >= 75 ? "Indo muito bem" : state.education.performance >= 50 ? "No caminho certo" : "Precisa de atenção"}</strong>
               <i>
                 <b style={{ width: `${state.education.performance}%` }} />
               </i>
             </div>
             <div>
-              <span>Conhecimento</span>
-              <strong>
-                {Math.round(state.character.attributes.intelligence)}
-              </strong>
-              <small>
-                Energia disponível:{" "}
-                {Math.round(state.character.attributes.energy)}
-              </small>
-            </div>
-            <div>
-              <span>Presença</span>
-              <strong>{state.education.attendanceDays} dias</strong>
-              <small>{state.education.absenceDays} falta(s) · {state.education.failedYears} reprovação(ões)</small>
+              <span>Disposição para estudar</span>
+              <strong>{state.character.attributes.energy >= 65 ? "Com energia" : state.character.attributes.energy >= 30 ? "Um pouco cansado" : "Precisa descansar"}</strong>
+              <small>Estudar exige energia e constância.</small>
             </div>
           </section>
+
+          <details className={styles.academicDetails}>
+            <summary>Ver frequência e histórico acadêmico</summary>
+            <p>{state.education.attendanceDays} dias de presença · {state.education.absenceDays} falta(s) · {state.education.failedYears} reprovação(ões)</p>
+          </details>
 
           {!prehistoric &&
             !state.education.isEnrolled &&

@@ -536,5 +536,24 @@
   }
 }
 
+/* Hierarquia acadêmica: formação, andamento, ação; administração depois. */
+.panel { display: flex; flex-direction: column; gap: 16px; }
+.header { order: 1; padding: 12px 0 22px; border: 0 !important; border-bottom: 1px solid #344b70 !important; border-radius: 0; background: transparent !important; box-shadow: none !important; }
+.header h3 { font: 750 clamp(26px, 3vw, 38px) var(--font-heading); }
+.nextStep { order: 2; margin: 0; border: 0 !important; border-left: 3px solid #78a8f5 !important; border-radius: 3px 12px 12px 3px; }
+.earlyYears, .current { order: 3; }
+.courseSection:not(.changeCourse) { order: 3; }
+.dashboard { order: 4; grid-template-columns: repeat(3, 1fr); }
+.dashboard > div { min-height: 104px; }.dashboard > div strong { font-size: 16px; }
+.academicDetails { order: 5; padding: 0 4px; border-top: 1px solid #344b70; border-bottom: 1px solid #344b70; color: #99a8bf; }
+.academicDetails summary { padding: 13px 0; color: #9eb8df; font-size: 11px; cursor: pointer; }.academicDetails p { margin: 0 0 14px; }
+.actionsSection { order: 6; border-color: #4e72a5 !important; background: linear-gradient(145deg, #182b49, #111827) !important; }
+.actionGrid > button:first-child { border-color: #78a8f5; background: #284f82; }
+.curriculumSection { order: 7; }.profile { order: 8; }.exam { order: 9; }.pathSection { order: 10; }
+.changeCourse { order: 11; padding: 0; border: 0 !important; background: transparent !important; }
+.secondaryDisclosure { display: grid; width: 100%; grid-template-columns: 160px 1fr auto; align-items: center; gap: 14px; padding: 14px 4px; border: 0; border-top: 1px solid #344b70; border-bottom: 1px solid #344b70; background: transparent; color: #aebbd0; text-align: left; cursor: pointer; }
+.secondaryDisclosure > span { color: #9fc2fa; font-size: 11px; font-weight: 800; }.secondaryDisclosure small { color: #7f90a9; }.secondaryDisclosure b { color: #8fb8ff; font-size: 18px; }
+.changeCourse .courseGrid { margin-top: 10px; }
+
 /* Identidade visual: campus e caderno acadêmico. */
 .panel{color:#e8efff}.header{border-color:#365789;background:radial-gradient(circle at 90% 0,#638ee044,transparent 36%),linear-gradient(135deg,#17294a,#151a2a);box-shadow:inset 0 1px #a8c5ff1a}.header span,.current span,.title span,.profile small,.examHeader span{color:#8fb8ff}.header p{color:#9facc2}.statusCard{border-color:#3d5680;background:#111a2b}.statusCard small,.statusCard span{color:#93a2bb}.nextStep{border-color:#3d6192;background:#172b49}.nextStep small{color:#8fb8ff}.earlyYears,.current{border-color:#3b5e8d;background:linear-gradient(135deg,#172842,#111927)}.earlyYears small,.earlyYears > b{color:#9bc0ff}.earlyYears p,.current p{color:#9ba9c0}.earlyYears > b{background:#203c65}.schoolIcon{background:#244777}.stageBadge small,.stageBadge span{color:#9aa9c0}.dashboard > div,.actionsSection,.curriculumSection,.pathSection,.courseSection{border-color:#344b70;background:#151f31}.dashboard span,.dashboard small,.title > small,.courseIntro{color:#99a8bf}.dashboard i{background:#0b111d}.courseGrid button,.actionGrid button,.examActions button,.practiceGrid article,.path article{border-color:#344e76;background:#101a2b;color:#e8efff}.courseGrid button:hover,.courseGrid .selectedCourse,.actionGrid button:hover:not(:disabled),.examActions button:hover:not(:disabled){border-color:#79aaff;background:#1b3153}.courseGrid small,.actionGrid small,.examActions small,.practiceGrid small,.path small{color:#9ba9bd}.practiceGrid article > span{background:#1d3558}.profile{border-color:#55467c;background:#211c34}.profile p,.profile em{color:#ad9fc8}.profile > div:last-child > div span{border-color:#5c4d82;background:#171329}.exam{border-color:#6f9ee8;background:linear-gradient(145deg,#182b49,#111827)}.examHeader p,.examHeader > div:last-child span,.lastExam span,.lastExam small{color:#9eacc1}.lastExam{border-color:#324765}.path .currentStage{border-color:#78a8f5;background:#1b3153}

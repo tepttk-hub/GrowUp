@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { GameState } from '../../../domain/GameState'
 import type { RoutinePresetId } from '../../../application/services/WellbeingService'
-import { getLifePressure, getWellbeingAverage } from '../../../application/services/WellbeingService'
+import { getLifePressure } from '../../../application/services/WellbeingService'
 import { isActivityOnCooldown } from '../../../application/services/ActivityService'
 import { ACTIVITIES_SEED } from '../../../data/activities/activities-seed'
 import styles from './ActivitiesPanel.module.css'
@@ -34,10 +34,20 @@ const label = (translate: Props['translate'], key: string) => {
   return translated === key ? key.replace(/^activity\./, '').replace(/\.(title|desc)$/, '').replaceAll('_', ' ') : translated
 }
 
+const needDescription = (key: typeof NEEDS[number][0], value: number) => {
+  const descriptions = {
+    physical: value >= 70 ? 'Saudável' : value >= 40 ? 'Precisando se cuidar' : 'Corpo esgotado',
+    mental: value >= 70 ? 'Mente tranquila' : value >= 40 ? 'Mente ocupada' : 'Sob muita pressão',
+    belonging: value >= 70 ? 'Muito conectado' : value >= 40 ? 'Com algum apoio' : 'Sentindo-se sozinho',
+    security: value >= 70 ? 'Sentindo-se seguro' : value >= 40 ? 'Buscando estabilidade' : 'Sentindo-se inseguro',
+    purpose: value >= 70 ? 'Com um caminho claro' : value >= 40 ? 'Descobrindo seu caminho' : 'Ainda procurando seu caminho',
+  }
+  return descriptions[key]
+}
+
 export function ActivitiesPanel({ state, translate, onActivity, onRoutinePreset, disabled }: Props) {
   const [view, setView] = useState<'recommended' | 'available' | 'locked' | 'all'>('recommended')
   const pressure = getLifePressure(state)
-  const average = getWellbeingAverage(state.wellbeing)
   const age = state.simulation.exactAge.years
   const activities = ACTIVITIES_SEED.filter(activity =>
     (!activity.eraIds.length || !state.eraId || activity.eraIds.includes(state.eraId)) &&
@@ -59,38 +69,36 @@ export function ActivitiesPanel({ state, translate, onActivity, onRoutinePreset,
 
   return <div className={styles.panel}>
     <header className={styles.hero}>
-      <div><span>CENTRO DE VIDA</span><h2>Equilíbrio, rotina e desenvolvimento</h2><p>Suas prioridades alteram saúde, estresse, relações, segurança e desempenho ao longo dos anos.</p></div>
-      <div className={`${styles.pulse} ${styles[pressure]}`}><small>ÍNDICE DE VIDA</small><strong>{average.toFixed(0)}</strong><span>{pressure === 'stable' ? 'Estável' : pressure === 'strained' ? 'Sob pressão' : 'Crítico'}</span></div>
+      <div><span>SEU TEMPO</span><h2>O que você quer fazer hoje?</h2><p>Escolha algo que combine com este momento da sua vida.</p></div>
+      <div className={`${styles.pulse} ${styles[pressure]}`}><small>COMO VOCÊ ESTÁ</small><strong>{pressure === 'stable' ? 'Bem' : pressure === 'strained' ? 'Sob pressão' : 'Precisando de cuidado'}</strong></div>
     </header>
 
-    <section className={styles.needs}>
-      {NEEDS.map(([key, icon, title]) => {
-        const value = state.wellbeing[key]
-        return <article key={key}><div><span>{icon} {title}</span><strong>{value.toFixed(0)}%</strong></div><i><b style={{ width: `${value}%` }} /></i></article>
-      })}
-    </section>
-
-    <section>
-      <div className={styles.sectionTitle}><div><span>PLANO DE ROTINA</span><h3>Escolha o que esta fase da vida prioriza</h3></div><small>O plano produz consequências sempre que o tempo avança.</small></div>
-      <div className={styles.presets}>{PRESETS.map(preset => <button key={preset.id} disabled={disabled} onClick={() => onRoutinePreset(preset.id)}><span>{preset.icon}</span><b>{preset.title}</b><small>{preset.text}</small></button>)}</div>
-    </section>
-
-    <section>
-      <div className={styles.sectionTitle}><div><span>AÇÕES DISPONÍVEIS</span><h3>Desenvolva habilidades com custo real</h3></div><small>Energia atual: {state.character.attributes.energy.toFixed(0)}</small></div>
+    <section className={styles.activitySection}>
+      <div className={styles.sectionTitle}><div><span>ATIVIDADES</span><h3>Escolha e faça</h3></div></div>
       <nav className={styles.filters} aria-label="Filtros de atividades">
         <button className={view === 'recommended' ? styles.activeFilter : ''} onClick={() => setView('recommended')}>Para você</button>
-        <button className={view === 'available' ? styles.activeFilter : ''} onClick={() => setView('available')}>Disponíveis ({rows.filter(row => !row.locked).length})</button>
-        <button className={view === 'locked' ? styles.activeFilter : ''} onClick={() => setView('locked')}>Próximas ({rows.filter(row => row.locked).length})</button>
+        <button className={view === 'available' ? styles.activeFilter : ''} onClick={() => setView('available')}>Disponíveis</button>
+        <button className={view === 'locked' ? styles.activeFilter : ''} onClick={() => setView('locked')}>Para depois</button>
         <button className={view === 'all' ? styles.activeFilter : ''} onClick={() => setView('all')}>Todas</button>
       </nav>
       {visibleRows.length === 0 ? <div className={styles.emptyState}><span>🌙</span><strong>Nenhuma atividade disponível agora</strong><small>Descanse, avance o tempo ou desenvolva os requisitos indicados.</small></div> : <div className={styles.activities}>{visibleRows.map(({ activity, locked, reason }) => {
         return <article key={activity.id}>
-          <div className={styles.activityTop}><span>⚡ {activity.energyCost}</span><span>💰 {activity.moneyCost}</span><span>⏱ {activity.timeCostDays}d</span></div>
-          <h4>{label(translate, activity.titleKey)}</h4><p>{label(translate, activity.descriptionKey)}</p>
-          <div className={styles.privateEffects}>Os resultados aparecem naturalmente no desenvolvimento da personagem.</div>
-          <button className="btn btn-primary" disabled={disabled || locked} title={reason} onClick={() => onActivity(activity.id)}>{locked ? reason || 'Bloqueada' : 'Realizar atividade'}</button>
+          <div className={styles.activityCopy}><h4>{label(translate, activity.titleKey)}</h4><p>{label(translate, activity.descriptionKey)}</p><small>{activity.moneyCost > 0 ? `Custa ${activity.moneyCost} · ` : ''}{activity.timeCostDays === 1 ? 'Ocupa parte do dia' : `Leva ${activity.timeCostDays} dias`}</small></div>
+          <button className="btn btn-primary" disabled={disabled || locked} title={reason} onClick={() => onActivity(activity.id)}>{locked ? reason || 'Indisponível' : 'Fazer'}</button>
         </article>
       })}</div>}
     </section>
+
+    <details className={styles.secondaryPanel}>
+      <summary><span>Seu bem-estar</span><strong>{pressure === 'stable' ? 'Você está em um bom momento' : pressure === 'strained' ? 'Algumas áreas pedem atenção' : 'É hora de cuidar de você'}</strong></summary>
+      <div className={styles.needs}>
+        {NEEDS.map(([key, icon, title]) => <article key={key}><span>{icon}</span><div><small>{title}</small><strong>{needDescription(key, state.wellbeing[key])}</strong></div></article>)}
+      </div>
+    </details>
+
+    <details className={styles.secondaryPanel}>
+      <summary><span>Plano de rotina</span><strong>Ajuste o que seus dias priorizam</strong></summary>
+      <div className={styles.presets}>{PRESETS.map(preset => <button key={preset.id} disabled={disabled} onClick={() => onRoutinePreset(preset.id)}><span>{preset.icon}</span><b>{preset.title}</b><small>{preset.text}</small></button>)}</div>
+    </details>
   </div>
 }

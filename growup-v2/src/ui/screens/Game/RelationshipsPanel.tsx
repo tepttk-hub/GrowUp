@@ -132,12 +132,8 @@ export function RelationshipsPanel({
         <div>
           <span>LAÇOS DA SUA VIDA</span>
           <h3>Pessoas da sua vida</h3>
-          <p>Relações guardam lembranças e continuam evoluindo com o tempo.</p>
+          <p>Escolha uma pessoa para conversar, conviver ou recordar a história de vocês.</p>
         </div>
-        <p className={styles.headerMessage}>
-          Pessoas importantes aparecem primeiro. Abra um perfil para conversar e
-          recordar a história de vocês.
-        </p>
       </header>
       {!selected ? (
         <div className={styles.empty}>

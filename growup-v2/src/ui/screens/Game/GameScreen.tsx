@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useGameStore } from "../../../state/gameStore";
 import { formatDate, formatYear } from "../../../domain/time/SimulationDate";
 import { formatExactAge } from "../../../domain/time/ExactAge";
@@ -29,6 +29,7 @@ import { cityNameAt, findCity } from "../../../domain/world/CityCatalog";
 import { translateOrFallback } from "../../../localization/TranslationFallback";
 
 type GameTab =
+  | "life"
   | "timeline"
   | "education"
   | "career"
@@ -55,6 +56,7 @@ const TAB_GROUPS: TabGroup[] = [
     title: "group.life",
     icon: "🌱",
     tabs: [
+      { id: "life", icon: "⌂", label: "Visão Geral" },
       { id: "timeline", icon: "📜", label: "tab.timeline" },
       { id: "appearance", icon: "✂️", label: "tab.appearance" },
       { id: "education", icon: "🎓", label: "tab.education" },
@@ -139,7 +141,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
     continueAsHeirAction,
     lastError,
   } = useGameStore();
-  const [activeTab, setActiveTab] = useState<GameTab>("timeline");
+  const [activeTab, setActiveTab] = useState<GameTab>("life");
   const [timelineFilter, setTimelineFilter] = useState<
     "all" | "story" | "people" | "progress"
   >("story");
@@ -153,6 +155,11 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
   );
   const [statusOpen, setStatusOpen] = useState(false);
   const [advanceDays, setAdvanceDays] = useState(365);
+  const feedRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    feedRef.current?.scrollTo({ top: 0, behavior: "instant" });
+  }, [activeTab]);
 
   useEffect(() => {
     const handleFullscreenChange = () => {
@@ -537,7 +544,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
         {/* ÁREA CENTRAL E CONTEÚDO */}
         <section className={styles.workspace}>
           {/* FOCAL CORE FEED */}
-          <main className={styles.feed}>
+          <main ref={feedRef} className={styles.feed}>
             <header className={styles.sectionHeader}>
               <div>
                 <span>{activeGroup.icon}</span>
@@ -631,6 +638,103 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                 </aside>
               )}
             <div className={styles.tabContent}>
+              {activeTab === "life" && (
+                <section className={styles.lifeHome}>
+                  <header className={styles.lifeHomeIntro}>
+                    <div className={styles.lifeHomePortrait}>
+                      <CharacterPortrait
+                        appearance={state.character.appearance}
+                        gender={state.character.gender}
+                        eraId={state.eraId}
+                        ageYears={ageYears}
+                      />
+                    </div>
+                    <div>
+                      <small>
+                        {ageYears < 4
+                          ? "SEUS PRIMEIROS DIAS"
+                          : ageYears < 13
+                            ? "SUA INFÂNCIA"
+                            : ageYears < 18
+                              ? "SUA ADOLESCÊNCIA"
+                              : "SUA VIDA AGORA"}
+                      </small>
+                      <h2>{fullName}</h2>
+                      <p>
+                        <strong>{currentSituation}</strong>
+                        <span>{locationLabel}</span>
+                      </p>
+                    </div>
+                    <blockquote>
+                      {ageYears < 4
+                        ? "O mundo começa nas pessoas que cuidam de você."
+                        : ageYears < 13
+                          ? "Curiosidades de hoje podem virar caminhos amanhã."
+                          : ageYears < 18
+                            ? "Experimente, aprenda e descubra o que combina com você."
+                            : "Escolhas pequenas continuam escrevendo uma vida inteira."}
+                    </blockquote>
+                  </header>
+
+                  <div className={styles.lifeHomePrompt}>
+                    <small>AGORA</small>
+                    <h3>O que você quer fazer?</h3>
+                  </div>
+                  <div className={styles.lifeActions}>
+                    <button
+                      type="button"
+                      className={styles.lifeActionPrimary}
+                      onClick={() => setActiveTab("activities")}
+                    >
+                      <span>✦</span>
+                      <div>
+                        <strong>Atividades</strong>
+                        <small>Faça algo, cuide de si ou descubra um interesse.</small>
+                      </div>
+                      <b>→</b>
+                    </button>
+                    <button type="button" onClick={() => setActiveTab("education")}>
+                      <span>▤</span>
+                      <div>
+                        <strong>{ageYears < 4 ? "Aprendizado" : "Estudos"}</strong>
+                        <small>
+                          {ageYears < 4
+                            ? "Descubra como você aprende nesta fase."
+                            : state.education.isEnrolled
+                              ? `${currentSituation === "Estudante" ? "Continue" : "Acompanhe"} sua formação e vida escolar.`
+                              : "Veja o que você pode aprender agora."}
+                        </small>
+                      </div>
+                      <b>→</b>
+                    </button>
+                    <button type="button" onClick={() => setActiveTab("appearance")}>
+                      <span>◇</span>
+                      <div>
+                        <strong>Aparência</strong>
+                        <small>Veja seu personagem, cabelo, roupa e estilo.</small>
+                      </div>
+                      <b>→</b>
+                    </button>
+                    <button type="button" onClick={() => setActiveTab("timeline")}>
+                      <span>⌁</span>
+                      <div>
+                        <strong>Minha história</strong>
+                        <small>Relembre acontecimentos, pessoas e consequências.</small>
+                      </div>
+                      <b>→</b>
+                    </button>
+                  </div>
+                  <footer className={styles.lifeHomeLatest}>
+                    <span>ÚLTIMA LEMBRANÇA</span>
+                    <strong>
+                      {timelineText(state.timeline.at(-1)?.titleKey ?? "Sua vida está começando")}
+                    </strong>
+                    <small>
+                      {timelineText(state.timeline.at(-1)?.descriptionKey ?? "O próximo capítulo ainda será escrito.")}
+                    </small>
+                  </footer>
+                </section>
+              )}
               {activeTab === "timeline" && (
                 <div className={styles.timeline}>
                   <div className={styles.timelineHeader}>
@@ -935,24 +1039,24 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                       </article>
                     ) : (
                       <>
-                        <article>
+                        <article className={styles.worldAction}>
                           <span>⌖</span>
                           <div>
                             <small>{t("tab.travel")}</small>
-                            <strong>Descubra lugares possíveis para esta fase da vida</strong>
+                            <strong>Quero viajar</strong>
                           </div>
                           <button type="button" onClick={() => setActiveTab("travel")}>
-                            {t("game.explore", { defaultValue: "Explorar" })}
+                            Ver destinos
                           </button>
                         </article>
-                        <article>
+                        <article className={styles.worldAction}>
                           <span>◇</span>
                           <div>
                             <small>{t("tab.migration")}</small>
-                            <strong>Entenda residência, documentos e caminhos legais</strong>
+                            <strong>Quero morar em outro país</strong>
                           </div>
                           <button type="button" onClick={() => setActiveTab("migration")}>
-                            {t("game.plan", { defaultValue: "Planejar" })}
+                            Ver caminhos
                           </button>
                         </article>
                       </>

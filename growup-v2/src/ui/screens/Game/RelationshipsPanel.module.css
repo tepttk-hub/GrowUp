@@ -520,3 +520,14 @@
 .affinity > small {
   color: #b69ba2;
 }
+
+/* Relações começa por pessoas e ações, não por um painel explicativo. */
+.header {
+  padding: 10px 0 20px;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(198, 127, 150, .22) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.header h3 { font: 750 clamp(26px, 3vw, 38px) var(--font-heading); }

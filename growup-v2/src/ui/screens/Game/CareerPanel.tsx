@@ -67,6 +67,7 @@ export function CareerPanel({
   const [vacancyFilter, setVacancyFilter] = useState<
     "recommended" | "eligible" | "all"
   >("recommended");
+  const [careerView, setCareerView] = useState<"home" | "jobs">("home");
   const [shotStyle, setShotStyle] = useState<ShotStyle>("placed");
   const [expandedJobId, setExpandedJobId] = useState<string | null>(null);
   const companyById = new Map(
@@ -228,31 +229,64 @@ export function CareerPanel({
     );
   }
 
+  if (!currentJob && !interview && careerView === "home") {
+    const careerHistory = state.timeline
+      .filter((entry) => entry.category === "career")
+      .slice(-3)
+      .reverse();
+    return (
+      <div className={`${styles.panel} ${styles.careerLanding}`}>
+        <header>
+          <span>TRABALHO</span>
+          <h2>{state.career.retired ? "Sua carreira foi concluída" : "Você está procurando emprego"}</h2>
+          <p>
+            {state.career.retired
+              ? `Sua pensão mensal é ${formatMoney(state, state.career.pension ?? 0)}.`
+              : "Escolha como quer começar. Você poderá entender cada carreira antes de se candidatar."}
+          </p>
+        </header>
+        {!state.career.retired && (
+          <div className={styles.careerLandingActions}>
+            <button type="button" className={styles.findWork} onClick={() => setCareerView("jobs")}>
+              <span>⌕</span><div><strong>Encontrar emprego</strong><small>Veja vagas abertas e candidate-se.</small></div><b>→</b>
+            </button>
+            <button type="button" onClick={() => { setVacancyFilter("all"); setCareerView("jobs"); }}>
+              <span>⌁</span><div><strong>Explorar carreiras</strong><small>Conheça caminhos e requisitos, mesmo bloqueados.</small></div><b>→</b>
+            </button>
+          </div>
+        )}
+        <section className={styles.careerHistory}>
+          <small>HISTÓRICO PROFISSIONAL</small>
+          {careerHistory.length ? careerHistory.map((entry) => (
+            <div key={entry.id}><strong>{title(entry.titleKey)}</strong><span>{title(entry.descriptionKey)}</span></div>
+          )) : <p>Sua primeira experiência profissional ainda será escrita.</p>}
+        </section>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.panel}>
       <header className={styles.header}>
         <div>
-          <span>CENTRAL DE CARREIRA</span>
-          <h3>Construa uma trajetória, não apenas um salário</h3>
+          <span>{currentJob ? "SUA CARREIRA" : "VAGAS"}</span>
+          <h3>{currentJob ? "Seu trabalho atual" : "Encontre uma oportunidade"}</h3>
           <p>
-            Compare sua adequação, prepare-se para entrevistas e acompanhe
-            claramente o próximo marco.
+            {currentJob
+              ? "Trabalhe, acompanhe sua trajetória e escolha o próximo passo."
+              : "Abra os detalhes para entender a profissão e os requisitos antes de se candidatar."}
           </p>
         </div>
-        <div className={styles.marketHealth}>
-          <small>MERCADO</small>
-          <strong>{state.world.economy.unemploymentRate.toFixed(1)}%</strong>
-          <span>desemprego</span>
-        </div>
+        {!currentJob && <button className={styles.backToCareer} type="button" onClick={() => setCareerView("home")}>← Voltar</button>}
       </header>
 
-      <section className={styles.nextStep}>
+      {currentJob && <section className={styles.nextStep}>
         <span>🧭</span>
         <div>
           <small>PRÓXIMO PASSO RECOMENDADO</small>
           <strong>{nextStep}</strong>
         </div>
-      </section>
+      </section>}
 
       {interview && question && (
         <section className={styles.interview}>
@@ -534,35 +568,19 @@ export function CareerPanel({
             </div>
           </section>
         </>
-      ) : (
-        <section className={styles.unemployed}>
-          <span>{state.career.retired ? "🏖️" : "🔎"}</span>
-          <div>
-            <h4>
-              {state.career.retired
-                ? "Carreira encerrada"
-                : "Em busca de oportunidade"}
-            </h4>
-            <p>
-              {state.career.retired
-                ? `Pensão mensal: ${formatMoney(state, state.career.pension ?? 0)}`
-                : "Candidate-se a vagas, passe pela entrevista e construa uma trajetória profissional."}
-            </p>
-          </div>
-        </section>
-      )}
+      ) : null}
 
       <div className={styles.title}>
         <div>
           <span>VAGAS ABERTAS</span>
-          <h4>Oportunidades disponíveis</h4>
+          <h4>Escolha uma oportunidade</h4>
         </div>
         <button
           className="btn btn-secondary"
           onClick={onRefresh}
           disabled={disabled || !!interview}
         >
-          Atualizar vagas
+          Buscar novas vagas
         </button>
       </div>
       <div className={styles.filters}>
@@ -570,19 +588,19 @@ export function CareerPanel({
           className={vacancyFilter === "recommended" ? styles.filterActive : ""}
           onClick={() => setVacancyFilter("recommended")}
         >
-          Recomendadas
+          Para você
         </button>
         <button
           className={vacancyFilter === "eligible" ? styles.filterActive : ""}
           onClick={() => setVacancyFilter("eligible")}
         >
-          Posso me candidatar
+          Disponíveis
         </button>
         <button
           className={vacancyFilter === "all" ? styles.filterActive : ""}
           onClick={() => setVacancyFilter("all")}
         >
-          Todas ({vacancyRows.length})
+          Todas
         </button>
       </div>
       {visibleVacancies.length ? (
@@ -597,8 +615,15 @@ export function CareerPanel({
                 className={fit >= 70 ? styles.recommendedJob : ""}
               >
                 <div className={styles.fit}>
-                  <span>ADEQUAÇÃO</span>
-                  <strong>{fit}%</strong>
+                  <strong>
+                    {eligibility.canApply
+                      ? fit >= 70
+                        ? "Combina com suas habilidades"
+                        : "Você atende aos requisitos"
+                      : fit >= 55
+                        ? "Você possui parte dos requisitos"
+                        : "Preparação necessária"}
+                  </strong>
                 </div>
                 <div className={styles.jobTop}>
                   <div>
@@ -608,14 +633,6 @@ export function CareerPanel({
                       {job.scheduleDaysPerWeek} dias/semana
                     </small>
                   </div>
-                  <span className={styles[vacancy.demand]}>
-                    Demanda{" "}
-                    {vacancy.demand === "high"
-                      ? "alta"
-                      : vacancy.demand === "low"
-                        ? "baixa"
-                        : "média"}
-                  </span>
                 </div>
                 <p>{title(job.descriptionKey)}</p>
                 <div className={styles.jobBottom}>
@@ -638,11 +655,7 @@ export function CareerPanel({
                         )
                       }
                     >
-                      {expandedJobId === job.id
-                        ? "Ocultar requisitos"
-                        : eligibility.canApply
-                          ? "Ver carreira"
-                          : "Ver requisitos"}
+                      {expandedJobId === job.id ? "Fechar detalhes" : "Ver detalhes"}
                     </button>
                     <button
                       className="btn btn-primary"
@@ -658,7 +671,7 @@ export function CareerPanel({
                       {state.career.jobId === job.id
                         ? "Emprego atual"
                         : eligibility.canApply
-                          ? "Iniciar candidatura"
+                          ? "Candidatar-se"
                           : "Ainda não disponível"}
                     </button>
                   </div>
@@ -682,10 +695,7 @@ export function CareerPanel({
                         >
                           <span>{requirement.met ? "✓" : "○"}</span>
                           <div>
-                            <strong>
-                              {requirement.label}: {requirement.current} /{" "}
-                              {requirement.required}
-                            </strong>
+                            <strong>{requirement.label}</strong>
                             <small>
                               {requirement.met
                                 ? "Concluído"
