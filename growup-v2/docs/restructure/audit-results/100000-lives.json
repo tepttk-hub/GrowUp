@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-08-24T13:47:41.318Z",
+  "deterministicSeeds": "77..100076",
+  "scope": "Contemporary 1.0 targeted gameplay audit",
+  "careersCovered": 81,
+  "counters": {
+    "lives": 100000,
+    "footballEligibleWithoutPreparation": 0,
+    "footballMissingAthleticism": 100000,
+    "footballMissingTalent": 0,
+    "footballVacancyVisible": 0,
+    "freeSportBlockedWhenInDebt": 0,
+    "freeSportAvailableAtZero": 100000,
+    "foreignOfferFromBlankProfile": 0,
+    "phoneSocialContactAt13": 100000,
+    "infantVirtualWorkScenario": 0,
+    "footballEligibleAfterSchoolRoute": 100000,
+    "footballVisibleAfterSchoolRoute": 100000,
+    "nonContemporaryLives": 0,
+    "invalidSchema": 0,
+    "invalidPersonality": 0,
+    "firstEventNotGuaranteed": 0,
+    "lockedCareerWithoutExplanation": 0
+  }
+}

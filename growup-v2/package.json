@@ -16,6 +16,7 @@
     "dist": "npm run build && electron-builder",
     "test": "vitest run",
     "validate:events": "vitest run src/tests/ContemporaryEventDatabase.test.ts",
+    "audit:contemporary": "vite-node scripts/audit-100k-gameplay.ts 100000 docs/restructure/audit-results/100000-lives.json",
     "events:catalog": "vite-node scripts/export-event-catalog.ts",
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
