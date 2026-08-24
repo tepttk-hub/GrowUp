@@ -1,11 +1,18 @@
 import type { GameState } from "../../../domain/GameState";
 import { JOBS_SEED } from "../../../data/careers/jobs-seed";
-import { canApplyForJob, getJobRequirementProgress } from "../../../application/services/CareerService";
+import {
+  canApplyForJob,
+  getJobRequirementProgress,
+} from "../../../application/services/CareerService";
 import styles from "./CareerPanel.module.css";
 import { formatMoney } from "../../../application/services/EconomyPresentationService";
 import { useMemo, useState } from "react";
 import { getCareerDirections } from "../../../application/services/CareerPotentialService";
-import type { FootballTrainingFocus, GoalZone, ShotStyle } from "../../../application/services/FootballCareerService";
+import type {
+  FootballTrainingFocus,
+  GoalZone,
+  ShotStyle,
+} from "../../../application/services/FootballCareerService";
 
 interface Props {
   state: GameState;
@@ -28,7 +35,7 @@ const humanize = (value: string) =>
   value
     .replaceAll("_", " ")
     .split(/\s+/)
-    .map((word) => word ? word[0]!.toLocaleUpperCase() + word.slice(1) : word)
+    .map((word) => (word ? word[0]!.toLocaleUpperCase() + word.slice(1) : word))
     .join(" ");
 
 export function CareerPanel({
@@ -47,7 +54,15 @@ export function CareerPanel({
   onFootballTraining,
   disabled,
 }: Props) {
-  const isMedicalCareer = ["clan_healer", "ancient_physician", "midwife", "ship_surgeon", "doctor", "nurse", "paramedic"].includes(state.career.jobId ?? "");
+  const isMedicalCareer = [
+    "clan_healer",
+    "ancient_physician",
+    "midwife",
+    "ship_surgeon",
+    "doctor",
+    "nurse",
+    "paramedic",
+  ].includes(state.career.jobId ?? "");
   const isTeachingCareer = state.career.jobId === "teacher";
   const [vacancyFilter, setVacancyFilter] = useState<
     "recommended" | "eligible" | "all"
@@ -131,15 +146,83 @@ export function CareerPanel({
     return (
       <div className={styles.panel}>
         <header className={styles.header}>
-          <div><span>DESENVOLVIMENTO</span><h3>Sua carreira ainda não existe — e isso é bom</h3><p>Brincadeiras, decisões, escola e atividades estão formando capacidades. Nenhuma vaga profissional aparece antes dos 16 anos.</p></div>
-          <div className={styles.ageGate}><small>MERCADO LIBERADO AOS</small><strong>16</strong><span>faltam {16 - age} anos</span></div>
+          <div>
+            <span>DESENVOLVIMENTO</span>
+            <h3>Sua carreira ainda não existe — e isso é bom</h3>
+            <p>
+              Brincadeiras, decisões, escola e atividades estão formando
+              capacidades. Nenhuma vaga profissional aparece antes dos 16 anos.
+            </p>
+          </div>
+          <div className={styles.ageGate}>
+            <small>MERCADO LIBERADO AOS</small>
+            <strong>16</strong>
+            <span>faltam {16 - age} anos</span>
+          </div>
         </header>
         <section className={styles.childhoodPath}>
           <div className={styles.pathIcon}>{age < 9 ? "🧩" : "🧭"}</div>
-          <div><small>{age < 9 ? "FASE DE DESCOBERTA" : age < 13 ? "SINAIS EM FORMAÇÃO" : "BÚSSOLA VOCACIONAL"}</small><h4>{age < 9 ? "Viva primeiro; o futuro aparece depois" : age < 13 ? "Suas escolhas já deixam pistas" : "Possibilidades, não destinos obrigatórios"}</h4><p>{age < 9 ? "Eventos pequenos podem revelar coordenação, criatividade, lógica, coragem ou empatia. O jogo não mostrará profissões prematuramente." : "Continue estudando e experimentando atividades. Potenciais aumentam suas chances, mas nenhuma escolha infantil prende você a uma profissão."}</p></div>
+          <div>
+            <small>
+              {age < 9
+                ? "FASE DE DESCOBERTA"
+                : age < 13
+                  ? "SINAIS EM FORMAÇÃO"
+                  : "BÚSSOLA VOCACIONAL"}
+            </small>
+            <h4>
+              {age < 9
+                ? "Viva primeiro; o futuro aparece depois"
+                : age < 13
+                  ? "Suas escolhas já deixam pistas"
+                  : "Possibilidades, não destinos obrigatórios"}
+            </h4>
+            <p>
+              {age < 9
+                ? "Eventos pequenos podem revelar coordenação, criatividade, lógica, coragem ou empatia. O jogo não mostrará profissões prematuramente."
+                : "Continue estudando e experimentando atividades. Potenciais aumentam suas chances, mas nenhuma escolha infantil prende você a uma profissão."}
+            </p>
+          </div>
         </section>
-        {age >= 13 && <section className={styles.compass}><div className={styles.title}><div><span>DIREÇÕES OBSERVADAS</span><h4>O que sua história sugere hoje</h4></div></div><div className={styles.directionGrid}>{directions.map(direction => <article key={direction.id}><span>{direction.icon}</span><div><strong>{direction.name}</strong><small>{direction.evidence.length ? `Sinais: ${direction.evidence.map(humanize).join(", ")}` : "Ainda sem evidência forte"}</small></div><b>{direction.score}</b></article>)}</div></section>}
-        <section className={styles.butterflyLog}><div><span>🦋</span><strong>{state.development.butterflyMoments.length} efeitos-borboleta registrados</strong></div><p>Suas decisões importantes ficam escondidas nas consequências e reaparecem como facilidade, dificuldade ou oportunidade no futuro.</p></section>
+        {age >= 13 && (
+          <section className={styles.compass}>
+            <div className={styles.title}>
+              <div>
+                <span>DIREÇÕES OBSERVADAS</span>
+                <h4>O que sua história sugere hoje</h4>
+              </div>
+            </div>
+            <div className={styles.directionGrid}>
+              {directions.map((direction) => (
+                <article key={direction.id}>
+                  <span>{direction.icon}</span>
+                  <div>
+                    <strong>{direction.name}</strong>
+                    <small>
+                      {direction.evidence.length
+                        ? `Sinais: ${direction.evidence.map(humanize).join(", ")}`
+                        : "Ainda sem evidência forte"}
+                    </small>
+                  </div>
+                  <b>{direction.score}</b>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+        <section className={styles.butterflyLog}>
+          <div>
+            <span>🦋</span>
+            <strong>
+              {state.development.butterflyMoments.length} efeitos-borboleta
+              registrados
+            </strong>
+          </div>
+          <p>
+            Suas decisões importantes ficam escondidas nas consequências e
+            reaparecem como facilidade, dificuldade ou oportunidade no futuro.
+          </p>
+        </section>
       </div>
     );
   }
@@ -174,11 +257,14 @@ export function CareerPanel({
         <section className={styles.interview}>
           <div className={styles.interviewHeader}>
             <span>
-              {interview.jobId === 'football_player' ? 'PENEIRA' : 'ENTREVISTA'} • ETAPA {interview.currentQuestionIndex + 1}/
+              {interview.jobId === "football_player" ? "PENEIRA" : "ENTREVISTA"}{" "}
+              • ETAPA {interview.currentQuestionIndex + 1}/
               {interview.questions.length}
             </span>
             <strong>{humanize(interview.jobId)}</strong>
-            <small>Responda com coerência; a avaliação permanece confidencial.</small>
+            <small>
+              Responda com coerência; a avaliação permanece confidencial.
+            </small>
           </div>
           <div className={styles.interviewProgress}>
             {interview.questions.map((_, index) => (
@@ -225,12 +311,136 @@ export function CareerPanel({
               <span>{state.career.weeklyHours ?? 40}h por semana</span>
             </div>
           </section>
-          {state.career.jobId === "football_player" && state.career.football && <section className={styles.footballHub}>
-            <div className={styles.footballStats}><div><small>PARTIDAS</small><strong>{state.career.football.matchesPlayed}</strong></div><div><small>GOLS</small><strong>{state.career.football.goals}</strong></div><div><small>ASSISTÊNCIAS</small><strong>{state.career.football.assists}</strong></div><div><small>CONDIÇÃO</small><strong>{state.career.football.condition.toFixed(0)}%</strong></div></div>
-            {state.career.football.injuryDaysRemaining > 0 && <div className={styles.injuryNotice}>🩹 Em recuperação por {state.career.football.injuryDaysRemaining} dias. Condição, energia, saúde, estresse e carga influenciam novas lesões.</div>}
-            {!state.career.football.pendingMatch && <div className={styles.shotStyles}>{([['finishing','🎯 Finalização'],['fitness','🏃 Condicionamento'],['recovery','🩹 Recuperação']] as Array<[FootballTrainingFocus,string]>).map(([focus,label]) => <button type="button" key={focus} disabled={disabled || (state.career.football!.injuryDaysRemaining > 0 && focus !== 'recovery')} onClick={() => onFootballTraining(focus)}>{label}</button>)}</div>}
-            {state.career.football.pendingMatch && <div className={styles.matchMoment}><div className={styles.matchBrief}><small>{state.career.football.pendingMatch.minute}' · CONTRA {state.career.football.pendingMatch.opponent.toUpperCase()}</small><h4>{state.career.football.pendingMatch.situation === 'penalty' ? 'Pênalti decisivo' : state.career.football.pendingMatch.situation === 'free_kick' ? 'Falta na entrada da área' : 'Cara a cara com o goleiro'}</h4><p>O goleiro parece inclinado para {state.career.football.pendingMatch.goalkeeperBias === 'left' ? 'a esquerda' : state.career.football.pendingMatch.goalkeeperBias === 'right' ? 'a direita' : 'o centro'}. Escolha a finalização e depois o alvo.</p><div className={styles.shotStyles}>{([['placed','🎯 Colocada'],['power','💥 Forte'],['chip','🪶 Cobertura']] as Array<[ShotStyle,string]>).map(([style,label]) => <button type="button" key={style} className={shotStyle === style ? styles.shotStyleActive : ''} onClick={() => setShotStyle(style)}>{label}</button>)}</div></div><div className={styles.goal} aria-label="Escolha onde finalizar">{([['top_left','↖'],['top_center','↑'],['top_right','↗'],['low_left','↙'],['center','●'],['low_right','↘']] as Array<[GoalZone,string]>).map(([zone,label]) => <button key={zone} disabled={disabled} onClick={() => onFootballShot(zone, shotStyle)} aria-label={`Chutar em ${humanize(zone)}`}>{label}</button>)}</div></div>}
-          </section>}
+          {state.career.jobId === "football_player" &&
+            state.career.football && (
+              <section className={styles.footballHub}>
+                <div className={styles.footballStats}>
+                  <div>
+                    <small>PARTIDAS</small>
+                    <strong>{state.career.football.matchesPlayed}</strong>
+                  </div>
+                  <div>
+                    <small>GOLS</small>
+                    <strong>{state.career.football.goals}</strong>
+                  </div>
+                  <div>
+                    <small>ASSISTÊNCIAS</small>
+                    <strong>{state.career.football.assists}</strong>
+                  </div>
+                  <div>
+                    <small>CONDIÇÃO</small>
+                    <strong>
+                      {state.career.football.condition.toFixed(0)}%
+                    </strong>
+                  </div>
+                </div>
+                {state.career.football.injuryDaysRemaining > 0 && (
+                  <div className={styles.injuryNotice}>
+                    🩹 Em recuperação por{" "}
+                    {state.career.football.injuryDaysRemaining} dias. Condição,
+                    energia, saúde, estresse e carga influenciam novas lesões.
+                  </div>
+                )}
+                {!state.career.football.pendingMatch && (
+                  <div className={styles.shotStyles}>
+                    {(
+                      [
+                        ["finishing", "🎯 Finalização"],
+                        ["fitness", "🏃 Condicionamento"],
+                        ["recovery", "🩹 Recuperação"],
+                      ] as Array<[FootballTrainingFocus, string]>
+                    ).map(([focus, label]) => (
+                      <button
+                        type="button"
+                        key={focus}
+                        disabled={
+                          disabled ||
+                          (state.career.football!.injuryDaysRemaining > 0 &&
+                            focus !== "recovery")
+                        }
+                        onClick={() => onFootballTraining(focus)}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {state.career.football.pendingMatch && (
+                  <div className={styles.matchMoment}>
+                    <div className={styles.matchBrief}>
+                      <small>
+                        {state.career.football.pendingMatch.minute}' · CONTRA{" "}
+                        {state.career.football.pendingMatch.opponent.toUpperCase()}
+                      </small>
+                      <h4>
+                        {state.career.football.pendingMatch.situation ===
+                        "penalty"
+                          ? "Pênalti decisivo"
+                          : state.career.football.pendingMatch.situation ===
+                              "free_kick"
+                            ? "Falta na entrada da área"
+                            : "Cara a cara com o goleiro"}
+                      </h4>
+                      <p>
+                        O goleiro parece inclinado para{" "}
+                        {state.career.football.pendingMatch.goalkeeperBias ===
+                        "left"
+                          ? "a esquerda"
+                          : state.career.football.pendingMatch
+                                .goalkeeperBias === "right"
+                            ? "a direita"
+                            : "o centro"}
+                        . Escolha a finalização e depois o alvo.
+                      </p>
+                      <div className={styles.shotStyles}>
+                        {(
+                          [
+                            ["placed", "🎯 Colocada"],
+                            ["power", "💥 Forte"],
+                            ["chip", "🪶 Cobertura"],
+                          ] as Array<[ShotStyle, string]>
+                        ).map(([style, label]) => (
+                          <button
+                            type="button"
+                            key={style}
+                            className={
+                              shotStyle === style ? styles.shotStyleActive : ""
+                            }
+                            onClick={() => setShotStyle(style)}
+                          >
+                            {label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div
+                      className={styles.goal}
+                      aria-label="Escolha onde finalizar"
+                    >
+                      {(
+                        [
+                          ["top_left", "↖"],
+                          ["top_center", "↑"],
+                          ["top_right", "↗"],
+                          ["low_left", "↙"],
+                          ["center", "●"],
+                          ["low_right", "↘"],
+                        ] as Array<[GoalZone, string]>
+                      ).map(([zone, label]) => (
+                        <button
+                          key={zone}
+                          disabled={disabled}
+                          onClick={() => onFootballShot(zone, shotStyle)}
+                          aria-label={`Chutar em ${humanize(zone)}`}
+                        >
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </section>
+            )}
           <section className={styles.dashboard}>
             <div>
               <span>Desempenho</span>
@@ -263,8 +473,26 @@ export function CareerPanel({
             </div>
             <div className={styles.actionGrid}>
               <button onClick={onWorkHarder} disabled={disabled}>
-                <b>{state.career.jobId === "programmer" || state.career.jobId === "game_developer" ? "💻 Concluir entrega técnica" : isMedicalCareer ? "🩺 Cumprir plantão de cuidado" : isTeachingCareer ? "📚 Preparar e ministrar aula" : "⚡ Trabalhar mais"}</b>
-                <small>{state.career.jobId === "programmer" || state.career.jobId === "game_developer" ? "Pratique programação, melhore desempenho e ganhe reputação" : isMedicalCareer ? "Ganhe experiência de cuidado, mas administre energia e estresse" : isTeachingCareer ? "Desenvolva comunicação, reputação acadêmica e desempenho" : "Exige energia e aumenta a pressão da rotina"}</small>
+                <b>
+                  {state.career.jobId === "programmer" ||
+                  state.career.jobId === "game_developer"
+                    ? "💻 Concluir entrega técnica"
+                    : isMedicalCareer
+                      ? "🩺 Cumprir plantão de cuidado"
+                      : isTeachingCareer
+                        ? "📚 Preparar e ministrar aula"
+                        : "⚡ Trabalhar mais"}
+                </b>
+                <small>
+                  {state.career.jobId === "programmer" ||
+                  state.career.jobId === "game_developer"
+                    ? "Pratique programação, melhore desempenho e ganhe reputação"
+                    : isMedicalCareer
+                      ? "Ganhe experiência de cuidado, mas administre energia e estresse"
+                      : isTeachingCareer
+                        ? "Desenvolva comunicação, reputação acadêmica e desempenho"
+                        : "Exige energia e aumenta a pressão da rotina"}
+                </small>
               </button>
               <button onClick={onRequestRaise} disabled={disabled}>
                 <b>💵 Pedir aumento</b>
@@ -400,27 +628,81 @@ export function CareerPanel({
                     </span>
                   </div>
                   <div className={styles.jobActions}>
-                    <button className="btn btn-secondary" onClick={() => setExpandedJobId(expandedJobId === job.id ? null : job.id)}>
-                      {expandedJobId === job.id ? "Ocultar caminho" : "Ver caminho"}
+                    <button
+                      className="btn btn-secondary"
+                      aria-expanded={expandedJobId === job.id}
+                      onClick={() =>
+                        setExpandedJobId(
+                          expandedJobId === job.id ? null : job.id,
+                        )
+                      }
+                    >
+                      {expandedJobId === job.id
+                        ? "Ocultar requisitos"
+                        : eligibility.canApply
+                          ? "Ver carreira"
+                          : "Ver requisitos"}
                     </button>
                     <button
                       className="btn btn-primary"
                       title={eligibility.reason}
-                      disabled={disabled || !!interview || !eligibility.canApply || state.career.jobId === job.id}
+                      disabled={
+                        disabled ||
+                        !!interview ||
+                        !eligibility.canApply ||
+                        state.career.jobId === job.id
+                      }
                       onClick={() => onApply(vacancy.id)}
                     >
-                      {state.career.jobId === job.id ? "Emprego atual" : eligibility.canApply ? "Iniciar candidatura" : "Ainda não disponível"}
+                      {state.career.jobId === job.id
+                        ? "Emprego atual"
+                        : eligibility.canApply
+                          ? "Iniciar candidatura"
+                          : "Ainda não disponível"}
                     </button>
                   </div>
                 </div>
-                {expandedJobId === job.id && <div className={styles.requirements}>
-                  <div><strong>Como chegar a esta carreira</strong><small>Você pode se preparar no seu ritmo. Os números são metas do jogo, não exigências da vida real.</small></div>
-                  {getJobRequirementProgress(job, state).map(requirement => <article key={requirement.id} className={requirement.met ? styles.requirementMet : ''}>
-                    <span>{requirement.met ? '✓' : '○'}</span>
-                    <div><strong>{requirement.label}: {requirement.current} / {requirement.required}</strong><small>{requirement.met ? 'Concluído' : requirement.route}</small></div>
-                  </article>)}
-                  {job.id === 'football_player' && <p className={styles.routeHint}>⚽ Rota rápida: Equipe escolar → treinos → peneira aos 16. Também é possível chegar praticando esportes fora da escola.</p>}
-                </div>}
+                {expandedJobId === job.id && (
+                  <div className={styles.requirements}>
+                    <div>
+                      <strong>Como chegar a esta carreira</strong>
+                      <small>
+                        Você pode se preparar no seu ritmo. Os números são metas
+                        do jogo, não exigências da vida real.
+                      </small>
+                    </div>
+                    {getJobRequirementProgress(job, state).map(
+                      (requirement) => (
+                        <article
+                          key={requirement.id}
+                          className={
+                            requirement.met ? styles.requirementMet : ""
+                          }
+                        >
+                          <span>{requirement.met ? "✓" : "○"}</span>
+                          <div>
+                            <strong>
+                              {requirement.label}: {requirement.current} /{" "}
+                              {requirement.required}
+                            </strong>
+                            <small>
+                              {requirement.met
+                                ? "Concluído"
+                                : requirement.route}
+                            </small>
+                          </div>
+                        </article>
+                      ),
+                    )}
+                    {job.id === "football_player" && (
+                      <p className={styles.routeHint}>
+                        ⚽ Rota rápida: Equipe escolar → treinos → peneira aos
+                        16. Também é possível chegar praticando esportes fora da
+                        escola.
+                      </p>
+                    )}
+                  </div>
+                )}
               </article>
             );
           })}
