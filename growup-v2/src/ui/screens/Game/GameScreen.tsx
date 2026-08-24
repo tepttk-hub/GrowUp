@@ -69,9 +69,21 @@ const TAB_GROUPS: TabGroup[] = [
     tabs: [
       { id: "timeline", icon: "📜", label: "tab.timeline" },
       { id: "appearance", icon: "✂️", label: "tab.appearance" },
+      { id: "education", icon: "🎓", label: "tab.education" },
+      { id: "activities", icon: "⚡", label: "tab.activities" },
+    ],
+  },
+  {
+    title: "group.relationships",
+    tabs: [
       { id: "family", icon: "🌳", label: "tab.family" },
       { id: "relationships", icon: "👥", label: "tab.relationships" },
-      { id: "education", icon: "🎓", label: "tab.education" },
+      { id: "social", icon: "💬", label: "tab.social" },
+    ],
+  },
+  {
+    title: "group.work",
+    tabs: [
       { id: "career", icon: "💼", label: "tab.career" },
       { id: "business", icon: "🏢", label: "tab.business" },
     ],
@@ -81,15 +93,8 @@ const TAB_GROUPS: TabGroup[] = [
     tabs: [
       { id: "travel", icon: "🧳", label: "tab.travel" },
       { id: "migration", icon: "✈️", label: "tab.migration" },
-      { id: "activities", icon: "⚡", label: "tab.activities" },
       { id: "news", icon: "📰", label: "tab.news" },
-    ],
-  },
-  {
-    title: "group.management",
-    tabs: [
       { id: "crime", icon: "⚖", label: "tab.crime" },
-      { id: "social", icon: "💬", label: "tab.social" },
     ],
   },
 ];
