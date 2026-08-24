@@ -3,7 +3,7 @@ import { CURRENT_SCHEMA_VERSION } from "../../domain/GameState";
 import { createWorldState } from "../../domain/world/WorldState";
 import { MigrationService } from "../../application/services/MigrationService";
 import { createInitialWellbeing } from "../../application/services/WellbeingService";
-import { NPCSchema } from '../../domain/characters/NPC'
+import { NPCSchema } from "../../domain/characters/NPC";
 
 export interface SaveResult {
   success: boolean;
@@ -75,7 +75,8 @@ export class SaveManager {
       schemaVersion: CURRENT_SCHEMA_VERSION,
       character: {
         ...state.character,
-        birthCityId: state.character.birthCityId ?? state.migration?.birthCityId,
+        birthCityId:
+          state.character.birthCityId ?? state.migration?.birthCityId,
         appearance: {
           skinTone: state.character.appearance?.skinTone ?? 1,
           eyeColor: state.character.appearance?.eyeColor ?? "dark_brown",
@@ -87,6 +88,15 @@ export class SaveManager {
           noseStyle: state.character.appearance?.noseStyle ?? "straight",
           mouthStyle: state.character.appearance?.mouthStyle ?? "soft",
           freckles: state.character.appearance?.freckles ?? false,
+        },
+        personality: state.character.personality ?? {
+          openness: 50,
+          discipline: state.character.attributes?.discipline ?? 50,
+          empathy: state.character.attributes?.morality ?? 50,
+          ambition: 50,
+          impulsivity: 50,
+          creativity: 50,
+          courage: state.character.attributes?.confidence ?? 50,
         },
         attributes: {
           ...state.character.attributes,
@@ -161,9 +171,9 @@ export class SaveManager {
         totalDistance: 0,
         cooldownUntilDay: 0,
       },
-      npcs: (state.npcs ?? []).map(npc => {
-        const normalized = NPCSchema.safeParse(npc)
-        return normalized.success ? normalized.data : npc
+      npcs: (state.npcs ?? []).map((npc) => {
+        const normalized = NPCSchema.safeParse(npc);
+        return normalized.success ? normalized.data : npc;
       }),
       contacts: state.contacts ?? [],
       reputations: state.reputations ?? {
@@ -175,7 +185,17 @@ export class SaveManager {
         online: 0,
         sports: 0,
       },
-      narrative: state.narrative ?? { memories: [], dreams: [], regrets: [] },
+      narrative: state.narrative
+        ? {
+            ...state.narrative,
+            memories: (state.narrative.memories ?? []).map((memory) => ({
+              ...memory,
+              tags: memory.tags ?? [memory.category],
+              strength: memory.strength ?? (memory.permanent ? 100 : 50),
+              metadata: memory.metadata ?? {},
+            })),
+          }
+        : { memories: [], dreams: [], regrets: [] },
       routine: state.routine ?? {
         work: 0,
         study: 0,
@@ -188,7 +208,12 @@ export class SaveManager {
         personalProjects: 0,
       },
       wellbeing: state.wellbeing ?? createInitialWellbeing(),
-      legal: state.legal ?? { heat: 0, underInvestigation: false, criminalRecord: state.eventFlags?.includes('caught_in_crime') ?? false, convictions: [] },
+      legal: state.legal ?? {
+        heat: 0,
+        underInvestigation: false,
+        criminalRecord: state.eventFlags?.includes("caught_in_crime") ?? false,
+        convictions: [],
+      },
       talents: state.talents ?? {},
       world: state.world
         ? {

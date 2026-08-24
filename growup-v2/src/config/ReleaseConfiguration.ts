@@ -9,4 +9,3 @@ export const RELEASE_CONFIGURATION = {
 export function isLaunchModeVisible(modeId: string): boolean {
   return RELEASE_CONFIGURATION.visibleModeIds.some((id) => id === modeId);
 }
-

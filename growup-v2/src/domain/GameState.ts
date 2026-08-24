@@ -6,7 +6,7 @@ import type { LifeMemory } from "./memories/LifeMemory";
 import type { WorldState } from "./world/WorldState";
 import type { MigrationState } from "./migration/MigrationDefinition";
 
-export const CURRENT_SCHEMA_VERSION = 10;
+export const CURRENT_SCHEMA_VERSION = 11;
 
 export type GameStatus = "active" | "dead" | "completed";
 
@@ -45,12 +45,7 @@ export type HairColor =
   | "pink";
 
 export type EyeColor =
-  | "dark_brown"
-  | "brown"
-  | "hazel"
-  | "green"
-  | "blue"
-  | "gray";
+  "dark_brown" | "brown" | "hazel" | "green" | "blue" | "gray";
 
 export interface CharacterAppearance {
   skinTone: number;
@@ -65,6 +60,16 @@ export interface CharacterAppearance {
   freckles?: boolean;
 }
 
+export interface PlayerPersonality {
+  openness: number;
+  discipline: number;
+  empathy: number;
+  ambition: number;
+  impulsivity: number;
+  creativity: number;
+  courage: number;
+}
+
 export interface CharacterState {
   readonly name: string;
   readonly surname: string;
@@ -75,6 +80,7 @@ export interface CharacterState {
   readonly socialClass: SocialClass;
   readonly familyType: FamilyType;
   appearance: CharacterAppearance;
+  personality: PlayerPersonality;
   attributes: {
     health: number; // 0-100
     happiness: number; // 0-100

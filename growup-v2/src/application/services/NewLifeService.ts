@@ -168,6 +168,15 @@ export function startNewLife(config: NewLifeConfig): GameState {
         ] as const
       )[Math.floor(random() * 8)]!,
     },
+    personality: {
+      openness: Math.round(35 + random() * 40),
+      discipline: Math.round(35 + random() * 40),
+      empathy: Math.round(35 + random() * 40),
+      ambition: Math.round(35 + random() * 40),
+      impulsivity: Math.round(25 + random() * 50),
+      creativity: Math.round(35 + random() * 40),
+      courage: Math.round(35 + random() * 40),
+    },
     attributes: {
       health: 100,
       happiness: 80,
