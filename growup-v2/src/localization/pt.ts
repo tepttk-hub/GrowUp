@@ -32,7 +32,7 @@ export const pt: Record<string, string> = {
   "menu.hero.title": "Uma vida.",
   "menu.hero.destinations": "Infinitos destinos.",
   "menu.hero.description":
-    "Nasça em qualquer época, construa relações, enfrente escolhas e descubra quem você poderia ter sido. Cada decisão deixa uma marca.",
+    "Nasça no mundo de hoje, construa relações, enfrente escolhas e descubra quem você pode se tornar. Cada decisão deixa uma marca.",
   "menu.hero.eras": "ERAS HISTÓRICAS",
   "menu.hero.events": "EVENTOS DE VIDA",
   "menu.hero.stories": "HISTÓRIAS POSSÍVEIS",

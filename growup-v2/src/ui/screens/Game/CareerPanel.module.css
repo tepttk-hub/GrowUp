@@ -464,3 +464,40 @@
 /* Identidade visual: quadro profissional e progresso de carreira. */
 .panel{color:#e6f7ef}.header{border-color:#356654;background:radial-gradient(circle at 88% 0,#4ba9793d,transparent 37%),linear-gradient(135deg,#173228,#121c1a);box-shadow:inset 0 1px #9af0c31a}.header span,.current span,.title span{color:#76d7a9}.header p,.header small,.marketHealth span{color:#98b3a7!important}.header > div:last-child{border-color:#365e50;background:#101b17}.current{border-color:#3a775c;background:#152d23}.briefcase{background:#214a38}.current p,.unemployed p{color:#9cb0a8}.unemployed{border-color:#436c5b;background:#14231e}.jobs article,.dashboard > div,.workplaceActions,.compass,.directionGrid article{border-color:#365c4d;background:linear-gradient(145deg,#172820,#111c18)}.jobTop small,.jobs article p,.jobBottom span,.dashboard span,.dashboard small,.directionGrid small{color:#95aaa1}.jobBottom{border-color:#315244}.jobBottom strong{color:#7de0ad}.answers button,.actionGrid button,.hours button,.filters button{border-color:#38604f;background:#13231d;color:#e6f7ef}.answers button:hover,.actionGrid button:hover,.filters .filterActive{border-color:#6ed39f;background:#1d3b2e;color:#a3f0c8}.hours{border-color:#315244}.hours .selectedHour{border-color:#73d8a5;background:#397b5b}.interview{border-color:#63c594;background:linear-gradient(145deg,#173427,#111b17)}.interviewHeader span{color:#79dbab}.interviewHeader small,.actionGrid small{color:#9aafa6}.interviewProgress i{background:#294438}.interviewProgress .interviewStepActive{background:#6dd4a0}.nextStep{border-color:#396a56;background:#173127}.nextStep small{color:#7bdcac}.childhoodPath{border-color:#38604f;background:linear-gradient(135deg,#172a23,#101916)}.childhoodPath small{color:#7bdcac}.childhoodPath p,.butterflyLog p{color:#9aaea6}.butterflyLog{border-color:#55507a;background:#211f35}.jobs article.recommendedJob{border-color:#68ca96;box-shadow:0 8px 28px #0004}.fit{background:#203a31}.fit span{color:#99b8a9}.fit strong{color:#78d8a5}
 .matchBrief{display:flex;flex-direction:column;align-items:flex-start}.shotStyles{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.shotStyles button{padding:8px 11px;border:1px solid rgba(255,255,255,.3);border-radius:8px;background:rgba(255,255,255,.08);color:#e8f5eb;font-size:11px;font-weight:800;cursor:pointer}.shotStyles button:hover{background:rgba(255,255,255,.16)}.shotStyles .shotStyleActive{border-color:#f8d55b;background:#f8d55b;color:#173d28;box-shadow:0 0 0 2px rgba(248,213,91,.2)}.goal button:focus-visible,.shotStyles button:focus-visible{outline:3px solid #f8d55b;outline-offset:2px}
+
+/* Segunda passagem: antes dos 16, esta área conta a fase de vida em vez de
+   simular uma central profissional vazia. */
+.youthHeader {
+  min-height: 150px;
+  align-items: end;
+  padding: 28px;
+  border-radius: 22px 22px 8px 22px;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(142, 205, 157, .2), transparent 34%),
+    linear-gradient(135deg, #173127, #101b18);
+}
+.youthHeader > div { max-width: 720px; }
+.youthHeader h3 { max-width: 680px; font: 720 clamp(24px, 3vw, 38px) var(--font-heading); }
+.lifePrelude {
+  max-width: 880px;
+  margin-top: -7px;
+  padding: 24px 26px;
+  border: 0;
+  border-left: 3px solid #75cc9d;
+  border-radius: 3px 17px 17px 3px;
+}
+.lifePrelude .pathIcon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(117, 204, 157, .1);
+  color: #9ae5b9;
+  font-family: Georgia, serif;
+}
+.compass {
+  max-width: 980px;
+  border-radius: 18px 18px 18px 5px;
+}
+.directionGrid article { grid-template-columns: auto 1fr; }

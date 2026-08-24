@@ -143,48 +143,63 @@ export function CareerPanel({
   const directions = getCareerDirections(state).slice(0, 3);
 
   if (age < 16) {
+    const phase =
+      age < 4
+        ? {
+            eyebrow: "COMEÇOS",
+            title: "O mundo ainda cabe no colo de alguém",
+            body: "Cuidado, afeto e pequenas descobertas ocupam seus dias. Trabalho ainda não faz parte desta história.",
+            icon: "◌",
+          }
+        : age < 12
+          ? {
+              eyebrow: "CURIOSIDADES",
+              title: "Brincar também revela quem você está se tornando",
+              body: "Escola, jogos, esportes e amizades despertam interesses sem decidir seu futuro por você.",
+              icon: "✦",
+            }
+          : {
+              eyebrow: "PRIMEIROS CAMINHOS",
+              title: "Algumas possibilidades começam a ganhar forma",
+              body: "Experimente atividades, clubes e estudos. Aos poucos, suas escolhas abrem caminhos para a vida adulta.",
+              icon: "⌁",
+            };
     return (
       <div className={styles.panel}>
-        <header className={styles.header}>
+        <header className={`${styles.header} ${styles.youthHeader}`}>
           <div>
-            <span>DESENVOLVIMENTO</span>
-            <h3>Sua carreira ainda não existe — e isso é bom</h3>
-            <p>
-              Brincadeiras, decisões, escola e atividades estão formando
-              capacidades. Nenhuma vaga profissional aparece antes dos 16 anos.
-            </p>
-          </div>
-          <div className={styles.ageGate}>
-            <small>MERCADO LIBERADO AOS</small>
-            <strong>16</strong>
-            <span>faltam {16 - age} anos</span>
+            <span>{phase.eyebrow}</span>
+            <h3>{phase.title}</h3>
+            <p>{phase.body}</p>
           </div>
         </header>
-        <section className={styles.childhoodPath}>
-          <div className={styles.pathIcon}>{age < 9 ? "🧩" : "🧭"}</div>
+        <section className={`${styles.childhoodPath} ${styles.lifePrelude}`}>
+          <div className={styles.pathIcon}>{phase.icon}</div>
           <div>
             <small>
-              {age < 9
-                ? "FASE DE DESCOBERTA"
-                : age < 13
-                  ? "SINAIS EM FORMAÇÃO"
-                  : "BÚSSOLA VOCACIONAL"}
+              {age < 4
+                ? "O QUE IMPORTA AGORA"
+                : age < 12
+                  ? "SEU DIA A DIA"
+                  : "ANTES DO PRIMEIRO EMPREGO"}
             </small>
             <h4>
-              {age < 9
-                ? "Viva primeiro; o futuro aparece depois"
-                : age < 13
-                  ? "Suas escolhas já deixam pistas"
-                  : "Possibilidades, não destinos obrigatórios"}
+              {age < 4
+                ? "Sentir segurança e descobrir o mundo"
+                : age < 12
+                  ? "Encontrar coisas que dão vontade de voltar amanhã"
+                  : "Conhecer talentos sem transformar tudo em trabalho"}
             </h4>
             <p>
-              {age < 9
-                ? "Eventos pequenos podem revelar coordenação, criatividade, lógica, coragem ou empatia. O jogo não mostrará profissões prematuramente."
-                : "Continue estudando e experimentando atividades. Potenciais aumentam suas chances, mas nenhuma escolha infantil prende você a uma profissão."}
+              {age < 4
+                ? "As pessoas ao redor, a casa e os primeiros acontecimentos escrevem este começo."
+                : age < 12
+                  ? "Visite Escola e Atividades para estudar, brincar, praticar esportes e participar de clubes."
+                  : "Clubes, cursos e experiências podem facilitar oportunidades depois dos 16 anos."}
             </p>
           </div>
         </section>
-        {age >= 13 && (
+        {age >= 12 && (
           <section className={styles.compass}>
             <div className={styles.title}>
               <div>
@@ -200,29 +215,15 @@ export function CareerPanel({
                     <strong>{direction.name}</strong>
                     <small>
                       {direction.evidence.length
-                        ? `Sinais: ${direction.evidence.map(humanize).join(", ")}`
-                        : "Ainda sem evidência forte"}
+                        ? "Há experiências da sua vida apontando para este caminho."
+                        : "Experimente algo novo para conhecer melhor este caminho."}
                     </small>
                   </div>
-                  <b>{direction.score}</b>
                 </article>
               ))}
             </div>
           </section>
         )}
-        <section className={styles.butterflyLog}>
-          <div>
-            <span>🦋</span>
-            <strong>
-              {state.development.butterflyMoments.length} efeitos-borboleta
-              registrados
-            </strong>
-          </div>
-          <p>
-            Suas decisões importantes ficam escondidas nas consequências e
-            reaparecem como facilidade, dificuldade ou oportunidade no futuro.
-          </p>
-        </section>
       </div>
     );
   }

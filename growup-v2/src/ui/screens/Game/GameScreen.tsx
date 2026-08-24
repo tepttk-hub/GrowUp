@@ -191,6 +191,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
   const isLifeOver = state.status === "dead";
   const controlsDisabled = isPending || isLifeOver;
   const guidance = getLifeGuidance(state);
+  const ageYears = state.simulation.exactAge.years;
 
   const fullName = state.character.surname
     ? `${state.character.name} ${state.character.surname}`
@@ -246,7 +247,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
   const timelineText = (value: string) =>
     translateOrFallback(value, t, i18n.language);
   const formatYearLabel = (year: number) => formatYear(year, i18n.language);
-  const tabGroups = isPrehistoric
+  const contextualTabGroups = isPrehistoric
     ? TAB_GROUPS.map((group) => ({
         ...group,
         tabs: group.tabs.map((tab) => ({
@@ -266,6 +267,20 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
         })),
       }))
     : TAB_GROUPS;
+  const tabGroups = contextualTabGroups.map((group) => ({
+    ...group,
+    tabs: group.tabs.filter((tab) => {
+      if (group.title === "group.work" && ageYears < 16)
+        return tab.id === "career";
+      if (group.title === "group.relationships" && ageYears < 7)
+        return tab.id !== "social";
+      if (group.title === "group.world" && ageYears < 6)
+        return tab.id === "world";
+      if (group.title === "group.world" && ageYears < 16)
+        return ["world", "news"].includes(tab.id);
+      return true;
+    }),
+  }));
   const activeGroup =
     tabGroups.find((group) => group.tabs.some((tab) => tab.id === activeTab)) ??
     tabGroups[0];
@@ -631,20 +646,17 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                     </span>
                   </div>
                   <section className={styles.lifeObjective}>
-                    <span>🧭</span>
+                    <span className={styles.chapterMark}>❧</span>
                     <div>
-                      <small>{guidance.chapter}</small>
+                      <small>CAPÍTULO ATUAL · {guidance.chapter}</small>
                       <h4>{guidance.headline}</h4>
                       <p>{guidance.description}</p>
                     </div>
-                    <ol>
+                    <ol aria-label="O que compõe esta fase da vida">
                       {guidance.goals.map((goal) => (
                         <li key={goal.id}>
                           <b>{goal.icon}</b>
-                          <span>
-                            {goal.title}
-                            <i>{goal.progress}%</i>
-                          </span>
+                          <span>{goal.title}</span>
                         </li>
                       ))}
                     </ol>
@@ -661,7 +673,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                       }
                       onClick={() => setTimelineFilter("all")}
                     >
-                      {t("game.timeline.filter.all")}
+                      Toda a vida
                     </button>
                     <button
                       className={
@@ -671,7 +683,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                       }
                       onClick={() => setTimelineFilter("story")}
                     >
-                      📖 {t("game.timeline.filter.story")}
+                      Memórias
                     </button>
                     <button
                       className={
@@ -681,7 +693,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                       }
                       onClick={() => setTimelineFilter("people")}
                     >
-                      💬 {t("game.timeline.filter.people")}
+                      Pessoas
                     </button>
                     <button
                       className={
@@ -691,7 +703,7 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                       }
                       onClick={() => setTimelineFilter("progress")}
                     >
-                      🏆 {t("game.timeline.filter.progress")}
+                      Conquistas
                     </button>
                   </nav>
                   {timelineEntries.length === 0 ? (
@@ -700,12 +712,12 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                     timelineGroups.map((group) => (
                       <section className={styles.yearChapter} key={group.year}>
                         <header>
-                          <span>{t("game.year").toUpperCase()}</span>
+                          <span>CAPÍTULO</span>
                           <strong>{formatYearLabel(group.year)}</strong>
                           <small>
-                            {t("game.timeline.milestones", {
-                              count: group.entries.length,
-                            })}
+                            {group.entries.length === 1
+                              ? "1 lembrança guardada"
+                              : `${group.entries.length} lembranças guardadas`}
                           </small>
                         </header>
                         <div>
@@ -877,67 +889,74 @@ export function GameScreen({ onNavigate }: GameScreenProps) {
                     </small>
                     <h3>{locationLabel}</h3>
                     <p>
-                      {t("game.world.description", {
-                        defaultValue:
-                          "A vida ao seu redor muda com o tempo. Viaje, acompanhe acontecimentos ou construa um caminho para outro país.",
-                      })}
+                      {ageYears < 4
+                        ? "Seu mundo começa nas vozes de casa, na janela e nas ruas ao redor. Aos poucos, ele ficará maior."
+                        : ageYears < 12
+                          ? "A escola, o bairro e a cidade começam a fazer parte da sua própria história."
+                          : ageYears < 16
+                            ? "Você já entende melhor a cidade e começa a imaginar os lugares que ainda quer conhecer."
+                            : t("game.world.description", {
+                                defaultValue:
+                                  "A vida ao seu redor muda com o tempo. Viaje, acompanhe acontecimentos ou construa um caminho para outro país.",
+                              })}
                     </p>
                   </header>
                   <div className={styles.worldStory}>
                     <article>
-                      <span>📰</span>
+                      <span>{ageYears < 6 ? "⌂" : "◫"}</span>
                       <div>
-                        <small>{t("tab.news")}</small>
+                        <small>{ageYears < 6 ? "AO SEU REDOR" : t("tab.news")}</small>
                         <strong>
-                          {state.news.recentHeadlines.at(-1) ??
-                            t("game.world.quiet", {
-                              defaultValue: "O mundo segue seu curso",
-                            })}
+                          {ageYears < 6
+                            ? `A vida cotidiana de ${currentCity ? cityNameAt(currentCity, state.simulation.currentDate.year) : locationLabel} chega até você pela família.`
+                            : state.news.recentHeadlines.at(-1) ??
+                              t("game.world.quiet", {
+                                defaultValue: "O mundo segue seu curso",
+                              })}
                         </strong>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => setActiveTab("news")}
-                      >
-                        {t("game.open", { defaultValue: "Abrir" })}
-                      </button>
+                      {ageYears >= 6 && (
+                        <button type="button" onClick={() => setActiveTab("news")}>
+                          {t("game.open", { defaultValue: "Abrir" })}
+                        </button>
+                      )}
                     </article>
-                    <article>
-                      <span>🧳</span>
-                      <div>
-                        <small>{t("tab.travel")}</small>
-                        <strong>
-                          {t("game.world.travel_prompt", {
-                            defaultValue:
-                              "Descubra lugares possíveis para esta fase da vida",
-                          })}
-                        </strong>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setActiveTab("travel")}
-                      >
-                        {t("game.explore", { defaultValue: "Explorar" })}
-                      </button>
-                    </article>
-                    <article>
-                      <span>🧭</span>
-                      <div>
-                        <small>{t("tab.migration")}</small>
-                        <strong>
-                          {t("game.world.migration_prompt", {
-                            defaultValue:
-                              "Entenda residência, documentos e caminhos legais",
-                          })}
-                        </strong>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setActiveTab("migration")}
-                      >
-                        {t("game.plan", { defaultValue: "Planejar" })}
-                      </button>
-                    </article>
+                    {ageYears < 16 ? (
+                      <article>
+                        <span>⌖</span>
+                        <div>
+                          <small>{ageYears < 12 ? "DESCOBERTAS" : "HORIZONTES"}</small>
+                          <strong>
+                            {ageYears < 12
+                              ? "Passeios com responsáveis e acontecimentos locais ampliam o seu mundo."
+                              : "Viagens ainda dependem de responsáveis, mas seus interesses já podem apontar destinos."}
+                          </strong>
+                        </div>
+                      </article>
+                    ) : (
+                      <>
+                        <article>
+                          <span>⌖</span>
+                          <div>
+                            <small>{t("tab.travel")}</small>
+                            <strong>Descubra lugares possíveis para esta fase da vida</strong>
+                          </div>
+                          <button type="button" onClick={() => setActiveTab("travel")}>
+                            {t("game.explore", { defaultValue: "Explorar" })}
+                          </button>
+                        </article>
+                        <article>
+                          <span>◇</span>
+                          <div>
+                            <small>{t("tab.migration")}</small>
+                            <strong>Entenda residência, documentos e caminhos legais</strong>
+                          </div>
+                          <button type="button" onClick={() => setActiveTab("migration")}>
+                            {t("game.plan", { defaultValue: "Planejar" })}
+                          </button>
+                        </article>
+                      </>
+                    )}
                   </div>
                 </section>
               )}

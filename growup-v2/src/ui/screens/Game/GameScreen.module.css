@@ -1260,6 +1260,31 @@
   padding: 0;
   list-style: none;
 }
+
+.chapterMark {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 1px solid rgba(223, 194, 112, .28);
+  border-radius: 50%;
+  background: rgba(223, 194, 112, .07);
+  color: #ddc173;
+  font-family: Georgia, serif;
+}
+.lifeObjective li {
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, .055);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .025);
+}
+.timelineCount { opacity: .66; }
+.yearChapter > header strong { font-family: var(--font-heading); }
+.yearChapter > div {
+  border-radius: 0 18px 18px 18px;
+  background: linear-gradient(100deg, rgba(255,255,255,.018), transparent 75%);
+}
 .lifeObjective li {
   display: flex;
   align-items: center;

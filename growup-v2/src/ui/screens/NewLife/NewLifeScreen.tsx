@@ -1072,8 +1072,8 @@ export function NewLifeScreen({ onNavigate }: Props) {
               </div>
               <ul>
                 <li>Uma personagem fictícia e anônima</li>
-                <li>Qualquer uma das seis eras</li>
-                <li>Uma origem coerente com a época</li>
+                <li>Uma vida completa no mundo contemporâneo</li>
+                <li>Uma origem, cidade e família coerentes</li>
               </ul>
             </section>
           )}

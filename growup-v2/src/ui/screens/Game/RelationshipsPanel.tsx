@@ -130,7 +130,7 @@ export function RelationshipsPanel({
     <div className={styles.panel}>
       <header className={styles.header}>
         <div>
-          <span>REDE SOCIAL</span>
+          <span>LAÇOS DA SUA VIDA</span>
           <h3>Pessoas da sua vida</h3>
           <p>Relações guardam lembranças e continuam evoluindo com o tempo.</p>
         </div>
@@ -238,8 +238,8 @@ export function RelationshipsPanel({
               </header>
               {state.simulation.exactAge.years < 7 ? (
                 <p className={styles.muted}>
-                  Conversas escritas serão liberadas aos 7 anos. Até lá, use
-                  ações simples.
+                  Palavras ainda não contam toda a história. Presença, cuidado e
+                  brincadeiras são a sua forma de se comunicar agora.
                 </p>
               ) : (
                 <>
@@ -286,8 +286,8 @@ export function RelationshipsPanel({
                     </button>
                   </div>
                   <small className={styles.counter}>
-                    {message.length}/240 · A pessoa pode concordar, recusar,
-                    lembrar ou se afastar.
+                    Escolha as palavras com cuidado: esta pessoa vai se lembrar
+                    da conversa.
                   </small>
                 </>
               )}
@@ -310,8 +310,8 @@ export function RelationshipsPanel({
             </h5>
             {state.simulation.exactAge.years < 4 ? (
               <p className={styles.muted}>
-                Nesta idade, seus vínculos dependem do cuidado dos adultos.
-                Interações independentes serão liberadas aos 4 anos.
+                Nesta fase, seus vínculos crescem pelo cuidado dos adultos e
+                pelos momentos que vocês vivem juntos.
               </p>
             ) : (
               <>

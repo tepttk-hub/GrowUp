@@ -19,7 +19,7 @@ export const zhCN = make({
   "menu.hero.title": "一段人生。",
   "menu.hero.destinations": "无限去向。",
   "menu.hero.description":
-    "出生于任意时代，建立关系，面对选择，并发现你可能成为谁。每个决定都会留下痕迹。",
+    "出生在当今世界，建立关系，面对选择，并发现你能成为怎样的人。每个决定都会留下痕迹。",
   "menu.hero.eras": "历史时代",
   "menu.hero.events": "人生事件",
   "menu.hero.stories": "可能的故事",
@@ -113,7 +113,7 @@ export const de = make({
   "menu.hero.title": "Ein Leben.",
   "menu.hero.destinations": "Unendliche Wege.",
   "menu.hero.description":
-    "Werde in einer beliebigen Epoche geboren, knüpfe Beziehungen und entdecke, wer du hättest sein können. Jede Entscheidung hinterlässt Spuren.",
+    "Werde in der heutigen Welt geboren, knüpfe Beziehungen und entdecke, wer du werden kannst. Jede Entscheidung hinterlässt Spuren.",
   "menu.hero.eras": "HISTORISCHE EPOCHEN",
   "menu.hero.events": "LEBENSEREIGNISSE",
   "menu.hero.stories": "MÖGLICHE GESCHICHTEN",
@@ -207,7 +207,7 @@ export const fr = make({
   "menu.hero.title": "Une vie.",
   "menu.hero.destinations": "Des chemins infinis.",
   "menu.hero.description":
-    "Naître à n’importe quelle époque, créer des liens, affronter des choix et découvrir qui vous auriez pu devenir. Chaque décision laisse une trace.",
+    "Naître dans le monde d’aujourd’hui, créer des liens, affronter des choix et découvrir qui vous pouvez devenir. Chaque décision laisse une trace.",
   "menu.hero.eras": "ÉPOQUES HISTORIQUES",
   "menu.hero.events": "ÉVÉNEMENTS DE VIE",
   "menu.hero.stories": "HISTOIRES POSSIBLES",
@@ -302,7 +302,7 @@ export const it = make({
   "menu.hero.title": "Una vita.",
   "menu.hero.destinations": "Infinite possibilità.",
   "menu.hero.description":
-    "Nasci in qualsiasi epoca, crea relazioni, affronta scelte e scopri chi avresti potuto essere. Ogni decisione lascia un segno.",
+    "Nasci nel mondo di oggi, crea relazioni, affronta scelte e scopri chi puoi diventare. Ogni decisione lascia un segno.",
   "menu.hero.eras": "EPOCHE STORICHE",
   "menu.hero.events": "EVENTI DELLA VITA",
   "menu.hero.stories": "STORIE POSSIBILI",
@@ -397,7 +397,7 @@ export const ja = make({
   "menu.hero.title": "一つの人生。",
   "menu.hero.destinations": "無限の行き先。",
   "menu.hero.description":
-    "どの時代にも生まれ、人間関係を築き、選択に向き合い、自分が何者になれたかを見つけましょう。",
+    "現代の世界に生まれ、人間関係を築き、選択に向き合い、自分が何者になれるかを見つけましょう。",
   "menu.hero.eras": "歴史時代",
   "menu.hero.events": "人生の出来事",
   "menu.hero.stories": "可能な物語",
@@ -491,7 +491,7 @@ export const ko = make({
   "menu.hero.title": "한 번의 삶.",
   "menu.hero.destinations": "무한한 길.",
   "menu.hero.description":
-    "어떤 시대에든 태어나 관계를 맺고 선택에 맞서며 어떤 사람이 될 수 있었는지 발견하세요.",
+    "오늘날의 세계에 태어나 관계를 맺고 선택에 맞서며 어떤 사람이 될 수 있는지 발견하세요.",
   "menu.hero.eras": "역사 시대",
   "menu.hero.events": "인생 사건",
   "menu.hero.stories": "가능한 이야기",
@@ -585,7 +585,7 @@ export const ru = make({
   "menu.hero.title": "Одна жизнь.",
   "menu.hero.destinations": "Бесконечные пути.",
   "menu.hero.description":
-    "Родитесь в любой эпохе, стройте отношения, делайте выбор и узнайте, кем вы могли бы стать.",
+    "Родитесь в современном мире, стройте отношения, делайте выбор и узнайте, кем вы можете стать.",
   "menu.hero.eras": "ИСТОРИЧЕСКИЕ ЭПОХИ",
   "menu.hero.events": "СОБЫТИЯ ЖИЗНИ",
   "menu.hero.stories": "ВОЗМОЖНЫЕ ИСТОРИИ",
